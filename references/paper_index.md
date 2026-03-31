@@ -14,12 +14,12 @@ Organized by thematic section. ~125 papers across 15 sections.
 | Bellman 1957 | Dynamic Programming (Princeton UP) | Foundational work on optimal substructure and the principle of optimality | 1957 | `[needed]` |
 | Pontryagin et al. 1962 | Mathematical Theory of Optimal Processes | Maximum principle for continuous-time optimal control; adjoint/costate equations | 1962 | `[needed]` |
 | Mayne et al. 2000 | Constrained MPC: Stability and Optimality (Automatica 36(6):789-814) | Unified stability framework for constrained MPC via terminal cost and constraint sets | 2000 | `[needed]` |
-| Boyd et al. 2022 | Generalized LQR (Stanford) | Extends LQR beyond quadratic costs; convex formulation with constraints | 2022 | `[needed]` |
+| [1811.00168](https://arxiv.org/abs/1811.00168) | Generalized LQR (Stanford) | Extends LQR beyond quadratic costs; convex formulation with constraints | 2022 | `[downloaded]` |
 | Gruene 2013 | Economic Receding Horizon Control without Terminal Constraints (Automatica 49:725-734) | Proves asymptotic performance without terminal cost/constraints under dissipativity | 2013 | `[needed]` |
 | Mayne 2014 | MPC: Review of Its Promise and Future (Springer) | Retrospective on 20 years of MPC theory; identifies open problems | 2014 | `[needed]` |
 | Gruene 2019 | Dynamic Programming, Optimal Control and MPC (Handbook of MPC, Birkhauser) | Textbook chapter connecting DP, HJB, and MPC under one theoretical umbrella | 2019 | `[needed]` |
 | Katayama & Ohtsuka 2023 | Whole-Body Humanoid MPC (Advanced Robotics) | Real-time whole-body MPC for humanoid locomotion with contact scheduling | 2023 | `[needed]` |
-| Bertsekas 2024 | MPC and RL: Unified Framework Based on DP (IFAC-PapersOnLine Vol 58 No 18) | Formal unification of MPC and RL through abstract DP; rollout as common thread | 2024 | `[needed]` |
+| [2406.00592](https://arxiv.org/abs/2406.00592) | MPC and RL: Unified Framework Based on DP (IFAC-PapersOnLine Vol 58 No 18) | Formal unification of MPC and RL through abstract DP; rollout as common thread | 2024 | `[downloaded]` |
 | [2502.02133](https://arxiv.org/abs/2502.02133) | Synthesis of MPC and RL (Reiter et al.) | Survey of MPC-RL integration; taxonomy of combination strategies | 2025 | `[downloaded]` |
 
 ## 2. RL Foundations
@@ -28,11 +28,11 @@ Organized by thematic section. ~125 papers across 15 sections.
 |--------------|-------|-------------|------|--------|
 | Baird 1995 | Residual Algorithms: RL with Function Approximation (ICML) | Identifies divergence of off-policy TD with function approximation; residual gradient fix | 1995 | `[needed]` |
 | Tsitsiklis & Van Roy 1997 | Analysis of Temporal-Difference Learning with Function Approximation (IEEE TAC) | Proves convergence of linear TD(lambda); characterizes approximation error bounds | 1997 | `[needed]` |
-| Watkins & Dayan 1992 | Q-Learning (Machine Learning 8:279-292) | Convergence proof for tabular Q-learning to optimal action-value function | 1992 | `[needed]` |
-| Williams 1992 | Simple Statistical Gradient-Following Algorithms for Connectionist RL (Machine Learning 8:229-256) | REINFORCE algorithm; Monte Carlo policy gradient via likelihood ratio trick | 1992 | `[needed]` |
-| Sutton et al. 2000 | Policy Gradient Methods for RL with Function Approximation (NIPS 1999) | Policy gradient theorem; compatible function approximation for unbiased gradients | 2000 | `[needed]` |
-| Konda & Tsitsiklis 2000 | Actor-Critic Algorithms (NIPS 2000) | Two-timescale convergence proof for actor-critic with linear function approximation | 2000 | `[needed]` |
-| Kakade 2001 | A Natural Policy Gradient (NIPS) | Fisher information metric for policy space; natural gradient converges faster than vanilla | 2001 | `[needed]` |
+| Watkins & Dayan 1992 | Q-Learning (Machine Learning 8:279-292) | Convergence proof for tabular Q-learning to optimal action-value function | 1992 | `[downloaded]` |
+| Williams 1992 | Simple Statistical Gradient-Following Algorithms for Connectionist RL (Machine Learning 8:229-256) | REINFORCE algorithm; Monte Carlo policy gradient via likelihood ratio trick | 1992 | `[downloaded]` |
+| Sutton et al. 2000 | Policy Gradient Methods for RL with Function Approximation (NIPS 1999) | Policy gradient theorem; compatible function approximation for unbiased gradients | 2000 | `[downloaded]` |
+| Konda & Tsitsiklis 2000 | Actor-Critic Algorithms (NIPS 2000) | Two-timescale convergence proof for actor-critic with linear function approximation | 2000 | `[downloaded]` |
+| Kakade 2001 | A Natural Policy Gradient (NIPS) | Fisher information metric for policy space; natural gradient converges faster than vanilla | 2001 | `[downloaded]` |
 | [1312.5602](https://arxiv.org/abs/1312.5602) | Human-Level Control Through Deep RL (Mnih et al., Nature 2015) | DQN: experience replay + target networks stabilize deep Q-learning; Atari from pixels | 2015 | `[downloaded]` |
 | [1602.01783](https://arxiv.org/abs/1602.01783) | Asynchronous Methods for Deep RL (Mnih et al.) | A3C: parallel actor-learners replace replay buffer; on-policy deep RL at scale | 2016 | `[downloaded]` |
 | [1502.05477](https://arxiv.org/abs/1502.05477) | Trust Region Policy Optimization (Schulman et al.) | TRPO: monotonic improvement via KL-constrained surrogate objective | 2015 | `[downloaded]` |
@@ -95,9 +95,9 @@ Organized by thematic section. ~125 papers across 15 sections.
 | Gros & Zanon 2020 | Data-Driven Economic NMPC Using RL (IEEE TAC 65(2):636-648) | Parameterize MPC cost/constraints as RL policy; Q-learning updates MPC parameters | 2020 | `[needed]` |
 | Zanon & Gros 2021 | Safe RL Using Robust MPC (IEEE TAC 66:3638-3652) | MPC-based policy class guarantees constraint satisfaction during RL exploration | 2021 | `[needed]` |
 | Kordabad, Zanon & Gros 2024 | MPC-MDP Formal Equivalence (IEEE TAC 69(2):1149-1156) | Proves MPC policy is equivalent to an MDP policy under specific structural conditions | 2024 | `[needed]` |
-| Lambert et al. 2020 | Objective Mismatch in Model-Based RL (L4DC, PMLR Vol 120) | Maximum likelihood model training misaligned with control performance; proposes alternatives | 2020 | `[needed]` |
-| Hansen et al. 2022 | Temporal Difference Learning for Model Predictive Control (ICML) | TD-MPC: learned latent dynamics + MPPI planning + TD learning; sample-efficient continuous control | 2022 | `[needed]` |
-| Hansen et al. 2024 | TD-MPC2: Scalable, Robust World Models for Continuous Control (ICLR) | Single 317M-param world model across 104 tasks; no task-specific tuning | 2024 | `[needed]` |
+| [2002.04523](https://arxiv.org/abs/2002.04523) | Objective Mismatch in Model-Based RL (L4DC, PMLR Vol 120) | Maximum likelihood model training misaligned with control performance; proposes alternatives | 2020 | `[downloaded]` |
+| [2203.04955](https://arxiv.org/abs/2203.04955) | Temporal Difference Learning for Model Predictive Control (ICML) | TD-MPC: learned latent dynamics + MPPI planning + TD learning; sample-efficient continuous control | 2022 | `[downloaded]` |
+| [2310.16828](https://arxiv.org/abs/2310.16828) | TD-MPC2: Scalable, Robust World Models for Continuous Control (ICLR) | Single 317M-param world model across 104 tasks; no task-specific tuning | 2024 | `[downloaded]` |
 | [1810.13400](https://arxiv.org/abs/1810.13400) | Differentiable MPC for End-to-End Planning and Control (Amos et al.) | Backpropagation through MPC solver enables end-to-end learning of cost functions | 2018 | `[downloaded]` |
 | [2306.09852](https://arxiv.org/abs/2306.09852) | Actor-Critic MPC (Romero et al.) | Augments MPC with learned value function as terminal cost; bridges optimality gap | 2023 | `[downloaded]` |
 | [2312.15521](https://arxiv.org/abs/2312.15521) | BP-MPC: Optimizing Closed-Loop Performance Using BackPropagation (Zuliani et al.) | Differentiates through MPC rollout to optimize closed-loop cost over entire trajectory | 2023 | `[downloaded]` |
@@ -121,19 +121,19 @@ Organized by thematic section. ~125 papers across 15 sections.
 |--------------|-------|-------------|------|--------|
 | [1712.01815](https://arxiv.org/abs/1712.01815) | Mastering Chess and Shogi by Self-Play with a General RL Algorithm (Silver et al.) | AlphaZero: MCTS + neural network generalizes across chess, shogi, and Go | 2017 | `[downloaded]` |
 | [1911.08265](https://arxiv.org/abs/1911.08265) | Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (Schrittwieser et al.) | MuZero: learns dynamics model without game rules; plans in latent space with MCTS | 2020 | `[downloaded]` |
-| Grimm et al. 2020 | The Value Equivalence Principle for Model-Based RL (NeurIPS) | Model need only be value-equivalent, not observation-equivalent; formalizes decision-aware models | 2020 | `[needed]` |
-| Farahmand 2017 | Value-Aware Loss Function for Model-Based RL (AISTATS) | Weight model loss by value relevance; model errors in high-value regions matter most | 2017 | `[needed]` |
-| Farahmand 2018 | Iterative Value-Aware Model Learning (NeurIPS) | IterVAML: iteratively reweights model loss using current value function estimates | 2018 | `[needed]` |
-| Voelcker et al. 2022 | Value Gradient Weighted Model-Based RL (ICLR spotlight) | VaGraM: weights model gradients by value gradient magnitude; improves policy-relevant accuracy | 2022 | `[needed]` |
-| Voelcker et al. 2025 | (m,b)-VAML: Calibrated Value-Aware Model Learning (ICML) | Calibrates value-aware loss with bias-variance control; more stable than prior VAML methods | 2025 | `[needed]` |
-| Wei et al. 2024 | A Unified View on Solving Objective Mismatch in Model-Based RL (TMLR) | Unifies decision-aware model learning approaches under single theoretical framework | 2024 | `[needed]` |
+| [2011.03506](https://arxiv.org/abs/2011.03506) | The Value Equivalence Principle for Model-Based RL (NeurIPS) | Model need only be value-equivalent, not observation-equivalent; formalizes decision-aware models | 2020 | `[downloaded]` |
+| Farahmand 2017 | Value-Aware Loss Function for Model-Based RL (AISTATS) | Weight model loss by value relevance; model errors in high-value regions matter most | 2017 | `[downloaded]` |
+| Farahmand 2018 | Iterative Value-Aware Model Learning (NeurIPS) | IterVAML: iteratively reweights model loss using current value function estimates | 2018 | `[downloaded]` |
+| [2204.01464](https://arxiv.org/abs/2204.01464) | Value Gradient Weighted Model-Based RL (ICLR spotlight) | VaGraM: weights model gradients by value gradient magnitude; improves policy-relevant accuracy | 2022 | `[downloaded]` |
+| [2505.22772](https://arxiv.org/abs/2505.22772) | (m,b)-VAML: Calibrated Value-Aware Model Learning (ICML) | Calibrates value-aware loss with bias-variance control; more stable than prior VAML methods | 2025 | `[downloaded]` |
+| [2310.06253](https://arxiv.org/abs/2310.06253) | A Unified View on Solving Objective Mismatch in Model-Based RL (TMLR) | Unifies decision-aware model learning approaches under single theoretical framework | 2024 | `[downloaded]` |
 
 ## 9. Adaptive Control
 
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
-| Kalman 1960a | Contributions to the Theory of Optimal Control | LQR foundations: optimal linear state feedback for quadratic cost; Riccati equation solution | 1960 | `[needed]` |
-| Kalman 1960b | A New Approach to Linear Filtering and Prediction Problems | Kalman filter: recursive optimal state estimation for linear Gaussian systems | 1960 | `[needed]` |
+| Kalman 1960a | Contributions to the Theory of Optimal Control | LQR foundations: optimal linear state feedback for quadratic cost; Riccati equation solution | 1960 | `[downloaded]` |
+| Kalman 1960b | A New Approach to Linear Filtering and Prediction Problems | Kalman filter: recursive optimal state estimation for linear Gaussian systems | 1960 | `[downloaded]` |
 | Feldbaum 1960-61 | Dual Control Theory (Avtomatika i Telemekhanika) | Dual effect: optimal control must balance exploitation (control) and exploration (identification) | 1961 | `[needed]` |
 | Bar-Shalom & Tse 1974 | Dual Effect, Certainty Equivalence, and Separation in Stochastic Control (IEEE TAC 19(5):494-500) | Formalizes when certainty equivalence fails; conditions for separation principle breakdown | 1974 | `[needed]` |
 | [1806.09460](https://arxiv.org/abs/1806.09460) | A Tour of RL: The View from Continuous Control (Recht) | Bridges control theory and RL; shows classical results imply strong baselines for RL benchmarks | 2019 | `[downloaded]` |
@@ -149,8 +149,8 @@ Organized by thematic section. ~125 papers across 15 sections.
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
 | [2410.08893](https://arxiv.org/abs/2410.08893) | Drama: Mamba-Enabled MBRL Is Sample and Parameter Efficient (Wang et al., ICLR) | Mamba world model matches DreamerV3 with 40% fewer parameters; SSM recurrence for latent dynamics | 2025 | `[downloaded]` `[also: post_transformers]` |
-| Samsami et al. 2024 | Mastering Memory Tasks with World Models (R2I, ICLR) | Recurrent imagination with reverse imagination for credit assignment over long horizons | 2024 | `[needed]` `[also: post_transformers]` |
-| Deng et al. 2023 | Facing Off World Model Backbones: RNNs, Transformers, and S4 (NeurIPS) | S4WM: S4 world model competitive with GRU/Transformer on Atari; better long-term predictions | 2023 | `[needed]` `[also: post_transformers]` |
+| [2403.04253](https://arxiv.org/abs/2403.04253) | Mastering Memory Tasks with World Models (R2I, ICLR) | Recurrent imagination with reverse imagination for credit assignment over long horizons | 2024 | `[downloaded]` `[also: post_transformers]` |
+| [2307.02064](https://arxiv.org/abs/2307.02064) | Facing Off World Model Backbones: RNNs, Transformers, and S4 (NeurIPS) | S4WM: S4 world model competitive with GRU/Transformer on Atari; better long-term predictions | 2023 | `[downloaded]` `[also: post_transformers]` |
 | [2312.06211](https://arxiv.org/abs/2312.06211) | Structured State-Space Models Are Deep Wiener Models (Bonassi et al.) | SSMs equivalent to Wiener models in systems identification; control-theoretic interpretation | 2023 | `[downloaded]` `[also: post_transformers]` |
 | [2502.20168](https://arxiv.org/abs/2502.20168) | Accelerating MBRL with State-Space World Models (Krinner et al.) | SSM world models enable 10x faster imagination rollouts versus RNN-based Dreamer variants | 2025 | `[downloaded]` `[also: post_transformers]` |
 
@@ -167,9 +167,9 @@ Organized by thematic section. ~125 papers across 15 sections.
 
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
-| Laskin, Srinivas & Abbeel 2020 | CURL: Contrastive Unsupervised Representations for RL (ICML) | Contrastive learning on augmented observations yields sample-efficient visual RL | 2020 | `[needed]` |
+| [2004.04136](https://arxiv.org/abs/2004.04136) | CURL: Contrastive Unsupervised Representations for RL (ICML) | Contrastive learning on augmented observations yields sample-efficient visual RL | 2020 | `[downloaded]` |
 | [2107.09645](https://arxiv.org/abs/2107.09645) | Mastering Visual Continuous Control: Improved Data-Augmented RL (Yarats et al.) | DrQ-v2: simple augmentation + DDPG achieves state-of-the-art visual control; no encoder pretraining | 2021 | `[downloaded]` |
-| Assran et al. 2023 | Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (CVPR) | I-JEPA: predicts latent representations rather than pixels; avoids representation collapse | 2023 | `[needed]` |
+| [2301.08243](https://arxiv.org/abs/2301.08243) | Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (CVPR) | I-JEPA: predicts latent representations rather than pixels; avoids representation collapse | 2023 | `[downloaded]` |
 | [2404.08471](https://arxiv.org/abs/2404.08471) | V-JEPA: Video Joint Embedding Predictive Architecture (Bardes et al.) | V-JEPA: self-supervised video representation via latent prediction; strong downstream transfer | 2024 | `[downloaded]` |
 | [2506.09985](https://arxiv.org/abs/2506.09985) | V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction, and Planning (Assran et al.) | V-JEPA 2: unified video model for perception, prediction, and action; enables planning from video | 2025 | `[downloaded]` |
 | LeCun 2022 | A Path Towards Autonomous Machine Intelligence (position paper) | JEPA architecture as foundation for world models; energy-based self-supervised learning paradigm | 2022 | `[needed]` |
@@ -179,7 +179,7 @@ Organized by thematic section. ~125 papers across 15 sections.
 
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
-| Doyle 1978 | Guaranteed Margins for LQG Regulators (IEEE TAC 23(4):756-757) | LQG has no guaranteed stability margins; motivates robust control (H-infinity) | 1978 | `[needed]` |
+| Doyle 1978 | Guaranteed Margins for LQG Regulators (IEEE TAC 23(4):756-757) | LQG has no guaranteed stability margins; motivates robust control (H-infinity) | 1978 | `[downloaded]` |
 | Zames 1981 | Feedback and Optimal Sensitivity (IEEE TAC) | Original H-infinity formulation; sensitivity minimization as robust control criterion | 1981 | `[needed]` |
 | Doyle, Glover, Khargonekar & Francis 1989 | State-Space Solutions to Standard H2 and H-infinity Control Problems (IEEE TAC) | DGKF: state-space solution to H-infinity control via two Riccati equations | 1989 | `[needed]` |
 | [2004.07584](https://arxiv.org/abs/2004.07584) | RL for Safety-Critical Control Under Model Uncertainty Using CLF and CBF (Choi et al.) | Combines control Lyapunov functions and control barrier functions with model-free RL | 2020 | `[downloaded]` |
@@ -192,17 +192,17 @@ Organized by thematic section. ~125 papers across 15 sections.
 
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
-| Kappen 2005 | Path Integrals and Symmetry Breaking for Optimal Control Theory (J. Statistical Mechanics) | Path integral formulation makes nonlinear SOC tractable via free energy / KL minimization | 2005 | `[needed]` |
-| Todorov 2007 | Linearly-Solvable Markov Decision Problems (NIPS) | KL-regularized control yields linearly-solvable MDPs; optimal policy in closed form via desirability | 2007 | `[needed]` |
-| Rawlik et al. 2012 | On Stochastic Optimal Control and RL by Approximate Inference (RSS) | Casts SOC as approximate inference; message passing yields policy gradient and value function | 2012 | `[needed]` |
+| Kappen 2005 | Path Integrals and Symmetry Breaking for Optimal Control Theory (J. Statistical Mechanics) | Path integral formulation makes nonlinear SOC tractable via free energy / KL minimization | 2005 | `[downloaded]` |
+| Todorov 2007 | Linearly-Solvable Markov Decision Problems (NIPS) | KL-regularized control yields linearly-solvable MDPs; optimal policy in closed form via desirability | 2007 | `[downloaded]` |
+| Rawlik et al. 2012 | On Stochastic Optimal Control and RL by Approximate Inference (RSS) | Casts SOC as approximate inference; message passing yields policy gradient and value function | 2012 | `[downloaded]` |
 | [1805.00909](https://arxiv.org/abs/1805.00909) | RL and Control as Probabilistic Inference: Tutorial and Review (Levine) | Unifying tutorial: RL as inference in graphical model; connects entropy, KL, and optimal control | 2018 | `[downloaded]` |
 
 ## 15. Implementation and Reproducibility
 
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
-| Engstrom et al. 2020 | Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO (ICLR) | Code-level choices (clipping, normalization) matter more than algorithm choice for PPO/TRPO | 2020 | `[needed]` |
-| Henderson et al. 2018 | Deep RL That Matters (AAAI) | Hyperparameters, seeds, and codebases cause more variance than algorithm differences | 2018 | `[needed]` |
-| Raffin et al. 2021 | Stable-Baselines3: Reliable RL Implementations (JMLR) | Reference implementation of PPO, SAC, TD3, DQN; reproducible baselines for benchmarking | 2021 | `[needed]` |
+| [2005.12729](https://arxiv.org/abs/2005.12729) | Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO (ICLR) | Code-level choices (clipping, normalization) matter more than algorithm choice for PPO/TRPO | 2020 | `[downloaded]` |
+| [1709.06560](https://arxiv.org/abs/1709.06560) | Deep RL That Matters (AAAI) | Hyperparameters, seeds, and codebases cause more variance than algorithm differences | 2018 | `[downloaded]` |
+| Raffin et al. 2021 | Stable-Baselines3: Reliable RL Implementations (JMLR) | Reference implementation of PPO, SAC, TD3, DQN; reproducible baselines for benchmarking | 2021 | `[downloaded]` |
 | Ernst et al. 2009 | RL vs MPC on Power Oscillation Damping (IEEE Trans SMC-B 39(2):517-529) | Direct comparison: RL competitive with MPC for power system stabilization; model-free advantage | 2009 | `[needed]` |
 | Cai et al. 2019 | DDPG vs MPC for Adaptive Cruise Control (arXiv:1910.12047) | Head-to-head comparison; MPC better with accurate model, DDPG better under model mismatch | 2019 | `[needed]` |
