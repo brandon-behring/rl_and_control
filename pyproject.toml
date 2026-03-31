@@ -1,0 +1,55 @@
+[project]
+name = "rl-and-control"
+version = "0.1.0"
+description = "RL and control theory from fundamentals: implementations, experiments, and convergence"
+requires-python = ">=3.11"
+
+dependencies = [
+    "gymnasium>=0.29",
+    "stable-baselines3>=2.0",
+    "torch>=2.0",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ipykernel>=6.0",
+    "black>=24.0",
+    "ruff>=0.3",
+]
+jax = [
+    "jax[cuda12]>=0.4",
+    "flax>=0.8",
+    "optax>=0.2",
+    "brax>=0.10",
+]
+mpc = [
+    "casadi>=3.6",
+    "do-mpc>=4.0",
+]
+mujoco = [
+    "mujoco>=3.0",
+]
+full = [
+    "rl-and-control[jax,mpc,mujoco]",
+]
+
+[tool.pytest.ini_options]
+python_files = ["test_*.py"]
+addopts = "--import-mode=importlib"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "gpu: marks tests requiring GPU",
+    "jax: marks tests using JAX",
+    "julia: marks tests requiring Julia",
+]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

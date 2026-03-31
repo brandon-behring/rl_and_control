@@ -1,0 +1,90 @@
+% rl-notation.tex
+% Consistent notation for RL and control theory across all chapters.
+% Loaded via \input{shared/rl-notation} in main.tex.
+
+% =============================================================================
+% REINFORCEMENT LEARNING
+% =============================================================================
+
+% Value functions
+\newcommand{\valuefunc}{V}                    % state-value function V(s)
+\newcommand{\qfunc}{Q}                        % action-value function Q(s,a)
+\newcommand{\advantage}{A}                    % advantage function A(s,a)
+\newcommand{\returnG}{G}                      % return G_t
+
+% Policy and reward
+\newcommand{\policy}{\pi}                     % policy pi(a|s)
+\newcommand{\reward}{r}                       % reward r_t
+\newcommand{\rewardfunc}{R}                   % reward function R(s,a)
+\newcommand{\discount}{\gamma}                % discount factor gamma
+
+% Spaces
+\newcommand{\statespace}{\mathcal{S}}         % state space S
+\newcommand{\actionspace}{\mathcal{A}}        % action space A
+
+% Operators
+\newcommand{\bellmanop}{\mathcal{T}}          % Bellman operator T
+\newcommand{\bellmanoptimal}{\mathcal{T}^*}   % optimal Bellman operator T*
+
+% Trajectory and transitions
+\newcommand{\trajectory}{\tau}                % trajectory tau
+\newcommand{\transition}{\mathcal{P}}         % transition probability P(s'|s,a)
+
+% =============================================================================
+% CONTROL THEORY
+% =============================================================================
+
+% State-space model (shared with SSMs where applicable)
+\newcommand{\statevec}{\bm{x}}               % state vector x(t)
+\newcommand{\inputvec}{\bm{u}}               % input/control vector u(t)
+\newcommand{\outputvec}{\bm{y}}              % output vector y(t)
+\newcommand{\statemat}{\bm{A}}               % dynamics/system matrix A
+\newcommand{\inputmat}{\bm{B}}               % input matrix B
+\newcommand{\outputmat}{\bm{C}}              % output matrix C
+\newcommand{\feedthrough}{\bm{D}}            % feedthrough matrix D
+
+% Transfer functions and frequency domain
+\newcommand{\transferfunc}{G}                 % transfer function G(s)
+\newcommand{\looptransfer}{L}                 % loop transfer function L(s)
+\newcommand{\laplacetransform}{\mathcal{L}}   % Laplace transform
+\newcommand{\ztransform}{\mathcal{Z}}         % Z-transform
+
+% Stability and Lyapunov
+\newcommand{\lyapunovfunc}{V}                 % Lyapunov function V(x) (context disambiguates from value func)
+\newcommand{\lyapunovmat}{\bm{P}}            % Lyapunov matrix P (A'P + PA = -Q)
+
+% Optimal control
+\newcommand{\costfunc}{J}                     % cost functional J
+\newcommand{\hamiltonian}{\mathcal{H}}        % Hamiltonian H(x,u,p)
+\newcommand{\costate}{\bm{p}}                % costate/adjoint vector p(t)
+\newcommand{\riccati}{\bm{P}}                % Riccati matrix P
+
+% Controllability and observability
+\newcommand{\controllability}{\mathcal{C}}    % controllability matrix/Gramian
+\newcommand{\observability}{\mathcal{O}}      % observability matrix/Gramian
+
+% Feedback gains
+\newcommand{\feedbackgain}{\bm{K}}           % feedback gain matrix K
+\newcommand{\observergain}{\bm{L}}           % observer/Kalman gain L
+
+% =============================================================================
+% SHARED / GENERAL
+% =============================================================================
+
+% Dimensions
+\newcommand{\statedim}{n}                     % state dimension
+\newcommand{\inputdim}{m}                     % input dimension
+\newcommand{\outputdim}{p}                    % output dimension
+\newcommand{\horizonN}{N}                     % prediction/planning horizon
+
+% Discretization
+\newcommand{\stepsize}{\Delta t}              % discretization step size
+\newcommand{\discA}{\bar{\bm{A}}}            % discretized A
+\newcommand{\discB}{\bar{\bm{B}}}            % discretized B
+
+% Time derivatives
+\newcommand{\ddt}{\frac{d}{dt}}              % time derivative
+\newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}} % partial derivative
+
+% Spectral
+\newcommand{\spectralradius}{\rho}            % spectral radius

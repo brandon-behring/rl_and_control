@@ -1,0 +1,642 @@
+% rl-guide-preamble.sty
+% Tufte-style dense layout for RL and Control Theory research guide
+% Forked from ssm-guide-preamble.sty (2026/03/27)
+%
+% Usage: \usepackage{shared/rl-guide-preamble}
+% Requires: LuaLaTeX with -shell-escape flag
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{shared/rl-guide-preamble}[2026/03/31 Tufte-style RL+Control Guide v1.0]
+
+% =============================================================================
+% ENGINE DETECTION
+% =============================================================================
+\RequirePackage{iftex}
+\RequireLuaTeX  % Fail with clear error if not LuaLaTeX
+\RequirePackage{scrhack}  % Resolve KOMA-script conflicts with standard packages
+\RequirePackage[section]{placeins}  % Auto FloatBarrier at \section to prevent float pileup
+
+% =============================================================================
+% PRINT/DIGITAL TOGGLE
+% =============================================================================
+\@ifundefined{ifprintmode}{%
+  \newif\ifprintmode
+  \printmodefalse  % Default to digital
+}{}
+
+% =============================================================================
+% TUFTE-STYLE GEOMETRY
+% =============================================================================
+\RequirePackage{geometry}
+\geometry{
+    paperwidth=8.5in,
+    paperheight=11in,
+    left=1in,              % Inner margin
+    top=1in,
+    textwidth=4.5in,       % Main text (narrow for density)
+    marginparsep=0.3in,    % Gap between text and margin
+    marginparwidth=1.9in,  % Wide margin for notes/figures
+    textheight=9in,
+    footskip=0.5in,
+    headheight=23pt
+}
+
+% =============================================================================
+% FONTS (must come early)
+% =============================================================================
+\RequirePackage{fontspec}
+
+% Define fallback font for symbols not in Roboto
+\directlua{
+  luaotfload.add_fallback("symbolfallback", {
+    "DejaVu Sans:mode=harf;",
+  })
+}
+
+% Main font: Roboto (modern sans-serif)
+\setmainfont{Roboto}[
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  Scale = 1.0,
+  RawFeature={fallback=symbolfallback}
+]
+
+% Monospace font: Source Code Pro - 9pt effective (0.82 scale of 11pt)
+\setmonofont{Source Code Pro}[
+  Scale = 0.82,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-It,
+  BoldItalicFont = *-BoldIt
+]
+
+% Sans font (for headings): already Roboto as main
+\setsansfont{Roboto}[
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+
+% Margin note font size (~8pt)
+\newcommand{\marginfontsize}{\footnotesize}
+
+% =============================================================================
+% TYPOGRAPHY
+% =============================================================================
+\RequirePackage[
+  protrusion=true,
+  expansion=true,
+  tracking=true,
+  final
+]{microtype}
+
+% Allow punctuation to extend into margins
+\SetProtrusion{encoding=*,family=*}{
+  1={-100,-100},
+  .={0,500},
+  ,={0,500}
+}
+
+\RequirePackage[english]{babel}
+
+% Line spacing
+\RequirePackage{setspace}
+\setstretch{1.15}
+
+% Paragraph formatting - TRUE TUFTE STYLE: indent instead of parskip
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+
+% =============================================================================
+% COLORS
+% =============================================================================
+\RequirePackage[dvipsnames,svgnames,x11names]{xcolor}
+
+% Paul Tol High Contrast palette -- CVD-safe for all deficiency types
+% 3 semantic colors + uniform backgrounds for restrained academic look
+\definecolor{Accent}{HTML}{004488}           % Headings, links, note/insight boxes
+\definecolor{Alert}{HTML}{BB5566}            % Counter-evidence, warnings
+\definecolor{Neutral}{HTML}{DDAA33}          % Open questions, paper/result/tip boxes
+\definecolor{BoxBg}{HTML}{F7F7F7}            % All box backgrounds (uniform gray wash)
+\definecolor{CodeBg}{HTML}{F7F7F7}           % Code background
+\definecolor{CodeFrame}{HTML}{BBBBBB}        % Code frame
+\definecolor{DarkText}{HTML}{1A1A1A}         % Body text
+
+% Legacy aliases
+\colorlet{PrimaryBlue}{Accent}
+\colorlet{NoteBlue}{Accent}
+\colorlet{WarningOrange}{Neutral}
+\colorlet{TipGreen}{Neutral}
+\colorlet{CounterRed}{Alert}
+\colorlet{InsightPurple}{Accent}
+
+% =============================================================================
+% CODE LISTINGS (minted - Pygments backend)
+% =============================================================================
+\RequirePackage{minted}
+
+\ifprintmode
+  \setminted{
+    frame=leftline,
+    framesep=1.5mm,
+    bgcolor=white,
+    rulecolor=CodeFrame,
+    fontsize=\footnotesize,
+    breaklines=true,
+    breakanywhere=false,
+    linenos=true,
+    numbersep=4pt,
+    xleftmargin=0pt,
+    baselinestretch=1.15,
+    autogobble=true
+  }
+\else
+  \setminted{
+    frame=lines,
+    framesep=1mm,
+    bgcolor=CodeBg,
+    rulecolor=CodeFrame,
+    fontsize=\footnotesize,
+    breaklines=true,
+    breakanywhere=false,
+    linenos=false,
+    xleftmargin=0pt,
+    baselinestretch=1.05,
+    autogobble=true
+  }
+\fi
+
+\usemintedstyle{friendly}
+
+% csquotes must load after fvextra (loaded internally by minted)
+\RequirePackage{csquotes}
+
+% Inline code
+\newcommand{\code}[1]{\texttt{#1}}
+
+% Code block caption/title styling
+\newcommand{\codecaption}[1]{%
+  \par\vspace{-0.3\baselineskip}%
+  {\footnotesize\color{Accent!80!black}\textbf{#1}}%
+  \par\vspace{-0.2\baselineskip}%
+}
+
+% Spacing after code blocks
+\newcommand{\postcode}{\vspace{-0.3\baselineskip}}
+
+% =============================================================================
+% MARGIN NOTE COMMANDS (Tufte-style)
+% =============================================================================
+\RequirePackage{changepage}
+
+% Basic sidenote
+\newcommand{\sidenote}[1]{%
+  \marginpar{%
+    \footnotesize\raggedright%
+    \color{Accent!70!black}%
+    #1%
+    \color{DarkText}%
+  }%
+}
+
+% Margin figure
+\newcommand{\marginfigure}[2][width=\marginparwidth]{%
+  \marginpar{\centering\includegraphics[#1]{#2}}%
+}
+
+% Margin table environment
+\newenvironment{margintable}
+  {\marginpar\bgroup\marginfontsize\centering}
+  {\egroup}
+
+% Full-width environment (for large figures/tables spanning text + margin)
+\newenvironment{fullwidth}
+  {\begin{adjustwidth}{}{-\marginparwidth-\marginparsep}}
+  {\end{adjustwidth}}
+
+% =============================================================================
+% CALLOUT BOXES (tcolorbox) - BOTH MARGIN AND MAIN TEXT
+% =============================================================================
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.geometric, positioning, arrows.meta}
+\RequirePackage[breakable,skins]{tcolorbox}
+
+% Uniform background: BoxBg for digital, white for print
+\ifprintmode
+  \colorlet{boxbg}{white}
+\else
+  \colorlet{boxbg}{BoxBg}
+\fi
+
+% --- MARGIN CALLOUT BOXES (compact, for margins) ---
+
+\newtcolorbox{marginbox}[2][Note]{
+  breakable=true,
+  enhanced,
+  colframe=#2,
+  colback=boxbg,
+  coltitle=DarkText,
+  fonttitle=\bfseries\small,
+  title=#1,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  left=1pt,
+  right=1pt,
+  top=0.5pt,
+  bottom=0.5pt,
+  boxsep=0pt,
+  width=\marginparwidth,
+  fontupper=\marginfontsize,
+  titlerule=0mm
+}
+
+% Convenience commands for margin callouts
+\newcommand{\marginnote}[2][Note]{%
+  \marginpar{\begin{marginbox}[#1]{Accent}#2\end{marginbox}}%
+}
+
+\newcommand{\marginwarning}[2][Warning]{%
+  \marginpar{\begin{marginbox}[#1]{Alert}#2\end{marginbox}}%
+}
+
+\newcommand{\margintip}[2][Tip]{%
+  \marginpar{\begin{marginbox}[#1]{Neutral}#2\end{marginbox}}%
+}
+
+% --- MAIN TEXT CALLOUT BOXES (compact, for important content) ---
+
+\tcbset{
+  callout-compact/.style={
+    breakable,
+    enhanced,
+    arc=0pt,
+    leftrule=3pt,
+    rightrule=0pt,
+    toprule=0pt,
+    bottomrule=0pt,
+    left=2pt,
+    right=2pt,
+    top=1pt,
+    bottom=1pt,
+    boxsep=0pt,
+    toptitle=0.5pt,
+    coltitle=DarkText,
+    fonttitle=\bfseries
+  }
+}
+
+% --- ACCENT boxes (navy #004488) -- informational ---
+\newtcolorbox{notebox}[1][Note]{
+  callout-compact, colframe=Accent, colback=boxbg, title=#1
+}
+\newtcolorbox{examplebox}[1][Example]{
+  callout-compact, colframe=Accent, colback=boxbg, title=#1
+}
+\newtcolorbox{mathconnect}[1][Mathematical Connection]{
+  callout-compact, colframe=Accent, colback=boxbg, title=#1
+}
+\newtcolorbox{insightbox}[1][Insight]{
+  callout-compact, colframe=Accent, colback=boxbg, title=#1
+}
+
+% --- ALERT boxes (dusty rose #BB5566) -- caution / counter ---
+\newtcolorbox{warnbox}[1][Warning]{
+  callout-compact, colframe=Alert, colback=boxbg, title=#1
+}
+\newtcolorbox{counterbox}[1][Counter-Evidence]{
+  callout-compact, colframe=Alert, colback=boxbg, title=#1
+}
+
+% --- NEUTRAL boxes (gold #DDAA33) -- results / questions ---
+\newtcolorbox{tipbox}[1][Tip]{
+  callout-compact, colframe=Neutral, colback=boxbg, title=#1
+}
+\newtcolorbox{openquestion}[1][Open Question]{
+  callout-compact, colframe=Neutral, colback=boxbg, title=#1
+}
+\newtcolorbox{paperbox}[1][Paper Result]{
+  callout-compact, colframe=Neutral, colback=boxbg, title=#1
+}
+\newtcolorbox{resultbox}[1][Key Result]{
+  callout-compact, colframe=Neutral, colback=boxbg, title=#1
+}
+
+% Convenience commands (main text)
+\newcommand{\keyresult}[1]{\begin{resultbox}[Key Result]#1\end{resultbox}}
+\newcommand{\insight}[1]{\begin{insightbox}[Insight]#1\end{insightbox}}
+
+% =============================================================================
+% TABLES
+% =============================================================================
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{multirow}
+
+\renewcommand{\arraystretch}{1.2}
+
+% =============================================================================
+% MATH
+% =============================================================================
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{bm}  % Bold math vectors
+
+% Reduce space around display equations
+\AtBeginDocument{
+  \setlength\abovedisplayskip{6pt plus 1pt minus 2pt}
+  \setlength\belowdisplayskip{6pt plus 1pt minus 2pt}
+  \setlength\abovedisplayshortskip{3pt plus 1pt minus 1pt}
+  \setlength\belowdisplayshortskip{3pt plus 1pt minus 1pt}
+  \setlength{\jot}{1.5pt}
+}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+\newtheorem{exercise}{Exercise}[chapter]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+
+% --- GENERAL MATH COMMANDS ---
+
+% Common sets
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+% Probability and statistics
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+
+% Norms and inner products
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+\newcommand{\abs}[1]{|#1|}
+
+% Operators
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\rank}{rank}
+
+% Complexity
+\newcommand{\bigO}[1]{\mathcal{O}(#1)}
+
+% =============================================================================
+% ALGORITHMS
+% =============================================================================
+\RequirePackage{algorithm}
+\RequirePackage{algorithmic}
+
+% =============================================================================
+% PLOTS (pgfplots for inline schematics)
+% =============================================================================
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% =============================================================================
+% BIBLIOGRAPHY (biblatex + biber)
+% =============================================================================
+\RequirePackage[
+  backend=biber,
+  style=authoryear,
+  sorting=nyt,
+  maxbibnames=99,
+  giveninits=true,
+  uniquename=false,
+  uniquelist=false
+]{biblatex}
+
+% =============================================================================
+% INDEX
+% =============================================================================
+\RequirePackage{makeidx}
+\makeindex
+
+% =============================================================================
+% FIGURES AND GRAPHICS
+% =============================================================================
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+
+% Caption styling
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  format=hang,
+  margin=6pt,
+  skip=4pt,
+  singlelinecheck=false
+}
+
+% =============================================================================
+% LISTS
+% =============================================================================
+\RequirePackage[shortlabels]{enumitem}
+
+\setlist{
+  topsep=0.5pt,
+  itemsep=1.5pt,
+  parsep=0pt,
+  partopsep=0pt,
+  leftmargin=*,
+  listparindent=0pt
+}
+
+% Fix for description lists with long labels
+\setlist[description]{style=nextline}
+
+% =============================================================================
+% CROSS-REFERENCES
+% =============================================================================
+\RequirePackage{varioref}
+
+% =============================================================================
+% HYPERLINKS (must be loaded late)
+% =============================================================================
+\RequirePackage[
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=Accent,
+  citecolor=Accent!80!black,
+  pdfusetitle,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  pdfstartview=FitH,
+  pdfdisplaydoctitle=true,
+  pdfencoding=unicode
+]{hyperref}
+
+% Print mode: disable colored links
+\ifprintmode
+  \hypersetup{
+    colorlinks=false,
+    linkbordercolor=white,
+    urlbordercolor=white,
+    citebordercolor=white,
+    pdfborder={0 0 0}
+  }
+\fi
+
+\RequirePackage[capitalise,noabbrev]{cleveref}
+
+% =============================================================================
+% KOMA-SCRIPT PAGE LAYOUT ADJUSTMENTS
+% =============================================================================
+\newcommand{\setprintlayout}{%
+  \KOMAoptions{
+    twoside=semi,
+    BCOR=10mm
+  }%
+}
+
+\newcommand{\setdigitallayout}{%
+  \KOMAoptions{
+    twoside=false,
+    BCOR=0mm
+  }%
+}
+
+% =============================================================================
+% HEADING STYLES (KOMA-Script) - TUFTE-STYLE ITALIC
+% =============================================================================
+\addtokomafont{chapter}{\color{Accent}\itshape}
+\addtokomafont{section}{\color{Accent!90!black}\itshape}
+\addtokomafont{subsection}{\color{Accent!80!black}\itshape}
+
+% Reduce spacing around headings for density
+\RedeclareSectionCommand[
+  beforeskip=1.0\baselineskip,
+  afterskip=0.3\baselineskip
+]{chapter}
+
+\RedeclareSectionCommand[
+  beforeskip=0.6\baselineskip,
+  afterskip=0.2\baselineskip
+]{section}
+
+\RedeclareSectionCommand[
+  beforeskip=0.6\baselineskip,
+  afterskip=0.15\baselineskip
+]{subsection}
+
+% Fix TOC subsection number width warning
+\DeclareTOCStyleEntry[numwidth=4em]{tocline}{subsection}
+
+% =============================================================================
+% HEADERS (scrlayer-scrpage)
+% =============================================================================
+\RequirePackage[headsepline]{scrlayer-scrpage}
+\pagestyle{scrheadings}
+\automark[chapter]{chapter}
+
+\providecommand{\volumeshort}{}
+
+\ihead{\ifx\volumeshort\empty\else\footnotesize\volumeshort\fi}
+\chead{}
+\ohead{\footnotesize\textit{\thechapter~\textperiodcentered~\leftmark}}
+\ifoot{} \cfoot{\pagemark} \ofoot{}
+
+% =============================================================================
+% DOCUMENT METADATA COMMANDS
+% =============================================================================
+\providecommand{\guidetitle}{Guide Title}
+\providecommand{\guidesubtitle}{Subtitle}
+\providecommand{\guideauthor}{Author}
+\providecommand{\guideversion}{1.0}
+\providecommand{\guidedate}{\today}
+\providecommand{\guideedition}{Digital}
+
+% =============================================================================
+% PROFESSIONAL COVER PAGE
+% =============================================================================
+\newcommand{\makeguidecover}{%
+  \begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries\color{Accent}\guidetitle\par}
+
+    \vspace{0.5cm}
+    {\Large\guidesubtitle\par}
+
+    \vspace{1cm}
+    {\large RL and Control Theory\par}
+
+    \vspace{2cm}
+    {\large\guideauthor\par}
+
+    \vfill
+
+    {\normalsize Version \guideversion\par}
+    {\normalsize\guidedate\par}
+
+    \vspace{1cm}
+
+    \ifprintmode
+      {\small\textit{Print Edition}\par}
+    \else
+      {\small\textit{\guideedition\ Edition}\par}
+    \fi
+  \end{titlepage}
+}
+
+% =============================================================================
+% CROSS-CHAPTER REFERENCES
+% =============================================================================
+
+% Standard chapter cross-reference
+\newcommand{\chapterref}[2]{%
+  \textit{$\rightarrow$~Chapter~#1: #2}%
+}
+
+\newcommand{\chapterreflink}[3]{%
+  \hyperref[#3]{\textit{$\rightarrow$~Chapter~#1: #2}}%
+}
+
+% Week cross-reference (margin note)
+\newcommand{\weekref}[2]{%
+  \sidenote{$\rightarrow$~\textbf{Week~#1}: #2}%
+}
+
+% Roadmap exercise reference (inline)
+\newcommand{\roadmapex}[2]{%
+  \textsc{Roadmap W#1.E#2}%
+}
+
+% =============================================================================
+% PLACEHOLDER FOR UNIMPLEMENTED CHAPTERS
+% =============================================================================
+\newcommand{\wip}{%
+  \vspace{2em}%
+  \begin{center}%
+    \textit{This chapter is not yet written. See \texttt{roadmap.md} for exercises.}%
+  \end{center}%
+  \vspace{2em}%
+}
+
+% =============================================================================
+% END OF PREAMBLE
+% =============================================================================
+\endinput

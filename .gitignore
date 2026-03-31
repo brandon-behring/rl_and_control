@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Julia
+Manifest.toml
+
+# JAX
+*.npy
+*.npz
+
+# IDE
+.claude/settings.local.json
+
+# Cloned reference repos
+experiments/refs/
+
+# Large files — never commit
+*.ckpt
+*.pt
+*.safetensors
+*.gguf
+models/
+data/checkpoints/
+
+# RL-specific large files
+d4rl_data/
+*.hdf5
+wandb/
+runs/
+tensorboard_logs/
+
+# PDFs — ignore by default, allow guide deliverables
+*.pdf
+!guides/output/main.pdf
+!guides/figures/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Build/temp
+*.log
+*~
+*.bak
+*.swp
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.pygtex
+*.pygstyle
+_minted-*/
+
+# Security
+.env
+*.key
+*.pem
+*credentials*
+*.secret
+
+# Playwright
+.playwright-mcp/

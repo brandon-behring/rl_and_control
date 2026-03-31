@@ -1,0 +1,76 @@
+% tikz-styles.tex
+% Shared TikZ diagram styles for RL and Control Theory guide.
+% Loaded via \input{shared/tikz-styles} in main.tex.
+
+% --- MDP / RL diagram styles ---
+\tikzstyle{mdpstate} = [
+  draw=Accent,
+  fill=Accent!5,
+  circle,
+  minimum size=1cm,
+  align=center,
+  font=\small
+]
+
+\tikzstyle{mdpaction} = [
+  draw=Neutral,
+  fill=Neutral!10,
+  rectangle,
+  rounded corners=2pt,
+  minimum height=0.6cm,
+  minimum width=0.8cm,
+  align=center,
+  font=\scriptsize
+]
+
+% --- Control block diagram styles ---
+\tikzstyle{controlblock} = [
+  draw=Accent,
+  fill=Accent!5,
+  rounded corners=2pt,
+  minimum height=1.2cm,
+  minimum width=2cm,
+  align=center,
+  font=\small
+]
+
+\tikzstyle{sumjunction} = [
+  draw=Accent,
+  circle,
+  minimum size=0.5cm,
+  inner sep=0pt,
+  font=\small
+]
+
+\tikzstyle{plantblock} = [
+  draw=Accent,
+  fill=Accent!10,
+  rounded corners=2pt,
+  minimum height=1.2cm,
+  minimum width=2cm,
+  align=center,
+  font=\small
+]
+
+% --- Flow arrows ---
+\tikzstyle{dataflow} = [
+  ->,
+  >=stealth,
+  thick,
+  color=DarkText
+]
+
+\tikzstyle{stateflow} = [
+  ->,
+  >=stealth,
+  thick,
+  color=Accent,
+  dashed
+]
+
+\tikzstyle{rewardflow} = [
+  ->,
+  >=stealth,
+  thick,
+  color=Neutral
+]

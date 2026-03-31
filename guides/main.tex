@@ -1,0 +1,122 @@
+% RL and Control Theory: From Fundamentals to Convergence
+% Tufte-style layout with wide margins
+%
+% Build with: cd guides && make all
+% Fast pass: cd guides && make pilot
+
+\documentclass[11pt,oneside]{scrbook}
+
+% Load Tufte-style preamble (fonts, geometry, colors, callouts, math)
+\usepackage{shared/rl-guide-preamble}
+
+% RL + Control notation (\valuefunc, \policy, \statemat, \transferfunc, etc.)
+\input{shared/rl-notation}
+
+% TikZ diagram styles (mdpstate, controlblock, dataflow)
+\input{shared/tikz-styles}
+
+% ============================================================================
+% DOCUMENT METADATA
+% ============================================================================
+
+\renewcommand{\guidetitle}{RL and Control Theory}
+\renewcommand{\guidesubtitle}{From Fundamentals to Convergence}
+\renewcommand{\guideauthor}{Brandon Behring}
+\renewcommand{\guideversion}{0.1}
+\renewcommand{\guidedate}{\today}
+\renewcommand{\guideedition}{Digital}
+\renewcommand{\volumeshort}{RL+C}
+
+% ============================================================================
+% BIBLIOGRAPHY
+% ============================================================================
+
+\addbibresource{shared/references.bib}
+
+% ============================================================================
+% FIGURE PATHS
+% ============================================================================
+
+\graphicspath{{figures/}}
+
+% ============================================================================
+% PDF METADATA
+% ============================================================================
+
+\hypersetup{
+    pdftitle={RL and Control Theory: From Fundamentals to Convergence},
+    pdfauthor={Brandon Behring},
+    pdfsubject={Reinforcement Learning, Control Theory, MPC, Optimal Control, Convergence},
+    pdfkeywords={RL, MDP, Bellman, LQR, MPC, policy gradient, Lyapunov, adaptive control}
+}
+
+% ============================================================================
+% DOCUMENT BODY
+% ============================================================================
+
+\begin{document}
+
+% ----------------------------------------------------------------------------
+% FRONT MATTER
+% ----------------------------------------------------------------------------
+
+\frontmatter
+
+\makeguidecover
+
+\tableofcontents
+
+% ----------------------------------------------------------------------------
+% MAIN MATTER
+% ----------------------------------------------------------------------------
+
+\mainmatter
+
+% --- Part I: RL Foundations (Weeks 1-10) ---
+\part{RL Foundations}
+%\input{chapters/week01}   % MDP Formalism and Dynamic Programming
+%\input{chapters/week02}   % Value Iteration and Policy Iteration
+%\input{chapters/week03}   % Monte Carlo Methods
+%\input{chapters/week04}   % TD Learning, SARSA, Q-Learning
+%\input{chapters/week05}   % Function Approximation and the Deadly Triad
+%\input{chapters/week06}   % DQN Family
+%\input{chapters/week07}   % Policy Gradient Foundations
+%\input{chapters/week08}   % Actor-Critic, GAE, PPO, TRPO
+%\input{chapters/week09}   % Off-Policy Continuous Control (DDPG, TD3, SAC)
+%\input{chapters/week10}   % RL Robotics Survey
+
+% --- Part II: Control Theory Foundations (Weeks 11-18) ---
+\part{Control Theory Foundations}
+%\input{chapters/week11}   % State-Space Models, Transfer Functions
+%\input{chapters/week12}   % Stability, Controllability, Observability
+%\input{chapters/week13}   % LQR/LQG
+%\input{chapters/week14}   % Nonlinear Control
+%\input{chapters/week15}   % MPC Fundamentals
+%\input{chapters/week16}   % Nonlinear MPC and Economic MPC
+%\input{chapters/week17}   % Adaptive Control
+%\input{chapters/week18}   % Robust Control Essentials
+
+% --- Part III: Convergence (Weeks 19-28) ---
+\part{Convergence}
+%\input{chapters/week19}   % The DP Unification
+%\input{chapters/week20}   % Gros-Zanon: RL-Tuned MPC
+%\input{chapters/week21}   % Model-Based RL
+%\input{chapters/week22}   % World Models and Decision-Aware Learning
+%\input{chapters/week23}   % TD-MPC and Differentiable MPC
+%\input{chapters/week24}   % SSM World Models (Bridge to post_transformers)
+%\input{chapters/week25}   % Offline RL + Safe RL
+%\input{chapters/week26}   % Representation Learning and JEPA
+%\input{chapters/week27}   % Capstone Project
+%\input{chapters/week28}   % Research Directions and Critical Assessment
+
+% ----------------------------------------------------------------------------
+% BACK MATTER
+% ----------------------------------------------------------------------------
+
+\backmatter
+
+\printbibliography[heading=bibintoc]
+
+\printindex
+
+\end{document}
