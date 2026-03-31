@@ -1,7 +1,7 @@
 # Upstream Repositories
 
 Canonical implementations, tools, and learning resources.
-Organized by role taxonomy (same as post_transformers).
+~60 repos across 14 categories. Organized by role taxonomy (same as post_transformers).
 
 **Last updated**: 2026-03-31
 
@@ -83,8 +83,85 @@ Organized by role taxonomy (same as post_transformers).
 
 ---
 
+## Official Paper Implementations
+
+| Repo | URL | Language | Role | Notes |
+|------|-----|----------|------|-------|
+| [danijar/dreamerv3](https://github.com/danijar/dreamerv3) | github.com/danijar/dreamerv3 | JAX | Official | DreamerV3: world model mastering 150+ tasks. Single config, runs on 1 GPU. Published in Nature 2025. |
+| [nicklashansen/tdmpc](https://github.com/nicklashansen/tdmpc) | github.com/nicklashansen/tdmpc | PyTorch | Official | TD-MPC: temporal difference learning for MPC. Task-oriented latent dynamics. ICML 2022. |
+| [nicklashansen/tdmpc2](https://github.com/nicklashansen/tdmpc2) | github.com/nicklashansen/tdmpc2 | PyTorch | Official | TD-MPC2: 317M-param agent, 104 tasks, single hyperparameters. ICLR 2024. HuggingFace checkpoints. |
+| [sfujim/TD3](https://github.com/sfujim/TD3) | github.com/sfujim/TD3 | PyTorch | Official | TD3 + DDPG official implementations by Fujimoto. Clean, minimal. |
+| [MishaLaskin/curl](https://github.com/MishaLaskin/curl) | github.com/MishaLaskin/curl | PyTorch | Official | CURL: contrastive unsupervised representations for sample-efficient visual RL. ICML 2020. |
+| [facebookresearch/drqv2](https://github.com/facebookresearch/drqv2) | github.com/facebookresearch/drqv2 | PyTorch | Official | DrQ-v2: data augmentation + DDPG for visual continuous control. Solves humanoid from pixels. |
+| [ikostrikov/implicit_q_learning](https://github.com/ikostrikov/implicit_q_learning) | github.com/ikostrikov/implicit_q_learning | JAX | Official | IQL: offline RL via expectile regression. Avoids OOD actions entirely. ICLR 2022. |
+| [kzl/decision-transformer](https://github.com/kzl/decision-transformer) | github.com/kzl/decision-transformer | PyTorch | Official | Decision Transformer: RL as conditional sequence modeling. NeurIPS 2021. 2.7k+ stars. |
+| [realwenlongwang/Drama](https://github.com/realwenlongwang/Drama) | github.com/realwenlongwang/Drama | PyTorch | Official | Drama: first Mamba/Mamba-2 MBRL agent. 7M params, trainable on laptop. ICLR 2025. `[also: post_transformers]` |
+| [locuslab/mpc.pytorch](https://github.com/locuslab/mpc.pytorch) | github.com/locuslab/mpc.pytorch | PyTorch | Official | Fast differentiable MPC solver for PyTorch. Backprop through LQR/iLQR. Amos et al. NeurIPS 2018. |
+| [locuslab/differentiable-mpc](https://github.com/locuslab/differentiable-mpc) | github.com/locuslab/differentiable-mpc | PyTorch | Official | Experiments for differentiable MPC paper. End-to-end planning and control. |
+| [werner-duvaud/muzero-general](https://github.com/werner-duvaud/muzero-general) | github.com/werner-duvaud/muzero-general | PyTorch | Community | MuZero for board games and Atari. Clean implementation, good for learning MCTS + learned model. |
+
+---
+
+## MPC-RL Hybrid Implementations
+
+| Repo | URL | Language | Role | Notes |
+|------|-----|----------|------|-------|
+| [FilippoAiraldi/mpc-reinforcement-learning](https://github.com/FilippoAiraldi/mpc-reinforcement-learning) | github.com/FilippoAiraldi/mpc-reinforcement-learning | Python | Community | RL-tuned MPC based on Gros-Zanon theory. Q-learning + DPG for MPC parameter optimization. Key for W20. |
+
+---
+
+## Model-Based RL Libraries
+
+| Repo | URL | Language | Role | Notes |
+|------|-----|----------|------|-------|
+| [facebookresearch/mbrl-lib](https://github.com/facebookresearch/mbrl-lib) | github.com/facebookresearch/mbrl-lib | PyTorch | Official | Modular MBRL library: PETS, MBPO, PlaNet built-in. Interchangeable models and planners. MIT license. |
+
+---
+
+## Offline RL / Datasets
+
+| Repo | URL | Language | Role | Notes |
+|------|-----|----------|------|-------|
+| [Farama-Foundation/Minari](https://github.com/Farama-Foundation/Minari) | github.com/Farama-Foundation/Minari | Python | Official | Standard offline RL dataset format. Successor to D4RL. Includes D4RL reproductions. |
+| [Farama-Foundation/D4RL](https://github.com/Farama-Foundation/D4RL) | github.com/Farama-Foundation/D4RL | Python | Benchmark | Classic offline RL datasets: MuJoCo locomotion, Adroit hand, kitchen, maze. Being deprecated in favor of Minari. |
+| [takuseno/d3rlpy](https://github.com/takuseno/d3rlpy) | github.com/takuseno/d3rlpy | PyTorch | Community | Offline deep RL library with scikit-learn-style API. CQL, IQL, BCQ, BEAR. JMLR 2022. |
+
+---
+
+## Sim-to-Real / Robotics
+
+| Repo | URL | Language | Role | Notes |
+|------|-----|----------|------|-------|
+| [isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) | github.com/isaac-sim/IsaacLab | Python | Official | NVIDIA unified robot learning framework. 30+ envs, domain randomization, sim-to-real. Needs RTX 3090+. |
+| [leggedrobotics/legged_gym](https://github.com/leggedrobotics/legged_gym) | github.com/leggedrobotics/legged_gym | Python | Official | Isaac Gym quadruped locomotion. Rough terrain RL training. RTX 3090 recommended. |
+
+---
+
+## Meta-Learning
+
+| Repo | URL | Language | Role | Notes |
+|------|-----|----------|------|-------|
+| [cbfinn/maml_rl](https://github.com/cbfinn/maml_rl) | github.com/cbfinn/maml_rl | TensorFlow | Official | MAML for RL: few-shot adaptation to new tasks. Finn et al. ICML 2017. |
+| [tristandeleu/pytorch-maml-rl](https://github.com/tristandeleu/pytorch-maml-rl) | github.com/tristandeleu/pytorch-maml-rl | PyTorch | Community | MAML-RL PyTorch reproduction. Multi-armed bandits, tabular MDPs, MuJoCo tasks. |
+
+---
+
 ## Safe RL
 
 | Repo | URL | Language | Role | Notes |
 |------|-----|----------|------|-------|
 | [chauncygu/Safe-Reinforcement-Learning-Baselines](https://github.com/chauncygu/Safe-Reinforcement-Learning-Baselines) | github.com/chauncygu/Safe-Reinforcement-Learning-Baselines | Python | Community | Safe RL implementations: constrained MDPs, CPO, PCPO, safety layers. Includes benchmarks on Safety Gym. Relevant for constrained RL and control-theoretic safety guarantees. |
+| [PKU-Alignment/omnisafe](https://github.com/PKU-Alignment/omnisafe) | github.com/PKU-Alignment/omnisafe | PyTorch | Official | OmniSafe: comprehensive safe RL framework. CMDP algorithms, Lagrangian methods, distributed training. JMLR 2024. |
+
+---
+
+## Julia Ecosystem
+
+| Repo | URL | Language | Role | Notes |
+|------|-----|----------|------|-------|
+| [JuliaControl/ControlSystems.jl](https://github.com/JuliaControl/ControlSystems.jl) | github.com/JuliaControl/ControlSystems.jl | Julia | Official | Julia control theory toolbox: ss(), tf(), bode(), lqr(), controllability, observability. Already cloned in post_transformers. |
+| [JuliaControl/ModelPredictiveControl.jl](https://github.com/JuliaControl/ModelPredictiveControl.jl) | github.com/JuliaControl/ModelPredictiveControl.jl | Julia | Official | MPC for Julia. Linear and nonlinear MPC with constraint handling. |
+| [JuliaControl/RobustAndOptimalControl.jl](https://github.com/JuliaControl/RobustAndOptimalControl.jl) | github.com/JuliaControl/RobustAndOptimalControl.jl | Julia | Official | Extension to ControlSystems.jl: H-infinity synthesis, LQG, uncertainty modeling. |
+| [SciML/DifferentialEquations.jl](https://github.com/SciML/DifferentialEquations.jl) | github.com/SciML/DifferentialEquations.jl | Julia | Official | 300+ ODE/SDE/DDE solvers. Ground-truth continuous-time simulations. Already cloned in post_transformers. |
+| [jump-dev/JuMP.jl](https://github.com/jump-dev/JuMP.jl) | github.com/jump-dev/JuMP.jl | Julia | Official | Algebraic optimization modeling. LP, QP, NLP, MILP. Interfaces to OSQP, IPOPT, Gurobi. For MPC formulation. |
+| [LuxDL/Lux.jl](https://github.com/LuxDL/Lux.jl) | github.com/LuxDL/Lux.jl | Julia | Official | Explicitly parameterized neural networks for Julia. Successor to Flux for scientific ML. |
