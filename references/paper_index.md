@@ -74,11 +74,11 @@ Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elect
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
 | [1910.07113](https://arxiv.org/abs/1910.07113) | Solving Rubik's Cube with a Robot Hand (Akkaya et al.) | Automatic domain randomization enables sim-to-real transfer for dexterous manipulation | 2019 | `[downloaded]` |
-| Lee et al. 2020 | Learning Quadrupedal Locomotion over Challenging Terrain (Science Robotics) | Teacher-student distillation enables blind quadruped locomotion over rough terrain | 2020 | `[downloaded]` |
-| Miki et al. 2022 | Learning Robust Perceptive Locomotion for Quadrupedal Robots in the Wild (Science Robotics) | Proprioceptive + exteroceptive RL policy traverses stairs, gaps, and obstacles outdoors | 2022 | `[needed]` |
-| Radosavovic et al. 2024 | Real-World Humanoid Locomotion with RL (Science Robotics) | Zero-shot sim-to-real transfer for full-size humanoid walking in outdoor environments | 2024 | `[downloaded]` |
-| Kaufmann et al. 2023 | Champion-Level Drone Racing Using Deep RL (Nature 620:982-987) | RL-trained drone beats human world champions in physical FPV racing | 2023 | `[needed]` |
-| Degrave et al. 2022 | Magnetic Control of Tokamak Plasmas Through Deep RL (Nature 602:414-419) | RL controls plasma shape in real tokamak; handles multiple simultaneous constraints | 2022 | `[needed]` |
+| [2010.11251](https://arxiv.org/abs/2010.11251) | Learning Quadrupedal Locomotion over Challenging Terrain (Science Robotics) | Teacher-student distillation enables blind quadruped locomotion over rough terrain | 2020 | `[downloaded]` |
+| [2201.08117](https://arxiv.org/abs/2201.08117) | Learning Robust Perceptive Locomotion for Quadrupedal Robots in the Wild (Science Robotics) | Proprioceptive + exteroceptive RL policy traverses stairs, gaps, and obstacles outdoors | 2022 | `[needed]` |
+| [2303.03381](https://arxiv.org/abs/2303.03381) | Real-World Humanoid Locomotion with RL (Science Robotics) | Zero-shot sim-to-real transfer for full-size humanoid walking in outdoor environments | 2024 | `[downloaded]` |
+| Kaufmann et al. 2023 | Champion-Level Drone Racing Using Deep RL (Nature 620:982-987) | RL-trained drone beats human world champions in physical FPV racing | 2023 | `[downloaded]` |
+| Degrave et al. 2022 | Magnetic Control of Tokamak Plasmas Through Deep RL (Nature 602:414-419) | RL controls plasma shape in real tokamak; handles multiple simultaneous constraints | 2022 | `[downloaded]` |
 | Luo et al. 2025 | Precise and Dexterous Robotic Manipulation via Human-in-the-Loop RL (Science Robotics) | HIL-SERL: human corrections during RL training enable sub-millimeter precision manipulation | 2025 | `[needed]` |
 | [1912.06680](https://arxiv.org/abs/1912.06680) | Dota 2 with Large Scale Deep RL (Berner et al.) | OpenAI Five: multi-agent RL at scale; beats world champion team in Dota 2 | 2019 | `[downloaded]` |
 | Vinyals et al. 2019 | Grandmaster Level in StarCraft II Using Multi-Agent RL (Nature 575:350-354) | AlphaStar: league training + population-based self-play reaches Grandmaster in StarCraft II | 2019 | `[downloaded]` |
