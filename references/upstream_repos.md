@@ -34,7 +34,7 @@ Canonical implementations, tools, and learning resources.
 |------|-----|----------|------|-------|
 | [luchris429/purejaxrl](https://github.com/luchris429/purejaxrl) | github.com/luchris429/purejaxrl | JAX | Community | End-to-end JAX RL: environment, agent, and training loop all JIT-compiled. 1000x faster than PyTorch baselines on simple envs. Key reference for JAX RL patterns. |
 | [keraJLi/rejax](https://github.com/keraJLi/rejax) | github.com/keraJLi/rejax | JAX | Community | Hardware-accelerated RL in pure JAX. Clean API, multiple algorithms. Good complement to PureJaxRL. |
-| [ikostrikov/jaxrl](https://github.com/ikostrikov/jaxrl) | JAX/Flax | Community | Deep RL for continuous control in JAX. SAC, DrQ, DrQ-v2. Clean Flax-based implementations. |
+| [ikostrikov/jaxrl](https://github.com/ikostrikov/jaxrl) | github.com/ikostrikov/jaxrl | JAX/Flax | Community | Deep RL for continuous control in JAX. SAC, DrQ, DrQ-v2. Clean Flax-based implementations. W9 [JAX] reference. |
 | [FLAIROx/JaxMARL](https://github.com/FLAIROx/JaxMARL) | github.com/FLAIROx/JaxMARL | JAX | Community | Multi-agent RL in JAX (ICLR 2025). Hardware-accelerated MARL environments and training. |
 | [google/brax](https://github.com/google/brax) | github.com/google/brax | JAX | Official | GPU-accelerated physics engine with built-in RL training. Differentiable simulation. PPO, SAC, ARS. Interactive Colab notebooks. |
 
@@ -58,6 +58,7 @@ Canonical implementations, tools, and learning resources.
 | [acados/acados](https://github.com/acados/acados) | github.com/acados/acados | C/Python | Official | Fast embedded NMPC solvers. Real-time iteration, condensing, code generation. For when CasADi is too slow and you need embedded deployment. |
 | [do-mpc/do-mpc](https://github.com/do-mpc/do-mpc) | github.com/do-mpc/do-mpc | Python | Community | MPC + MHE toolbox built on CasADi. Multi-stage robust MPC, scenario trees. Excellent documentation with step-by-step tutorials. |
 | [TUM-AAS/ml-casadi](https://github.com/TUM-AAS/ml-casadi) | github.com/TUM-AAS/ml-casadi | Python | Community | Bridge between PyTorch neural networks and CasADi/acados. Embed learned dynamics models into MPC optimization. Key for learning-based MPC. |
+| [python-control/python-control](https://github.com/python-control/python-control) | github.com/python-control/python-control | Python | Community | Python control systems library: ss(), tf(), bode(), lqr(), hinfsyn(). Python analog to MATLAB Control Toolbox. Essential for W11-W18 Python exercises. |
 
 ---
 
@@ -67,6 +68,7 @@ Canonical implementations, tools, and learning resources.
 |------|-----|----------|------|-------|
 | [dennybritz/reinforcement-learning](https://github.com/dennybritz/reinforcement-learning) | github.com/dennybritz/reinforcement-learning | Python | Docs | Exercises and solutions following Sutton/Barto and David Silver's course. Jupyter notebooks for every chapter. Classic learning resource. |
 | [tsmatz/reinforcement-learning-tutorials](https://github.com/tsmatz/reinforcement-learning-tutorials) | github.com/tsmatz/reinforcement-learning-tutorials | Python | Docs | From-scratch implementations of RL algorithms with clear explanations. Good for building understanding without framework abstractions. |
+| [ShangtongZhang/reinforcement-learning-an-introduction](https://github.com/ShangtongZhang/reinforcement-learning-an-introduction) | github.com/ShangtongZhang/reinforcement-learning-an-introduction | Python | Docs | Sutton/Barto companion code: every figure and exercise in Python. Includes tile coding (W5), Baird counterexample. The reference implementation for S&B. |
 | [Eric-Bradford/Nominal_NMPC](https://github.com/Eric-Bradford/Nominal_NMPC) | github.com/Eric-Bradford/Nominal_NMPC | Python | Community | Basic nonlinear MPC with CasADi + UKF for state estimation. Clean, minimal implementation. Good starting point for MPC experiments. |
 | [taskbjorn/mpc-playground](https://github.com/taskbjorn/mpc-playground) | github.com/taskbjorn/mpc-playground | Python/C++ | Community | MPC examples using CasADi. Multiple system types (linear, nonlinear, MIMO). Useful for quickly prototyping MPC controllers. |
 
@@ -152,6 +154,7 @@ Canonical implementations, tools, and learning resources.
 |------|-----|----------|------|-------|
 | [chauncygu/Safe-Reinforcement-Learning-Baselines](https://github.com/chauncygu/Safe-Reinforcement-Learning-Baselines) | github.com/chauncygu/Safe-Reinforcement-Learning-Baselines | Python | Community | Safe RL implementations: constrained MDPs, CPO, PCPO, safety layers. Includes benchmarks on Safety Gym. Relevant for constrained RL and control-theoretic safety guarantees. |
 | [PKU-Alignment/omnisafe](https://github.com/PKU-Alignment/omnisafe) | github.com/PKU-Alignment/omnisafe | PyTorch | Official | OmniSafe: comprehensive safe RL framework. CMDP algorithms, Lagrangian methods, distributed training. JMLR 2024. |
+| [PKU-Alignment/safety-gymnasium](https://github.com/PKU-Alignment/safety-gymnasium) | github.com/PKU-Alignment/safety-gymnasium | Python | Benchmark | Safety Gymnasium: constrained RL environments (successor to OpenAI Safety Gym). Required for W25 safe RL exercises. |
 
 ---
 

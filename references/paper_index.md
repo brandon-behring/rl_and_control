@@ -1,7 +1,7 @@
 # Paper Index
 
 Comprehensive paper reference for the RL and Control Theory curriculum.
-Organized by thematic section. ~125 papers across 15 sections.
+Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elective).
 
 **Status key**: `[needed]` not yet acquired | `[downloaded]` PDF saved | `[in-kb]` in research-kb | `[ingested]` indexed and searchable
 
@@ -74,14 +74,14 @@ Organized by thematic section. ~125 papers across 15 sections.
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
 | [1910.07113](https://arxiv.org/abs/1910.07113) | Solving Rubik's Cube with a Robot Hand (Akkaya et al.) | Automatic domain randomization enables sim-to-real transfer for dexterous manipulation | 2019 | `[downloaded]` |
-| Lee et al. 2020 | Learning Quadrupedal Locomotion over Challenging Terrain (Science Robotics) | Teacher-student distillation enables blind quadruped locomotion over rough terrain | 2020 | `[needed]` |
+| Lee et al. 2020 | Learning Quadrupedal Locomotion over Challenging Terrain (Science Robotics) | Teacher-student distillation enables blind quadruped locomotion over rough terrain | 2020 | `[downloaded]` |
 | Miki et al. 2022 | Learning Robust Perceptive Locomotion for Quadrupedal Robots in the Wild (Science Robotics) | Proprioceptive + exteroceptive RL policy traverses stairs, gaps, and obstacles outdoors | 2022 | `[needed]` |
-| Radosavovic et al. 2024 | Real-World Humanoid Locomotion with RL (Science Robotics) | Zero-shot sim-to-real transfer for full-size humanoid walking in outdoor environments | 2024 | `[needed]` |
+| Radosavovic et al. 2024 | Real-World Humanoid Locomotion with RL (Science Robotics) | Zero-shot sim-to-real transfer for full-size humanoid walking in outdoor environments | 2024 | `[downloaded]` |
 | Kaufmann et al. 2023 | Champion-Level Drone Racing Using Deep RL (Nature 620:982-987) | RL-trained drone beats human world champions in physical FPV racing | 2023 | `[needed]` |
 | Degrave et al. 2022 | Magnetic Control of Tokamak Plasmas Through Deep RL (Nature 602:414-419) | RL controls plasma shape in real tokamak; handles multiple simultaneous constraints | 2022 | `[needed]` |
 | Luo et al. 2025 | Precise and Dexterous Robotic Manipulation via Human-in-the-Loop RL (Science Robotics) | HIL-SERL: human corrections during RL training enable sub-millimeter precision manipulation | 2025 | `[needed]` |
 | [1912.06680](https://arxiv.org/abs/1912.06680) | Dota 2 with Large Scale Deep RL (Berner et al.) | OpenAI Five: multi-agent RL at scale; beats world champion team in Dota 2 | 2019 | `[downloaded]` |
-| Vinyals et al. 2019 | Grandmaster Level in StarCraft II Using Multi-Agent RL (Nature 575:350-354) | AlphaStar: league training + population-based self-play reaches Grandmaster in StarCraft II | 2019 | `[needed]` |
+| Vinyals et al. 2019 | Grandmaster Level in StarCraft II Using Multi-Agent RL (Nature 575:350-354) | AlphaStar: league training + population-based self-play reaches Grandmaster in StarCraft II | 2019 | `[downloaded]` |
 | [2408.03539](https://arxiv.org/abs/2408.03539) | Deep RL for Robotics: A Survey of Real-World Successes (Tang et al.) | Comprehensive survey of deployed RL systems; identifies common sim-to-real patterns | 2025 | `[downloaded]` |
 | [1703.06907](https://arxiv.org/abs/1703.06907) | Domain Randomization for Transferring DNNs from Simulation to Real World (Tobin et al.) | Randomizing visual parameters in sim enables zero-shot real-world transfer | 2017 | `[downloaded]` |
 | [1804.02717](https://arxiv.org/abs/1804.02717) | Sim-to-Real Transfer of Robotic Control with Dynamics Randomization (Peng et al.) | DeepMimic: dynamics randomization + reference motion enables physical robot imitation | 2018 | `[downloaded]` |
@@ -109,10 +109,10 @@ Organized by thematic section. ~125 papers across 15 sections.
 
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
-| Verschueren et al. 2021 | acados: Modular Open-Source Framework for Fast Embedded Optimal Control (Mathematical Programming Computation) | Template-based code generation for real-time NMPC; microsecond solve times | 2021 | `[needed]` |
-| Andersson et al. 2019 | CasADi: A Software Framework for Nonlinear Optimization and Optimal Control (Math. Prog. Comp. 11(1):1-36) | Algorithmic differentiation + symbolic framework; standard tool for NMPC formulation | 2019 | `[needed]` |
-| Stellato et al. 2020 | OSQP: An Operator Splitting Solver for Quadratic Programs (Math. Prog. Comp. 12(4):637-672) | ADMM-based QP solver; robust to ill-conditioning; embeddable for real-time MPC | 2020 | `[needed]` |
-| Frison & Diehl 2020 | HPIPM: A High-Performance QP Solver Framework for MPC (IFAC-PapersOnLine) | Exploits block-sparse structure of MPC QPs; outperforms general-purpose solvers | 2020 | `[needed]` |
+| Verschueren et al. 2021 | acados: Modular Open-Source Framework for Fast Embedded Optimal Control (Mathematical Programming Computation) | Template-based code generation for real-time NMPC; microsecond solve times | 2021 | `[downloaded]` |
+| Andersson et al. 2019 | CasADi: A Software Framework for Nonlinear Optimization and Optimal Control (Math. Prog. Comp. 11(1):1-36) | Algorithmic differentiation + symbolic framework; standard tool for NMPC formulation | 2019 | `[downloaded]` |
+| Stellato et al. 2020 | OSQP: An Operator Splitting Solver for Quadratic Programs (Math. Prog. Comp. 12(4):637-672) | ADMM-based QP solver; robust to ill-conditioning; embeddable for real-time MPC | 2020 | `[downloaded]` |
+| Frison & Diehl 2020 | HPIPM: A High-Performance QP Solver Framework for MPC (IFAC-PapersOnLine) | Exploits block-sparse structure of MPC QPs; outperforms general-purpose solvers | 2020 | `[downloaded]` |
 | [2505.08238](https://arxiv.org/abs/2505.08238) | MPC-squared: Massively Parallel MPC (Wei et al.) | GPU-parallelized MPC with thousands of parallel solves; enables population-based MPC | 2025 | `[downloaded]` |
 
 ## 8. Decision-Aware Learning
@@ -205,4 +205,28 @@ Organized by thematic section. ~125 papers across 15 sections.
 | [1709.06560](https://arxiv.org/abs/1709.06560) | Deep RL That Matters (AAAI) | Hyperparameters, seeds, and codebases cause more variance than algorithm differences | 2018 | `[downloaded]` |
 | Raffin et al. 2021 | Stable-Baselines3: Reliable RL Implementations (JMLR) | Reference implementation of PPO, SAC, TD3, DQN; reproducible baselines for benchmarking | 2021 | `[downloaded]` |
 | Ernst et al. 2009 | RL vs MPC on Power Oscillation Damping (IEEE Trans SMC-B 39(2):517-529) | Direct comparison: RL competitive with MPC for power system stabilization; model-free advantage | 2009 | `[needed]` |
-| Cai et al. 2019 | DDPG vs MPC for Adaptive Cruise Control (arXiv:1910.12047) | Head-to-head comparison; MPC better with accurate model, DDPG better under model mismatch | 2019 | `[needed]` |
+| [1910.12047](https://arxiv.org/abs/1910.12047) | DDPG vs MPC for Adaptive Cruise Control (Cai et al.) | Head-to-head comparison; MPC better with accurate model, DDPG better under model mismatch | 2019 | `[needed]` |
+
+## E-A. Multi-Agent RL (Elective)
+
+| ID/Reference | Paper | Key Finding | Year | Status |
+|--------------|-------|-------------|------|--------|
+| [2103.01955](https://arxiv.org/abs/2103.01955) | The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games (Yu et al.) | MAPPO: simple PPO with parameter sharing matches specialized MARL algorithms on SMAC | 2022 | `[downloaded]` |
+| [1803.11485](https://arxiv.org/abs/1803.11485) | QMIX: Monotonic Value Function Factorisation for Deep MARL (Rashid et al.) | QMIX: factorized Q-function with monotonicity constraint; SOTA on StarCraft micromanagement | 2018 | `[downloaded]` |
+| [1706.02275](https://arxiv.org/abs/1706.02275) | Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments (Lowe et al.) | MADDPG: centralized training + decentralized execution paradigm for multi-agent continuous control | 2017 | `[downloaded]` |
+| [2006.07869](https://arxiv.org/abs/2006.07869) | Is Independent Learning All You Need in the StarCraft MARL Challenge? (de Witt et al.) | Independent PPO competitive with specialized MARL methods; questions need for complex architectures | 2020 | `[downloaded]` |
+
+## E-C. Hierarchical RL (Elective)
+
+| ID/Reference | Paper | Key Finding | Year | Status |
+|--------------|-------|-------------|------|--------|
+| [1609.05140](https://arxiv.org/abs/1609.05140) | The Option-Critic Architecture (Bacon et al.) | End-to-end learning of options (temporally extended actions) via policy gradient over option policies | 2017 | `[downloaded]` |
+| [1805.08296](https://arxiv.org/abs/1805.08296) | Data-Efficient Hierarchical RL (Nachum et al.) | HIRO: off-policy correction for hierarchical goal-conditioned RL; enables reuse of experience | 2018 | `[downloaded]` |
+| [1703.01161](https://arxiv.org/abs/1703.01161) | FeUdal Networks for Hierarchical RL (Vezhnevets et al.) | Manager-worker hierarchy with directional goals; transition policy gradient for multi-level learning | 2017 | `[downloaded]` |
+
+## E-D. Sim-to-Real (Elective Supplement)
+
+| ID/Reference | Paper | Key Finding | Year | Status |
+|--------------|-------|-------------|------|--------|
+| [1710.06537](https://arxiv.org/abs/1710.06537) | Sim-to-Real Robot Learning from Pixels with Progressive Nets (Rusu et al.) | Progressive neural networks transfer learned features from sim to real without catastrophic forgetting | 2017 | `[downloaded]` |
+| [2009.05228](https://arxiv.org/abs/2009.05228) | Sim-to-Real Transfer in Deep RL for Robotics: a Survey (Zhao et al.) | Taxonomy: domain randomization, system identification, domain adaptation, curriculum transfer | 2020 | `[downloaded]` |

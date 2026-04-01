@@ -94,3 +94,6 @@ Shared notation where applicable. Both repos query the same research-kb MCP inst
 | Embed daemon not deployed | research-kb search uses FTS5-only fallback |
 | Guide build (stub chapters) | Only uncommented chapters compile; others use `\wip` |
 | GPU VRAM limit (8GB) | State-based variants first; pixel-based deferred until 3090 |
+| W10 blocked (5 paywalled papers) | Lee, Miki, Radosavovic (Science Robotics), Kaufmann, Degrave (Nature). Search for author preprints or acquire via library. |
+| W14 blocked (2 textbooks) | Khalil Nonlinear Systems (~$90) + Slotine/Li (~$50). Buy before reaching W14. |
+| W19/W22 partial (Bertsekas RL+OC) | Only 2019 draft of Vol I present. Full edition Vol I (~$90) + Vol II (~$90) needed. |
