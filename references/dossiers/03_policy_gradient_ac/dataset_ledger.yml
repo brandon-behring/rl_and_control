@@ -1,0 +1,93 @@
+# Dataset ledger — Policy Gradient & Actor-Critic
+# Topic 03 of the rl_and_control method-family dossier set.
+#
+# PG/AC methods are primarily evaluated on continuous-control simulators
+# (MuJoCo, DM Control Suite, Brax) and to a lesser extent on Atari-class
+# discrete-action benchmarks. Offline variants (D4RL, V-D4RL) provide
+# fixed-transition counterparts. All entries unverified by default.
+
+entries:
+
+- bibkey: mujoco2012todorov
+  primary_url: https://github.com/google-deepmind/mujoco
+  name: 'MuJoCo (Multi-Joint dynamics with Contact)'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0 (since DeepMind acquisition + 2021 open-source)'
+  size: 'physics engine; ships standard locomotion / manipulation models'
+  access_method: 'direct (pip install mujoco); via gymnasium[mujoco]'
+  auth_required: false
+  citation: 'Todorov, Erez & Tassa (2012), IROS; open-sourced by DeepMind 2021'
+
+- bibkey: dmcontrol2018tassa
+  primary_url: https://github.com/google-deepmind/dm_control
+  name: 'DeepMind Control Suite'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0'
+  size: '~30 continuous-control tasks across ~10 domains'
+  access_method: 'direct (pip install dm_control); MuJoCo-based'
+  auth_required: false
+  citation: 'Tassa et al. (2018), arXiv:1801.00690'
+
+- bibkey: brax2021freeman
+  primary_url: https://github.com/google/brax
+  name: 'Brax: Differentiable Physics for Hardware Accelerators'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0'
+  size: 'JAX-native parallel physics; ships MuJoCo-equivalent locomotion envs'
+  access_method: 'direct (pip install brax). NOTE: as of v0.13.0 only brax/training is actively maintained; the physics engine is in soft-deprecation with users directed to MuJoCo Playground (mujoco_playground). For new continuous-control work prefer MuJoCo MJX or MuJoCo Playground.'
+  auth_required: false
+  citation: 'Freeman, Frey, Raichuk, Girgin, Mordatch & Bachem (2021), NeurIPS 2021 Datasets & Benchmarks; arXiv:2106.13281'
+
+- bibkey: d4rl2020fu
+  primary_url: https://github.com/Farama-Foundation/D4RL
+  name: 'D4RL: Datasets for Deep Data-Driven Reinforcement Learning'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'CC-BY-4.0 (datasets) + Apache-2.0 (code)'
+  size: 'Multi-domain: MuJoCo locomotion, Adroit, kitchen, Flow, CARLA, Atari subset'
+  access_method: 'direct via env.get_dataset(); HF mirror also available. NOTE: upstream README declares D4RL deprecated as of ~2024; users redirected to Minari (offline datasets) + Gymnasium-Robotics (environments). Existing env.get_dataset() API still works but is no longer the recommended path.'
+  auth_required: false
+  citation: 'Fu, Kumar, Nachum, Tucker & Levine (2020), arXiv:2004.07219'
+
+- bibkey: gymnasium2023farama
+  primary_url: https://github.com/Farama-Foundation/Gymnasium
+  name: 'Gymnasium'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'MIT'
+  size: 'Library; wraps ALE, classic control, MuJoCo, Box2D etc.'
+  access_method: 'direct (pip install gymnasium)'
+  auth_required: false
+  citation: '(Gymnasium maintained as Farama Foundation fork of OpenAI Gym since 2022)'
+
+- bibkey: procgen2020cobbe
+  primary_url: https://github.com/openai/procgen
+  name: 'Procgen Benchmark'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'MIT (code)'
+  size: '16 procedurally-generated game-like environments'
+  access_method: 'direct (pip install procgen)'
+  auth_required: false
+  citation: 'Cobbe, Hesse, Hilton & Schulman (2020), ICML; arXiv:1912.01588'
+
+- bibkey: rlunplugged2020gulcehre
+  primary_url: https://github.com/google-deepmind/deepmind-research/tree/master/rl_unplugged
+  name: 'RL Unplugged: Benchmarks for Offline Reinforcement Learning'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0 (code) + dataset license varies per domain'
+  size: 'Atari, DM Control Suite, DM Locomotion, RWRL domains'
+  access_method: 'direct (TF Records via GCS)'
+  auth_required: false
+  citation: 'Gulcehre et al. (2020), NeurIPS 2020 Datasets & Benchmarks; arXiv:2006.13888'

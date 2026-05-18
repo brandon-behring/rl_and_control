@@ -1,0 +1,24 @@
+# Dataset ledger — Linear Quadratic Regulator (LQR) and LQG Control
+# Topic 06 of the rl_and_control method-family dossier set.
+# Generated 2026-05-17.
+#
+# Sparsity note: LQR is closed-form on KNOWN systems; datasets are not
+# central to this method family. The single entry below is the controlgym
+# benchmark suite of 36 linear industrial control environments — the
+# closest thing to a canonical LQR dataset, used by Recht / Fazel /
+# Tsiamis-style sample-complexity work. No other public LQR-specific
+# dataset was found after WebSearch across HuggingFace, Kaggle, Zenodo,
+# and Google Dataset Search.
+
+entries:
+
+- bibkey: controlgym2024l4dc
+  primary_url: https://github.com/xiangyuan-zhang/controlgym
+  name: 'Controlgym: Large-Scale Control Environments for Benchmarking RL Algorithms'
+  source: github
+  status: unverified
+  task_family: other
+  license: MIT
+  access_method: direct
+  auth_required: false
+  citation: 'Zhang, Mao, Mowlavi, Benosman & Başar (2024), L4DC / arXiv:2311.18736'

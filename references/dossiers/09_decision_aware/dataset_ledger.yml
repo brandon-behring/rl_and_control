@@ -1,0 +1,58 @@
+# Dataset ledger — Decision-Aware Learning
+# Topic 09 of the rl_and_control method-family dossier set.
+#
+# Decision-aware methods (MuZero, VAML, VaGraM, value-equivalence)
+# evaluate on the same substrates as model-based RL — Atari, Go/Shogi
+# board games, DM Control Suite. Specific MuZero-style board-game
+# evaluations don't typically ship as datasets (you train against
+# self-play). All entries unverified.
+
+entries:
+
+- bibkey: ale2013farama
+  primary_url: https://github.com/Farama-Foundation/Arcade-Learning-Environment
+  name: 'Arcade Learning Environment (ALE)'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'GPLv2 (emulator) + custom (ROMs not redistributable; ALE ships them since v0.10)'
+  size: '~57 games; MuZero / EfficientZero primary benchmark'
+  access_method: 'direct (pip install gymnasium[atari])'
+  auth_required: false
+  citation: 'Bellemare, Naddaf, Veness & Bowling (2013), JAIR 47:253-279'
+
+- bibkey: atari100k2020kaiser
+  primary_url: https://arxiv.org/abs/1903.00374
+  name: 'Atari 100k benchmark'
+  source: other
+  status: unverified
+  task_family: other
+  license: 'derives from ALE; ROM caveats apply'
+  size: '26 Atari games; 100k env steps per game; canonical EfficientZero / SimPLe protocol'
+  access_method: 'direct (via ALE; protocol defined in SimPLe paper)'
+  auth_required: false
+  citation: 'Kaiser et al. (2020), ICLR; arXiv:1903.00374'
+
+- bibkey: dmcontrol2018tassa
+  primary_url: https://github.com/google-deepmind/dm_control
+  name: 'DeepMind Control Suite'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0'
+  size: '~30 continuous-control tasks'
+  access_method: 'direct (pip install dm_control)'
+  auth_required: false
+  citation: 'Tassa et al. (2018), arXiv:1801.00690'
+
+- bibkey: procgen2020cobbe
+  primary_url: https://github.com/openai/procgen
+  name: 'Procgen Benchmark'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'MIT (code)'
+  size: '16 procedurally-generated game-like environments; measures generalization'
+  access_method: 'direct (pip install procgen)'
+  auth_required: false
+  citation: 'Cobbe, Hesse, Hilton & Schulman (2020), ICML; arXiv:1912.01588'

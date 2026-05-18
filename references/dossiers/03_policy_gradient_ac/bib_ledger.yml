@@ -1,0 +1,210 @@
+# Bibliography ledger — Policy Gradient & Actor-Critic for RL
+# Topic 03 of the rl_and_control method-family dossier set.
+# Generated 2026-05-17 by subagent on Stage-2 protocol. All entries marked
+# unverified per the toolkit's time-pressed default; /dossier-audit promotes
+# to verified after WebFetch confirmation.
+
+entries:
+
+# --- A1. Foundations: PG theorem, REINFORCE, score-function estimators ---
+
+- bibkey: williams1992simple
+  primary_url: https://doi.org/10.1007/BF00992696
+  title: 'Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning'
+  status: unverified
+  claim_family: foundation
+  authors: Williams (1992)
+  venue: Machine Learning 8(3-4), 229-256
+
+- bibkey: sutton2000policy
+  primary_url: https://papers.nips.cc/paper/1713-policy-gradient-methods-for-reinforcement-learning-with-function-approximation
+  title: 'Policy Gradient Methods for Reinforcement Learning with Function Approximation'
+  status: unverified
+  claim_family: foundation
+  authors: Sutton, McAllester, Singh & Mansour (2000)
+  venue: NIPS 1999 (Advances in Neural Information Processing Systems 12)
+
+- bibkey: konda2000actor
+  primary_url: https://papers.nips.cc/paper/1786-actor-critic-algorithms
+  title: 'Actor-Critic Algorithms'
+  status: unverified
+  claim_family: foundation
+  authors: Konda & Tsitsiklis (2000)
+  venue: NIPS 1999 (Advances in Neural Information Processing Systems 12)
+
+- bibkey: kakade2001natural
+  primary_url: https://papers.nips.cc/paper/2073-a-natural-policy-gradient
+  title: 'A Natural Policy Gradient'
+  status: unverified
+  claim_family: foundation
+  authors: Kakade (2001)
+  venue: NIPS 2001 (Advances in Neural Information Processing Systems 14)
+
+- bibkey: peters2008natural
+  primary_url: https://doi.org/10.1016/j.neucom.2007.11.026
+  title: 'Natural Actor-Critic'
+  status: unverified
+  claim_family: foundation
+  authors: Peters & Schaal (2008)
+  venue: Neurocomputing 71(7-9), 1180-1190
+
+# --- A2. Trust-region & clipping: TRPO / PPO and successors ---
+
+- bibkey: schulman2015trpo
+  primary_url: https://arxiv.org/abs/1502.05477
+  title: 'Trust Region Policy Optimization'
+  status: unverified
+  claim_family: trust_region
+  authors: Schulman, Levine, Moritz, Jordan & Abbeel (2015)
+  venue: ICML 2015
+
+- bibkey: schulman2017ppo
+  primary_url: https://arxiv.org/abs/1707.06347
+  title: 'Proximal Policy Optimization Algorithms'
+  status: unverified
+  claim_family: trust_region
+  authors: Schulman, Wolski, Dhariwal, Radford & Klimov (2017)
+  venue: arXiv preprint
+
+- bibkey: wang2020trulyppo
+  primary_url: https://arxiv.org/abs/1903.07940
+  title: 'Truly Proximal Policy Optimization'
+  status: unverified
+  claim_family: trust_region
+  authors: Wang, He, Wen & Tan (2020)
+  venue: UAI 2019 (Proceedings of Machine Learning Research vol. 115)
+
+- bibkey: engstrom2020implementation
+  primary_url: https://arxiv.org/abs/2005.12729
+  title: 'Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO'
+  status: unverified
+  claim_family: benchmarking
+  authors: Engstrom, Ilyas, Santurkar, Tsipras, Janoos, Rudolph & Madry (2020)
+  venue: ICLR 2020
+
+# --- A3. Advantage estimation & on-policy actor-critic ---
+
+- bibkey: schulman2016gae
+  primary_url: https://arxiv.org/abs/1506.02438
+  title: 'High-Dimensional Continuous Control Using Generalized Advantage Estimation'
+  status: unverified
+  claim_family: variance_reduction
+  authors: Schulman, Moritz, Levine, Jordan & Abbeel (2016)
+  venue: ICLR 2016
+
+- bibkey: mnih2016a3c
+  primary_url: https://arxiv.org/abs/1602.01783
+  title: 'Asynchronous Methods for Deep Reinforcement Learning'
+  status: unverified
+  claim_family: algorithm
+  authors: Mnih, Badia, Mirza, Graves, Lillicrap, Harley, Silver & Kavukcuoglu (2016)
+  venue: ICML 2016
+
+- bibkey: wu2017acktr
+  primary_url: https://arxiv.org/abs/1708.05144
+  title: 'Scalable Trust-Region Method for Deep Reinforcement Learning using Kronecker-Factored Approximation'
+  status: unverified
+  claim_family: algorithm
+  authors: Wu, Mansimov, Grosse, Liao & Ba (2017)
+  venue: NeurIPS 2017
+
+- bibkey: espeholt2018impala
+  primary_url: https://arxiv.org/abs/1802.01561
+  title: 'IMPALA: Scalable Distributed Deep-RL with Importance Weighted Actor-Learner Architectures'
+  status: unverified
+  claim_family: algorithm
+  authors: Espeholt, Soyer, Munos, Simonyan, Mnih, Ward, Doron, Firoiu, Harley, Dunning, Legg & Kavukcuoglu (2018)
+  venue: ICML 2018
+
+- bibkey: cobbe2020phasic
+  primary_url: https://arxiv.org/abs/2009.04416
+  title: 'Phasic Policy Gradient'
+  status: unverified
+  claim_family: algorithm
+  authors: Cobbe, Hilton, Klimov & Schulman (2020)
+  venue: ICML 2021
+  code_url: https://github.com/openai/phasic-policy-gradient
+
+# --- A4. Off-policy continuous-action actor-critic: DDPG / TD3 / SAC ---
+
+- bibkey: silver2014dpg
+  primary_url: https://proceedings.mlr.press/v32/silver14.html
+  title: 'Deterministic Policy Gradient Algorithms'
+  status: unverified
+  claim_family: foundation
+  authors: Silver, Lever, Heess, Degris, Wierstra & Riedmiller (2014)
+  venue: ICML 2014
+
+- bibkey: lillicrap2015ddpg
+  primary_url: https://arxiv.org/abs/1509.02971
+  title: 'Continuous Control with Deep Reinforcement Learning'
+  status: unverified
+  claim_family: algorithm
+  authors: Lillicrap, Hunt, Pritzel, Heess, Erez, Tassa, Silver & Wierstra (2016)
+  venue: ICLR 2016
+
+- bibkey: fujimoto2018td3
+  primary_url: https://arxiv.org/abs/1802.09477
+  title: 'Addressing Function Approximation Error in Actor-Critic Methods'
+  status: unverified
+  claim_family: algorithm
+  authors: Fujimoto, van Hoof & Meger (2018)
+  venue: ICML 2018
+
+- bibkey: haarnoja2018sac
+  primary_url: https://arxiv.org/abs/1801.01290
+  title: 'Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor'
+  status: unverified
+  claim_family: max_entropy
+  authors: Haarnoja, Zhou, Abbeel & Levine (2018)
+  venue: ICML 2018
+
+- bibkey: haarnoja2019sacapps
+  primary_url: https://arxiv.org/abs/1812.05905
+  title: 'Soft Actor-Critic Algorithms and Applications'
+  status: unverified
+  claim_family: max_entropy
+  authors: Haarnoja, Zhou, Hartikainen, Tucker, Ha, Tan, Kumar, Zhu, Gupta, Abbeel & Levine (2018)
+  venue: arXiv preprint
+
+- bibkey: barthmaron2018d4pg
+  primary_url: https://arxiv.org/abs/1804.08617
+  title: 'Distributed Distributional Deterministic Policy Gradients'
+  status: unverified
+  claim_family: algorithm
+  authors: Barth-Maron, Hoffman, Budden, Dabney, Horgan, TB, Muldal, Heess & Lillicrap (2018)
+  venue: ICLR 2018
+
+- bibkey: chen2021redq
+  primary_url: https://arxiv.org/abs/2101.05982
+  title: 'Randomized Ensembled Double Q-Learning: Learning Fast Without a Model'
+  status: unverified
+  claim_family: algorithm
+  authors: Chen, Wang, Zhou & Ross (2021)
+  venue: ICLR 2021
+
+# --- A6. Benchmarking & reproducibility ---
+
+- bibkey: duan2016benchmarking
+  primary_url: https://arxiv.org/abs/1604.06778
+  title: 'Benchmarking Deep Reinforcement Learning for Continuous Control'
+  status: unverified
+  claim_family: benchmarking
+  authors: Duan, Chen, Houthooft, Schulman & Abbeel (2016)
+  venue: ICML 2016
+
+- bibkey: henderson2018deeprl
+  primary_url: https://arxiv.org/abs/1709.06560
+  title: 'Deep Reinforcement Learning that Matters'
+  status: unverified
+  claim_family: benchmarking
+  authors: Henderson, Islam, Bachman, Pineau, Precup & Meger (2018)
+  venue: AAAI 2018
+
+- bibkey: heess2017emergence
+  primary_url: https://arxiv.org/abs/1707.02286
+  title: 'Emergence of Locomotion Behaviours in Rich Environments'
+  status: unverified
+  claim_family: algorithm
+  authors: Heess, TB, Sriram, Lemmon, Merel, Wayne, Tassa, Erez, Wang, Eslami, Riedmiller & Silver (2017)
+  venue: arXiv preprint

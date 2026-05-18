@@ -1,0 +1,145 @@
+# Bibliography ledger — Linear Quadratic Regulator (LQR) and LQG Control
+# Topic 06 of the rl_and_control method-family dossier set.
+# Generated 2026-05-17. All entries marked unverified per the toolkit's
+# time-pressed default; /dossier-audit promotes to verified after WebFetch
+# confirmation of title + first-author + year against primary URL.
+
+entries:
+
+# --- A1. Classical LQR (continuous & discrete) ---
+
+- bibkey: kalman1961control
+  primary_url: https://boletin.math.org.mx/pdf/2/5/BSMM%282%29.5.102-119.pdf
+  title: 'Contributions to the Theory of Optimal Control'
+  status: unverified
+  claim_family: foundation
+  authors: Kalman (1960)
+  venue: Boletín de la Sociedad Matemática Mexicana 5, 102-119
+
+# --- A2. LQG and Kalman filter (separation principle) ---
+
+- bibkey: kalman1960new
+  primary_url: https://doi.org/10.1115/1.3662552
+  title: 'A New Approach to Linear Filtering and Prediction Problems'
+  status: unverified
+  claim_family: foundation
+  authors: Kalman (1960)
+  venue: Transactions of the ASME — Journal of Basic Engineering 82(D), 35-45
+
+- bibkey: kalmanbucy1961new
+  primary_url: https://doi.org/10.1115/1.3658902
+  title: 'New Results in Linear Filtering and Prediction Theory'
+  status: unverified
+  claim_family: foundation
+  authors: Kalman & Bucy (1961)
+  venue: Journal of Basic Engineering 83(1), 95-108
+
+- bibkey: athans1971lqg
+  primary_url: https://doi.org/10.1109/TAC.1971.1099818
+  title: 'The Role and Use of the Stochastic Linear-Quadratic-Gaussian Problem in Control System Design'
+  status: unverified
+  claim_family: foundation
+  authors: Athans (1971)
+  venue: IEEE Transactions on Automatic Control 16(6), 529-552
+
+# --- A3. Algebraic Riccati equation theory & numerics ---
+
+- bibkey: laub1979schur
+  primary_url: https://doi.org/10.1109/TAC.1979.1102178
+  title: 'A Schur Method for Solving Algebraic Riccati Equations'
+  status: unverified
+  claim_family: algorithm
+  authors: Laub (1979)
+  venue: IEEE Transactions on Automatic Control 24(6), 913-921
+
+- bibkey: anderson2019sls
+  primary_url: https://arxiv.org/abs/1904.01634
+  title: 'System Level Synthesis'
+  status: unverified
+  claim_family: algorithm
+  authors: Anderson, Doyle, Low & Matni (2019)
+  venue: Annual Reviews in Control 47, 364-393
+
+# --- A4. LQR as RL benchmark (Recht / Fazel / Dean) ---
+
+- bibkey: recht2019tour
+  primary_url: https://arxiv.org/abs/1806.09460
+  title: 'A Tour of Reinforcement Learning: The View from Continuous Control'
+  status: unverified
+  claim_family: rl_benchmark
+  authors: Recht (2019)
+  venue: Annual Review of Control, Robotics, and Autonomous Systems 2, 253-279
+
+- bibkey: dean2020sample
+  primary_url: https://arxiv.org/abs/1710.01688
+  title: 'On the Sample Complexity of the Linear Quadratic Regulator'
+  status: unverified
+  claim_family: rl_benchmark
+  authors: Dean, Mania, Matni, Recht & Tu (2020)
+  venue: Foundations of Computational Mathematics 20, 633-679
+
+- bibkey: fazel2018global
+  primary_url: https://arxiv.org/abs/1801.05039
+  title: 'Global Convergence of Policy Gradient Methods for the Linear Quadratic Regulator'
+  status: unverified
+  claim_family: rl_benchmark
+  authors: Fazel, Ge, Kakade & Mesbahi (2018)
+  venue: ICML 2018 (PMLR 80, 1467-1476)
+
+- bibkey: tu2018lstd
+  primary_url: https://arxiv.org/abs/1712.08642
+  title: 'Least-Squares Temporal Difference Learning for the Linear Quadratic Regulator'
+  status: unverified
+  claim_family: rl_benchmark
+  authors: Tu & Recht (2018)
+  venue: ICML 2018 (PMLR 80, 5005-5014)
+
+- bibkey: mania2019certainty
+  primary_url: https://arxiv.org/abs/1902.07826
+  title: 'Certainty Equivalence is Efficient for Linear Quadratic Control'
+  status: unverified
+  claim_family: rl_benchmark
+  authors: Mania, Tu & Recht (2019)
+  venue: NeurIPS 2019
+
+- bibkey: tsiamis2022learning
+  primary_url: https://arxiv.org/abs/2205.14035
+  title: 'Learning to Control Linear Systems can be Hard'
+  status: unverified
+  claim_family: rl_benchmark
+  authors: Tsiamis, Ziemann, Morari, Matni & Pappas (2022)
+  venue: COLT 2022 (PMLR 178, 3820-3857)
+
+# --- A5. Textbook / pedagogical canon ---
+
+- bibkey: anderson2007optimal
+  primary_url: https://store.doverpublications.com/products/9780486457666
+  title: 'Optimal Control: Linear Quadratic Methods'
+  status: unverified
+  claim_family: pedagogy
+  authors: Anderson & Moore (2007)
+  venue: Dover Publications (republication of 1990 Prentice-Hall ed.)
+
+- bibkey: lewis2012optimal
+  primary_url: https://www.wiley.com/en-us/Optimal+Control,+3rd+Edition-p-9780470633496
+  title: 'Optimal Control (3rd Edition)'
+  status: unverified
+  claim_family: pedagogy
+  authors: Lewis, Vrabie & Syrmos (2012)
+  venue: John Wiley & Sons
+
+- bibkey: kwakernaak1972linear
+  primary_url: https://archive.org/details/linearoptimalcon0000kwak
+  title: 'Linear Optimal Control Systems'
+  status: unverified
+  claim_family: pedagogy
+  authors: Kwakernaak & Sivan (1972)
+  venue: Wiley-Interscience
+
+- bibkey: bertsekas2017dpvol1
+  primary_url: http://www.athenasc.com/dpbook.html
+  title: 'Dynamic Programming and Optimal Control, Vol. I (4th Edition)'
+  status: unverified
+  claim_family: pedagogy
+  authors: Bertsekas (2017)
+  venue: Athena Scientific

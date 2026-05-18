@@ -1,0 +1,105 @@
+# Dataset ledger — Model-Based Reinforcement Learning
+# Topic 07 of the rl_and_control method-family dossier set.
+#
+# Model-based RL is evaluated heavily on continuous-control (DM Control,
+# MuJoCo) for Dreamer/PETS/MBPO and on pixel-input Atari (ALE,
+# Atari-100k) for SimPLe/EfficientZero/DreamerV2. Offline variants
+# (V-D4RL, RoboNet) are increasingly important. All entries unverified.
+
+entries:
+
+- bibkey: dmcontrol2018tassa
+  primary_url: https://github.com/google-deepmind/dm_control
+  name: 'DeepMind Control Suite'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0'
+  size: '~30 continuous-control tasks across ~10 domains'
+  access_method: 'direct (pip install dm_control)'
+  auth_required: false
+  citation: 'Tassa et al. (2018), arXiv:1801.00690'
+
+- bibkey: ale2013farama
+  primary_url: https://github.com/Farama-Foundation/Arcade-Learning-Environment
+  name: 'Arcade Learning Environment (ALE)'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'GPLv2 (emulator) + custom (ROMs not redistributable; ALE ships them since v0.10)'
+  size: '~57 games'
+  access_method: 'direct (pip install gymnasium[atari])'
+  auth_required: false
+  citation: 'Bellemare, Naddaf, Veness & Bowling (2013), JAIR 47:253-279'
+
+- bibkey: atari100k2020kaiser
+  primary_url: https://arxiv.org/abs/1903.00374
+  name: 'Atari 100k benchmark'
+  source: other
+  status: unverified
+  task_family: other
+  license: 'derives from ALE; ROM caveats apply'
+  size: '26 Atari games; 100k env steps per game'
+  access_method: 'direct (via ALE; protocol defined in SimPLe paper)'
+  auth_required: false
+  citation: 'Kaiser et al. (2020), ICLR; arXiv:1903.00374'
+
+- bibkey: vd4rl2022lu
+  primary_url: https://github.com/conglu1997/v-d4rl
+  name: 'V-D4RL: Visual-D4RL Benchmark'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'MIT (code per upstream LICENSE; dataset license unspecified — datasets hosted on Google Drive/GCS without an explicit redistribution license)'
+  size: 'Visual offline RL datasets across 4 DM Control domains, 4 levels of suboptimality each'
+  access_method: 'direct (Google Drive / GCS)'
+  auth_required: false
+  citation: 'Lu, Ball, Parker-Holder, Osborne & Roberts (2022), arXiv:2206.04779'
+
+- bibkey: robonet2019dasari
+  primary_url: https://github.com/SudeepDasari/RoboNet
+  name: 'RoboNet'
+  source: github
+  status: unverified
+  task_family: multimodal
+  license: 'MIT (code) + CC-BY-4.0 (dataset, per LICENSE_DATASET file)'
+  size: '~15M video frames across 7 robot platforms'
+  access_method: 'direct (HDF5 download instructions in repo)'
+  auth_required: false
+  citation: 'Dasari et al. (2019), CoRL; arXiv:1910.11215'
+
+- bibkey: metaworld2019yu
+  primary_url: https://github.com/Farama-Foundation/Metaworld
+  name: 'Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'MIT'
+  size: '50 manipulation tasks (ML1, ML10, ML45, MT10, MT50 protocols)'
+  access_method: 'direct (pip install metaworld via git)'
+  auth_required: false
+  citation: 'Yu et al. (2019), CoRL; arXiv:1910.10897'
+
+- bibkey: d4rl2020fu
+  primary_url: https://github.com/Farama-Foundation/D4RL
+  name: 'D4RL: Datasets for Deep Data-Driven Reinforcement Learning'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'CC-BY-4.0 (datasets) + Apache-2.0 (code)'
+  size: 'Multi-domain: MuJoCo locomotion, Adroit, kitchen, Flow, CARLA, Atari subset'
+  access_method: 'direct via env.get_dataset(). NOTE: upstream README declares D4RL deprecated as of ~2024; users redirected to Minari (offline datasets) + Gymnasium-Robotics (environments). Existing env.get_dataset() API still works but is no longer the recommended path.'
+  auth_required: false
+  citation: 'Fu, Kumar, Nachum, Tucker & Levine (2020), arXiv:2004.07219'
+
+- bibkey: minihack2021samvelyan
+  primary_url: https://github.com/samvelyan/minihack
+  name: 'MiniHack the Planet: A Sandbox for Open-Ended Reinforcement Learning Research'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0 (per LICENSE file; original facebookresearch repo archived 2026-02, canonical fork at samvelyan/minihack)'
+  size: 'NetHack-based procedural-generation environment suite'
+  access_method: 'direct (pip install minihack)'
+  auth_required: false
+  citation: 'Samvelyan et al. (2021), NeurIPS 2021 Datasets & Benchmarks; arXiv:2109.13202'

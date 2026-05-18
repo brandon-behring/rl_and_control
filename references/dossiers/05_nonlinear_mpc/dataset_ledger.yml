@@ -1,0 +1,46 @@
+# Dataset ledger — Nonlinear Model Predictive Control with NLP solvers
+# Topic 05 of the rl_and_control method-family dossier set.
+#
+# Sparsity note: Nonlinear MPC inputs are system models + cost / constraint
+# functions, not datasets. The entries below are TOOLBOX EXAMPLE LIBRARIES
+# that ship standardized OCP (Optimal Control Problem) instances widely
+# reused in NMPC method comparisons. They are the closest analogue to
+# "benchmark datasets" for this domain. All entries unverified.
+
+entries:
+
+- bibkey: domc2019do-mpc
+  primary_url: https://github.com/do-mpc/do-mpc
+  name: 'do-mpc: A toolbox for nonlinear / robust / stochastic MPC'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'LGPL-3.0'
+  size: 'CasADi-backed MPC toolbox with ~10 example process-control problems (CSTR, batch reactor, etc.)'
+  access_method: 'direct (pip install do-mpc)'
+  auth_required: false
+  citation: 'Fiedler, Karg, Lüken, Brandner, Heinlein, Brabender & Lucia (2023), Control Engineering Practice; arXiv:2208.13518'
+
+- bibkey: acadosbench2022verschueren
+  primary_url: https://github.com/acados/acados
+  name: 'acados example library'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'BSD-2-Clause'
+  size: 'C/Python embedded OCP solver with ~30 example OCP instances (pendulum, race car, MHE / NMPC for robotics)'
+  access_method: 'direct (git clone + build)'
+  auth_required: false
+  citation: 'Verschueren et al. (2022), Mathematical Programming Computation 14:147-183; arXiv:1910.13753'
+
+- bibkey: casadi2019andersson
+  primary_url: https://github.com/casadi/casadi
+  name: 'CasADi example collection'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'LGPL-3.0'
+  size: 'symbolic optimization framework; example folder contains canonical optimal-control problems'
+  access_method: 'direct (pip install casadi)'
+  auth_required: false
+  citation: 'Andersson, Gillis, Horn, Rawlings & Diehl (2019), Mathematical Programming Computation 11:1-36'

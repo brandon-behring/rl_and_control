@@ -1,0 +1,34 @@
+# Dataset ledger — Tabular Dynamic Programming for RL
+# Topic 01 of the rl_and_control method-family dossier set.
+#
+# Sparsity note: Tabular DP is a pure-algorithm topic. There are no
+# "datasets" in the supervised-ML sense; the inputs are finite-state
+# MDPs (transition kernel + reward function) typically defined inline
+# in code or textbook exercises. The two entries below are RL
+# environment suites that ship discrete-action toy MDPs widely used
+# as tabular DP testbeds. Both are "environment / simulator artifacts"
+# rather than traditional supervised datasets.
+
+entries:
+
+- bibkey: gymnasium2023toytext
+  primary_url: https://gymnasium.farama.org/environments/toy_text/
+  name: 'Gymnasium Toy Text environments'
+  source: github
+  status: unverified
+  task_family: other
+  license: MIT
+  access_method: direct
+  auth_required: false
+  citation: 'Towers et al. (2023), "Gymnasium: A Standard Interface for Reinforcement Learning Environments", Farama Foundation'
+
+- bibkey: deepmind2019bsuite
+  primary_url: https://github.com/google-deepmind/bsuite
+  name: 'bsuite: A collection of carefully-designed experiments that investigate core capabilities of RL agents'
+  source: github
+  status: unverified
+  task_family: other
+  license: Apache-2.0
+  access_method: direct
+  auth_required: false
+  citation: 'Osband et al. (2020), ICLR, "Behaviour Suite for Reinforcement Learning"'

@@ -1,0 +1,160 @@
+# Bibliography ledger — Adaptive Control (MRAC, STR, L1, Dual)
+# Topic 10 of the rl_and_control method-family dossier set.
+# Generated 2026-05-17 by manual research-gather. All entries unverified;
+# /dossier-audit promotes to verified after WebFetch confirmation.
+
+entries:
+
+# --- A1. MRAC fundamentals & Lyapunov stability ---
+
+- bibkey: whitaker1958mit
+  primary_url: https://scholar.google.com/scholar_lookup?title=Design+of+model+reference+adaptive+control+systems+for+aircraft+%28Report+R-164%29&author=H.+Whitaker&author=J.+Yamron&author=A.+Kezer&publication_year=1958
+  title: 'Design of Model-Reference Adaptive Control Systems for Aircraft'
+  status: unverified
+  claim_family: foundation
+  authors: Whitaker, Yamron & Kezer (1958)
+  venue: MIT Instrumentation Laboratory Report R-164 / NTRS
+
+- bibkey: parks1966lyapunov
+  primary_url: https://doi.org/10.1109/TAC.1966.1098361
+  title: 'Liapunov Redesign of Model Reference Adaptive Control Systems'
+  status: unverified
+  claim_family: foundation
+  authors: Parks (1966)
+  venue: IEEE Transactions on Automatic Control 11(3), 362-367
+
+- bibkey: narendra1989stable
+  primary_url: https://archive.org/details/stableadaptivesy0000nare
+  title: 'Stable Adaptive Systems'
+  status: unverified
+  claim_family: pedagogy
+  authors: Narendra & Annaswamy (1989)
+  venue: Prentice-Hall
+
+# --- A2. Self-tuning regulators & indirect adaptive ---
+
+- bibkey: astrom1973self
+  primary_url: https://doi.org/10.1016/0005-1098%2873%2990073-3
+  title: 'On Self-Tuning Regulators'
+  status: unverified
+  claim_family: foundation
+  authors: Åström & Wittenmark (1973)
+  venue: Automatica 9(2), 185-199
+
+- bibkey: goodwin1984adaptive
+  primary_url: https://store.doverpublications.com/products/9780486469324
+  title: 'Adaptive Filtering, Prediction and Control'
+  status: unverified
+  claim_family: pedagogy
+  authors: Goodwin & Sin (1984)
+  venue: Prentice-Hall (Dover reprint 2009)
+
+- bibkey: astrom1995adaptive
+  primary_url: https://store.doverpublications.com/products/9780486462783
+  title: 'Adaptive Control (2nd Edition)'
+  status: unverified
+  claim_family: pedagogy
+  authors: Åström & Wittenmark (1995)
+  venue: Addison-Wesley (Dover reprint 2008)
+
+# --- A3. Robustness modifications (sigma-mod, e-mod, projection) ---
+
+- bibkey: rohrs1985robustness
+  primary_url: https://doi.org/10.1109/TAC.1985.1104032
+  title: 'Robustness of Continuous-Time Adaptive Control Algorithms in the Presence of Unmodeled Dynamics'
+  status: unverified
+  claim_family: robustness
+  authors: Rohrs, Valavani, Athans & Stein (1985)
+  venue: IEEE Transactions on Automatic Control 30(9), 881-889
+
+- bibkey: ioannou1984sigma
+  primary_url: https://doi.org/10.1016/0005-1098%2884%2990009-8
+  title: 'Instability Analysis and Improvement of Robustness of Adaptive Control'
+  status: unverified
+  claim_family: robustness
+  authors: Ioannou & Kokotović (1984)
+  venue: Automatica 20(5), 583-594
+
+- bibkey: ioannou1996robust
+  primary_url: https://flyingv.ucsd.edu/krstic/teaching/282/ioannousun.pdf
+  title: 'Robust Adaptive Control'
+  status: unverified
+  claim_family: pedagogy
+  authors: Ioannou & Sun (1996)
+  venue: Prentice-Hall (Dover reprint 2012)
+
+- bibkey: anderson2005failures
+  primary_url: https://projecteuclid.org/journals/communications-in-information-and-systems/volume-5/issue-1/Failures-of-Adaptive-Control-Theory-and-their-Resolution/cis/1149698471.full
+  title: 'Failures of Adaptive Control Theory and Their Resolution'
+  status: unverified
+  claim_family: robustness
+  authors: Anderson (2005)
+  venue: Communications in Information and Systems 5(1), 1-20
+
+# --- A4. L1 adaptive control ---
+
+- bibkey: cao2008l1
+  primary_url: https://doi.org/10.1109/TAC.2007.914282
+  title: 'Design and Analysis of a Novel L1 Adaptive Control Architecture with Guaranteed Transient Performance'
+  status: unverified
+  claim_family: algorithm
+  authors: Cao & Hovakimyan (2008)
+  venue: IEEE Transactions on Automatic Control 53(2), 586-591
+
+- bibkey: hovakimyan2010l1
+  primary_url: https://doi.org/10.1137/1.9780898719376
+  title: 'L1 Adaptive Control Theory: Guaranteed Robustness with Fast Adaptation'
+  status: unverified
+  claim_family: pedagogy
+  authors: Hovakimyan & Cao (2010)
+  venue: SIAM Advances in Design and Control, Vol. 21
+
+- bibkey: gregory2009airstar
+  primary_url: https://ntrs.nasa.gov/citations/20090032601
+  title: 'L1 Adaptive Control Design for NASA AirSTAR Flight Test Vehicle'
+  status: unverified
+  claim_family: application
+  authors: Gregory, Cao, Xargay, Hovakimyan & Zou (2009)
+  venue: AIAA Guidance, Navigation, and Control Conference 2009
+
+- bibkey: gregory2010airstarflight
+  primary_url: https://ntrs.nasa.gov/citations/20100033219
+  title: 'Flight Test of an L1 Adaptive Controller on the NASA AirSTAR Flight Test Vehicle'
+  status: unverified
+  claim_family: application
+  authors: Gregory, Xargay, Cao & Hovakimyan (2010)
+  venue: AIAA Guidance, Navigation, and Control Conference 2010
+
+# --- A5. Dual control & active-learning bridge ---
+
+- bibkey: feldbaum1961dual
+  primary_url: https://www.mathnet.ru/php/archive.phtml?wshow=paper&jrnid=at&paperid=11617
+  title: 'Dual Control Theory, I'
+  status: unverified
+  claim_family: foundation
+  authors: Fel'dbaum (1960)
+  venue: Avtomatika i Telemekhanika 21(9), 1240-1249 (1960) / Automation and Remote Control transl. 1961
+
+- bibkey: mesbah2018stochastic
+  primary_url: https://doi.org/10.1016/j.arcontrol.2017.11.001
+  title: 'Stochastic Model Predictive Control with Active Uncertainty Learning: A Survey on Dual Control'
+  status: unverified
+  claim_family: bridge
+  authors: Mesbah (2018)
+  venue: Annual Reviews in Control 45, 107-117
+
+- bibkey: annaswamy2021historical
+  primary_url: https://arxiv.org/abs/2108.11336
+  title: 'A Historical Perspective of Adaptive Control and Learning'
+  status: unverified
+  claim_family: bridge
+  authors: Annaswamy & Fradkov (2021)
+  venue: Annual Reviews in Control 52, 18-41 / arXiv preprint
+
+- bibkey: krstic1995nonlinear
+  primary_url: https://flyingv.ucsd.edu/krstic/book1.html
+  title: 'Nonlinear and Adaptive Control Design'
+  status: unverified
+  claim_family: pedagogy
+  authors: Krstić, Kanellakopoulos & Kokotović (1995)
+  venue: John Wiley & Sons

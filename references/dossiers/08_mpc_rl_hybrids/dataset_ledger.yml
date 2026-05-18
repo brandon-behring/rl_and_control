@@ -1,0 +1,59 @@
+# Dataset ledger — MPC + RL Hybrids
+# Topic 08 of the rl_and_control method-family dossier set.
+#
+# MPC+RL hybrids (TD-MPC, Gros-Zanon, differentiable MPC) are evaluated
+# mostly on continuous-control benchmarks where MPC is naturally applied:
+# DM Control Suite, MuJoCo locomotion + manipulation. Process-control
+# benchmarks (Tennessee Eastman, do-mpc examples) appear in
+# Gros-Zanon-style economic MPC work but lack standardized public
+# datasets. All entries unverified.
+
+entries:
+
+- bibkey: dmcontrol2018tassa
+  primary_url: https://github.com/google-deepmind/dm_control
+  name: 'DeepMind Control Suite'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0'
+  size: '~30 continuous-control tasks across ~10 domains; TD-MPC primary benchmark'
+  access_method: 'direct (pip install dm_control)'
+  auth_required: false
+  citation: 'Tassa et al. (2018), arXiv:1801.00690'
+
+- bibkey: mujoco2012todorov
+  primary_url: https://github.com/google-deepmind/mujoco
+  name: 'MuJoCo (Multi-Joint dynamics with Contact)'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0'
+  size: 'physics engine; ships standard locomotion / manipulation models'
+  access_method: 'direct (pip install mujoco); via gymnasium[mujoco]'
+  auth_required: false
+  citation: 'Todorov, Erez & Tassa (2012), IROS; open-sourced by DeepMind 2021'
+
+- bibkey: metaworld2019yu
+  primary_url: https://github.com/Farama-Foundation/Metaworld
+  name: 'Meta-World: Multi-Task and Meta-RL Benchmark'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'MIT'
+  size: '50 manipulation tasks'
+  access_method: 'direct (pip install metaworld via git)'
+  auth_required: false
+  citation: 'Yu et al. (2019), CoRL; arXiv:1910.10897'
+
+- bibkey: domc2019do-mpc
+  primary_url: https://github.com/do-mpc/do-mpc
+  name: 'do-mpc: A toolbox for nonlinear / robust / stochastic MPC'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'LGPL-3.0'
+  size: 'CasADi-backed MPC toolbox with ~10 example process-control problems'
+  access_method: 'direct (pip install do-mpc)'
+  auth_required: false
+  citation: 'Fiedler, Karg, Lüken, Brandner, Heinlein, Brabender & Lucia (2023), Control Engineering Practice; arXiv:2208.13518'

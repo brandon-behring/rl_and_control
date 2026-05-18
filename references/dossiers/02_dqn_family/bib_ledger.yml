@@ -1,0 +1,163 @@
+# Bibliography ledger — Deep Q-Network family algorithms
+# Topic 02 of the rl_and_control method-family dossier set.
+# Generated 2026-05-17. All entries marked unverified per the toolkit's
+# time-pressed default; /dossier-audit promotes to verified after WebFetch
+# confirmation.
+
+entries:
+
+# --- A1. Origin DQN & deep value function approximation ---
+
+- bibkey: mnih2013playing
+  primary_url: https://arxiv.org/abs/1312.5602
+  title: 'Playing Atari with Deep Reinforcement Learning'
+  status: unverified
+  claim_family: origin
+  authors: Mnih, Kavukcuoglu, Silver, Graves, Antonoglou, Wierstra & Riedmiller (2013)
+  venue: NIPS Deep Learning Workshop 2013 / arXiv preprint
+
+- bibkey: mnih2015human
+  primary_url: https://www.nature.com/articles/nature14236
+  title: 'Human-level control through deep reinforcement learning'
+  status: unverified
+  claim_family: origin
+  authors: Mnih et al. (2015)
+  venue: Nature 518(7540), 529-533
+
+# --- A2. Variance & bias corrections ---
+
+- bibkey: vanhasselt2016double
+  primary_url: https://arxiv.org/abs/1509.06461
+  title: 'Deep Reinforcement Learning with Double Q-Learning'
+  status: unverified
+  claim_family: variance_bias_fix
+  authors: van Hasselt, Guez & Silver (2016)
+  venue: AAAI 2016
+
+- bibkey: wang2016dueling
+  primary_url: https://arxiv.org/abs/1511.06581
+  title: 'Dueling Network Architectures for Deep Reinforcement Learning'
+  status: unverified
+  claim_family: variance_bias_fix
+  authors: Wang, Schaul, Hessel, van Hasselt, Lanctot & de Freitas (2016)
+  venue: ICML 2016
+
+- bibkey: schaul2016prioritized
+  primary_url: https://arxiv.org/abs/1511.05952
+  title: 'Prioritized Experience Replay'
+  status: unverified
+  claim_family: variance_bias_fix
+  authors: Schaul, Quan, Antonoglou & Silver (2016)
+  venue: ICLR 2016
+
+# --- A3. Distributional value learning & exploration ---
+
+- bibkey: bellemare2017c51
+  primary_url: https://arxiv.org/abs/1707.06887
+  title: 'A Distributional Perspective on Reinforcement Learning'
+  status: unverified
+  claim_family: distributional
+  authors: Bellemare, Dabney & Munos (2017)
+  venue: ICML 2017
+
+- bibkey: dabney2018qrdqn
+  primary_url: https://arxiv.org/abs/1710.10044
+  title: 'Distributional Reinforcement Learning with Quantile Regression'
+  status: unverified
+  claim_family: distributional
+  authors: Dabney, Rowland, Bellemare & Munos (2018)
+  venue: AAAI 2018
+
+- bibkey: dabney2018iqn
+  primary_url: https://arxiv.org/abs/1806.06923
+  title: 'Implicit Quantile Networks for Distributional Reinforcement Learning'
+  status: unverified
+  claim_family: distributional
+  authors: Dabney, Ostrovski, Silver & Munos (2018)
+  venue: ICML 2018
+
+- bibkey: fortunato2018noisy
+  primary_url: https://arxiv.org/abs/1706.10295
+  title: 'Noisy Networks for Exploration'
+  status: unverified
+  claim_family: exploration
+  authors: Fortunato, Azar, Piot, Menick, Osband, Graves, Mnih, Munos, Hassabis, Pietquin, Blundell & Legg (2018)
+  venue: ICLR 2018
+
+# --- A4. Integration & ablation: Rainbow ---
+
+- bibkey: hessel2018rainbow
+  primary_url: https://arxiv.org/abs/1710.02298
+  title: 'Rainbow: Combining Improvements in Deep Reinforcement Learning'
+  status: unverified
+  claim_family: integration
+  authors: Hessel, Modayil, van Hasselt, Schaul, Ostrovski, Dabney, Horgan, Piot, Azar & Silver (2018)
+  venue: AAAI 2018
+
+# --- A5. Scaling, benchmarks & pedagogy ---
+
+- bibkey: bellemare2013ale
+  primary_url: https://arxiv.org/abs/1207.4708
+  title: 'The Arcade Learning Environment: An Evaluation Platform for General Agents'
+  status: unverified
+  claim_family: benchmark
+  authors: Bellemare, Naddaf, Veness & Bowling (2013)
+  venue: Journal of Artificial Intelligence Research 47, 253-279
+
+- bibkey: machado2018revisiting
+  primary_url: https://arxiv.org/abs/1709.06009
+  title: 'Revisiting the Arcade Learning Environment: Evaluation Protocols and Open Problems for General Agents'
+  status: unverified
+  claim_family: benchmark
+  authors: Machado, Bellemare, Talvitie, Veness, Hausknecht & Bowling (2018)
+  venue: Journal of Artificial Intelligence Research 61, 523-562
+
+- bibkey: horgan2018apex
+  primary_url: https://arxiv.org/abs/1803.00933
+  title: 'Distributed Prioritized Experience Replay'
+  status: unverified
+  claim_family: scaling
+  authors: Horgan, Quan, Budden, Barth-Maron, Hessel, van Hasselt & Silver (2018)
+  venue: ICLR 2018
+
+- bibkey: kapturowski2019r2d2
+  primary_url: https://openreview.net/forum?id=r1lyTjAqYX
+  title: 'Recurrent Experience Replay in Distributed Reinforcement Learning'
+  status: unverified
+  claim_family: scaling
+  authors: Kapturowski, Ostrovski, Quan, Munos & Dabney (2019)
+  venue: ICLR 2019
+
+- bibkey: castro2018dopamine
+  primary_url: https://arxiv.org/abs/1812.06110
+  title: 'Dopamine: A Research Framework for Deep Reinforcement Learning'
+  status: unverified
+  claim_family: pedagogy
+  authors: Castro, Moitra, Gelada, Kumar & Bellemare (2018)
+  venue: arXiv preprint
+  code_url: https://github.com/google/dopamine
+
+- bibkey: raffin2021sb3
+  primary_url: https://jmlr.org/papers/v22/20-1364.html
+  title: 'Stable-Baselines3: Reliable Reinforcement Learning Implementations'
+  status: unverified
+  claim_family: pedagogy
+  authors: Raffin, Hill, Gleave, Kanervisto, Ernestus & Dormann (2021)
+  venue: Journal of Machine Learning Research 22(268), 1-8
+  code_url: https://github.com/DLR-RM/stable-baselines3
+
+- bibkey: henderson2018matters
+  primary_url: https://arxiv.org/abs/1709.06560
+  title: 'Deep Reinforcement Learning that Matters'
+  status: unverified
+  claim_family: pedagogy
+  authors: Henderson, Islam, Bachman, Pineau, Precup & Meger (2018)
+  venue: AAAI 2018
+
+- bibkey: sutton2018rl
+  primary_url: http://incompleteideas.net/book/the-book-2nd.html
+  title: 'Reinforcement Learning: An Introduction (2nd Edition)'
+  status: unverified
+  claim_family: pedagogy
+  authors: Sutton & Barto (2018)
+  venue: MIT Press

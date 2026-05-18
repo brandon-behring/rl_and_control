@@ -1,0 +1,25 @@
+# Dataset ledger — Adaptive Control
+# Topic 10 of the rl_and_control method-family dossier set.
+#
+# Sparsity note: Adaptive control is a method family applied to specific
+# real or simulated plants — there is no canonical public dataset
+# analogous to ImageNet. Empirical work typically simulates a known
+# nominal plant with parameter uncertainty (often a textbook reference
+# system: aircraft pitch / wing rock / Van der Pol oscillator). The
+# single entry below is the Controlgym suite, which provides 36 linear
+# benchmark systems that adaptive-control comparison papers can run on.
+# All entries unverified.
+
+entries:
+
+- bibkey: controlgym2024l4dc
+  primary_url: https://github.com/xiangyuan-zhang/controlgym
+  name: 'Controlgym: Large-Scale Control Environments for Benchmarking RL Algorithms'
+  source: github
+  status: unverified
+  task_family: other
+  license: MIT
+  size: '36 linear industrial control environments; usable as testbeds for adaptive vs robust controller comparison'
+  access_method: direct
+  auth_required: false
+  citation: 'Zhang, Mao, Mowlavi, Benosman & Başar (2024), L4DC / arXiv:2311.18736'

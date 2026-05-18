@@ -1,0 +1,174 @@
+# Bibliography ledger — Model-Based Reinforcement Learning
+# Topic 07 of the rl_and_control method-family dossier set.
+# Generated 2026-05-17. All entries marked unverified per the toolkit's
+# time-pressed default; /dossier-audit promotes to verified after WebFetch
+# confirmation.
+
+entries:
+
+# --- A1. Classical Dyna lineage & deep Dyna-style ---
+
+- bibkey: sutton1990dyna
+  primary_url: https://doi.org/10.1145/122344.122377
+  title: 'Dyna, an Integrated Architecture for Learning, Planning, and Reacting'
+  status: unverified
+  claim_family: foundation
+  authors: Sutton (1991)
+  venue: ACM SIGART Bulletin 2(4), 160-163 (revised from ICML 1990 paper)
+
+- bibkey: nagabandi2018mbmf
+  primary_url: https://arxiv.org/abs/1708.02596
+  title: 'Neural Network Dynamics for Model-Based Deep Reinforcement Learning with Model-Free Fine-Tuning'
+  status: unverified
+  claim_family: algorithm
+  authors: Nagabandi, Kahn, Fearing & Levine (2018)
+  venue: ICRA 2018
+  code_url: https://github.com/nagaban2/nn_dynamics
+
+# --- A2. Ensemble dynamics & uncertainty (PETS, PILCO) ---
+
+- bibkey: deisenroth2011pilco
+  primary_url: https://mlg.eng.cam.ac.uk/pub/pdf/DeiRas11.pdf
+  title: 'PILCO: A Model-Based and Data-Efficient Approach to Policy Search'
+  status: unverified
+  claim_family: algorithm
+  authors: Deisenroth & Rasmussen (2011)
+  venue: ICML 2011
+
+- bibkey: gal2016deeppilco
+  primary_url: https://www.cs.ox.ac.uk/people/yarin.gal/website/PDFs/DeepPILCO.pdf
+  title: 'Improving PILCO with Bayesian Neural Network Dynamics Models'
+  status: unverified
+  claim_family: algorithm
+  authors: Gal, McAllister & Rasmussen (2016)
+  venue: ICML 2016 Data-Efficient Machine Learning Workshop
+
+- bibkey: chua2018pets
+  primary_url: https://arxiv.org/abs/1805.12114
+  title: 'Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models'
+  status: unverified
+  claim_family: algorithm
+  authors: Chua, Calandra, McAllister & Levine (2018)
+  venue: NeurIPS 2018
+  code_url: https://github.com/kchua/handful-of-trials
+
+# --- A3. Latent-space world models ---
+
+- bibkey: ha2018worldmodels
+  primary_url: https://arxiv.org/abs/1803.10122
+  title: 'World Models'
+  status: unverified
+  claim_family: foundation
+  authors: Ha & Schmidhuber (2018)
+  venue: NeurIPS 2018 (preprint version)
+
+- bibkey: hafner2019planet
+  primary_url: https://arxiv.org/abs/1811.04551
+  title: 'Learning Latent Dynamics for Planning from Pixels'
+  status: unverified
+  claim_family: algorithm
+  authors: Hafner, Lillicrap, Fischer, Villegas, Ha, Lee & Davidson (2019)
+  venue: ICML 2019
+  code_url: https://github.com/google-research/planet
+
+- bibkey: hafner2020dreamer
+  primary_url: https://arxiv.org/abs/1912.01603
+  title: 'Dream to Control: Learning Behaviors by Latent Imagination'
+  status: unverified
+  claim_family: algorithm
+  authors: Hafner, Lillicrap, Ba & Norouzi (2020)
+  venue: ICLR 2020
+  code_url: https://github.com/danijar/dreamer
+
+- bibkey: hafner2021dreamerv2
+  primary_url: https://arxiv.org/abs/2010.02193
+  title: 'Mastering Atari with Discrete World Models'
+  status: unverified
+  claim_family: algorithm
+  authors: Hafner, Lillicrap, Norouzi & Ba (2021)
+  venue: ICLR 2021
+  code_url: https://github.com/danijar/dreamerv2
+
+- bibkey: hafner2023dreamerv3
+  primary_url: https://arxiv.org/abs/2301.04104
+  title: 'Mastering Diverse Domains through World Models'
+  status: unverified
+  claim_family: algorithm
+  authors: Hafner, Pasukonis, Ba & Lillicrap (2023)
+  venue: arXiv preprint
+  code_url: https://github.com/danijar/dreamerv3
+
+- bibkey: hansen2022tdmpc
+  primary_url: https://arxiv.org/abs/2203.04955
+  title: 'Temporal Difference Learning for Model Predictive Control'
+  status: unverified
+  claim_family: algorithm
+  authors: Hansen, Wang & Su (2022)
+  venue: ICML 2022
+  code_url: https://github.com/nicklashansen/tdmpc
+
+# --- A4. High-sample-efficiency Atari + image-based control ---
+
+- bibkey: kaiser2020simple
+  primary_url: https://arxiv.org/abs/1903.00374
+  title: 'Model-Based Reinforcement Learning for Atari'
+  status: unverified
+  claim_family: algorithm
+  authors: Kaiser, Babaeizadeh, Milos, Osinski, Campbell, Czechowski, Erhan, Finn, Kozakowski, Levine, Mohiuddin, Sepassi, Tucker & Michalewski (2020)
+  venue: ICLR 2020
+
+- bibkey: ye2021efficientzero
+  primary_url: https://arxiv.org/abs/2111.00210
+  title: 'Mastering Atari Games with Limited Data'
+  status: unverified
+  claim_family: algorithm
+  authors: Ye, Liu, Kurutach, Abbeel & Gao (2021)
+  venue: NeurIPS 2021
+  code_url: https://github.com/YeWR/EfficientZero
+
+# --- A5. Theory: branched rollouts, offline MBRL, survey ---
+
+- bibkey: janner2019mbpo
+  primary_url: https://arxiv.org/abs/1906.08253
+  title: 'When to Trust Your Model: Model-Based Policy Optimization'
+  status: unverified
+  claim_family: theory
+  authors: Janner, Fu, Zhang & Levine (2019)
+  venue: NeurIPS 2019
+  code_url: https://github.com/jannerm/mbpo
+
+- bibkey: yu2020mopo
+  primary_url: https://arxiv.org/abs/2005.13239
+  title: 'MOPO: Model-based Offline Policy Optimization'
+  status: unverified
+  claim_family: algorithm
+  authors: Yu, Thomas, Yu, Ermon, Zou, Levine, Finn & Ma (2020)
+  venue: NeurIPS 2020
+  code_url: https://github.com/tianheyu927/mopo
+
+- bibkey: kidambi2020morel
+  primary_url: https://arxiv.org/abs/2005.05951
+  title: 'MOReL: Model-Based Offline Reinforcement Learning'
+  status: unverified
+  claim_family: algorithm
+  authors: Kidambi, Rajeswaran, Netrapalli & Joachims (2020)
+  venue: NeurIPS 2020
+
+- bibkey: moerland2023survey
+  primary_url: https://arxiv.org/abs/2006.16712
+  title: 'Model-based Reinforcement Learning: A Survey'
+  status: unverified
+  claim_family: survey
+  authors: Moerland, Broekens, Plaat & Jonker (2023)
+  venue: Foundations and Trends in Machine Learning 16(1), 1-118
+
+# --- Benchmarks referenced across A3 / A4 ---
+
+- bibkey: tassa2018dmcontrol
+  primary_url: https://arxiv.org/abs/1801.00690
+  title: 'DeepMind Control Suite'
+  status: unverified
+  claim_family: benchmark
+  authors: Tassa, Doron, Muldal, Erez, Li, de Las Casas, Budden, Abdolmaleki, Merel, Lefrancq, Lillicrap & Riedmiller (2018)
+  venue: arXiv preprint / DeepMind technical report
+  code_url: https://github.com/deepmind/dm_control

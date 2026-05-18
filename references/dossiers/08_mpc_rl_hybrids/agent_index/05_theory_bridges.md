@@ -1,0 +1,43 @@
+# MPC+RL Hybrids — Theoretical Bridges Between MPC and RL
+
+Mirror of dossier file `05_theory_bridges.md`. File 05 uses the `E`
+anchor prefix per the per-file letter-prefix convention.
+
+## E1. Bertsekas Newton-method interpretation
+
+- **Lessons from AlphaZero for Optimal, Model Predictive, and Adaptive Control** — Bertsekas (Athena Scientific 2022; companion arXiv preprint 2108.10315).
+  - **Source:** https://arxiv.org/abs/2108.10315
+  - **Code:** —
+  - **Mechanism:** Frames AlphaZero, TD-Gammon, and MPC as instances of a single off-line training + on-line play architecture, with on-line play interpreted as a Newton step toward the Bellman fixed point.
+  - **Result:** Articulates the "Newton step" interpretation of one-step lookahead and proves superlinear convergence for LQR (Riccati equation); foundational reference for the DP unification thesis between MPC and RL.
+  - **Status:** Unverified; (no widely-known repo).
+
+- **Model Predictive Control and Reinforcement Learning: A Unified Framework Based on Dynamic Programming** — Bertsekas (IFAC-PapersOnLine 58(18), 363-383, NMPC 2024).
+  - **Source:** https://arxiv.org/abs/2406.00592
+  - **Code:** —
+  - **Mechanism:** Conference-length version of the AlphaZero monograph framing: one-step lookahead = Newton step, ℓ-step lookahead = Newton step preceded by (ℓ-1) successive over-relaxation iterations.
+  - **Result:** Compact statement of the unified framework: positions MPC, RL rollout, certainty equivalence, and adaptive control as variations on the same off-line/on-line Newton synergy.
+  - **Status:** Unverified; (no widely-known repo).
+
+- **Reinforcement Learning and Optimal Control** — Bertsekas (Athena Scientific, 2019).
+  - **Source:** http://www.athenasc.com/rl_book.html
+  - **Code:** —
+  - **Mechanism:** Graduate-text treatment of approximate dynamic programming, neuro-dynamic programming, and reinforcement learning as connected approaches to large-scale Bellman-equation solution.
+  - **Result:** Establishes the vocabulary that the 2022/2024 monographs build on: approximate value iteration, rollout, certainty-equivalent control, and the cost-to-go view of RL.
+  - **Status:** Unverified; (no widely-known repo); (uncertain venue) — Athena Scientific book; arXiv has no preprint.
+
+## E2. Modern surveys and pre-deep-RL bridge work
+
+- **Synthesis of Model Predictive Control and Reinforcement Learning: Survey and Classification** — Reiter, Hoffmann, Reinhardt, Messerer, Baumgärtner, Sawant, Boedecker, Diehl & Gros (Annual Reviews in Control 2026; arXiv 2025).
+  - **Source:** https://arxiv.org/abs/2502.02133
+  - **Code:** —
+  - **Mechanism:** Systematic survey of MPC-RL combinations, with a proposed classification into (1) RL inside MPC (tune cost/model/constraints), (2) MPC inside RL (planning as policy), and (3) RL parallel to MPC (safety filter, policy mixing).
+  - **Result:** Provides the most current MPC+RL taxonomy and an extensive literature overview; canonical reference-of-references for the methodology family.
+  - **Status:** Unverified; (no widely-known repo).
+
+- **Learning-Based Model Predictive Control for Markov Decision Processes** — Negenborn, De Schutter, Wiering & Hellendoorn (IFAC Proceedings 38(1), 354-359, 2005).
+  - **Source:** https://www.sciencedirect.com/science/article/pii/S1474667016371008
+  - **Code:** —
+  - **Mechanism:** Proposes using a learned value function as the terminal cost of a one-step MPC for MDPs, so prediction horizon can be reduced as the value function improves through online experience.
+  - **Result:** Pre-deep-RL bridge paper that anticipates the TD-MPC architecture by ~17 years: terminal value learned by RL, planning horizon shrinks toward 1 as the value improves.
+  - **Status:** Unverified; (no widely-known repo).

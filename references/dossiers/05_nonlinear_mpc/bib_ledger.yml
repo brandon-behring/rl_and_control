@@ -1,0 +1,175 @@
+# Bibliography ledger — Nonlinear MPC with NLP Solvers
+# Topic 05 of the rl_and_control method-family dossier set.
+# Compiled 2026-05-17 by subagent following .subagent_brief.md. All entries
+# marked unverified per the toolkit's time-pressed default; /dossier-audit
+# promotes to verified after WebFetch confirmation.
+
+entries:
+
+# --- A1. Problem formulation, discretization & direct transcription ---
+
+- bibkey: bock1984multiple
+  primary_url: https://www.sciencedirect.com/science/article/pii/S1474667017612059
+  title: 'A Multiple Shooting Algorithm for Direct Solution of Optimal Control Problems'
+  status: unverified
+  claim_family: formulation
+  authors: Bock & Plitt (1984)
+  venue: IFAC Proceedings Volumes 17(2), 1603-1608 (9th IFAC World Congress, Budapest)
+
+- bibkey: biegler2010nonlinear
+  primary_url: https://epubs.siam.org/doi/book/10.1137/1.9780898719383
+  title: 'Nonlinear Programming: Concepts, Algorithms, and Applications to Chemical Processes'
+  status: unverified
+  claim_family: pedagogy
+  authors: Biegler (2010)
+  venue: MOS-SIAM Series on Optimization 10
+
+# --- A2. NLP solver algorithms: interior-point & SQP ---
+
+- bibkey: waechter2006ipopt
+  primary_url: https://doi.org/10.1007/s10107-004-0559-y
+  title: 'On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming'
+  status: unverified
+  claim_family: solver
+  authors: Wächter & Biegler (2006)
+  venue: Mathematical Programming 106(1), 25-57
+
+- bibkey: frison2020hpipm
+  primary_url: https://arxiv.org/abs/2003.02547
+  title: 'HPIPM: a high-performance quadratic programming framework for model predictive control'
+  status: unverified
+  claim_family: solver
+  authors: Frison & Diehl (2020)
+  venue: IFAC-PapersOnLine 53(2), 6563-6569 (IFAC World Congress 2020)
+  code_url: https://github.com/giaf/hpipm
+
+- bibkey: frison2018blasfeo
+  primary_url: https://arxiv.org/abs/1704.02457
+  title: 'BLASFEO: basic linear algebra subroutines for embedded optimization'
+  status: unverified
+  claim_family: solver
+  authors: Frison, Kouzoupis, Sartor, Zanelli & Diehl (2018)
+  venue: ACM Transactions on Mathematical Software 44(4), Article 42
+  code_url: https://github.com/giaf/blasfeo
+
+# --- A3. Real-time iteration & embedded NMPC ---
+
+- bibkey: diehl2002realtime
+  primary_url: https://www.sciencedirect.com/science/article/abs/pii/S0959152402000176
+  title: 'Real-time optimization and nonlinear model predictive control of processes governed by differential-algebraic equations'
+  status: unverified
+  claim_family: embedded
+  authors: Diehl, Bock, Schlöder, Findeisen, Nagy & Allgöwer (2002)
+  venue: Journal of Process Control 12(4), 577-585
+
+- bibkey: diehl2005rti
+  primary_url: https://doi.org/10.1137/S0363012902400713
+  title: 'A Real-Time Iteration Scheme for Nonlinear Optimization in Optimal Feedback Control'
+  status: unverified
+  claim_family: embedded
+  authors: Diehl, Bock & Schlöder (2005)
+  venue: SIAM Journal on Control and Optimization 43(5), 1714-1736
+
+- bibkey: verschueren2022acados
+  primary_url: https://arxiv.org/abs/1910.13753
+  title: 'acados — a modular open-source framework for fast embedded optimal control'
+  status: unverified
+  claim_family: embedded
+  authors: Verschueren, Frison, Kouzoupis, Frey, van Duijkeren, Zanelli, Novoselnik, Albin, Quirynen & Diehl (2022)
+  venue: Mathematical Programming Computation 14(1), 147-183
+  code_url: https://github.com/acados/acados
+
+- bibkey: houska2011acado
+  primary_url: https://doi.org/10.1002/oca.939
+  title: 'ACADO toolkit — an open-source framework for automatic control and dynamic optimization'
+  status: unverified
+  claim_family: embedded
+  authors: Houska, Ferreau & Diehl (2011)
+  venue: Optimal Control Applications and Methods 32(3), 298-312
+  code_url: https://github.com/acado/acado
+
+- bibkey: zanelli2020forcesnlp
+  primary_url: https://publications.syscop.de/Zanelli2017b.pdf
+  title: 'FORCES NLP: an efficient implementation of interior-point methods for multistage nonlinear nonconvex programs'
+  status: unverified
+  claim_family: embedded
+  authors: Zanelli, Domahidi, Jerez & Morari (2017)
+  venue: International Journal of Control (online 2017; print 93(1):13-29, 2020)
+
+# --- A4. Symbolic / algorithmic modeling frameworks ---
+
+- bibkey: andersson2019casadi
+  primary_url: https://doi.org/10.1007/s12532-018-0139-4
+  title: 'CasADi — a software framework for nonlinear optimization and optimal control'
+  status: unverified
+  claim_family: framework
+  authors: Andersson, Gillis, Horn, Rawlings & Diehl (2019)
+  venue: Mathematical Programming Computation 11(1), 1-36
+  code_url: https://github.com/casadi/casadi
+
+- bibkey: lucia2017dompc
+  primary_url: https://www.sciencedirect.com/science/article/abs/pii/S0967066117300011
+  title: 'Rapid development of modular and sustainable nonlinear model predictive control solutions'
+  status: unverified
+  claim_family: framework
+  authors: Lucia, Tatulea-Codrean, Schoppmeyer & Engell (2017)
+  venue: Control Engineering Practice 60, 51-62
+  code_url: https://github.com/do-mpc/do-mpc
+
+- bibkey: koenemann2017openocl
+  primary_url: https://www.syscop.de/research/software/open-optimal-control-library
+  title: 'OpenOCL — the open optimal control library'
+  status: unverified
+  claim_family: framework
+  authors: Koenemann, Licitra, Alp & Diehl (2017)
+  venue: IROS 2017 Workshop on Model Predictive Control
+
+# --- A5. Stability, recursive feasibility & economic NMPC ---
+
+- bibkey: mayne2000constrained
+  primary_url: https://doi.org/10.1016/S0005-1098%2899%2900214-9
+  title: 'Constrained model predictive control: Stability and optimality'
+  status: unverified
+  claim_family: stability
+  authors: Mayne, Rawlings, Rao & Scokaert (2000)
+  venue: Automatica 36(6), 789-814
+
+- bibkey: chen1998quasiinf
+  primary_url: https://doi.org/10.1016/S0005-1098%2898%2900073-9
+  title: 'A Quasi-Infinite Horizon Nonlinear Model Predictive Control Scheme with Guaranteed Stability'
+  status: unverified
+  claim_family: stability
+  authors: Chen & Allgöwer (1998)
+  venue: Automatica 34(10), 1205-1217
+
+- bibkey: diehl2011economic
+  primary_url: https://ieeexplore.ieee.org/document/5672577/
+  title: 'A Lyapunov Function for Economic Optimizing Model Predictive Control'
+  status: unverified
+  claim_family: stability
+  authors: Diehl, Amrit & Rawlings (2011)
+  venue: IEEE Transactions on Automatic Control 56(3), 703-707
+
+- bibkey: angeli2012economic
+  primary_url: https://doi.org/10.1109/TAC.2011.2179349
+  title: 'On Average Performance and Stability of Economic Model Predictive Control'
+  status: unverified
+  claim_family: stability
+  authors: Angeli, Amrit & Rawlings (2012)
+  venue: IEEE Transactions on Automatic Control 57(7), 1615-1626
+
+- bibkey: rawlings2017mpc
+  primary_url: http://www.nobhillpublishing.com/mpc-paperback/index-mpc.html
+  title: 'Model Predictive Control: Theory, Computation, and Design (2nd Edition)'
+  status: unverified
+  claim_family: pedagogy
+  authors: Rawlings, Mayne & Diehl (2017)
+  venue: Nob Hill Publishing
+
+- bibkey: grune2017nmpc
+  primary_url: https://doi.org/10.1007/978-3-319-46024-6
+  title: 'Nonlinear Model Predictive Control: Theory and Algorithms (2nd Edition)'
+  status: unverified
+  claim_family: pedagogy
+  authors: Grüne & Pannek (2017)
+  venue: Springer Communications and Control Engineering

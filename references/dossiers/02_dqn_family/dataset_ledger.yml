@@ -1,0 +1,116 @@
+# Dataset ledger — Deep Q-Network family algorithms
+# Topic 02 of the rl_and_control method-family dossier set.
+#
+# Note: most DQN-family work uses SIMULATION ENVIRONMENTS (ALE, Procgen,
+# MinAtar) rather than fixed datasets — the dataset distinction blurs for
+# online RL. We list the canonical benchmark substrates under `source:
+# other` per dataset_sources.md v1.7 (env/benchmark portals are legitimate
+# `other`). The offline variants (D4RL, RL Unplugged, Atari Grand
+# Challenge, Atari-HEAD) are true fixed-transition datasets.
+#
+# All entries marked unverified per the toolkit default; /dataset-audit
+# promotes to verified after WebFetch confirmation.
+
+entries:
+
+# --- Benchmark environments (interactive substrates) ---
+
+- bibkey: ale2013farama
+  primary_url: https://github.com/Farama-Foundation/Arcade-Learning-Environment
+  name: 'Arcade Learning Environment (ALE)'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'GPLv2 (emulator) + custom (Atari ROMs not redistributable)'
+  size: '~57 games; installable as ale-py + AutoROM'
+  access_method: 'direct (pip install gymnasium[atari]); ROMs distributed via ale-py since v0.10'
+  auth_required: false
+  citation: 'Bellemare, Naddaf, Veness & Bowling (2013), JAIR 47:253-279'
+  schema_url: https://ale.farama.org/
+
+- bibkey: gymnasium2023farama
+  primary_url: https://github.com/Farama-Foundation/Gymnasium
+  name: 'Gymnasium'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'MIT'
+  size: 'Library; wraps ALE, classic control, MuJoCo, Box2D etc.'
+  access_method: 'direct (pip install gymnasium)'
+  auth_required: false
+  citation: '(Gymnasium maintained as Farama Foundation fork of OpenAI Gym)'
+  schema_url: https://gymnasium.farama.org/
+
+- bibkey: minatar2019young
+  primary_url: https://github.com/kenjyoung/MinAtar
+  name: 'MinAtar'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'GPL-3.0'
+  size: '5 miniaturized Atari games on a 10x10 grid'
+  access_method: 'direct (pip install MinAtar)'
+  auth_required: false
+  citation: 'Young & Tian (2019), arXiv:1903.03176'
+
+- bibkey: procgen2019openai
+  primary_url: https://github.com/openai/procgen
+  name: 'Procgen Benchmark'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'MIT (code); see ASSET_LICENSES for assets'
+  size: '16 procedurally-generated game-like environments'
+  access_method: 'direct (pip install procgen)'
+  auth_required: false
+  citation: 'Cobbe, Hesse, Hilton & Schulman (2020), ICML; arXiv:1912.01588'
+
+# --- Offline / fixed-transition datasets ---
+
+- bibkey: d4rl2020fu
+  primary_url: https://github.com/Farama-Foundation/D4RL
+  name: 'D4RL: Datasets for Deep Data-Driven Reinforcement Learning'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'CC-BY-4.0 (datasets) + Apache-2.0 (code)'
+  size: 'Multi-domain: MuJoCo locomotion, Adroit, kitchen, Flow, CARLA, Atari subset'
+  access_method: 'direct via env.get_dataset(); HF mirror also available. NOTE: upstream README declares D4RL deprecated as of ~2024; users redirected to Minari (offline datasets) + Gymnasium-Robotics (environments). Existing env.get_dataset() API still works but is no longer the recommended path.'
+  auth_required: false
+  citation: 'Fu, Kumar, Nachum, Tucker & Levine (2020), arXiv:2004.07219'
+
+- bibkey: rlunplugged2020gulcehre
+  primary_url: https://github.com/google-deepmind/deepmind-research/tree/master/rl_unplugged
+  name: 'RL Unplugged: Benchmarks for Offline Reinforcement Learning'
+  source: github
+  status: unverified
+  task_family: other
+  license: 'Apache-2.0 (code) + dataset license varies per domain'
+  size: 'Atari, DM Control Suite, DM Locomotion, Real-World RL Suite domains'
+  access_method: 'direct (TF Records via GCS); requires installation per domain'
+  auth_required: false
+  citation: 'Gulcehre et al. (2020), NeurIPS 2020 Datasets & Benchmarks; arXiv:2006.13888'
+
+- bibkey: atarigrandchallenge2017kurin
+  primary_url: https://arxiv.org/abs/1705.10998
+  name: 'The Atari Grand Challenge Dataset'
+  source: other
+  status: unverified
+  task_family: other
+  license: unknown
+  size: '~9.7M frames of human replay across 5 games (Ms. Pacman, Space Invaders, Video Pinball, Q*bert, Montezuma''s Revenge)'
+  access_method: 'direct download from project page (originally atarigrandchallenge.com; check current host)'
+  auth_required: false
+  citation: 'Kurin, Nowozin, Hofmann, Beyer & Leibe (2017), arXiv:1705.10998'
+
+- bibkey: atarihead2020zhang
+  primary_url: https://zenodo.org/records/3451402
+  name: 'Atari-HEAD: Atari Human Eye-Tracking and Demonstration Dataset'
+  source: zenodo
+  status: unverified
+  task_family: other
+  license: 'CC-BY-4.0'
+  size: '~117 hours; 20 Atari games; ~8M action demonstrations + 328M gaze samples'
+  access_method: 'direct (Zenodo download)'
+  auth_required: false
+  citation: 'Zhang et al. (2020), AAAI 2020; arXiv:1903.06754'

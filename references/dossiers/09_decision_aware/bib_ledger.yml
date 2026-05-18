@@ -1,0 +1,162 @@
+# Bibliography ledger — Decision-Aware Model Learning for RL
+# Topic 09 of the rl_and_control method-family dossier set.
+# Generated 2026-05-17. All entries marked unverified per the toolkit's
+# time-pressed default; /dossier-audit promotes to verified after WebFetch
+# confirmation.
+
+entries:
+
+# --- A1. Value-prediction networks & end-to-end planning architectures ---
+
+- bibkey: oh2017value
+  primary_url: https://arxiv.org/abs/1707.03497
+  title: 'Value Prediction Network'
+  status: unverified
+  claim_family: algorithm_abstract_model
+  authors: Oh, Singh & Lee (2017)
+  venue: NeurIPS 2017
+
+- bibkey: silver2017predictron
+  primary_url: https://arxiv.org/abs/1612.08810
+  title: 'The Predictron: End-To-End Learning and Planning'
+  status: unverified
+  claim_family: algorithm_abstract_model
+  authors: Silver, van Hasselt, Hessel, Schaul, Guez, Harley, Dulac-Arnold, Reichert, Rabinowitz, Barreto & Degris (2017)
+  venue: ICML 2017
+
+- bibkey: farquhar2018treeqn
+  primary_url: https://arxiv.org/abs/1710.11417
+  title: 'TreeQN and ATreeC: Differentiable Tree-Structured Models for Deep Reinforcement Learning'
+  status: unverified
+  claim_family: algorithm_abstract_model
+  authors: Farquhar, Rocktäschel, Igl & Whiteson (2018)
+  venue: ICLR 2018
+
+# --- A2. Value-aware loss functions (VAML lineage) ---
+
+- bibkey: farahmand2017value
+  primary_url: https://proceedings.mlr.press/v54/farahmand17a.html
+  title: 'Value-Aware Loss Function for Model-based Reinforcement Learning'
+  status: unverified
+  claim_family: foundation_value_aware
+  authors: Farahmand, Barreto & Nikovski (2017)
+  venue: AISTATS 2017
+
+- bibkey: farahmand2018iterative
+  primary_url: https://papers.nips.cc/paper/2018/hash/7a2347d96752880e3d58d72e9813cc14-Abstract.html
+  title: 'Iterative Value-Aware Model Learning'
+  status: unverified
+  claim_family: foundation_value_aware
+  authors: Farahmand (2018)
+  venue: NeurIPS 2018
+
+- bibkey: voelcker2022vagram
+  primary_url: https://arxiv.org/abs/2204.01464
+  title: 'Value Gradient weighted Model-Based Reinforcement Learning'
+  status: unverified
+  claim_family: algorithm_value_gradient
+  authors: Voelcker, Liao, Garg & Farahmand (2022)
+  venue: ICLR 2022
+  code_url: https://github.com/pairlab/vagram
+
+- bibkey: voelcker2024lambda
+  primary_url: https://arxiv.org/abs/2306.17366
+  title: 'λ-models: Effective Decision-Aware Reinforcement Learning with Latent Models'
+  status: unverified
+  claim_family: algorithm_value_gradient
+  authors: Voelcker, Ahmadian, Abachi, Gilitschenski & Farahmand (2024)
+  venue: arXiv preprint
+
+# --- A3. Value-equivalence theory ---
+
+- bibkey: grimm2020value
+  primary_url: https://arxiv.org/abs/2011.03506
+  title: 'The Value Equivalence Principle for Model-Based Reinforcement Learning'
+  status: unverified
+  claim_family: theory_equivalence
+  authors: Grimm, Barreto, Singh & Silver (2020)
+  venue: NeurIPS 2020
+
+- bibkey: grimm2021proper
+  primary_url: https://arxiv.org/abs/2106.10316
+  title: 'Proper Value Equivalence'
+  status: unverified
+  claim_family: theory_equivalence
+  authors: Grimm, Barreto, Farquhar, Silver & Singh (2021)
+  venue: NeurIPS 2021
+
+- bibkey: grimm2022approximate
+  primary_url: https://proceedings.neurips.cc/paper_files/paper/2022/hash/d53538ba21c05fa361d2b21704172753-Abstract-Conference.html
+  title: 'Approximate Value Equivalence'
+  status: unverified
+  claim_family: theory_equivalence
+  authors: Grimm, Barreto & Singh (2022)
+  venue: NeurIPS 2022
+
+# --- A4. Search + learned models in practice (MuZero family) ---
+
+- bibkey: schrittwieser2020mastering
+  primary_url: https://arxiv.org/abs/1911.08265
+  title: 'Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model'
+  status: unverified
+  claim_family: algorithm_muzero
+  authors: Schrittwieser, Antonoglou, Hubert, Simonyan, Sifre, Schmitt, Guez, Lockhart, Hassabis, Graepel, Lillicrap & Silver (2020)
+  venue: Nature 588, 604-609
+
+- bibkey: ye2021efficientzero
+  primary_url: https://arxiv.org/abs/2111.00210
+  title: 'Mastering Atari Games with Limited Data'
+  status: unverified
+  claim_family: algorithm_muzero
+  authors: Ye, Liu, Kurutach, Abbeel & Gao (2021)
+  venue: NeurIPS 2021
+
+- bibkey: hubert2021sampled
+  primary_url: https://arxiv.org/abs/2104.06303
+  title: 'Learning and Planning in Complex Action Spaces'
+  status: unverified
+  claim_family: algorithm_muzero
+  authors: Hubert, Schrittwieser, Antonoglou, Barekatain, Schmitt & Silver (2021)
+  venue: ICML 2021
+
+- bibkey: antonoglou2022planning
+  primary_url: https://openreview.net/forum?id=X6D9bAHhBQ1
+  title: 'Planning in Stochastic Environments with a Learned Model'
+  status: unverified
+  claim_family: algorithm_muzero
+  authors: Antonoglou, Schrittwieser, Ozair, Hubert & Silver (2022)
+  venue: ICLR 2022
+
+- bibkey: schrittwieser2021online
+  primary_url: https://arxiv.org/abs/2104.06294
+  title: 'Online and Offline Reinforcement Learning by Planning with a Learned Model'
+  status: unverified
+  claim_family: algorithm_muzero
+  authors: Schrittwieser, Hubert, Mandhane, Barekatain, Antonoglou & Silver (2021)
+  venue: NeurIPS 2021
+
+# --- A5. Decision-aware vs MLE analysis ---
+
+- bibkey: talvitie2017selfcorrecting
+  primary_url: https://ojs.aaai.org/index.php/AAAI/article/view/10850
+  title: 'Self-Correcting Models for Model-Based Reinforcement Learning'
+  status: unverified
+  claim_family: analysis_objective_mismatch
+  authors: Talvitie (2017)
+  venue: AAAI 2017
+
+- bibkey: lambert2020objective
+  primary_url: https://arxiv.org/abs/2002.04523
+  title: 'Objective Mismatch in Model-based Reinforcement Learning'
+  status: unverified
+  claim_family: analysis_objective_mismatch
+  authors: Lambert, Amos, Yadan & Calandra (2020)
+  venue: L4DC 2020 / PMLR vol. 120
+
+- bibkey: wei2023unified
+  primary_url: https://arxiv.org/abs/2310.06253
+  title: 'A Unified View on Solving Objective Mismatch in Model-Based Reinforcement Learning'
+  status: unverified
+  claim_family: analysis_objective_mismatch
+  authors: Wei, Lambert, McDonald, Garcia & Calandra (2023)
+  venue: TMLR 2024 (arXiv 2023)

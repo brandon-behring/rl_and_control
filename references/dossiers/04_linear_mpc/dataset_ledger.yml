@@ -1,0 +1,35 @@
+# Dataset ledger — Linear Model Predictive Control with QP solvers
+# Topic 04 of the rl_and_control method-family dossier set.
+#
+# Sparsity note: Linear MPC is an algorithm + solver topic. Inputs are
+# system models (A, B matrices, constraints), not datasets. The entries
+# below are SOLVER BENCHMARK SETS (collections of standardized QP
+# instances used to compare solver performance). They are the closest
+# analogue to "datasets" for this domain. No traditional ML-style
+# dataset is canonical here. All entries unverified.
+
+entries:
+
+- bibkey: maros1999repository
+  primary_url: https://www.cuter.rl.ac.uk/Problems/marmes.shtml
+  name: 'Maros-Meszaros QP test problem repository'
+  source: other
+  status: unverified
+  task_family: other
+  license: 'unknown (academic redistribution; per repository terms)'
+  size: '~120 convex QP problems of varying dimension and sparsity'
+  access_method: 'direct download from CUTEr site or via OSQP benchmark scripts. NOTE: CUTEr URL has intermittent availability (timed out 2026-05-17 audit); recommended fallback is the OSQP-maintained mirror at https://github.com/osqp/maros_meszaros_data'
+  auth_required: false
+  citation: 'Maros & Meszaros (1999), Optimization Methods and Software 11(1-4):671-681'
+
+- bibkey: controlgym2024l4dc
+  primary_url: https://github.com/xiangyuan-zhang/controlgym
+  name: 'Controlgym: Large-Scale Control Environments for Benchmarking RL Algorithms'
+  source: github
+  status: unverified
+  task_family: other
+  license: MIT
+  size: '36 linear industrial control environments (chemical, mechanical, thermal)'
+  access_method: direct
+  auth_required: false
+  citation: 'Zhang, Mao, Mowlavi, Benosman & Başar (2024), L4DC / arXiv:2311.18736'

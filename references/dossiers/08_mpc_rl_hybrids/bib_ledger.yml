@@ -1,0 +1,175 @@
+# Bibliography ledger — MPC + RL Hybrids
+# Topic 08 of the rl_and_control method-family dossier set.
+# Generated 2026-05-17. All entries marked unverified per the toolkit's
+# time-pressed default; /dossier-audit promotes to verified after WebFetch
+# confirmation.
+
+entries:
+
+# --- A1. RL-tuned parametric MPC (Gros-Zanon line) ---
+
+- bibkey: gros2020data
+  primary_url: https://arxiv.org/abs/1904.04152
+  title: 'Data-Driven Economic NMPC Using Reinforcement Learning'
+  status: unverified
+  claim_family: rl_tuned_mpc
+  authors: Gros & Zanon (2020)
+  venue: IEEE Transactions on Automatic Control 65(2), 636-648
+
+- bibkey: kordabad2024equivalence
+  primary_url: https://arxiv.org/abs/2210.04302
+  title: 'Equivalence of Optimality Criteria for Markov Decision Process and Model Predictive Control'
+  status: unverified
+  claim_family: rl_tuned_mpc
+  authors: Kordabad, Zanon & Gros (2024)
+  venue: IEEE Transactions on Automatic Control 69(2), 1149-1156
+
+- bibkey: zuliani2023bpmpc
+  primary_url: https://arxiv.org/abs/2312.15521
+  title: 'BP-MPC: Optimizing the Closed-Loop Performance of MPC using BackPropagation'
+  status: unverified
+  claim_family: rl_tuned_mpc
+  authors: Zuliani, Balta & Lygeros (2023)
+  venue: arXiv preprint 2023 (IEEE Transactions on Automatic Control 2025 acceptance not confirmed on arXiv landing)
+
+- bibkey: lawrence2025mpcritic
+  primary_url: https://arxiv.org/abs/2504.01086
+  title: 'MPCritic: A plug-and-play MPC architecture for reinforcement learning'
+  status: unverified
+  claim_family: rl_tuned_mpc
+  authors: Lawrence, Banker & Mesbah (2025)
+  venue: CDC 2025
+
+# --- A2. TD-MPC family ---
+
+- bibkey: hansen2022tdmpc
+  primary_url: https://arxiv.org/abs/2203.04955
+  title: 'Temporal Difference Learning for Model Predictive Control'
+  status: unverified
+  claim_family: td_mpc
+  authors: Hansen, Wang & Su (2022)
+  venue: ICML 2022, PMLR 162, 8387-8406
+  code_url: https://github.com/nicklashansen/tdmpc
+
+- bibkey: hansen2024tdmpc2
+  primary_url: https://arxiv.org/abs/2310.16828
+  title: 'TD-MPC2: Scalable, Robust World Models for Continuous Control'
+  status: unverified
+  claim_family: td_mpc
+  authors: Hansen, Su & Wang (2024)
+  venue: ICLR 2024
+  code_url: https://github.com/nicklashansen/tdmpc2
+
+- bibkey: sikchi2021loop
+  primary_url: https://arxiv.org/abs/2008.10066
+  title: 'Learning Off-Policy with Online Planning'
+  status: unverified
+  claim_family: td_mpc
+  authors: Sikchi, Zhou & Held (2022)
+  venue: CoRL 2021 (PMLR 164); "Best Paper Finalist" claim is on author pages but not on arXiv comments
+  code_url: https://github.com/hari-sikchi/LOOP
+
+- bibkey: lowrey2019polo
+  primary_url: https://arxiv.org/abs/1811.01848
+  title: 'Plan Online, Learn Offline: Efficient Learning and Exploration via Model-Based Control'
+  status: unverified
+  claim_family: td_mpc
+  authors: Lowrey, Rajeswaran, Kakade, Todorov & Mordatch (2019)
+  venue: ICLR 2019
+
+- bibkey: williams2015mppi
+  primary_url: https://arxiv.org/abs/1509.01149
+  title: 'Model Predictive Path Integral Control using Covariance Variable Importance Sampling'
+  status: unverified
+  claim_family: td_mpc
+  authors: Williams, Aldrich & Theodorou (2015)
+  venue: arXiv preprint (later JGCD 40(2), 344-357, 2017)
+
+# --- A3. Differentiable MPC ---
+
+- bibkey: amos2018differentiable
+  primary_url: https://arxiv.org/abs/1810.13400
+  title: 'Differentiable MPC for End-to-end Planning and Control'
+  status: unverified
+  claim_family: diff_mpc
+  authors: Amos, Rodriguez, Sacks, Boots & Kolter (2018)
+  venue: NeurIPS 2018
+  code_url: https://github.com/locuslab/differentiable-mpc
+
+- bibkey: amos2017optnet
+  primary_url: https://arxiv.org/abs/1703.00443
+  title: 'OptNet: Differentiable Optimization as a Layer in Neural Networks'
+  status: unverified
+  claim_family: diff_mpc
+  authors: Amos & Kolter (2017)
+  venue: ICML 2017
+  code_url: https://github.com/locuslab/optnet
+
+- bibkey: agrawal2019differentiable
+  primary_url: https://arxiv.org/abs/1910.12430
+  title: 'Differentiable Convex Optimization Layers'
+  status: unverified
+  claim_family: diff_mpc
+  authors: Agrawal, Amos, Barratt, Boyd, Diamond & Kolter (2019)
+  venue: NeurIPS 2019
+  code_url: https://github.com/cvxpy/cvxpylayers
+
+# --- A4. Safe RL via MPC backstop ---
+
+- bibkey: zanon2021safe
+  primary_url: https://arxiv.org/abs/1906.04005
+  title: 'Safe Reinforcement Learning Using Robust MPC'
+  status: unverified
+  claim_family: safe_rl_mpc
+  authors: Zanon & Gros (2021)
+  venue: IEEE Transactions on Automatic Control 66(8), 3638-3652
+
+- bibkey: wabersich2021predictive
+  primary_url: https://arxiv.org/abs/1812.05506
+  title: 'A predictive safety filter for learning-based control of constrained nonlinear dynamical systems'
+  status: unverified
+  claim_family: safe_rl_mpc
+  authors: Wabersich & Zeilinger (2021)
+  venue: Automatica 129, 109597 (originally arXiv 2018, CDC 2018 conference version)
+
+# --- A5. Theoretical bridges ---
+
+- bibkey: bertsekas2022newton
+  primary_url: https://arxiv.org/abs/2108.10315
+  title: 'Lessons from AlphaZero for Optimal, Model Predictive, and Adaptive Control'
+  status: unverified
+  claim_family: theory_bridge
+  authors: Bertsekas (2022)
+  venue: Athena Scientific (book; companion arXiv preprint 2108.10315)
+
+- bibkey: bertsekas2024unified
+  primary_url: https://arxiv.org/abs/2406.00592
+  title: 'Model Predictive Control and Reinforcement Learning: A Unified Framework Based on Dynamic Programming'
+  status: unverified
+  claim_family: theory_bridge
+  authors: Bertsekas (2024)
+  venue: IFAC-PapersOnLine 58(18), 363-383 (NMPC 2024)
+
+- bibkey: bertsekas2019rloc
+  primary_url: http://athenasc.com/rlbook_athena.html
+  title: 'Reinforcement Learning and Optimal Control'
+  status: unverified
+  claim_family: theory_bridge
+  authors: Bertsekas (2019)
+  venue: Athena Scientific
+
+- bibkey: reiter2025synthesis
+  primary_url: https://arxiv.org/abs/2502.02133
+  title: 'Synthesis of Model Predictive Control and Reinforcement Learning: Survey and Classification'
+  status: unverified
+  claim_family: theory_bridge
+  authors: Reiter, Hoffmann, Reinhardt, Messerer, Baumgärtner, Sawant, Boedecker, Diehl & Gros (2025)
+  venue: arXiv preprint (to appear, Annual Reviews in Control 2026)
+
+- bibkey: negenborn2005learning
+  primary_url: http://www.dcsc.tudelft.nl/~bdeschutter/pub/rep/04_021.pdf
+  title: 'Learning-Based Model Predictive Control for Markov Decision Processes'
+  status: unverified
+  claim_family: theory_bridge
+  authors: Negenborn, De Schutter, Wiering & Hellendoorn (2005)
+  venue: IFAC Proceedings (16th IFAC World Congress, Prague) 38(1), 354-359
