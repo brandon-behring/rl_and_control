@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""Build the rl-citation-graph JSON for brandon-behring.dev consumption.
+
+Workflow:
+    1. Parse ``references/paper_index.md`` → for each row with an arxiv ID
+       and an ingested status (``[in-kb]`` or ``[ingested]``), record the
+       arxiv ID, section heading, key_finding, year, status.
+    2. Subprocess ``research-kb graph export --arxiv-ids <list> --output <raw>``
+       to fetch primary-source nodes + intra-set citation edges.
+    3. Merge: enrich each KB node's ``data`` with the paper_index.md
+       overlay (section, key_finding, paper_index_status).
+    4. Pass through edges unchanged.
+    5. For rows that are in paper_index.md but NOT in the KB output
+       (e.g., ``[downloaded]`` still pending ingestion), add isolated
+       nodes with ``data.kb_status = "not_ingested"`` so visitors see
+       the full curated list, not just what's ingested.
+    6. Write to ``exports/rl_citation_graph.json``.
+
+Per the planning doc:
+    D4 — merge in rl_and_control (this script).
+    D5 — research-kb stays primary-sources-only; this script overlays
+         curation metadata.
+    D11 — subprocess CLI for research-kb invocation.
+
+Env vars:
+    RESEARCH_KB_PATH    Path to research-kb (default: sibling ``../research-kb``).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+PAPER_INDEX = REPO_ROOT / "references" / "paper_index.md"
+DEFAULT_OUTPUT = REPO_ROOT / "exports" / "rl_citation_graph.json"
+
+ROW_RE = re.compile(
+    r"^\|\s*"
+    r"(?P<id_cell>.+?)"
+    r"\s*\|\s*(?P<paper>.+?)"
+    r"\s*\|\s*(?P<finding>.+?)"
+    r"\s*\|\s*(?P<year>\d{4})"
+    r"\s*\|\s*"
+    r"`\[(?P<status>[a-z+-]+)\]`"
+    r"(?P<status_extra>.*?)"
+    r"\s*\|\s*$"
+)
+ARXIV_LINK_RE = re.compile(
+    r"\[(?P<aid>\d{4}\.\d{4,5})\]\(https://arxiv\.org/abs/\d{4}\.\d{4,5}\)"
+)
+SECTION_RE = re.compile(r"^##\s+(?P<num>[\w.+-]+?)\.?\s+(?P<title>.+?)\s*$")
+
+
+def parse_paper_index_with_sections(text: str) -> list[dict]:
+    """Parse paper_index.md and attach the current H2 section to each row."""
+    rows: list[dict] = []
+    current_section = ""
+    for i, line in enumerate(text.splitlines(), start=1):
+        section_match = SECTION_RE.match(line)
+        if section_match:
+            num = section_match.group("num").rstrip(".")
+            title = section_match.group("title").strip()
+            current_section = f"{num}. {title}"
+            continue
+        row_match = ROW_RE.match(line)
+        if not row_match:
+            continue
+        id_cell = row_match.group("id_cell").strip()
+        arxiv_match = ARXIV_LINK_RE.search(id_cell)
+        rows.append(
+            {
+                "line_number": i,
+                "section": current_section,
+                "id_cell": id_cell,
+                "arxiv_id": arxiv_match.group("aid") if arxiv_match else None,
+                "paper": row_match.group("paper").strip(),
+                "key_finding": row_match.group("finding").strip(),
+                "year": int(row_match.group("year")),
+                "status": row_match.group("status"),
+            }
+        )
+    return rows
+
+
+def find_research_kb_path() -> Path:
+    env_path = os.environ.get("RESEARCH_KB_PATH")
+    if env_path:
+        p = Path(env_path).expanduser().resolve()
+        if not p.exists():
+            sys.exit(f"RESEARCH_KB_PATH does not exist: {p}")
+        return p
+    fallback = (REPO_ROOT / ".." / "research-kb").resolve()
+    if fallback.exists():
+        return fallback
+    sys.exit(
+        f"research-kb not found at {fallback}; set RESEARCH_KB_PATH to point at the repo root."
+    )
+
+
+def run_graph_export(
+    research_kb_path: Path, arxiv_ids: list[str], topic_label: str
+) -> dict:
+    """Subprocess research-kb's `graph export` and return the parsed JSON dict."""
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmpdir_path = Path(tmpdir)
+        ids_file = tmpdir_path / "arxiv_ids.txt"
+        ids_file.write_text("\n".join(arxiv_ids) + "\n")
+        raw_file = tmpdir_path / "raw_graph.json"
+
+        cmd = [
+            "uv",
+            "run",
+            "research-kb",
+            "graph",
+            "export",
+            "--arxiv-ids",
+            str(ids_file),
+            "--output",
+            str(raw_file),
+            "--format",
+            "generic-node-link",
+            "--schema-version",
+            "1.0",
+            "--topic-label",
+            topic_label,
+        ]
+        print(f"→ Running in {research_kb_path}:\n   {' '.join(cmd)}")
+        result = subprocess.run(cmd, cwd=research_kb_path)
+        if result.returncode != 0:
+            sys.exit(f"research-kb graph export exited with code {result.returncode}")
+        if not raw_file.exists():
+            sys.exit(f"Expected raw graph file not written: {raw_file}")
+        return json.loads(raw_file.read_text())
+
+
+def merge_overlay(raw_graph: dict, overlay_by_arxiv: dict[str, dict]) -> dict:
+    """Enrich the KB-emitted graph with paper_index.md overlay metadata.
+
+    - For each KB node, add overlay fields (section, key_finding,
+      paper_index_status) to its `data`.
+    - For each overlay arxiv ID not present in the KB graph, append an
+      isolated node with `kb_status: "not_ingested"`.
+    - Edges pass through unchanged.
+    - Metadata is augmented with overlay-derived counts.
+    """
+    kb_arxiv_ids = set()
+    for node in raw_graph.get("nodes", []):
+        aid = node.get("data", {}).get("arxiv_id")
+        if not aid:
+            continue
+        kb_arxiv_ids.add(aid)
+        overlay = overlay_by_arxiv.get(aid)
+        if overlay:
+            node["data"]["section"] = overlay["section"]
+            node["data"]["key_finding"] = overlay["key_finding"]
+            node["data"]["paper_index_status"] = overlay["status"]
+            node["data"]["paper_index_year"] = overlay["year"]
+
+    missing_in_kb = [aid for aid in overlay_by_arxiv if aid not in kb_arxiv_ids]
+    for aid in missing_in_kb:
+        overlay = overlay_by_arxiv[aid]
+        raw_graph["nodes"].append(
+            {
+                "id": f"source:arxiv:{aid}",
+                "type": "source",
+                "label": overlay["paper"],
+                "data": {
+                    "arxiv_id": aid,
+                    "kb_status": "not_ingested",
+                    "section": overlay["section"],
+                    "key_finding": overlay["key_finding"],
+                    "paper_index_status": overlay["status"],
+                    "paper_index_year": overlay["year"],
+                    "year": overlay["year"],
+                },
+            }
+        )
+
+    metadata = raw_graph.setdefault("metadata", {})
+    metadata["node_count"] = len(raw_graph["nodes"])
+    metadata["overlay_source"] = "rl_and_control/references/paper_index.md"
+    metadata["overlay_node_count"] = len(overlay_by_arxiv)
+    metadata["overlay_added_not_ingested"] = len(missing_in_kb)
+    metadata["sections"] = sorted(
+        {ov["section"] for ov in overlay_by_arxiv.values() if ov["section"]}
+    )
+    return raw_graph
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Build merged RL citation graph JSON for brandon-behring.dev."
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+        help=f"Output JSON path (default: {DEFAULT_OUTPUT}).",
+    )
+    parser.add_argument(
+        "--topic-label",
+        default="RL and optimal control",
+        help="Human-readable topic label for the graph metadata.",
+    )
+    parser.add_argument(
+        "--include-status",
+        nargs="+",
+        default=["in-kb", "ingested", "in-kb+kg", "downloaded"],
+        help="Statuses to include in the graph (default: in-kb ingested in-kb+kg downloaded).",
+    )
+    args = parser.parse_args()
+
+    if not PAPER_INDEX.exists():
+        sys.exit(f"paper_index.md not found: {PAPER_INDEX}")
+
+    rows = parse_paper_index_with_sections(PAPER_INDEX.read_text())
+
+    # Build overlay: arxiv_id → overlay dict, for rows we want included.
+    included_statuses = set(args.include_status)
+    overlay_by_arxiv: dict[str, dict] = {}
+    for r in rows:
+        if not r["arxiv_id"]:
+            continue
+        if r["status"] not in included_statuses:
+            continue
+        overlay_by_arxiv[r["arxiv_id"]] = {
+            "section": r["section"],
+            "key_finding": r["key_finding"],
+            "status": r["status"],
+            "year": r["year"],
+            "paper": r["paper"],
+        }
+
+    if not overlay_by_arxiv:
+        sys.exit(
+            f"No paper_index.md rows match the included statuses {args.include_status}. "
+            "Nothing to export."
+        )
+
+    print(
+        f"Overlay built: {len(overlay_by_arxiv)} arxiv-tagged rows from paper_index.md "
+        f"(statuses: {sorted(included_statuses)})"
+    )
+
+    # Subprocess research-kb to fetch primary-source nodes + edges.
+    research_kb_path = find_research_kb_path()
+    arxiv_ids = sorted(overlay_by_arxiv.keys())
+    raw_graph = run_graph_export(research_kb_path, arxiv_ids, args.topic_label)
+
+    print(
+        f"\nKB returned: {len(raw_graph.get('nodes', []))} nodes, "
+        f"{len(raw_graph.get('edges', []))} edges"
+    )
+
+    merged = merge_overlay(raw_graph, overlay_by_arxiv)
+
+    n_nodes = len(merged.get("nodes", []))
+    n_edges = len(merged.get("edges", []))
+    n_overlay_added = merged["metadata"]["overlay_added_not_ingested"]
+    n_sections = len(merged["metadata"]["sections"])
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(merged, indent=2, ensure_ascii=False))
+    print(
+        f"\n✓ Wrote {args.output}\n"
+        f"  {n_nodes} nodes "
+        f"({n_nodes - n_overlay_added} from KB + {n_overlay_added} overlay-only not_ingested)\n"
+        f"  {n_edges} edges\n"
+        f"  {n_sections} sections"
+    )
+
+
+if __name__ == "__main__":
+    main()
