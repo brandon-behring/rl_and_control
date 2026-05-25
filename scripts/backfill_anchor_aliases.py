@@ -71,6 +71,18 @@ ANCHOR_PATCHES = [
         "extra_metadata": {"doi": "10.1115/1.3662552"},
     },
     {
+        # Added in 2026-05-25 follow-up: corpus sample revealed the OC paper
+        # is cited as "Contributions to the theory of optimal control" 1960.
+        "label": "Kalman — Optimal Control 1960",
+        "uuid": "036ec0aa-4a4f-498a-ba75-b3c24f2255ea",
+        "new_title": None,
+        "new_year": _UNCHANGED,
+        "new_aliases": [
+            "Contributions to the theory of optimal control",
+        ],
+        "extra_metadata": {},
+    },
+    {
         "label": "Sutton & Barto — RL: An Introduction",
         "uuid": "34bc15ba-66aa-46f9-80b5-f4d38b3cde1f",
         "new_title": None,
