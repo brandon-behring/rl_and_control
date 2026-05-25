@@ -105,9 +105,23 @@ def find_research_kb_path() -> Path:
 
 
 def run_graph_export(
-    research_kb_path: Path, arxiv_ids: list[str], topic_label: str
+    research_kb_path: Path,
+    arxiv_ids: list[str],
+    topic_label: str,
+    role: str | None = "anchor.rl_optimal_control",
 ) -> dict:
-    """Subprocess research-kb's `graph export` and return the parsed JSON dict."""
+    """Subprocess research-kb's `graph export` and return the parsed JSON dict.
+
+    Args:
+        arxiv_ids: arXiv identifiers from paper_index.md.
+        topic_label: human-readable topic label embedded in output metadata.
+        role: optional metadata.roles selector. When non-empty, the export
+            unions arxiv-selected sources with role-tagged sources (e.g.
+            pre-arxiv classical anchors like Bellman 1957 that lack an arxiv
+            id). Pass None to disable. Default ``anchor.rl_optimal_control``
+            picks up the 13 anchor classics carrying that role tag
+            (see ~/Claude/rl_and_control/scripts/backfill_anchor_aliases.py).
+    """
     with tempfile.TemporaryDirectory() as tmpdir:
         tmpdir_path = Path(tmpdir)
         ids_file = tmpdir_path / "arxiv_ids.txt"
@@ -131,6 +145,8 @@ def run_graph_export(
             "--topic-label",
             topic_label,
         ]
+        if role:
+            cmd.extend(["--role", role])
         print(f"→ Running in {research_kb_path}:\n   {' '.join(cmd)}")
         result = subprocess.run(cmd, cwd=research_kb_path)
         if result.returncode != 0:
