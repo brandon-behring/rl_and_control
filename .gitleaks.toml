@@ -1,0 +1,24 @@
+# gitleaks configuration — rl_and_control
+#
+# The global pre-commit hook runs `gitleaks protect --staged --verbose` from the
+# repo root with no --config flag, so gitleaks auto-loads this file. We extend the
+# default ruleset and add an allowlist: bibliography citation keys of the form
+# <firstauthor><year><word> (e.g. bellman1957dp, sutton2018rl) are identifiers,
+# not secrets, but the default generic-api-key rule flags them by entropy. The
+# allowlist regexes are anchored to the citation contexts (<Cite key="...">, BibTeX
+# entry keys, and dossier `bibkey:` fields) and require a 19xx/20xx year, so they
+# cannot mask a real credential elsewhere in the tree.
+
+title = "rl_and_control gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Bibliography citation keys (<firstauthor><year><word>) are not secrets"
+regexTarget = "line"
+regexes = [
+  '''key="[a-z]+(?:19|20)[0-9]{2}[a-z][a-z0-9]*"''',
+  '''@\w+\{[a-z]+(?:19|20)[0-9]{2}[a-z][a-z0-9]*,''',
+  '''bibkey:\s*[a-z]+(?:19|20)[0-9]{2}[a-z][a-z0-9]*''',
+]
