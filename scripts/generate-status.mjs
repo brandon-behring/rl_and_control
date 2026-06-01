@@ -63,13 +63,35 @@ function parseFrontmatter(mdx) {
     return fm;
 }
 
+// Return the body of a `## <heading>` section (up to the next `## ` or EOF).
+function extractSection(mdx, heading) {
+    const re = new RegExp(`^##\\s+${heading}\\b.*$`, 'm');
+    const start = mdx.search(re);
+    if (start === -1) return '';
+    const rest = mdx.slice(start);
+    const bodyStart = rest.indexOf('\n');
+    if (bodyStart === -1) return '';
+    const body = rest.slice(bodyStart + 1);
+    const nextH2 = body.search(/^##\s/m);
+    return nextH2 === -1 ? body : body.slice(0, nextH2);
+}
+
 function countMarkers(mdx) {
     const lines = mdx.split('\n').length;
-    const exerciseHeadings = (mdx.match(/^### Exercise \d/gm) || []).length;
-    const solutionHeadings = (mdx.match(/^### Solution to Exercise/gm) || []).length;
+    // Exercises follow STYLE.md §7: a numbered list under "## Exercises" (each item
+    // "N. **(Prove|Derive|…)**") with an inline <details><summary>Solution…</summary>.
+    // The legacy "### Exercise N" / "### Solution to Exercise" heading forms are also
+    // counted for portability.
+    const exerciseSection = extractSection(mdx, 'Exercises');
+    const exerciseHeadings =
+        (mdx.match(/^### Exercise \d/gm) || []).length +
+        (exerciseSection.match(/^\d+\.\s/gm) || []).length;
+    const solutionHeadings =
+        (mdx.match(/^### Solution to Exercise/gm) || []).length +
+        (mdx.match(/<summary>\s*Solution/gi) || []).length;
     const figures = (mdx.match(/<Figure\s/g) || []).length;
     const theorems = (mdx.match(/<Theorem\s/g) || []).length;
-    const marginNotes = (mdx.match(/<MarginNote>/g) || []).length;
+    const marginNotes = (mdx.match(/<MarginNote[\s>]/g) || []).length;
     const citeKeys = new Set();
     for (const m of mdx.matchAll(/<Cite\s+key="([^"]+)"/g)) {
         citeKeys.add(m[1]);

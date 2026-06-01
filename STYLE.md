@@ -42,6 +42,10 @@ description: '<one-sentence description, shown in TOC + meta tags>'
 The 7-state `status` taxonomy is documented in `CLAUDE.md` §"Status taxonomy
 (7-state)"; `docs/STATUS.md` is generated from it (do not hand-edit).
 
+**Caveat (part enum).** The academic schema's `part` enum currently differs from
+the curriculum's three parts; only `foundations` validates today — see §13 for the
+constraint and the pre-Week-11 fix.
+
 **Opening NoteBox.** Every chapter opens with a single `<NoteBox>` titled
 "Chapter X — at a glance" containing **Goal** (1–2 sentences), **Reading time**,
 and a **Key insight / DP-bridge hook** (one paragraph naming what the chapter
@@ -64,25 +68,29 @@ Already available (verified in the installed package):
 | `\statevec` `\statemat` `\inputmat` `\outputmat` `\feedmat` | state x; system matrices A, B, C, D |
 | `\statedim` `\inputdim` `\seqlen` `\stepsize` `\discA` `\discB` | dims; step Δ; discrete-time A_d, B_d |
 | `\jacobian` `\spectralradius` `\spec` `\lyapexp` `\floquet` `\monodromy` | J; ρ; spectrum; Lyapunov/Floquet |
-| `\E` `\Prob` `\Var` `\Cov` | expectation, probability, variance, covariance |
-| `\argmax` `\argmin` `\norm` `\abs` `\ip` `\tr` `\rank` `\diag` `\ddt` `\pderiv` `\bigO` | operators |
+| `\E` `\Prob` | expectation $\mathbb{E}$, probability $\mathbb{P}$ |
+| `\argmax` `\argmin` `\norm` `\abs` `\ip` `\tr` `\spec` `\rank` `\diag` `\ddt` `\pderiv` `\bigO` | operators |
 | `\R` `\C` `\N` `\Z` | number sets |
 
-**RL/control macros to add** (NOT in the preset; declare in `katexMacros` in
-`guides/web/astro.config.mjs` **as a chapter first needs one** — upstream-first /
-lean):
+**RL macros — wired now (Week 1).** Declared in `guides/web/astro.config.mjs`
+`katexMacros`, shallow-merged over the base set. Note the case convention:
+`\valuefn` is lowercase $v$ (a *true* value) and `\transition` is lowercase $p$
+(the dynamics) — uppercase $V$/$P$ are written literally for iterates/matrices.
 
-| Macro (proposed) | Meaning |
-|---|---|
-| `\policy` | policy π |
-| `\valuefn` `\qfn` | value V, action-value Q |
-| `\optvaluefn` `\optqfn` | optimal V\*, Q\* |
-| `\bellman` `\bellmanopt` | Bellman operator 𝒯, optimality operator 𝒯\* |
-| `\discount` | discount γ |
-| `\statespace` `\actionspace` | 𝒮, 𝒜 |
-| `\reward` `\transition` | reward r, transition kernel P |
-| `\advantage` `\return` | advantage Aᵖ, return G |
-| `\lqrgain` `\riccati` `\costtogo` `\hamiltonian` `\horizon` | control: K, P, J, H, N |
+| Macro | Expands to | Meaning |
+|---|---|---|
+| `\policy` | `\pi` | policy |
+| `\valuefn` `\qfn` | `v` `q` | state-/action-value (true) |
+| `\optvaluefn` `\optqfn` | `v_{*}` `q_{*}` | optimal values |
+| `\bellman` `\bellmanopt` | `\mathcal{T}` `\mathcal{T}^{*}` | Bellman expectation / optimality operators |
+| `\discount` | `\gamma` | discount |
+| `\statespace` `\actionspace` | `\mathcal{S}` `\mathcal{A}` | state / action sets |
+| `\reward` `\transition` | `r` `p` | reward / dynamics |
+| `\defeq` | `\doteq` | "is defined as" |
+
+**Deferred macros** (declare when first needed, per the lean rule): `\advantage`
+`\return` (later RL weeks); `\lqrgain` `\riccati` `\costtogo` `\hamiltonian`
+`\horizon` (Part II control, W11+).
 
 When adding macros, verify the preset's base library still loads after the edit
 (see book-scaffold recipe `15-defining-styles.md`). Declare the macros a chapter
@@ -105,7 +113,7 @@ import Figure from '@brandon_m_behring/book-scaffold-astro/components/Figure.ast
 | Component | Use |
 |---|---|
 | `NoteBox` | Chapter-opening "at a glance" box. |
-| `Theorem` | Definitions, theorems, propositions, lemmas, examples, remarks. `type=` ∈ {definition, theorem, proposition, lemma, example, remark}. |
+| `Theorem` | Definitions, theorems, propositions, lemmas, corollaries, examples, remarks, proofs. The prop is **`kind=`** (not `type=`) ∈ {theorem, proposition, lemma, corollary, definition, example, exercise, remark, proof}. Auto-numbering is deferred upstream — pass `n="<week>.<k>"` (e.g. `1.1`) manually. |
 | `Cite` | Inline citations to `bibliography.bib`. |
 | `MarginNote` | Side commentary, asides, DP-bridge connections. |
 | `Figure` | Images produced by companion code. |
@@ -115,28 +123,35 @@ import Figure from '@brandon_m_behring/book-scaffold-astro/components/Figure.ast
 ## 4. Theorem / Figure cross-references
 
 **ID format:** `id="ch##:<type>:<slug>"` on every `<Theorem>` and `<Figure>`
-(slug short-kebab-case; `<type>` abbreviated: definition→`def`, theorem→`thm`,
-proposition→`prop`). When the slug self-disambiguates the type prefix may be
-elided. Enforced by `scripts/check-xref-labels.mjs`; collected via
-`npm run build:labels` → `src/data/labels.json`.
+(slug short-kebab-case). Allowed `<type>` prefixes (enforced by
+`scripts/check-xref-labels.mjs`): `def`, `thm`, `prop`, `lemma`, `ex`, `rem`,
+`fig`. A **corollary** or **proof** has no prefix in that set — use the slug-only
+form `id="ch##:<slug>"` (the linter permits it). Collected via
+`npm run build:labels` → `src/data/labels.json`. Note `kind=` (the component prop)
+and the id `<type>` prefix are independent — e.g. a corollary is
+`kind="corollary"` with id `ch01:fixed-point`.
 
 ```mdx
-<Theorem id="ch01:def:mdp" type="definition">...</Theorem>
-<Theorem id="ch13:thm:lqr-riccati" type="theorem">...</Theorem>
+<Theorem id="ch01:def:mdp" kind="definition">...</Theorem>
+<Theorem id="ch13:thm:lqr-riccati" kind="theorem">...</Theorem>
+<Theorem id="ch01:fixed-point" kind="corollary">...</Theorem>
 ```
 
 ---
 
 ## 5. Citations
 
-**Bibkey format:** `<firstauthor><year><firstword>` — lowercase, no separators;
-first author surname + first significant title word (skip "A", "The", "On").
-Byte-identical with the convention in `ssm-foundations` and `post_transformers`,
-so cross-repo references stay consistent. Examples:
+**Bibkey format:** `<firstauthor><year><token>` — lowercase, no separators: first
+author surname + year + a short distinguishing token (the first significant title
+word, *or* a conventional topic abbreviation). Enforced by the regex
+`^[a-z]+\d{4}[a-z][a-z0-9]*$` (`scripts/check-bibkeys.mjs`). Keys must be
+byte-identical with the dossier `bib_ledger.yml` entry they trace to (see
+`references/SOURCE_HIERARCHY.md`). Examples — the keys actually seeded in
+`bibliography.bib`:
 
-- `sutton2018reinforcement` — Sutton & Barto 2018, "Reinforcement Learning…"
-- `bellman1957dynamic` — Bellman 1957, "Dynamic Programming"
-- `watkins1992qlearning` — Watkins & Dayan 1992, "Q-learning"
+- `sutton2018rl` — Sutton & Barto 2018, *Reinforcement Learning: An Introduction*
+- `bellman1957dp` — Bellman 1957, *Dynamic Programming*
+- `howard1960dp` — Howard 1960, *Dynamic Programming and Markov Processes*
 
 **Workflow:** add to `bibliography.bib` → `npm run build:bib` → cite with
 `<Cite key="<bibkey>" />`. Enforced by `scripts/check-bibkeys.mjs` (format regex
@@ -155,12 +170,20 @@ succinct. Caption-vs-actual mismatch is a truthfulness debt.
 
 ---
 
-## 7. Exercises  *(deferred — established from Week 1)*
+## 7. Exercises  *(codified from Ch. 1)*
 
-Convention TBD. Week 1 sets the default count and short/long split; codify here
-once it exists. Until then: include exercises that reinforce the chapter's
-load-bearing ideas, short (computational) solutions inline via `<details>`, long
-(theory) solutions in a dedicated late section.
+**Count & mix.** 4–6 exercises per chapter, each tagged by mode: **(Prove)**,
+**(Derive)**, **(Compute)**, **(Implement)**, **(Extend)**. Aim for a spread —
+at least one Prove, and one Implement that points at the companion.
+
+**Solutions inline.** Each exercise carries its own solution immediately below it
+in a collapsed `<details><summary>Solution</summary> … </details>` block (no
+separate solutions section). Keep solutions terse — the key step or closed form,
+not a full re-derivation.
+
+**Reinforce the chapter.** Reuse the chapter's running objects so exercises and
+code corroborate each other (Ch. 1's two-state MDP appears in both Exercise 3 and
+the companion's correctness test).
 
 ## 8. Companion code
 
@@ -181,18 +204,36 @@ an absolute GitHub URL pinned to `main`.
 **Tests** validate mathematical correctness (convergence to known optima, not
 just "runs") — see `CLAUDE.md` testing standards.
 
+**Dependencies & running.** Companions use the **repo-root `pyproject.toml`**
+(numpy/scipy/matplotlib/gymnasium core; `[dev]` = pytest/black/ruff) — not per-week
+configs. Keep the *core* module and its correctness test dependency-light (NumPy
+only); isolate environment dependencies (Gymnasium, …) in a separate showcase file
+with a guarded import, and skip env-dependent tests via `pytest.importorskip`. Run
+from the repo root: `PYTHONPATH=. pytest experiments/python/weekNN/ -q`.
+
 ## 9. Margin notes
 
-~3 per chapter, topically tied, additive (never load-bearing). Length not capped
-(MDX/web flow). Good topics: technical asides, DP-bridge connections,
-forward/backward chapter references.
+~3–4 per chapter, topically tied, additive (never load-bearing). Keep each to
+~25 words (the upstream convention; not yet runtime-enforced). `variant=` ∈
+{note, warning, tip}; `label=` sets the bracketed tag. Good topics: known-math
+anchors, self-explanation prompts, DP-bridge connections, forward/backward
+references.
 
-## 10. Voice and pedagogy  *(deferred — established from Week 1)*
+## 10. Voice and pedagogy  *(codified from Ch. 1)*
 
 Audience: applied-math reader (dynamical systems, optimization, probability) —
-no primers; assume the reader knows the prerequisites. Rigor-first ordering and
-the DP-bridge lens are the through-lines. Detailed voice conventions are codified
-from Week 1's lived practice per §12.
+no primers; assume the prerequisites. Rigor-first, with the DP-bridge lens as the
+through-line. The Ch. 1 rhythm, to be matched:
+
+- **"Where we are" lead.** Open with a bold one-paragraph statement of the
+  chapter's single load-bearing claim and how it serves the DP spine.
+- **Gloss before formalism.** Precede every `<Theorem>` with one plain-language
+  sentence saying what it will assert and why it matters.
+- **Annotated proofs.** Lay proofs out as aligned equations with a
+  `&& \text{(rule)}` justification per line; name the load-bearing step in prose.
+- **Case convention.** Lowercase = true object ($\valuefn_\policy$), uppercase =
+  estimate/iterate ($V_k$), per Sutton & Barto; state it in the notation table.
+- **Margin notes carry asides, never the argument.**
 
 ---
 
@@ -219,4 +260,14 @@ onward. New deliberate deviations get an entry in §13.
 
 ## 13. Known exceptions
 
-*(none yet — Week 1 establishes the baselines)*
+- **`part` enum divergence (resolve before Week 11).** The academic schema in
+  `book-scaffold-astro` enforces `part ∈ {foundations, ssm-core, beyond-ssm,
+  integration, synthesis}` — SSM-flavoured. Only `foundations` overlaps this
+  repo's curriculum parts (`foundations | control | convergence`). Ch. 1 uses
+  `foundations` and validates; **Weeks 11+ (control) and 19+ (convergence) require
+  the schema's `part` field overridden** in `guides/web/src/content.config.ts`
+  (Zod `.extend()`) to accept the three curriculum parts. Pre-Week-11 task.
+- **Theorem numbering.** Auto-numbering is deferred upstream, so `n=` is passed
+  manually as `"<week>.<k>"` (e.g. `1.1`, `1.2`) — a per-kind counter within the
+  chapter. Corollaries and proofs take the slug-only id form (no prefix in the
+  linter's allowed set).

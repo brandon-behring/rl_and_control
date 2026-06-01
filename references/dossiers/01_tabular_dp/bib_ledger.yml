@@ -11,7 +11,9 @@ entries:
 - bibkey: bellman1957dp
   primary_url: https://archive.org/details/dynamicprogrammi0000bell
   title: 'Dynamic Programming'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'archive.org record confirms Bellman, Princeton 1957 (borrowable scan)'
   claim_family: foundation
   authors: Bellman (1957)
   venue: Princeton University Press
@@ -21,7 +23,9 @@ entries:
 - bibkey: howard1960dp
   primary_url: https://gwern.net/doc/statistics/decision/1960-howard-dynamicprogrammingmarkovprocesses.pdf
   title: 'Dynamic Programming and Markov Processes'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'HEAD HTTP/2 200, application/pdf, 12.5 MB (gwern mirror)'
   claim_family: foundation
   authors: Howard (1960)
   venue: MIT Press / Technology Press Research Monographs
@@ -31,7 +35,9 @@ entries:
 - bibkey: puterman1994mdp
   primary_url: https://onlinelibrary.wiley.com/doi/book/10.1002/9780470316887
   title: 'Markov Decision Processes: Discrete Stochastic Dynamic Programming'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'Crossref DOI 10.1002/9780470316887 resolves (Wiley, ISBN 9780470316887); publisher page is 402-paywalled'
   claim_family: foundation
   authors: Puterman (1994)
   venue: Wiley-Interscience
@@ -39,7 +45,9 @@ entries:
 - bibkey: bertsekas2017dpvol1
   primary_url: http://www.athenasc.com/dpbook.html
   title: 'Dynamic Programming and Optimal Control, Vol. I (4th Edition)'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'http-only (https ECONNREFUSED); page <title> confirms 4th ed.'
   claim_family: pedagogy
   authors: Bertsekas (2017)
   venue: Athena Scientific
@@ -47,7 +55,9 @@ entries:
 - bibkey: sutton2018rl
   primary_url: http://incompleteideas.net/book/the-book-2nd.html
   title: 'Reinforcement Learning: An Introduction (2nd Edition)'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'http-only (https self-signed cert); page <title> confirms 2nd ed.'
   claim_family: pedagogy
   authors: Sutton & Barto (2018)
   venue: MIT Press

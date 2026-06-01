@@ -11,6 +11,8 @@
  * typography, plus the default macro library (state-space macros included).
  * Per the upstream-first protocol, RL/control-specific KaTeX macros are added to
  * katexMacros only as Week-N content surfaces a missing one (lean-starter; see STYLE.md).
+ * The Week-1 RL set (\policy, \valuefn, \bellman, …) is wired below; control
+ * macros (\lqrgain, \riccati, …) follow when Part II (W11+) first needs them.
  *
  * routes.chapters: scaffold auto-injects `/chapters/` index + `/chapters/[...slug]/`.
  * title + description feed the auto-injected `/` landing H1 + lead + <meta description>.
@@ -23,6 +25,26 @@ export default await defineBookConfig({
   description:
     '28-week guide to reinforcement learning and control theory — from tabular dynamic programming through LQR, MPC, model-based RL, and modern MPC/RL hybrids, organized around dynamic programming as the unifying spine.',
   styles: [academicStyle],
+  // RL macros (Week 1+). Semantic names, shallow-merged over the academic
+  // preset's base library — which already ships \E \R \argmax \norm \tr … so we
+  // do NOT redefine those. KaTeX runs strict:'error': every macro a chapter
+  // uses must resolve here or in the base set, else the build fails. See
+  // STYLE.md §2 for the table and the upstream-first / lean-add discipline.
+  katexMacros: {
+    '\\policy': '\\pi', // policy π
+    '\\valuefn': 'v', // state-value (true); write \valuefn_\policy
+    '\\qfn': 'q', // action-value (true); write \qfn_\policy
+    '\\optvaluefn': 'v_{*}', // optimal state-value v_*
+    '\\optqfn': 'q_{*}', // optimal action-value q_*
+    '\\bellman': '\\mathcal{T}', // Bellman expectation operator; write \bellman^\policy
+    '\\bellmanopt': '\\mathcal{T}^{*}', // Bellman optimality operator 𝒯*
+    '\\discount': '\\gamma', // discount factor γ
+    '\\statespace': '\\mathcal{S}', // state space 𝒮
+    '\\actionspace': '\\mathcal{A}', // action space 𝒜
+    '\\reward': 'r', // reward r
+    '\\transition': 'p', // dynamics p(s′,r∣s,a)
+    '\\defeq': '\\doteq', // "is defined as" (matches sibling exemplar)
+  },
   output: 'static',
   routes: { chapters: true },
 });
