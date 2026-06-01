@@ -72,6 +72,9 @@ _minted-*/
 
 # Security
 .env
+# Exception: the guide's non-secret toolkit config (BOOK_PROFILE/BOOK_TITLE only) —
+# load-bearing for the academic profile in CI; mirrors ssm-foundations.
+!guides/web/.env
 *.key
 *.pem
 *credentials*
