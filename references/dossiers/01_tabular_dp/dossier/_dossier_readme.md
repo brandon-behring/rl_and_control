@@ -28,10 +28,13 @@ Research plan: [`../research_plan.md`](../research_plan.md)
 
 ## Status note
 
-As of 2026-06-01: **5 of 13 entries `verified`** — the Week-1 anchors cited in
+As of 2026-06-01: **10 of 13 entries `verified`** — the 5 Week-1 anchors cited in
 ch01 (`bellman1957dp`, `howard1960dp`, `puterman1994mdp`, `bertsekas2017dpvol1`,
-`sutton2018rl`), primary-source-checked (see ledger `verified:` notes). The
-remaining 8 stay `unverified` until ch02 cites them — verified just-in-time per
+`sutton2018rl`) plus the 5 Week-2 anchors cited in ch02 (`moore1993prioritized`,
+`barto1995rtdp`, `tseng1990horizon`, `azar2013sample`, `sidford2018near`), all
+primary-source-checked (see ledger `verified:` notes). The remaining 3
+(`silver2015ucl`, `scherrer2013improved`, `balaji2018vicomplexity`) stay
+`unverified` until a chapter cites them — verified just-in-time per
 [`../../SOURCE_HIERARCHY.md`](../../SOURCE_HIERARCHY.md), not front-loaded.
 
 Cross-topic narrative, decision rubric, and lookup recipes:

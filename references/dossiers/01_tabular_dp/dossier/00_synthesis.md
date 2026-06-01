@@ -134,14 +134,14 @@ its three assumptions (finite states, known model, exact backups) is relaxed.
 Per `references/SOURCE_HIERARCHY.md`, a `<Cite>`d entry must trace to a `verified`
 ledger row. As of 2026-06-01:
 
-- **Verified (5)** — the Week-1 anchors cited in ch01: `bellman1957dp`,
-  `howard1960dp`, `puterman1994mdp`, `bertsekas2017dpvol1`, `sutton2018rl`
-  (primary-source-checked; see ledger `verified:` notes).
-- **Pending (8)** — `silver2015ucl` and the Week-2 anchors
-  (`moore1993prioritized`, `barto1995rtdp`, `tseng1990horizon`, `azar2013sample`,
-  `scherrer2013improved`, `sidford2018near`, `balaji2018vicomplexity`). These are
-  verified **just-in-time** when ch02 first cites them (the repo's per-family,
-  per-week verification discipline), not front-loaded.
+- **Verified (10)** — the Week-1 anchors cited in ch01 (`bellman1957dp`,
+  `howard1960dp`, `puterman1994mdp`, `bertsekas2017dpvol1`, `sutton2018rl`) and the
+  Week-2 anchors cited in ch02 (`moore1993prioritized`, `barto1995rtdp`,
+  `tseng1990horizon`, `azar2013sample`, `sidford2018near`) — primary-source-checked
+  (see ledger `verified:` notes).
+- **Pending (3)** — `silver2015ucl`, `scherrer2013improved`, and
+  `balaji2018vicomplexity`, verified **just-in-time** when a chapter first cites
+  them (the repo's per-family, per-week verification discipline), not front-loaded.
 
 ---
 

@@ -75,7 +75,9 @@ entries:
 - bibkey: moore1993prioritized
   primary_url: https://doi.org/10.1007/BF00993104
   title: 'Prioritized Sweeping: Reinforcement Learning with Less Data and Less Time'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'Crossref DOI 10.1007/BF00993104 resolves (HTTP 200); title matches "Prioritized sweeping..." (Moore & Atkeson, Machine Learning 1993). Cited in ch02.'
   claim_family: extension
   authors: Moore & Atkeson (1993)
   venue: Machine Learning 13(1), 103-130
@@ -83,7 +85,9 @@ entries:
 - bibkey: barto1995rtdp
   primary_url: https://doi.org/10.1016/0004-3702%2894%2900011-O
   title: 'Learning to Act Using Real-Time Dynamic Programming'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'Crossref DOI 10.1016/0004-3702(94)00011-O resolves (HTTP 200); title matches "Learning to act using real-time dynamic programming" (Barto, Bradtke & Singh, Artif. Intell. 1995). Cited in ch02.'
   claim_family: extension
   authors: Barto, Bradtke & Singh (1995)
   venue: Artificial Intelligence 72(1-2), 81-138
@@ -93,7 +97,9 @@ entries:
 - bibkey: tseng1990horizon
   primary_url: https://doi.org/10.1016/0167-6377%2890%2990022-W
   title: 'Solving h-horizon, stationary Markov decision problems in time proportional to log(h)'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'Crossref DOI 10.1016/0167-6377(90)90022-W resolves (HTTP 200); title matches "Solving H-horizon, stationary Markov decision problems in time proportional to log(H)" (Tseng, Oper. Res. Lett. 1990). Cited in ch02.'
   claim_family: convergence
   authors: Tseng (1990)
   venue: Operations Research Letters 9(5), 287-297
@@ -101,7 +107,9 @@ entries:
 - bibkey: azar2013sample
   primary_url: https://arxiv.org/abs/1206.6461
   title: 'On the Sample Complexity of Reinforcement Learning with a Generative Model'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'arXiv:1206.6461 abstract page resolves (HTTP 200). Cited in ch02 (sample-complexity outlook).'
   claim_family: convergence
   authors: Azar, Munos & Kappen (2013)
   venue: Machine Learning 91(3), 325-349 (extends ICML 2012)
@@ -117,7 +125,9 @@ entries:
 - bibkey: sidford2018near
   primary_url: https://arxiv.org/abs/1806.01492
   title: 'Near-Optimal Time and Sample Complexities for Solving Discounted Markov Decision Process with a Generative Model'
-  status: unverified
+  status: verified
+  verified: 2026-06-01
+  verified_note: 'arXiv:1806.01492 abstract page resolves (HTTP 200). Cited in ch02 (sample-complexity outlook).'
   claim_family: convergence
   authors: Sidford, Wang, Wu, Yang & Ye (2018)
   venue: NeurIPS 2018
