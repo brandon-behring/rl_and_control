@@ -1,0 +1,35 @@
+name: Validate
+
+# Content-discipline gate: validate + lint + status-check (composed as `make
+# check`). Runs on every push and PR to main. Build/deploy is owned by
+# deploy.yml (currently dormant), so this stays build-free and fast.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: guides/web/package-lock.json
+
+      - name: Install guide dependencies
+        run: npm ci
+        working-directory: guides/web
+
+      - name: Content validation + lint + status-check (make check)
+        run: make check

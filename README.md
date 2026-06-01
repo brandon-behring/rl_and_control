@@ -1,51 +1,70 @@
 # rl_and_control
 
 Reinforcement learning and control theory from fundamentals to convergence.
-Toy implementations, experiments, and a Tufte-style research guide.
+This repo is a self-study and research guide built around one spine: dynamic
+programming as the bridge from tabular RL to LQR, MPC, model-based RL, and
+modern MPC/RL hybrids.
 
-## Quick Start
+## Start Here
 
-1. Read `roadmap.md` for the 28-week curriculum
-2. Browse `references/` for papers, books, courses, and repos
-3. Implementations live in `experiments/{python,jax,julia}/weekNN/`
-4. Guide chapters in `guides/chapters/weekNN.tex`
+1. Read [`roadmap.md`](roadmap.md) for the canonical 28-week syllabus.
+2. Check [`docs/STATUS.md`](docs/STATUS.md) for current progress and blockers.
+3. Use [`references/dossiers/mapping.md`](references/dossiers/mapping.md) to
+   connect weeks to method-family dossiers.
+4. Browse [`references/`](references/) for papers, courses, repos, and evidence
+   tracking.
 
-## Architecture
+## Shape Of The Guide
 
-```
+The guide feels like `post_transformers`: authored chapters, companion
+implementations, notebooks/figures, and evidence-backed synthesis. The
+publishing surface is an **Astro/MDX academic book** under `guides/web/`
+(built on `@brandon_m_behring/book-scaffold-astro`, academic profile). The
+legacy LaTeX guide is archived under `guides/chapters-latex-archive/` and kept
+for notation reference only.
+
+## Repository Layout
+
+```text
+roadmap.md          Canonical 28-week learning syllabus
+docs/STATUS.md      Progress snapshot, blockers, and next milestone
 experiments/
-  python/    PyTorch/Gymnasium/SB3 — standard RL algorithms
-  jax/       Brax, differentiable MPC, PureJaxRL
-  julia/     ControlSystems.jl, JuMP MPC, Lyapunov analysis
-  refs/      Cloned reference repos (gitignored)
-
-guides/      Tufte-style LaTeX book + Jupyter notebooks
-references/  Paper index, books, courses, upstream repos
-notes/       Synthesis documents and learning journal
+  python/           PyTorch/Gymnasium/SB3 RL implementations
+  jax/              Brax, differentiable MPC, vectorized RL, world models
+  julia/            ControlSystems.jl, JuMP MPC, Lyapunov/adaptive control
+  refs/             Cloned reference repos, gitignored
+guides/
+  web/              Astro/MDX academic book (book-scaffold-astro) — primary surface
+  chapters-latex-archive/  Archived LaTeX guide (notation reference only)
+references/         Paper index, courses, upstream repos, dossiers
+notes/              Synthesis essays and learning journal
 ```
 
-## Curriculum
+## Curriculum Arc
 
-| Part | Weeks | Topic | Primary Texts |
-|------|-------|-------|---------------|
-| I | 1-10 | RL Foundations | Sutton/Barto + Bertsekas "A Course in RL" |
-| II | 11-18 | Control Theory | Astrom/Murray, Lewis, Rawlings, Astrom/Wittenmark |
-| III | 19-28 | Convergence | Bertsekas RL+OC, convergence papers |
+| Part | Weeks | Focus | Through-line |
+|---|---:|---|---|
+| I | 1-10 | RL foundations | Bellman operators, sampling, approximation, policy optimization |
+| II | 11-18 | Control theory | state-space systems, stability, LQR/LQG, nonlinear/MPC/adaptive/robust control |
+| III | 19-28 | Convergence | DP unification, RL-tuned MPC, model-based RL, TD-MPC, safe RL, capstone |
 
-## Companion
+## Companion Repo
 
-[post_transformers](../post_transformers/) — SSM/Mamba curriculum.
-Bridge: Week 24 (SSM world models).
+[`post_transformers`](../post_transformers/) is the SSM/Mamba companion guide.
+The main bridge is Week 24: SSM world models for control.
 
 ## Build
 
 ```bash
-# Python tests
+# Repo-wide gate: lint + status staleness + guide validate (see Makefile)
+make check
+
+# Web guide: install deps + live dev server (http://localhost:4321)
+cd guides/web && npm install && npm run dev
+
+# Web guide: static build
+cd guides/web && npm run build
+
+# Python/JAX tests once experiments are implemented
 make test
-
-# Guide (fast single-pass)
-make guide
-
-# Full guide build
-cd guides && make all
 ```

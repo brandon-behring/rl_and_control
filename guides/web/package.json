@@ -1,0 +1,30 @@
+{
+  "name": "rl-and-control-guide",
+  "description": "28-week guide to reinforcement learning and control theory — tabular dynamic programming through LQR, MPC, model-based RL, and modern MPC/RL hybrids. Built on @brandon_m_behring/book-scaffold-astro (academic profile).",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "predev": "npm run build:bib --if-present && npm run build:labels --if-present",
+    "prevalidate": "npm run build:bib --if-present && npm run build:labels --if-present",
+    "prebuild": "npm run validate --if-present",
+    "build:bib": "book-scaffold build-bib",
+    "build:labels": "book-scaffold build-labels",
+    "build:figures": "book-scaffold build-figures",
+    "build:notebooks": "book-scaffold render-notebooks",
+    "validate": "book-scaffold validate",
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@brandon_m_behring/book-scaffold-astro": "^4.11.0",
+    "@astrojs/mdx": "^5.0.3",
+    "@astrojs/preact": "^5.1.1",
+    "astro": "^6.1.7",
+    "preact": "^10.29.1",
+    "katex": "^0.16.11",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  }
+}

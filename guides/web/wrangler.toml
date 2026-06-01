@@ -1,0 +1,9 @@
+# wrangler.toml — Cloudflare Workers + Static Assets deploy.
+# Run: npx wrangler deploy
+# Set up: https://developers.cloudflare.com/workers/static-assets/
+
+name = "brandon-behring-rl-and-control"
+compatibility_date = "2026-05-22"
+
+[assets]
+directory = "./dist"

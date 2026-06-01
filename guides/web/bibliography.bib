@@ -1,0 +1,98 @@
+% bibliography.bib — BibTeX source for <Cite> components.
+% Run `npm run build:bib` to generate src/data/references.json.
+%
+% Seeded with the Part-I tabular-DP / MDP anchors (Weeks 1–2), sourced from
+% references/dossiers/01_tabular_dp/bib_ledger.yml. Bibkeys follow STYLE.md §5
+% (<firstauthor><year><firstword>) and match the dossier ledger verbatim.
+% Later weeks' anchors are added just-in-time as each chapter is authored.
+
+% --- Foundations & the optimality principle ---
+
+@book{bellman1957dp,
+  title     = {Dynamic Programming},
+  author    = {Bellman, Richard E.},
+  year      = {1957},
+  publisher = {Princeton University Press},
+  url        = {https://archive.org/details/dynamicprogrammi0000bell}
+}
+
+@book{howard1960dp,
+  title     = {Dynamic Programming and Markov Processes},
+  author    = {Howard, Ronald A.},
+  year      = {1960},
+  publisher = {MIT Press},
+  url        = {https://gwern.net/doc/statistics/decision/1960-howard-dynamicprogrammingmarkovprocesses.pdf}
+}
+
+@book{puterman1994mdp,
+  title     = {Markov Decision Processes: Discrete Stochastic Dynamic Programming},
+  author    = {Puterman, Martin L.},
+  year      = {1994},
+  publisher = {Wiley-Interscience},
+  doi       = {10.1002/9780470316887}
+}
+
+% --- Pedagogy / primary readings ---
+
+@book{bertsekas2017dpvol1,
+  title     = {Dynamic Programming and Optimal Control, Vol. I},
+  author    = {Bertsekas, Dimitri P.},
+  year      = {2017},
+  edition   = {4th},
+  publisher = {Athena Scientific},
+  url        = {http://www.athenasc.com/dpbook.html}
+}
+
+@book{sutton2018rl,
+  title     = {Reinforcement Learning: An Introduction},
+  author    = {Sutton, Richard S. and Barto, Andrew G.},
+  year      = {2018},
+  edition   = {2nd},
+  publisher = {MIT Press},
+  url        = {http://incompleteideas.net/book/the-book-2nd.html}
+}
+
+% --- Asynchronous & prioritized DP ---
+
+@article{moore1993prioritized,
+  title   = {Prioritized Sweeping: Reinforcement Learning with Less Data and Less Time},
+  author  = {Moore, Andrew W. and Atkeson, Christopher G.},
+  year    = {1993},
+  journal = {Machine Learning},
+  volume  = {13},
+  number  = {1},
+  pages   = {103--130},
+  doi     = {10.1007/BF00993104}
+}
+
+@article{barto1995rtdp,
+  title   = {Learning to Act Using Real-Time Dynamic Programming},
+  author  = {Barto, Andrew G. and Bradtke, Steven J. and Singh, Satinder P.},
+  year    = {1995},
+  journal = {Artificial Intelligence},
+  volume  = {72},
+  number  = {1--2},
+  pages   = {81--138},
+  doi     = {10.1016/0004-3702(94)00011-O}
+}
+
+% --- Computational & sample complexity (Week 2 convergence) ---
+
+@article{azar2013sample,
+  title   = {On the Sample Complexity of Reinforcement Learning with a Generative Model},
+  author  = {Azar, Mohammad Gheshlaghi and Munos, R{\'e}mi and Kappen, Hilbert J.},
+  year    = {2013},
+  journal = {Machine Learning},
+  volume  = {91},
+  number  = {3},
+  pages   = {325--349},
+  url     = {https://arxiv.org/abs/1206.6461}
+}
+
+@inproceedings{sidford2018near,
+  title     = {Near-Optimal Time and Sample Complexities for Solving Discounted Markov Decision Processes with a Generative Model},
+  author    = {Sidford, Aaron and Wang, Mengdi and Wu, Xian and Yang, Lin F. and Ye, Yinyu},
+  year      = {2018},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  url       = {https://arxiv.org/abs/1806.01492}
+}
