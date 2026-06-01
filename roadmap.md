@@ -1,550 +1,666 @@
 # Roadmap: RL and Control Theory
 
-From fundamentals to convergence. 28 weeks + 4 electives.
+This is the canonical learning syllabus for `rl_and_control`: a 28-week path from
+finite Markov decision processes to modern MPC/RL hybrids, with dynamic
+programming as the through-line.
 
-## Profile
+The guide is meant to become an authored technical book in the style of
+`post_transformers`: narrative chapters, evidence-backed claims, companion code,
+and synthesis notes. It is not a project backlog. Current progress belongs in
+`docs/STATUS.md`; implementation details belong in `experiments/`; literature
+evidence belongs in `references/`.
 
-Applied mathematician (PhD, dynamical systems, NJIT 2020) learning both RL and control theory
-from fundamentals. Strong mathematical foundations: ODEs, linear algebra, optimization, probability,
-dynamical systems. Domain-specific knowledge in both fields is treated as NEW, not review.
+## Thesis
 
-The mathematical background provides faster conceptual uptake — Bellman equations relate to
-Hamilton-Jacobi-Bellman, policy gradients relate to sensitivity analysis, LQR is exact DP —
-but the algorithms, engineering practices, and domain conventions must be learned from scratch.
+Reinforcement learning and control theory meet most cleanly through dynamic
+programming. The same pressure appears repeatedly:
 
-## Time Budget
+- Bellman operators explain tabular RL, approximate DP, and rollout.
+- Hamilton-Jacobi-Bellman is the continuous-time limit of Bellman reasoning.
+- LQR is the exact point where Riccati equations, Bellman equations, and optimal
+  feedback coincide.
+- MPC is online approximate dynamic programming implemented through numerical
+  optimization.
+- Model-based RL, TD-MPC, decision-aware learning, and safe RL revisit the same
+  tradeoff: model, value, planner, policy, and guarantees.
 
-- **Fast track** (5-6 hrs/week): Python only, skip `[CTRL-JL]` and `[JAX]` exercises. ~140-170 hrs.
-- **Full track** (7-10 hrs/week): All three languages. ~200-280 hrs.
-- **Elapsed**: ~7 months at one-week-per-week cadence.
+The guide should make that continuity visible without flattening the differences
+between communities. RL brings sampling, function approximation, benchmarks, and
+scale. Control brings stability, robustness, constraints, and state estimation.
+The point is to learn both vocabularies well enough to see where they genuinely
+converge.
+
+## Reader Profile
+
+Primary reader: future Brandon.
+
+Assumed background: applied mathematics PhD, dynamical systems, ODEs, linear
+algebra, optimization, probability, numerical methods. That background helps
+with Bellman equations, fixed-point iterations, Riccati equations, Lyapunov
+functions, and HJB limits, but RL/control domain conventions are treated as new
+material rather than review.
+
+Secondary readers: future agents and collaborators who need a grounded map of
+the repository. The syllabus should therefore name the evidence trail for each
+claim: readings, dossiers, experiment paths, and synthesis notes.
+
+## Time Budget And Tracks
+
+- **Fast track**: 5-6 hours/week. Python-first. Skip most `[JAX]`, `[JL]`, and
+  heavy benchmark variants. About 140-170 hours.
+- **Full track**: 7-10 hours/week. Complete Python, JAX/Brax, and Julia/control
+  variants where listed. About 200-280 hours.
+- **Elapsed cadence**: about 7 months at one week per week.
 
 ## Hardware
 
-- **CPU**: 64-core AMD Threadripper 3990X (256GB RAM)
-- **GPU**: RTX 2070S 8GB
-- Weeks 1-5: No GPU needed (tabular, linear FA)
-- Weeks 6-10: RTX 2070S sufficient (DQN on Atari, PPO/SAC on MuJoCo state-based)
-- Weeks 11-18: Mostly CPU (control theory, CasADi, Julia)
-- Weeks 19-28: RTX 2070S for most; pixel-based world models ideally want 24GB
+- CPU: 64-core AMD Threadripper 3990X, 256 GB RAM.
+- GPU: RTX 2070S 8 GB.
+- Weeks 1-5: no GPU required.
+- Weeks 6-10: GPU helpful for DQN/Atari and continuous-control baselines.
+- Weeks 11-18: mostly CPU, Julia, CasADi, and control tooling.
+- Weeks 19-28: RTX 2070S is enough for state-based work; pixel world models and
+  large sim-to-real are deferred until 24 GB GPU hardware is available.
 
-## Companion Repo
+## Publishing Direction
 
-post_transformers (`~/Claude/post_transformers/`) — SSM/Mamba curriculum.
-Bridge point: Week 24 (SSM world models).
+Astro will become the primary public guide surface, mirroring the
+`post_transformers` web guide pattern. The existing LaTeX tree under `guides/`
+is transitional and remains useful for typography experiments, PDF output, and
+notation migration. Do not start Astro scaffolding until this syllabus and the
+first authored chapter contract are stable.
 
-## Exercise Tags
+## Repository Contract
 
-- `[CORE]` — Essential (always do)
-- `[CTRL]` — Control theory connection note (1-page written reflection)
-- `[CTRL-JL]` — Julia control implementation
-- `[JAX]` — JAX/Brax variant
-- `[BRIDGE]` — Connects to post_transformers
-- `[OPTIONAL]` — Heavy compute or niche
+- `roadmap.md`: learning syllabus and week contract.
+- `docs/STATUS.md`: progress snapshot, blockers, and next milestone.
+- `guides/chapters/weekNN.tex`: current LaTeX stubs and transitional prose.
+- Future `guides/web/`: Astro/MDX guide once publishing work starts.
+- `experiments/python/`: PyTorch/Gymnasium/SB3 and baseline RL work.
+- `experiments/jax/`: Brax, vectorized RL, differentiable MPC, world models.
+- `experiments/julia/`: ControlSystems.jl, JuMP, MPC, Lyapunov, adaptive control.
+- `references/`: paper index, courses, repos, dossiers, and evidence matrix.
+- `notes/`: synthesis essays and learning-journal material.
 
-## Dual-Track Readings
+## Weekly Chapter Contract
 
-- **Part I**: Sutton & Barto (S&B) for algorithms + Bertsekas "A Course in RL" (BRL) for math
-- **Part II**: Astrom/Murray (W11-12) → Lewis/Vrabie/Syrmos (W13) → Rawlings/Mayne/Diehl (W15-16) → Astrom/Wittenmark (W17) → Doyle/Francis/Tannenbaum (W18)
-- **Part III**: Bertsekas RL+OC Vol I + convergence papers
+Every week should eventually produce four artifacts:
+
+1. **Read**: primary readings plus dossier/evidence pointers.
+2. **Code**: one core implementation with tests or numerical checks.
+3. **Write**: one synthesis note that connects RL and control vocabulary.
+4. **Extend**: optional JAX, Julia, benchmark, or deeper-theory variants.
+
+The authored guide chapter should open with the core question, state the
+production or research relevance, then walk from math to implementation to
+evidence. A week is complete only when the code and prose reinforce each other.
+
+## Evidence Map
+
+Use `references/dossiers/mapping.md` as the crosswalk from weeks to dossiers.
+The main dossier anchors are:
+
+| Dossier | Primary weeks |
+|---|---|
+| `references/dossiers/01_tabular_dp/` | W1-W2 |
+| `references/dossiers/02_dqn_family/` | W6 |
+| `references/dossiers/03_policy_gradient_ac/` | W7-W9 |
+| `references/dossiers/04_linear_mpc/` | W15 |
+| `references/dossiers/05_nonlinear_mpc/` | W15-W16 |
+| `references/dossiers/06_lqr_lqg/` | W13 |
+| `references/dossiers/07_model_based_rl/` | W21-W22 |
+| `references/dossiers/08_mpc_rl_hybrids/` | W20, W23, W25 |
+| `references/dossiers/09_decision_aware/` | W22 |
+| `references/dossiers/10_adaptive_control/` | W17 |
+
+When a week has no dossier coverage, use `references/paper_index.md`,
+`references/upstream_repos.md`, and `references/evidence_matrix.md` directly.
 
 ---
 
 ## Part I: RL Foundations (Weeks 1-10)
 
-### Week 1: MDP Formalism and Dynamic Programming
+### Week 1: MDP Formalism And Dynamic Programming
 
-**Goal**: Internalize the MDP tuple (S, A, P, R, gamma). Implement value iteration and policy iteration from scratch.
+**Core question**: What exactly is the Bellman fixed point, and why does it
+define optimal behavior in a finite MDP?
 
-**Budget**: 6-8 hrs. GPU: None.
+**Read**: Sutton/Barto Ch 3-4; Bertsekas, *A Course in RL*, Ch 1.
 
-**Readings**: S&B Ch 3 (Finite MDPs) + Ch 4 (Dynamic Programming). BRL Ch 1.
+**Code**: Implement value iteration and policy iteration on FrozenLake-v1 from
+scratch. Include the Bellman optimality operator as an explicit function and
+plot the value function.
 
-**Exercises**:
-1. `[CORE]` Implement value iteration on FrozenLake-v1 from scratch (no libraries). Plot V* heatmap.
-2. `[CORE]` Implement policy iteration on FrozenLake-v1. Compare convergence speed to value iteration.
-3. `[CORE]` Implement the Bellman optimality operator as a function. Verify it's a contraction: compute ||T^k V - V*|| for k=1..20.
-4. `[CTRL]` Write note: "Bellman equations and Hamilton-Jacobi-Bellman — what's the same, what's different." The continuous-time limit of the Bellman equation is the HJB PDE.
-5. `[OPTIONAL]` Read Puterman Ch 6 for the contraction mapping proof. Write the proof in your own notation.
+**Write**: Bellman equations vs Hamilton-Jacobi-Bellman: same principle of
+optimality, different time/state limits.
 
-**Code to read**: dennybritz/reinforcement-learning Ch 4 exercises.
+**Evidence**: `references/dossiers/01_tabular_dp/`,
+`references/evidence_matrix.md` row 1.
 
----
+**Extend**: Prove contraction in your own notation; implement the LP form of a
+small MDP.
 
-### Week 2: Value Iteration and Policy Iteration (Deeper)
+### Week 2: Value Iteration, Policy Iteration, And Asynchronous DP
 
-**Goal**: Understand convergence guarantees, explore gridworld variations, implement asynchronous DP.
+**Core question**: How do update order, residual size, and state priority change
+the practical convergence of dynamic programming?
 
-**Budget**: 5-7 hrs. GPU: None.
+**Read**: Sutton/Barto Ch 4.5-4.7; Bertsekas Ch 1.3; tabular DP dossier
+sections on asynchronous and prioritized methods.
 
-**Readings**: S&B Ch 4.5-4.7 (async DP, efficiency). BRL Ch 1.3.
+**Code**: Build a stochastic gridworld and compare synchronous value iteration,
+Gauss-Seidel value iteration, policy iteration, and prioritized sweeping.
 
-**Exercises**:
-1. `[CORE]` Implement value iteration on a custom gridworld with stochastic transitions.
-2. `[CORE]` Implement Gauss-Seidel (in-place) value iteration. Measure speedup vs synchronous.
-3. `[CORE]` Implement prioritized sweeping. Compare convergence on larger gridworld (20x20).
-4. `[CTRL]` Write note: "DP algorithms as fixed-point iterations." Connect to Banach fixed-point theorem.
-5. `[OPTIONAL]` Implement the LP formulation of MDPs (scipy.optimize.linprog). Compare to value iteration.
+**Write**: DP algorithms as fixed-point iterations: Banach contraction,
+successive approximation, residual scheduling, and numerical-analysis instincts.
 
----
+**Evidence**: `references/dossiers/01_tabular_dp/agent_index/`.
+
+**Extend**: Add transition-model misspecification and measure how the optimal
+policy changes.
 
 ### Week 3: Monte Carlo Methods
 
-**Goal**: Learn prediction and control without a model. First-visit vs every-visit, on-policy vs off-policy.
+**Core question**: What changes when values are estimated from sampled returns
+instead of a known model?
 
-**Budget**: 5-7 hrs. GPU: None.
+**Read**: Sutton/Barto Ch 5; Bertsekas Ch 2.1; paper index RL foundations.
 
-**Readings**: S&B Ch 5 (Monte Carlo Methods). BRL Ch 2.1.
+**Code**: Implement first-visit MC prediction, on-policy MC control, and
+off-policy MC with importance sampling on Blackjack-v1.
 
-**Exercises**:
-1. `[CORE]` Implement first-visit MC prediction on Blackjack-v1. Plot the value function surface.
-2. `[CORE]` Implement MC control with epsilon-greedy (on-policy, first-visit). Solve Blackjack.
-3. `[CORE]` Implement off-policy MC with importance sampling. Demonstrate high variance on a simple example.
-4. `[CTRL]` Write note: "Monte Carlo estimation as quadrature." Connect MC sampling to numerical integration.
-5. `[OPTIONAL]` Implement weighted importance sampling. Compare variance to ordinary IS.
+**Write**: Monte Carlo estimation as quadrature: unbiasedness, variance, and why
+off-policy correction becomes fragile.
 
----
+**Evidence**: `references/paper_index.md` section 2.
 
-### Week 4: TD Learning, SARSA, Q-Learning
+**Extend**: Compare ordinary and weighted importance sampling on a deliberately
+bad behavior policy.
 
-**Goal**: Master temporal difference methods. Understand the bootstrap idea.
+### Week 4: TD Learning, SARSA, And Q-Learning
 
-**Budget**: 6-8 hrs. GPU: None.
+**Core question**: Why does bootstrapping work, and where does TD sit between
+Monte Carlo and dynamic programming?
 
-**Readings**: S&B Ch 6 (TD Learning) + Ch 7.1-7.3 (n-step). BRL Ch 2.2-2.3.
+**Read**: Sutton/Barto Ch 6 and Ch 7.1-7.3; Bertsekas Ch 2.2-2.3; Watkins and
+Dayan 1992.
 
-**Exercises**:
-1. `[CORE]` Implement TD(0) prediction on RandomWalk. Compare to MC: plot learning curves.
-2. `[CORE]` Implement SARSA on CliffWalking-v0. Visualize the safe (long) path it learns.
-3. `[CORE]` Implement Q-learning on CliffWalking-v0. Visualize the optimal (cliff-edge) path.
-4. `[CORE]` Run SARSA vs Q-learning head-to-head on CliffWalking. Plot reward curves, explain difference.
-5. `[CTRL]` Write note: "TD updates as Euler-method Bellman iteration." TD(0) delta = r + gamma*V(s') - V(s) is a stochastic forward-Euler step for the Bellman fixed-point equation.
-6. `[OPTIONAL]` Implement n-step TD. Sweep n={1,2,4,8,16} on RandomWalk, reproduce S&B Fig 7.2.
+**Code**: Implement TD(0), SARSA, and Q-learning on RandomWalk and
+CliffWalking-v0. Plot learning curves and learned paths.
 
----
+**Write**: TD updates as stochastic Euler steps toward the Bellman fixed point.
 
-### Week 5: Function Approximation and the Deadly Triad
+**Evidence**: `references/paper_index.md` section 2.
 
-**Goal**: Transition from tabular to function approximation. Understand why FA + bootstrapping + off-policy can diverge.
+**Extend**: Sweep n-step TD and reproduce the qualitative S&B bias/variance
+pattern.
 
-**Budget**: 5-7 hrs. GPU: Minimal.
+### Week 5: Function Approximation And The Deadly Triad
 
-**Readings**: S&B Ch 9 (On-policy prediction with FA) + Ch 11.1-11.3 (deadly triad). BRL Ch 3.
+**Core question**: Why do function approximation, bootstrapping, and off-policy
+learning become unstable together?
 
-**Exercises**:
-1. `[CORE]` Implement semi-gradient TD(0) with tile coding on MountainCar-v0.
-2. `[CORE]` Implement Baird's counterexample (S&B Example 11.1). Demonstrate divergence.
-3. `[CORE]` Show that the same algorithm with on-policy sampling converges. Plot both curves.
-4. `[CTRL]` Write note: "The deadly triad has no control theory analog." FA introduces a fundamentally new failure mode.
-5. `[OPTIONAL]` Implement LSTD (Least-Squares TD). Compare sample efficiency to semi-gradient TD.
+**Read**: Sutton/Barto Ch 9 and Ch 11.1-11.3; Bertsekas Ch 3; Baird 1995;
+Tsitsiklis and Van Roy 1997.
 
----
+**Code**: Implement semi-gradient TD with tile coding on MountainCar-v0 and
+Baird's counterexample. Show divergence and the on-policy contrast.
+
+**Write**: The deadly triad as the first place the DP-to-control analogy breaks:
+approximation error changes the fixed point itself.
+
+**Evidence**: `references/paper_index.md` section 2.
+
+**Extend**: Implement LSTD and compare sample efficiency and stability against
+semi-gradient TD.
 
 ### Week 6: DQN Family
 
-**Goal**: Implement DQN from scratch. Understand experience replay, target networks, key improvements.
+**Core question**: What engineering tricks make approximate Q-learning stable
+enough for pixels?
 
-**Budget**: 7-10 hrs. GPU: RTX 2070S (Atari fits in 2-4 GB).
+**Read**: Mnih et al. 2015; Double DQN; Dueling DQN; Prioritized Experience
+Replay; Rainbow overview.
 
-**Readings**: Mnih et al. 2015 (DQN), van Hasselt 2016 (Double DQN), Wang 2016 (Dueling). S&B Ch 16.5.
+**Code**: Implement DQN on CartPole-v1 from scratch, then run an Atari Pong
+variant with replay buffer, target network, and standard preprocessing.
 
-**Exercises**:
-1. `[CORE]` Implement DQN from scratch on CartPole-v1. Include replay buffer and target network.
-2. `[CORE]` Train DQN on Atari Pong (standard preprocessing: frame stacking, grayscale, 84x84).
-3. `[CORE]` Implement Double DQN. Measure overestimation bias: plot max Q-values for DQN vs Double DQN.
-4. `[CORE]` Implement Dueling DQN architecture. Compare on CartPole.
-5. `[CTRL]` Write note: "Experience replay as batch data processing." Replay buffers serve a decorrelation purpose similar to batch measurements in Kalman smoothing.
-6. `[JAX]` Re-implement DQN in JAX. Compare training speed to PyTorch on CartPole.
+**Write**: Replay buffers and target networks as control of data correlation and
+moving-target instability.
 
-**Code to read**: CleanRL dqn.py, dqn_atari.py.
+**Evidence**: `references/dossiers/02_dqn_family/`,
+`references/upstream_repos.md` entries for CleanRL and SB3.
 
----
+**Extend**: Add Double DQN and Dueling DQN; measure overestimation bias.
 
 ### Week 7: Policy Gradient Foundations
 
-**Goal**: Understand the policy gradient theorem. Implement REINFORCE with and without baselines.
+**Core question**: What does it mean to optimize a stochastic policy directly?
 
-**Budget**: 6-8 hrs. GPU: Minimal.
+**Read**: Williams 1992; Sutton et al. 2000; Sutton/Barto Ch 13; Bertsekas Ch 5.
 
-**Readings**: Williams 1992 (REINFORCE), Sutton et al. 2000 (PG theorem). S&B Ch 13. BRL Ch 5.
+**Code**: Implement REINFORCE with and without a learned baseline on
+CartPole-v1.
 
-**Exercises**:
-1. `[CORE]` Implement REINFORCE on CartPole-v1. No baseline. Plot the high-variance learning curve.
-2. `[CORE]` Add a state-value baseline. Show variance reduction (overlay curves).
-3. `[CORE]` Implement REINFORCE with entropy bonus. Prevent premature collapse to deterministic policy.
-4. `[CTRL]` Write note: "Policy gradients as Monte Carlo sensitivity analysis." The score function grad_theta log pi(a|s) is the same score function from maximum likelihood estimation.
-5. `[JAX]` Implement REINFORCE in JAX with jax.grad for automatic differentiation.
+**Write**: Policy gradients as Monte Carlo sensitivity analysis.
 
-**Code to read**: CleanRL vpg.py, Spinning Up VPG.
+**Evidence**: `references/dossiers/03_policy_gradient_ac/`.
 
----
+**Extend**: Add entropy regularization and a JAX implementation using `jax.grad`.
 
-### Week 8: Actor-Critic, GAE, PPO, TRPO
+### Week 8: Actor-Critic, GAE, PPO, And TRPO
 
-**Goal**: Master the modern policy optimization stack. PPO is the workhorse.
+**Core question**: How do actor-critic methods trade bias, variance, and policy
+update size?
 
-**Budget**: 8-10 hrs. GPU: RTX 2070S.
+**Read**: Konda and Tsitsiklis 2000; TRPO; GAE; PPO; Implementation Matters in
+Deep Policy Gradients.
 
-**Readings**: Schulman 2016 (GAE), Schulman 2015 (TRPO), Schulman 2017 (PPO). Engstrom 2020 (implementation matters).
+**Code**: Implement advantage actor-critic and PPO on CartPole-v1 or
+Pendulum-v1. Include advantage normalization and value-loss diagnostics.
 
-**Exercises**:
-1. `[CORE]` Implement A2C on CartPole. Shared feature network, separate policy/value heads.
-2. `[CORE]` Implement GAE. Sweep lambda={0, 0.5, 0.9, 0.95, 1.0}. Plot bias-variance tradeoff.
-3. `[CORE]` Implement PPO (clipped surrogate) on HalfCheetah-v4 (MuJoCo). Follow Engstrom implementation details.
-4. `[CORE]` Read TRPO paper. Write 1-page summary: "Why PPO replaced TRPO in practice."
-5. `[CTRL]` Write note: "Trust regions as step-size control." Trust regions are a classical optimization technique (Nocedal & Wright). TRPO applies this to policy space.
-6. `[JAX]` Train PPO on a Brax environment (HalfCheetah). Compare wall-clock time to MuJoCo PyTorch.
-7. `[OPTIONAL]` Implement PPO with multiple parallel environments (vectorized). Measure throughput.
+**Write**: Trust regions as step-size control in policy space.
 
-**Code to read**: CleanRL ppo.py, ppo_continuous_action.py.
+**Evidence**: `references/dossiers/03_policy_gradient_ac/agent_index/`.
 
----
+**Extend**: Compare PPO clip ranges and KL early stopping across seeds.
 
-### Week 9: Off-Policy Continuous Control (DDPG, TD3, SAC)
+### Week 9: Off-Policy Continuous Control
 
-**Goal**: Master off-policy algorithms for continuous action spaces. SAC is the state of the art.
+**Core question**: Why do DDPG, TD3, and SAC dominate continuous-action model-free
+baselines?
 
-**Budget**: 7-10 hrs. GPU: RTX 2070S.
+**Read**: DDPG, TD3, SAC v1/v2, deterministic policy gradient theorem,
+Todorov linearly-solvable MDPs.
 
-**Readings**: Lillicrap 2016 (DDPG), Fujimoto 2018 (TD3), Haarnoja 2018a/b (SAC). Todorov 2007 (linearly solvable MDPs).
+**Code**: Run SB3 SAC and TD3 on Pendulum or a MuJoCo state-based task. Then
+implement a minimal SAC or TD3 variant for a small environment.
 
-**Exercises**:
-1. `[CORE]` Implement DDPG on Pendulum-v1. Observe instability. Document failure modes.
-2. `[CORE]` Implement TD3 (twin critics, delayed policy update, target noise). Compare stability to DDPG.
-3. `[CORE]` Implement SAC with automatic temperature tuning. Train on HalfCheetah-v4.
-4. `[CORE]` Head-to-head: DDPG vs TD3 vs SAC on Pendulum and HalfCheetah. Plot reward curves (5 seeds).
-5. `[CTRL]` Write note: "Maximum entropy RL and KL-regularized optimal control." SAC maximizes reward + entropy. Todorov (2007) showed this makes the Bellman equation linear.
-6. `[JAX]` Implement SAC in JAX using JaxRL as reference.
+**Write**: Maximum entropy RL and KL-regularized optimal control.
 
-**Code to read**: CleanRL sac.py, td3.py; JaxRL SAC.
+**Evidence**: `references/dossiers/03_policy_gradient_ac/`,
+`references/paper_index.md` sections 3 and 14.
 
----
+**Extend**: JAX/Brax SAC baseline if time permits.
 
-### Week 10: RL Robotics Survey (Reading Week)
+### Week 10: RL Robotics Survey
 
-**Goal**: Survey where model-free RL has achieved real-world deployment.
+**Core question**: Where has RL actually worked in the real world, and what
+conditions made those successes possible?
 
-**Budget**: 5-7 hrs. GPU: None.
+**Read**: Rubik's Cube hand; quadruped locomotion; humanoid locomotion; tokamak
+plasma control; drone racing; HIL-SERL if available.
 
-**Readings**: Tang et al. 2025 (survey), Lee 2020, Miki 2022, Radosavovic 2024, Kaufmann 2023, Degrave 2022, Akkaya 2019, HIL-SERL 2025.
+**Code**: No new algorithm required. Build a small evidence table from the
+robotics papers: task, simulator, real hardware, adaptation mechanism, and
+control baseline.
 
-**Exercises**:
-1. `[CORE]` Read all papers. Write 3-page synthesis: "Where model-free RL has definitively beaten MPC, and why."
-2. `[CORE]` Create table: Task | DoF | RL Algorithm | Sim Platform | Key Innovation | Year | MPC Feasible?
-3. `[CTRL]` Write note: "The computational arithmetic." RL inference ~0.1-1ms vs MPC solve ~1-100ms. Gap grows super-linearly with dimensionality.
-4. `[OPTIONAL]` Run a pre-trained RL policy from SB3-Zoo on MuJoCo HalfCheetah. Observe behavior.
+**Write**: The empirical case for RL when model accuracy is hard, adaptation is
+required, and simulation is abundant.
+
+**Evidence**: `references/paper_index.md` section 5.
+
+**Extend**: Reproduce a tiny domain-randomization toy task.
 
 ---
 
 ## Part II: Control Theory Foundations (Weeks 11-18)
 
-### Week 11: State-Space Models and Transfer Functions
+### Week 11: State-Space Models And Transfer Functions
 
-**Goal**: Learn the state-space representation (dx/dt = Ax + Bu, y = Cx + Du) and its frequency-domain dual.
+**Core question**: How do state-space, transfer-function, and input-output views
+represent the same dynamical system?
 
-**Budget**: 6-8 hrs. GPU: None.
+**Read**: Astrom/Murray Ch 2-3 and Ch 8; Hespanha notes; python-control docs.
 
-**Readings**: Astrom/Murray Ch 2-3 (System modeling, I/O) + Ch 8 (State space). Hespanha LQR notes Sec 1-2.
+**Code**: Model a mass-spring-damper system in Python and Julia. Convert between
+state-space and transfer-function forms. Simulate impulse, step, and forced
+responses.
 
-**Exercises**:
-1. `[CORE]` Implement a mass-spring-damper in state-space form. Simulate with scipy.integrate.odeint.
-2. `[CORE]` Compute and plot the transfer function G(s). Verify with scipy.signal.
-3. `[CORE]` Plot Bode magnitude and phase diagrams. Identify resonance peak.
-4. `[CTRL-JL]` Implement using ControlSystems.jl in Julia: ss(), tf(), bode().
-5. `[CTRL]` Write note: "State-space models everywhere." Same (A,B,C,D) structure in SSMs, Kalman filters, and control.
-6. `[OPTIONAL]` Plot Nyquist diagram. Determine stability using Nyquist criterion.
+**Write**: State-space models everywhere: Kalman filters, SSM neural layers,
+and control plants all share the same skeleton.
 
----
+**Evidence**: `references/paper_index.md` sections 1 and 7.
+
+**Extend**: Add a discretization comparison with exact ZOH and forward Euler.
 
 ### Week 12: Stability, Controllability, Observability
 
-**Goal**: Learn Lyapunov stability, controllability/observability rank conditions, and implications.
+**Core question**: What can be known about a linear system before designing a
+controller?
 
-**Budget**: 6-8 hrs. GPU: None.
+**Read**: Astrom/Murray Ch 4-5; Sontag Ch 3-4; Chen Ch 5-6.
 
-**Readings**: Astrom/Murray Ch 4-5. Sontag Ch 3-4 (Lyapunov, controllability). Chen Ch 5-6.
+**Code**: Compute eigenvalues, controllability matrices, observability matrices,
+and Gramians for several small systems. Construct one uncontrollable and one
+unobservable example.
 
-**Exercises**:
-1. `[CORE]` Compute eigenvalues of A for mass-spring-damper. Classify stability for different damping ratios.
-2. `[CORE]` Implement Lyapunov's indirect method: linearize at equilibrium, check eigenvalues.
-3. `[CORE]` Compute controllability matrix C = [B, AB, A^2B, ...] and observability matrix O. Check rank.
-4. `[CORE]` Construct a system that is NOT controllable. Show physically what this means.
-5. `[CTRL-JL]` Use ControlSystems.jl: ctrb(), obsv(), isstable(). Verify against manual computation.
-6. `[CTRL]` Write note: "Controllability in RL terms." Controllability = can the agent reach the state? The Gramian measures effort.
+**Write**: Reachability and observability as structural prerequisites for
+learning and control.
 
----
+**Evidence**: `references/paper_index.md` sections 1 and 9.
 
-### Week 13: LQR/LQG — The Exact DP-Control Meeting Point
+**Extend**: Compare numerical rank decisions under poor scaling.
 
-**Goal**: LQR is the ONE problem where DP, optimal control, and RL all give the same answer. Master it.
+### Week 13: LQR/LQG, The Exact DP-Control Meeting Point
 
-**Budget**: 7-10 hrs. GPU: None.
+**Core question**: Why is LQR the Rosetta Stone where Bellman, Riccati, and
+feedback control become the same calculation?
 
-**Readings**: Lewis/Vrabie/Syrmos Ch 3-4 (LQR, LQG). Hespanha LQR notes. Kirk Ch 4. Recht 2019.
+**Read**: Lewis/Vrabie/Syrmos Ch 3-4; Hespanha LQR/LQG notes; Kalman 1960
+papers; Doyle 1978.
 
-**Exercises**:
-1. `[CORE]` Derive discrete-time LQR via the Riccati equation. Implement: solve DARE, compute K.
-2. `[CORE]` Implement continuous-time LQR via scipy.linalg.solve_continuous_are. Apply to inverted pendulum.
-3. `[CORE]` Implement Kalman filter for noisy measurements. Combine with LQR to get LQG.
-4. `[CORE]` Reproduce Doyle 1978: LQG has NO guaranteed stability margins. Break LQG by perturbing the plant.
-5. `[CTRL-JL]` Implement LQR in Julia: lqr(). Compare to manual Riccati solve.
-6. `[CTRL]` Write note: "LQR as Rosetta Stone." Riccati = Bellman for linear-quadratic. K = optimal policy. V(x) = x'Px = value function.
-7. `[OPTIONAL]` Model-free LQR using REINFORCE on a linear system. Compare sample complexity to direct Riccati solve (Recht 2019 Fig 1).
+**Code**: Solve finite-horizon and infinite-horizon LQR. Implement Riccati
+recursion and compare against library `lqr`. Reproduce an LQG margin failure.
 
----
+**Write**: LQR as exact dynamic programming: value function, Riccati equation,
+feedback gain, and policy.
+
+**Evidence**: `references/dossiers/06_lqr_lqg/`.
+
+**Extend**: Compare Kalman filter separation with situations where separation
+breaks.
 
 ### Week 14: Nonlinear Control
 
-**Goal**: Learn feedback linearization, sliding mode, and Lyapunov-based design.
+**Core question**: What tools replace eigenvalues and Riccati equations when the
+plant is nonlinear?
 
-**Budget**: 7-10 hrs. GPU: None.
+**Read**: Khalil; Slotine/Li; Astrom/Murray nonlinear sections.
 
-**Readings**: Khalil Ch 12-14. Slotine/Li Ch 6-9.
+**Code**: Implement feedback linearization, sliding-mode control, and a
+Lyapunov-designed controller on a pendulum or unicycle model.
 
-**Exercises**:
-1. `[CORE]` Implement input-output feedback linearization for single-link robot arm.
-2. `[CORE]` Implement sliding mode control. Observe chattering. Add boundary layer to reduce it.
-3. `[CORE]` Design a Lyapunov-based controller: choose V(x), compute u such that dV/dt < 0.
-4. `[CTRL-JL]` All three controllers in Julia with DifferentialEquations.jl for simulation.
-5. `[CTRL]` Write note: "Nonlinear control vs deep RL." When would you choose each?
-6. `[OPTIONAL]` Implement backstepping for a 2nd-order system.
+**Write**: Nonlinear control vs deep RL: when structure beats sampling, and when
+the structure is too hard to obtain.
 
----
+**Evidence**: `references/paper_index.md` sections 1, 7, and 9.
+
+**Extend**: Julia DifferentialEquations.jl simulation with phase portraits.
 
 ### Week 15: MPC Fundamentals
 
-**Goal**: Understand MPC as constrained finite-horizon DP. Implement linear MPC with CasADi.
+**Core question**: How does receding-horizon optimization turn a model into a
+feedback policy?
 
-**Budget**: 7-10 hrs. GPU: None (CPU).
+**Read**: Rawlings/Mayne/Diehl MPC text; Mayne et al. 2000; OSQP and CasADi
+references.
 
-**Readings**: Rawlings/Mayne/Diehl Ch 1-2. Mayne et al. 2000 (foundational paper). do-mpc getting started.
+**Code**: Implement linear MPC for double integrator or cart-pole linearization
+using a QP solver. Compare constrained MPC to unconstrained LQR.
 
-**Exercises**:
-1. `[CORE]` Implement linear MPC for double integrator using CasADi. Add state and input constraints.
-2. `[CORE]` Sweep prediction horizon N={5,10,20,50}. Plot performance vs solve time.
-3. `[CORE]` Add terminal cost (Riccati weight from LQR). Show it improves stability for short horizons.
-4. `[CORE]` MPC on inverted pendulum. Compare to LQR: when do constraints matter?
-5. `[CTRL-JL]` Implement linear MPC in Julia using JuMP.jl + OSQP.
-6. `[CTRL]` Write note: "MPC as receding-horizon DP." Terminal cost approximates value function beyond the horizon.
-7. `[OPTIONAL]` Use do-mpc for the same problem. Compare convenience to raw CasADi.
+**Write**: MPC as online approximate dynamic programming.
 
-**Code to read**: do-mpc tutorials, Rawlings MPCTools.
+**Evidence**: `references/dossiers/04_linear_mpc/`,
+`references/dossiers/05_nonlinear_mpc/`.
 
----
+**Extend**: Add terminal costs and terminal sets; inspect feasibility failures.
 
-### Week 16: Nonlinear MPC and Economic MPC
+### Week 16: Nonlinear MPC And Economic MPC
 
-**Goal**: Extend MPC to nonlinear systems. Understand economic MPC.
+**Core question**: What changes when the optimizer solves the real nonlinear
+problem rather than a linear-quadratic approximation?
 
-**Budget**: 7-10 hrs. GPU: None (CPU).
+**Read**: CasADi; acados; economic MPC; Grune dissipativity work.
 
-**Readings**: Rawlings/Mayne/Diehl Ch 3-4. Gruene 2013 (economic MPC).
+**Code**: Build nonlinear MPC in CasADi for pendulum swing-up or a simple
+process-control plant. Compare tracking MPC and economic MPC objectives.
 
-**Exercises**:
-1. `[CORE]` Implement nonlinear MPC for CSTR (continuous stirred-tank reactor) using CasADi + IPOPT.
-2. `[CORE]` Implement economic MPC: optimize a profit objective instead of tracking a setpoint.
-3. `[CORE]` Compare tracking vs economic MPC on the same system.
-4. `[CTRL]` Write note: "Economic MPC IS RL's cumulative reward." Tracking MPC minimizes deviation; economic MPC maximizes a general objective — structurally identical to RL.
-5. `[CTRL-JL]` Nonlinear MPC in Julia using JuMP.jl + Ipopt.jl.
-6. `[OPTIONAL]` Profile MPC solve times vs system dimension for n_x = {2,4,8,16,32}.
+**Write**: The difference between optimizing a trajectory and learning a value
+function.
 
----
+**Evidence**: `references/dossiers/05_nonlinear_mpc/`.
+
+**Extend**: Try real-time iteration or warm-starting; measure solve-time
+variance.
 
 ### Week 17: Adaptive Control
 
-**Goal**: Learn MRAC and self-tuning regulators. Feldbaum's dual control as ancestor of exploration-exploitation.
+**Core question**: How do classical controllers learn parameters online, and how
+is that different from RL?
 
-**Budget**: 6-8 hrs. GPU: None.
+**Read**: Astrom/Wittenmark; Ioannou/Sun; Annaswamy 2023; dual-control
+references.
 
-**Readings**: Astrom/Wittenmark Ch 1-5. Annaswamy 2023. Ioannou/Sun Ch 1-4. Feldbaum 1960 + Bar-Shalom/Tse 1974.
+**Code**: Implement MRAC or self-tuning regulation on a plant with changing
+parameters. Compare to a fixed LQR or PID baseline.
 
-**Exercises**:
-1. `[CORE]` Implement MRAC for a first-order system. Plot how parameters adapt.
-2. `[CORE]` Implement a self-tuning regulator: online system ID + LQR/pole placement update.
-3. `[CORE]` Read Annaswamy 2023. Write 2-page summary: "Adaptive control and RL — same, different."
-4. `[CTRL]` Write note: "Feldbaum's dual control as principled exploration." Dual control = nominal + caution + probing. More principled than epsilon-greedy.
-5. `[CTRL-JL]` MRAC in Julia with DifferentialEquations.jl (continuous-time version).
-6. `[OPTIONAL]` Implement dual adaptive MPC (Heirung et al. 2017). Show probing behavior.
+**Write**: Feldbaum's dual control as principled exploration.
 
----
+**Evidence**: `references/dossiers/10_adaptive_control/`.
+
+**Extend**: Add a probing term and measure regulation-vs-identification tradeoff.
 
 ### Week 18: Robust Control Essentials
 
-**Goal**: Understand uncertainty modeling, H-infinity, and why robustness matters for learned controllers.
+**Core question**: How do uncertainty, margins, and worst-case reasoning change
+the controller design problem?
 
-**Budget**: 5-7 hrs. GPU: None.
+**Read**: Doyle/Francis/Tannenbaum; H-infinity notes; robust/adaptive control
+references.
 
-**Readings**: Doyle/Francis/Tannenbaum Ch 1-4. Dullerud/Paganini (already owned) Ch 1-3.
+**Code**: Compare LQR, LQG, and a robust controller under plant perturbations.
+Plot gain/phase margins and failure cases.
 
-**Exercises**:
-1. `[CORE]` Compute sensitivity S(s) and complementary sensitivity T(s). Plot Bode diagrams.
-2. `[CORE]` Demonstrate S+T=I constraint and implications.
-3. `[CORE]` Implement H-infinity controller synthesis. Compare to LQR.
-4. `[CTRL]` Write note: "Robustness as the missing piece in RL." H-infinity provides worst-case framework. Connection to robust RL.
-5. `[OPTIONAL]` Read Doyle 1978 (1-page paper). Note on why LQG failed and H-infinity fixed it.
+**Write**: Robustness as the control-theory critique of learned controllers.
 
----
+**Evidence**: `references/paper_index.md` sections 9 and 13.
 
-## Part III: Convergence (Weeks 19-28) — Lighter Detail
-
-These weeks cover active research. Readings and exercises refined as the field evolves.
-
-### Week 19: The DP Unification (Bertsekas's Thesis)
-
-**Goal**: Study Bertsekas's argument that MPC and RL share a common DP ancestor.
-
-**Budget**: 7-10 hrs. GPU: Minimal.
-
-**Readings**: Bertsekas RL+OC Vol I Ch 1-3. Bertsekas 2024 IFAC. BRL Ch 6-7.
-
-**Exercises**:
-1. `[CORE]` Implement one-step lookahead with approximate value function on continuous control.
-2. `[CORE]` Write synthesis: "The DP unification — formally correct but practically incomplete."
-3. `[CTRL]` Write note: "HJB as continuous-time Bellman." Derive HJB from Bellman via delta_t -> 0.
+**Extend**: Try H-infinity synthesis in Julia or python-control if dependencies
+are available.
 
 ---
 
-### Week 20: Gros-Zanon — RL-Tuned MPC with Wrong Models
+## Part III: Convergence (Weeks 19-28)
 
-**Goal**: Implement the result that MPC with wrong model + RL cost tuning = optimal.
+### Week 19: The DP Unification Thesis
 
-**Budget**: 7-10 hrs. GPU: Minimal.
+**Core question**: How far can Bertsekas's claim that MPC and RL are unified by
+dynamic programming be pushed before it becomes only conceptual?
 
-**Readings**: Gros/Zanon 2020, Zanon/Gros 2021, Lambert 2020.
+**Read**: Bertsekas RL+OC Vol I; IFAC 2024 MPC/RL paper; Grune 2019; synthesis
+survey.
 
-**Exercises**:
-1. `[CORE]` MPC with deliberately wrong dynamics model. Show suboptimal performance.
-2. `[CORE]` Add RL cost-function tuning. Show performance recovery.
-3. `[CTRL]` Write note: "Model accuracy is sufficient but not necessary."
+**Code**: Implement one-step rollout with approximate value functions on a small
+continuous-control problem.
 
----
+**Write**: A critical reconstruction of the Newton-step-on-Bellman thesis:
+rigorous for LQR, more delicate for nonlinear systems.
 
-### Week 21: Model-Based RL (Dyna, MBPO, PETS)
+**Evidence**: `notes/rl_mpc_synthesis.md`,
+`references/dossiers/08_mpc_rl_hybrids/agent_index/05_theory_bridges.md`.
 
-**Goal**: Learn to use learned dynamics models for planning in RL.
+**Extend**: Compare policy performance as the lookahead horizon increases.
 
-**Budget**: 6-8 hrs. GPU: RTX 2070S.
+### Week 20: Gros-Zanon, RL-Tuned MPC With Wrong Models
 
-**Readings**: Sutton 1991, Janner 2019, Chua 2018.
+**Core question**: How can an MPC with the wrong dynamics model still become an
+optimal policy after RL tunes its parameters?
 
-**Exercises**:
-1. `[CORE]` Implement Dyna-Q: Q-learning + simulated experience from learned model.
-2. `[CORE]` Implement PETS (probabilistic ensemble) on simple continuous control.
-3. `[CTRL]` Write note: "Model-based RL IS adaptive control."
+**Read**: Gros and Zanon 2020; Kordabad/Zanon/Gros 2024; Reiter et al. survey.
 
----
+**Code**: Build a small MPC with deliberately misspecified dynamics, then tune
+cost or terminal parameters using an RL signal.
 
-### Week 22: World Models and Decision-Aware Learning
+**Write**: Wrong models, right policies: why the cost and constraints can absorb
+model error.
 
-**Goal**: Understand DreamerV3, MuZero, and decision-aware model learning.
+**Evidence**: `references/dossiers/08_mpc_rl_hybrids/agent_index/01_rl_tuned_mpc.md`.
 
-**Budget**: 8-10 hrs. GPU: RTX 2070S (state-based Dreamer; MuZero on board games).
+**Extend**: Reproduce a minimal example from `mpc-reinforcement-learning` if
+dependencies are manageable.
 
-**Readings**: Hafner 2023, Schrittwieser 2020, Grimm 2020, Farahmand 2017/2018, Voelcker 2022.
+### Week 21: Model-Based RL
 
-**Exercises**:
-1. `[CORE]` Implement simplified RSSM for a simple environment.
-2. `[CORE]` Implement value-aware model learning loss. Compare to MSE.
-3. `[CTRL]` Write note: "Decision-aware = models for decisions, not predictions."
+**Core question**: When does learning a model help, and when does model error
+make planning worse?
 
----
+**Read**: Dyna; PETS; MBPO; model-based RL survey.
 
-### Week 23: TD-MPC and Differentiable MPC
+**Code**: Implement Dyna on a tabular environment and PETS-style ensemble
+planning on a small continuous-control task.
 
-**Goal**: TD-MPC line and differentiable MPC as a policy class.
+**Write**: Model-based RL as adaptive control with statistical function
+approximation.
 
-**Budget**: 7-10 hrs. GPU: RTX 2070S.
+**Evidence**: `references/dossiers/07_model_based_rl/`.
 
-**Readings**: Hansen 2022, Hansen 2024, Amos 2018.
+**Extend**: Compare one-step model error with downstream control return.
 
-**Exercises**:
-1. `[CORE]` Study TD-MPC architecture. Summarize TOLD (Task-Oriented Latent Dynamics).
-2. `[CORE]` Implement differentiable MPC (backpropagate through QP solve).
-3. `[CTRL]` Write note: "TD-MPC is Bertsekas's Newton step made concrete."
+### Week 22: World Models And Decision-Aware Learning
 
----
+**Core question**: What should a learned model predict if its only purpose is
+decision-making?
 
-### Week 24: SSM World Models — Bridge to post_transformers
+**Read**: PlaNet; DreamerV2/V3; objective mismatch; value-aware losses; value
+equivalence; MuZero.
 
-**Goal**: Connect SSM theory from post_transformers to world modeling for control.
+**Code**: Train a small latent dynamics model or use a simplified value-aware
+loss on a toy environment. Compare MSE model loss to policy-relevant loss.
 
-**Budget**: 7-10 hrs. GPU: RTX 2070S.
+**Write**: Objective mismatch: why accurate prediction is not the same as useful
+planning.
 
-**Readings**: Wang 2025 (Drama), Samsami 2024 (R2I), Deng 2023 (S4WM), Bonassi 2023.
+**Evidence**: `references/dossiers/07_model_based_rl/`,
+`references/dossiers/09_decision_aware/`.
 
-**Exercises**:
-1. `[CORE]` Read all papers. Write synthesis: "SSMs as world model backbones."
-2. `[BRIDGE]` Cross-reference post_transformers evidence matrix SSM operator properties.
-3. `[CTRL]` Write note: "SSM world models are linear-time state observers."
+**Extend**: Implement a tiny MuZero-style latent dynamics toy problem.
 
----
+### Week 23: TD-MPC And Differentiable MPC
 
-### Week 25: Offline RL + Safe RL + Control-Theoretic Safety
+**Core question**: What happens when MPC becomes a differentiable, learned,
+GPU-friendly policy class?
 
-**Goal**: Offline RL and safety through control-theoretic lenses.
+**Read**: TD-MPC; TD-MPC2; differentiable MPC; Actor-Critic MPC; BP-MPC.
 
-**Budget**: 6-8 hrs. GPU: RTX 2070S.
+**Code**: Run a small TD-MPC or differentiable-MPC reproduction, or build a
+minimal differentiable LQR/iLQR layer and backpropagate through it.
 
-**Readings**: Levine 2020, Kumar 2020, Chen 2021, Choi 2020 (CLF+CBF).
+**Write**: Planning as inference-time computation vs planning as trainable
+network layer.
 
-**Exercises**:
-1. `[CORE]` Implement behavioral cloning on D4RL dataset.
-2. `[CORE]` Read CLF+CBF paper. Write note on control-theoretic safety certificates.
-3. `[CTRL]` Write note: "Constrained MDPs and constrained MPC — same optimization problem?"
+**Evidence**: `references/dossiers/08_mpc_rl_hybrids/agent_index/02_td_mpc_family.md`,
+`references/dossiers/08_mpc_rl_hybrids/agent_index/03_differentiable_mpc.md`.
 
----
+**Extend**: Compare solve-time planning against actor-only inference.
 
-### Week 26: Representation Learning, JEPA, Computational Arithmetic
+### Week 24: SSM World Models, Bridge To post_transformers
 
-**Goal**: Shared bottleneck (representation) and the RL-vs-MPC computational comparison.
+**Core question**: Can sequence-model state be read as a control-theoretic world
+model?
 
-**Budget**: 5-7 hrs. GPU: RTX 2070S.
+**Read**: Drama; R2I; S4WM; Dreamer; relevant `post_transformers` weeks on SSMs,
+Delta-rule, and online learning.
 
-**Readings**: Laskin 2020, Yarats 2021, LeCun 2022, Bardes 2024.
+**Code**: Build or inspect a small SSM-based dynamics model on a state-based
+control task. Compare recurrent rollout stability with an MLP dynamics model.
 
-**Exercises**:
-1. `[CORE]` Benchmark: RL inference time vs MPC solve time on 3 problems.
-2. `[CORE]` Read LeCun 2022. Write note: "JEPA as latent-space MPC."
-3. `[CTRL]` Write note: "Representation learning = learning the state-space realization."
+**Write**: SSM world models as linear-time state observers, and where the analogy
+breaks.
 
----
+**Evidence**: `references/paper_index.md` section 10 and
+`~/Claude/post_transformers/roadmap.md`.
+
+**Extend**: Cross-link shared notation and operator properties with the
+post-transformers evidence matrix.
+
+### Week 25: Offline RL, Safe RL, And Control-Theoretic Safety
+
+**Core question**: How do dataset support, constraints, and safety certificates
+shape what an RL policy is allowed to do?
+
+**Read**: Offline RL survey material; IQL/CQL; CLF/CBF papers; predictive safety
+filters; robust MPC safe RL.
+
+**Code**: Run IQL or CQL on a small offline dataset, then implement a simple
+safety filter or CBF projection around an unsafe action proposal.
+
+**Write**: Safety filters as MPC layers around learned policies.
+
+**Evidence**: `references/dossiers/07_model_based_rl/dataset_index/`,
+`references/dossiers/08_mpc_rl_hybrids/agent_index/04_safe_rl_via_mpc.md`.
+
+**Extend**: Use Safety Gymnasium or OmniSafe if setup cost is acceptable.
+
+### Week 26: Representation Learning And Computational Arithmetic
+
+**Core question**: What is the compute story behind learned control: policy
+inference, planner solve time, model rollout, and representation learning?
+
+**Read**: JEPA and representation-learning notes; robotics deployment papers;
+implementation/reproducibility section of the paper index.
+
+**Code**: Measure wall-clock inference and optimization latency for a simple RL
+policy, LQR, MPC, and learned model rollout on the same environment.
+
+**Write**: The computational arithmetic: why a 0.2 ms policy and a 20 ms optimizer
+live in different deployment regimes.
+
+**Evidence**: `references/paper_index.md` sections 12 and 15.
+
+**Extend**: Add JAX `jit` timing and batching to show where GPU parallelism helps.
 
 ### Week 27: Capstone Project
 
-**Goal**: Apply convergence insights to a concrete project.
+**Core question**: Which synthesis claim can be demonstrated end-to-end with the
+available hardware?
 
-**Budget**: 14-20 hrs. GPU: Depends on project.
+**Read**: `notes/project_ideas.md`; relevant dossier for the selected capstone.
 
-Choose from `notes/project_ideas.md`:
-1. Gros-Zanon Demonstrator
-2. SSM World Model for Control
-3. Decision-Aware Model Benchmark
-4. Adaptive Control vs RL Showdown
+**Code**: Choose one capstone and implement it as a tested, reproducible
+experiment:
 
----
+- Gros-Zanon demonstrator.
+- SSM world model for control.
+- Decision-aware model benchmark.
+- Adaptive control vs RL showdown.
 
-### Week 28: Research Directions and Critical Assessment
+**Write**: A research-style report with claim, method, result, limitations, and
+future work.
 
-**Goal**: Synthesis document and personal research direction identification.
+**Evidence**: selected dossier plus `references/evidence_matrix.md`.
 
-**Budget**: 5-7 hrs. GPU: None.
+**Extend**: Package the capstone into a guide chapter with figures and code
+excerpts.
 
-**Exercises**:
-1. `[CORE]` Write 5-page synthesis: "The convergence is real and favors neither side."
-2. `[CORE]` Identify 2-3 personal research directions.
-3. `[CTRL]` Update phd_transfer_assessment.md with final reflections.
+### Week 28: Research Directions And Critical Assessment
+
+**Core question**: After learning both fields, what research claims are actually
+worth pursuing?
+
+**Read**: Re-read `notes/rl_mpc_synthesis.md`, the capstone report, and the
+latest state of `references/evidence_matrix.md`.
+
+**Code**: No new algorithm required. Consolidate reproducibility scripts,
+figures, and benchmark outputs from the capstone.
+
+**Write**: Final critical assessment: where RL wins, where control wins, where
+the convergence story is operationally useful, and where it is just vocabulary.
+
+**Evidence**: all 10 dossiers plus capstone artifacts.
+
+**Extend**: Convert the strongest thread into a public essay or research note.
 
 ---
 
 ## Elective Modules
 
-### E-A: Multi-Agent RL (MARL)
-**Prereq**: W8. MAPPO, QMIX, connection to distributed MPC and game theory.
+### E-A: Multi-Agent RL
 
-### E-B: Safe RL and Constrained MDPs
-**Prereq**: W15. CPO, Lagrangian methods, constrained MPC connection.
+Focus on MAPPO, QMIX, MADDPG, league training, and the boundary between
+multi-agent credit assignment and control/game theory.
+
+### E-B: Constrained MDPs And Safe RL
+
+Deepen Week 25 with CMDPs, Lagrangian methods, CPO/PCPO, OmniSafe, and
+Safety-Gymnasium.
 
 ### E-C: Hierarchical RL
-**Prereq**: W8. Option-critic, HIRO, connection to hierarchical MPC.
 
-### E-D: Large-Scale Sim-to-Real (needs RTX 3090)
-**Prereq**: W25. Full Brax humanoid training, domain randomization analysis.
+Study options, skills, goal-conditioned policies, and where temporal abstraction
+connects to receding-horizon planning.
+
+### E-D: Large-Scale Sim-To-Real
+
+Deferred until RTX 3090-class hardware. Focus on IsaacLab, legged locomotion,
+domain randomization, and large-batch simulation.
