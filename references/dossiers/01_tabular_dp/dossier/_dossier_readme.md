@@ -28,7 +28,11 @@ Research plan: [`../research_plan.md`](../research_plan.md)
 
 ## Status note
 
-All 13 entries are currently `status: unverified` in the ledger. The
-audit phase (`/dossier-audit`, run in Phase D of the rl_and_control
-enrichment plan) is responsible for WebFetch confirmation and the
-upgrade to `status: verified`.
+As of 2026-06-01: **5 of 13 entries `verified`** — the Week-1 anchors cited in
+ch01 (`bellman1957dp`, `howard1960dp`, `puterman1994mdp`, `bertsekas2017dpvol1`,
+`sutton2018rl`), primary-source-checked (see ledger `verified:` notes). The
+remaining 8 stay `unverified` until ch02 cites them — verified just-in-time per
+[`../../SOURCE_HIERARCHY.md`](../../SOURCE_HIERARCHY.md), not front-loaded.
+
+Cross-topic narrative, decision rubric, and lookup recipes:
+[`00_synthesis.md`](00_synthesis.md).
