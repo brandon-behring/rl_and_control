@@ -30,7 +30,7 @@ help:
 	@echo "    check-bibkeys   - bibkey format + <Cite> resolution"
 	@echo "    check-xrefs     - <Theorem id=> / <Figure id=> format + duplicates"
 	@echo "    lint            - check-bibkeys + check-xrefs"
-	@echo "    check           - validate + lint + status-check (the gate)"
+	@echo "    check           - lint + status-check + build (the gate; build catches MDX/KaTeX)"
 	@echo ""
 	@echo "  Code + pipeline:"
 	@echo "    test            - Python/JAX pytest suites (experiments/)"
@@ -74,7 +74,12 @@ lint: check-bibkeys check-xrefs
 
 # The content gate. CI runs exactly this; pre-commit routes through the same
 # targets. Python tests are intentionally separate (heavier, env-dependent).
-check: validate lint status-check
+#
+# `build` (full astro build) is the last gate because schema `validate` alone
+# does NOT catch MDX/KaTeX render errors — only a build does. `build`'s prebuild
+# re-runs bib/labels/validate, so it subsumes the standalone validate; cheap
+# linters and the staleness check run first to fail fast before the ~4-6s build.
+check: lint status-check build
 	@echo ""
 	@echo "make check: all gates passed"
 

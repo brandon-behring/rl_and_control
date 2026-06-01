@@ -29,12 +29,24 @@ repos:
         files: ^guides/web/src/content/chapters/.*\.mdx$
         stages: [pre-commit]
 
-      # Content validation — book-scaffold schema check. Fires on chapter MDX
-      # or content/astro config changes.
+      # Content validation — book-scaffold schema check (fast). Fires on chapter
+      # MDX or content/astro config changes.
       - id: validate
         name: make validate (book-scaffold content validation)
         entry: make validate
         language: system
         pass_filenames: false
         files: ^(guides/web/src/content/chapters/.*\.mdx|guides/web/src/content\.config\.ts|guides/web/astro\.config\.mjs)$
+        stages: [pre-commit]
+
+      # Render gate — full astro build catches MDX/KaTeX render errors that schema
+      # validation cannot (only a build renders the math). Heavier (~4-6s); fires
+      # on chapter MDX, config, or bibliography changes. Drop this hook if the
+      # per-commit latency is not worth it locally (CI still runs it via make check).
+      - id: build
+        name: make build (astro build — MDX/KaTeX render)
+        entry: make build
+        language: system
+        pass_filenames: false
+        files: ^(guides/web/src/content/chapters/.*\.mdx|guides/web/src/content\.config\.ts|guides/web/astro\.config\.mjs|guides/web/bibliography\.bib)$
         stages: [pre-commit]

@@ -1,8 +1,9 @@
 name: Validate
 
-# Content-discipline gate: validate + lint + status-check (composed as `make
-# check`). Runs on every push and PR to main. Build/deploy is owned by
-# deploy.yml (currently dormant), so this stays build-free and fast.
+# Content-discipline gate: lint + status-check + full astro build (composed as
+# `make check`). Runs on every push and PR to main. The build step catches
+# MDX/KaTeX render errors that schema validation alone misses; Cloudflare
+# deploy is still owned by deploy.yml (currently dormant).
 
 on:
   push:
@@ -31,5 +32,5 @@ jobs:
         run: npm ci
         working-directory: guides/web
 
-      - name: Content validation + lint + status-check (make check)
+      - name: Lint + status-check + astro build (make check)
         run: make check
