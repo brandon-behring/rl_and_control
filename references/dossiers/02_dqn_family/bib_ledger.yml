@@ -11,7 +11,9 @@ entries:
 - bibkey: mnih2013playing
   primary_url: https://arxiv.org/abs/1312.5602
   title: 'Playing Atari with Deep Reinforcement Learning'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1312.5602 abstract resolves (HTTP 200). Cited in ch06.'
   claim_family: origin
   authors: Mnih, Kavukcuoglu, Silver, Graves, Antonoglou, Wierstra & Riedmiller (2013)
   venue: NIPS Deep Learning Workshop 2013 / arXiv preprint
@@ -19,7 +21,9 @@ entries:
 - bibkey: mnih2015human
   primary_url: https://www.nature.com/articles/nature14236
   title: 'Human-level control through deep reinforcement learning'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'Crossref DOI 10.1038/nature14236 resolves; title matches (Nature 518, 2015). Cited in ch06.'
   claim_family: origin
   authors: Mnih et al. (2015)
   venue: Nature 518(7540), 529-533
@@ -29,7 +33,9 @@ entries:
 - bibkey: vanhasselt2016double
   primary_url: https://arxiv.org/abs/1509.06461
   title: 'Deep Reinforcement Learning with Double Q-Learning'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1509.06461 abstract resolves (HTTP 200). Cited in ch06.'
   claim_family: variance_bias_fix
   authors: van Hasselt, Guez & Silver (2016)
   venue: AAAI 2016
@@ -37,7 +43,9 @@ entries:
 - bibkey: wang2016dueling
   primary_url: https://arxiv.org/abs/1511.06581
   title: 'Dueling Network Architectures for Deep Reinforcement Learning'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1511.06581 abstract resolves (HTTP 200). Cited in ch06.'
   claim_family: variance_bias_fix
   authors: Wang, Schaul, Hessel, van Hasselt, Lanctot & de Freitas (2016)
   venue: ICML 2016
@@ -45,7 +53,9 @@ entries:
 - bibkey: schaul2016prioritized
   primary_url: https://arxiv.org/abs/1511.05952
   title: 'Prioritized Experience Replay'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1511.05952 abstract resolves (HTTP 200). Cited in ch06.'
   claim_family: variance_bias_fix
   authors: Schaul, Quan, Antonoglou & Silver (2016)
   venue: ICLR 2016
@@ -89,7 +99,9 @@ entries:
 - bibkey: hessel2018rainbow
   primary_url: https://arxiv.org/abs/1710.02298
   title: 'Rainbow: Combining Improvements in Deep Reinforcement Learning'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1710.02298 abstract resolves (HTTP 200). Cited in ch06.'
   claim_family: integration
   authors: Hessel, Modayil, van Hasselt, Schaul, Ostrovski, Dabney, Horgan, Piot, Azar & Silver (2018)
   venue: AAAI 2018
@@ -99,7 +111,9 @@ entries:
 - bibkey: bellemare2013ale
   primary_url: https://arxiv.org/abs/1207.4708
   title: 'The Arcade Learning Environment: An Evaluation Platform for General Agents'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1207.4708 abstract resolves (HTTP 200). Cited in ch06.'
   claim_family: benchmark
   authors: Bellemare, Naddaf, Veness & Bowling (2013)
   venue: Journal of Artificial Intelligence Research 47, 253-279
@@ -140,7 +154,9 @@ entries:
 - bibkey: raffin2021sb3
   primary_url: https://jmlr.org/papers/v22/20-1364.html
   title: 'Stable-Baselines3: Reliable Reinforcement Learning Implementations'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'JMLR page jmlr.org/papers/v22/20-1364 resolves (HTTP 200). Cited in ch06.'
   claim_family: pedagogy
   authors: Raffin, Hill, Gleave, Kanervisto, Ernestus & Dormann (2021)
   venue: Journal of Machine Learning Research 22(268), 1-8

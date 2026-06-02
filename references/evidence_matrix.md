@@ -80,6 +80,53 @@ and function approximation.
 
 ---
 
-*Worksheets 2–10 are filled as the curriculum reaches each family: DQN (`02`) at
-Week 6, Policy-Gradient / Actor-Critic (`03`) at Week 9, and the control families
-in Part II.*
+## Worksheet 2 — DQN Family
+
+*Filled 2026-06-02 (Week 6: ch06 — DQN, Double, Dueling, prioritized replay, Rainbow).
+Family `02_dqn_family`.*
+
+**Method Definition.** Deep Q-Network: Q-learning with a neural-network action-value
+approximator, trained *off-policy* from an experience-replay buffer with a
+periodically-frozen target network (`mnih2015human`; origin `mnih2013playing`).
+Refinements: **Double DQN** decouples action selection from evaluation to cut the
+max-overestimation bias (`vanhasselt2016double`); **Dueling** splits value and
+advantage streams (`wang2016dueling`); **Prioritized Experience Replay** samples by
+Bellman residual (`schaul2016prioritized`); **Rainbow** combines six improvements and
+ablates them (`hessel2018rainbow`). Regime: discrete actions, value-based, off-policy,
+function approximation — the deadly triad (ch05) survived by engineering (ch06).
+
+**Complexity Claims.** No convergence guarantee — the triad forfeits the contraction
+(ch05). Stability is empirical, from replay (decorrelation + reuse + re-weighting) and
+the frozen target (a sequence of stationary regressions). The $\max$ target
+overestimates (ch06 Prop 6.1); Double DQN corrects most of it. Sample-hungry: Atari DQN
+trained on ~200M frames; Rainbow improved data efficiency several-fold. Per-update cost
+is one minibatch forward/backward on the Q-network.
+
+**Hardware Story.** GPU-bound for pixels: a convolutional net over stacked 84×84 frames
+plus a replay buffer of ~10⁶ transitions (several GB). On the repo's 8 GB GPU, Atari is
+tight — the frame buffer + CNN are the binding constraint — so the companion trains the
+**state-based** CartPole variant (CPU-fine, fully testable) and defers Atari as a
+showcase. State-based classic control is the sweet spot for this hardware.
+
+**Benchmark Scope.** The Arcade Learning Environment — 57 Atari games
+(`bellemare2013ale`; evaluation protocols revisited in the ledger's `machado2018revisiting`)
+— with human-normalized score the standard metric. CartPole / classic control for
+pedagogy; the companion uses CartPole-v1 with a seeded above-random learning check.
+
+**Reproducibility Constraints.** Notoriously seed- and detail-sensitive (the ledger's
+`henderson2018matters`, "Deep RL that Matters"); standardized implementations
+(`raffin2021sb3`) and protocols exist precisely because small choices swing scores.
+Torch multi-thread float reductions perturb exact reproduction, so the companion asserts
+a wide-margin learning threshold (mean return ≫ random), not an exact value.
+
+**Counter-Evidence.** No theoretical convergence (deadly triad); training can still
+diverge or suffer catastrophic forgetting despite replay + target net. Overestimation
+persists without Double. The $\argmax$ restricts DQN to **discrete** actions —
+continuous control needs the policy-gradient / actor-critic families (Weeks 7–9). And
+the reproducibility findings mean headline gains require careful ablation (Rainbow's
+real evidence is its per-component ablation, not the combined score alone).
+
+---
+
+*Worksheet 3 (Policy-Gradient / Actor-Critic, `03`) is filled at Week 9; the control
+families (`04`–`10`) in Part II.*
