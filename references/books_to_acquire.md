@@ -233,35 +233,27 @@ Organized by availability and priority.
 
 ---
 
-## P1 -- To Buy (~$270)
+## P1 -- To Buy (~$180)
 
-### Reinforcement Learning and Optimal Control, Vol I
+### Reinforcement Learning and Optimal Control
+
+> **Correction (2026-06-02):** "RL and Optimal Control" is a *single* 2019 volume — there is
+> no "Vol II". A previously-listed "Vol II" (ISBN 978-1-886529-44-1, tagged W22) was a
+> phantom: that ISBN is *Dynamic Programming and Optimal Control* Vol II (2012), and the
+> roadmap's W22 (World Models / Decision-Aware) reads PlaNet/Dreamer and needs no Bertsekas.
 
 | Field | Value |
 |-------|-------|
 | **Authors** | Dimitri P. Bertsekas |
-| **Edition** | 1st edition |
+| **Edition** | 1st edition (single volume) |
 | **Publisher** | Athena Scientific |
 | **Year** | 2019 |
 | **ISBN-13** | 978-1-886529-39-7 |
 | **Est. Cost** | ~$90 |
 | **Priority** | **P1** |
 | **Why needed** | THE bridge textbook between RL and optimal control. Bertsekas frames value iteration, policy iteration, and rollout as DP operators, then shows the control-theoretic equivalents. No other book makes this connection as cleanly. |
+| **Free/owned substitute** | The free *A Course in Reinforcement Learning* (2025, mit.edu) covers the same DP-unification material; RL+OC 2019 is indexed in research-kb and the W19 primary reading (MPC+RL IFAC 2024) is on disk. Buying is optional enrichment, not a blocker. |
 | **Relevant weeks** | 19 |
-
-### Reinforcement Learning and Optimal Control, Vol II
-
-| Field | Value |
-|-------|-------|
-| **Authors** | Dimitri P. Bertsekas |
-| **Edition** | 1st edition |
-| **Publisher** | Athena Scientific |
-| **Year** | 2022 |
-| **ISBN-13** | 978-1-886529-44-1 |
-| **Est. Cost** | ~$90 |
-| **Priority** | **P1** |
-| **Why needed** | Approximate DP, neural network training, and large-scale RL. Continues Vol I into function approximation territory with control-theoretic rigor. |
-| **Relevant weeks** | 22 |
 
 ### Nonlinear Systems
 
@@ -293,6 +285,7 @@ Organized by availability and priority.
 | **Est. Cost** | ~$30 |
 | **Priority** | **P2** |
 | **Why needed** | Classic treatment of self-tuning regulators, MRAC, and gain scheduling. Complements Ioannou/Sun with more emphasis on practical design. |
+| **Free/owned substitute** | Ioannou & Sun *Robust Adaptive Control* is free (flyingv.ucsd.edu) and research-kb holds Liu *Adaptive DP* + Yu–Jiang *Robust ADP* — so this is optional enrichment, not a blocker. |
 | **Relevant weeks** | 17 |
 
 ### Optimal Control Theory: An Introduction
@@ -419,7 +412,7 @@ Chronological by curriculum need:
 |----------|-------|------|
 | Free | 14 | $0 |
 | Already owned | 8 | $0 |
-| P1 | 3 | ~$270 |
+| P1 | 2 | ~$180 |
 | P2 | 5 | ~$190 |
 | P3 | 3 | ~$200 |
-| **Total to buy** | **11** | **~$660** |
+| **Total to buy** | **10** | **~$570** |

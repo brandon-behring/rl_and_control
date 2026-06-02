@@ -123,5 +123,5 @@ under `guides/chapters-latex-archive/` (notation reference only).
 | Guide migrated to Astro/MDX | `guides/web/` is the active surface (academic preset); LaTeX archived under `guides/chapters-latex-archive/`. Chapter progress auto-tracked in `docs/STATUS.md`. |
 | GPU VRAM limit (8GB) | State-based variants first; pixel-based deferred until 3090 |
 | W10 unblocked (preprints found) | All 5 robotics papers acquired: Lee/Miki/Radosavovic on arXiv, Kaufmann/Degrave Nature open-access. Luo 2025 (HIL-SERL) still needed. |
-| W14 blocked (2 textbooks) | Khalil Nonlinear Systems (~$90) + Slotine/Li (~$50). Buy before reaching W14. |
-| W19/W22 partial (Bertsekas RL+OC) | Only 2019 draft of Vol I present. Full edition Vol I (~$90) + Vol II (~$90) needed. |
+| W14 blocked (textbook) | Khalil Nonlinear Systems (~$90, essential) + Slotine/Li (~$50, supplement) — both verified absent from disk, research-kb, and free sources. Buy before reaching W14. |
+| W19 (Bertsekas RL+OC) optional | Free *A Course in RL* (2025) + research-kb RL+OC (2019) + on-disk IFAC-2024 paper cover W19; buying the published RL+OC (~$90) is optional enrichment. W22 (World Models/Dreamer) needs no Bertsekas. |
