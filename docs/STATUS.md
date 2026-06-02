@@ -21,13 +21,14 @@ The canonical 28-week syllabus is `roadmap.md`; this snapshot reports only what 
 | ch09 | 9 | foundations | `implemented` | 242 | 3 | 5 | 5 | 0 | 5 | 2 | 0 | 0 |
 | ch10 | 10 | foundations | `chapter_only` | 186 | 0 | 4 | 4 | 0 | 7 | 0 | 0 | 0 |
 | ch11 | 11 | control | `implemented` | 256 | 4 | 5 | 5 | 0 | 1 | 2 | 0 | 0 |
+| ch12 | 12 | control | `implemented` | 343 | 10 | 6 | 6 | 0 | 1 | 2 | 0 | 0 |
 
 ## Rollup
 
-- **Chapters authored:** 11 (of 28 planned in roadmap.md); 10 `implemented`.
-- **Status breakdown:** `implemented`: 10, `chapter_only`: 1.
-- **Content totals (sum across chapters):** 52 theorems, 55 exercises (55 full solutions), 1 figures, 49 citation slots (per-chapter distinct; overall distinct may be smaller).
-- **Companion files (.py + .jl, excluding __pycache__):** 26 across experiments/{python,jax,julia}/weekNN/.
+- **Chapters authored:** 12 (of 28 planned in roadmap.md); 11 `implemented`.
+- **Status breakdown:** `implemented`: 11, `chapter_only`: 1.
+- **Content totals (sum across chapters):** 62 theorems, 61 exercises (61 full solutions), 1 figures, 50 citation slots (per-chapter distinct; overall distinct may be smaller).
+- **Companion files (.py + .jl, excluding __pycache__):** 28 across experiments/{python,jax,julia}/weekNN/.
 
 ## Notes
 

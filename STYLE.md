@@ -88,9 +88,10 @@ Already available (verified in the installed package):
 | `\reward` `\transition` | `r` `p` | reward / dynamics |
 | `\defeq` | `\doteq` | "is defined as" |
 | `\advantage` `\return` | `A` `G` | advantage / return (wired Week 7) |
+| `\ctrbmat` `\obsvmat` | `\mathcal{C}` `\mathcal{O}` | controllability / observability matrices (wired Week 12) |
 
 **Deferred macros** (declare when first needed, per the lean rule): `\lqrgain`
-`\riccati` `\costtogo` `\hamiltonian` `\horizon` (Part II control, W11+).
+`\riccati` `\costtogo` `\hamiltonian` `\horizon` (Part II control, W13 LQR).
 
 When adding macros, verify the preset's base library still loads after the edit
 (see book-scaffold recipe `15-defining-styles.md`). Declare the macros a chapter

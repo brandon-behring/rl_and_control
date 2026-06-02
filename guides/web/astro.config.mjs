@@ -46,6 +46,8 @@ export default await defineBookConfig({
     '\\defeq': '\\doteq', // "is defined as" (matches sibling exemplar)
     '\\advantage': 'A', // advantage function (Week 7+); write \advantage^\policy
     '\\return': 'G', // return G_t (Week 7+)
+    '\\ctrbmat': '\\mathcal{C}', // controllability matrix [B AB … Aⁿ⁻¹B] (Week 12)
+    '\\obsvmat': '\\mathcal{O}', // observability matrix [C; CA; …; CAⁿ⁻¹] (Week 12)
   },
   output: 'static',
   routes: { chapters: true },
