@@ -31,7 +31,9 @@ entries:
 - bibkey: konda2000actor
   primary_url: https://papers.nips.cc/paper/1786-actor-critic-algorithms
   title: 'Actor-Critic Algorithms'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'NIPS archive page resolves (HTTP 302 to canonical entry). Cited in ch08.'
   claim_family: foundation
   authors: Konda & Tsitsiklis (2000)
   venue: NIPS 1999 (Advances in Neural Information Processing Systems 12)
@@ -57,7 +59,9 @@ entries:
 - bibkey: schulman2015trpo
   primary_url: https://arxiv.org/abs/1502.05477
   title: 'Trust Region Policy Optimization'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1502.05477 abstract resolves (HTTP 200). Cited in ch08.'
   claim_family: trust_region
   authors: Schulman, Levine, Moritz, Jordan & Abbeel (2015)
   venue: ICML 2015
@@ -65,7 +69,9 @@ entries:
 - bibkey: schulman2017ppo
   primary_url: https://arxiv.org/abs/1707.06347
   title: 'Proximal Policy Optimization Algorithms'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1707.06347 abstract resolves (HTTP 200). Cited in ch08.'
   claim_family: trust_region
   authors: Schulman, Wolski, Dhariwal, Radford & Klimov (2017)
   venue: arXiv preprint
@@ -81,7 +87,9 @@ entries:
 - bibkey: engstrom2020implementation
   primary_url: https://arxiv.org/abs/2005.12729
   title: 'Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:2005.12729 abstract resolves (HTTP 200). Cited in ch08.'
   claim_family: benchmarking
   authors: Engstrom, Ilyas, Santurkar, Tsipras, Janoos, Rudolph & Madry (2020)
   venue: ICLR 2020
@@ -91,7 +99,9 @@ entries:
 - bibkey: schulman2016gae
   primary_url: https://arxiv.org/abs/1506.02438
   title: 'High-Dimensional Continuous Control Using Generalized Advantage Estimation'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1506.02438 abstract resolves (HTTP 200). Cited in ch08.'
   claim_family: variance_reduction
   authors: Schulman, Moritz, Levine, Jordan & Abbeel (2016)
   venue: ICLR 2016
@@ -200,7 +210,9 @@ entries:
 - bibkey: henderson2018deeprl
   primary_url: https://arxiv.org/abs/1709.06560
   title: 'Deep Reinforcement Learning that Matters'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1709.06560 abstract resolves (HTTP 200). Canonical Henderson key (vs henderson2018matters in ledger 02). Cited in ch08.'
   claim_family: benchmarking
   authors: Henderson, Islam, Bachman, Pineau, Precup & Meger (2018)
   venue: AAAI 2018
