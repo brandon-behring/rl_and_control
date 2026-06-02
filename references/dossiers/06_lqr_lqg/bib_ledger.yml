@@ -11,7 +11,7 @@ entries:
 - bibkey: kalman1961control
   primary_url: https://boletin.math.org.mx/pdf/2/5/BSMM%282%29.5.102-119.pdf
   title: 'Contributions to the Theory of Optimal Control'
-  status: unverified
+  status: verified  # 2026-06-02 (Week 13): boletin.math.org.mx PDF HTTP 200, application/pdf
   claim_family: foundation
   authors: Kalman (1960)
   venue: Boletín de la Sociedad Matemática Mexicana 5, 102-119
@@ -21,7 +21,7 @@ entries:
 - bibkey: kalman1960new
   primary_url: https://doi.org/10.1115/1.3662552
   title: 'A New Approach to Linear Filtering and Prediction Problems'
-  status: unverified
+  status: verified  # 2026-06-02 (Week 13): Crossref DOI confirms title/Kalman/1960
   claim_family: foundation
   authors: Kalman (1960)
   venue: Transactions of the ASME — Journal of Basic Engineering 82(D), 35-45
@@ -41,6 +41,15 @@ entries:
   claim_family: foundation
   authors: Athans (1971)
   venue: IEEE Transactions on Automatic Control 16(6), 529-552
+
+- bibkey: doyle1978lqg
+  primary_url: https://doi.org/10.1109/TAC.1978.1101812
+  title: 'Guaranteed Margins for LQG Regulators'
+  status: verified  # 2026-06-02 (Week 13): Crossref DOI confirms title/Doyle/1978
+  claim_family: foundation
+  authors: Doyle (1978)
+  venue: IEEE Transactions on Automatic Control 23(4), 756-757
+  note: 'Added Week 13 (not in the 2026-05-17 generation); the LQG no-guaranteed-margins result.'
 
 # --- A3. Algebraic Riccati equation theory & numerics ---
 
@@ -123,7 +132,7 @@ entries:
 - bibkey: lewis2012optimal
   primary_url: https://www.wiley.com/en-us/Optimal+Control,+3rd+Edition-p-9780470633496
   title: 'Optimal Control (3rd Edition)'
-  status: unverified
+  status: verified  # 2026-06-02 (Week 13): wiley.com product page HTTP 200
   claim_family: pedagogy
   authors: Lewis, Vrabie & Syrmos (2012)
   venue: John Wiley & Sons
@@ -139,7 +148,7 @@ entries:
 - bibkey: bertsekas2017dpvol1
   primary_url: http://www.athenasc.com/dpbook.html
   title: 'Dynamic Programming and Optimal Control, Vol. I (4th Edition)'
-  status: unverified
+  status: verified  # 2026-06-02 (Week 13): athenasc.com HTTP 200 (also cited Week 1)
   claim_family: pedagogy
   authors: Bertsekas (2017)
   venue: Athena Scientific

@@ -184,6 +184,64 @@ automatic tuning.
 
 ---
 
-*All three RL-foundations families (`01`–`03`) are now filled. The control families
-(`04`–`10`) are filled in Part II as the curriculum reaches them (LQR/LQG `06` at Week
-13, linear MPC `04` at Week 15, and so on).*
+## Worksheet 6 — LQR/LQG
+
+*Filled 2026-06-02 (Week 13: ch13 — LQR as exact DP, the backward Riccati recursion, the
+algebraic Riccati equation, the LQG separation principle, and Doyle's margin failure).
+Family `06_lqr_lqg`.*
+
+**Method Definition.** Exact dynamic programming for linear dynamics and quadratic cost.
+Finite-horizon LQR is the backward **Riccati recursion** — Chapter 1's Bellman optimality
+operator on a quadratic value function $\valuefn^*(x)=x^\top P x$ (ch13 Thm 13.1).
+Infinite-horizon LQR solves the **algebraic Riccati equation** (discrete DARE / continuous
+CARE) for the stationary gain $K$, optimal policy $u=-Kx$ (Thm 13.2). **LQG** extends to
+noisy partial observation: a Kalman filter (the *dual* Riccati, by the Week-12 duality)
+feeds the LQR gain through the **separation principle**. Stabilizability + detectability
+(Week 12) are the existence/uniqueness conditions for the stabilizing solution.
+
+**Complexity Claims.** The Riccati step is $O(n^3)$ (matrix products + an $m\times m$
+solve); the ARE is solved in $O(n^3)$ by Schur/Hamiltonian methods (`laub1979schur`).
+Unlike the general MDP there is **no $(1-\gamma)^{-1}$ horizon factor** — the quadratic
+structure gives a direct algebraic solve rather than iterate-to-$\varepsilon$; the
+finite-horizon recursion converges to the ARE geometrically (the closed-loop spectral
+radius sets the rate). As an RL benchmark LQR's sample complexity is sharply
+characterized: certainty-equivalent control is $O(\varepsilon^{-2})$-efficient
+(`mania2019certainty`) with matching identification bounds (`dean2020sample`), and policy
+gradient converges globally despite non-convexity (`fazel2018global`).
+
+**Hardware Story.** Trivial for the model-based solve: 2-state examples solve instantly,
+the binding cost is the $O(n^3)$ ARE solve (irrelevant below $n\sim10^3$), pure CPU, no
+GPU. The companion's plants are 2-state (double integrator, Doyle); `scipy.linalg`'s
+`solve_{discrete,continuous}_are` wrap LAPACK. The repo's 64-core workstation vastly
+exceeds what LQR needs — the demanding compute is in the *learning* variants
+(LQR-as-RL-benchmark), not the Riccati solve.
+
+**Benchmark Scope.** Pedagogically, hand-checkable small systems with closed-form scalar
+solutions (ch13 Ex 2) and the matrix ARE verified by zero residual + `python-control`
+cross-check. LQR is increasingly the canonical *theory* benchmark for RL
+(`recht2019tour`): a continuous-control problem with a known optimal policy, used to prove
+sample-complexity bounds (`dean2020sample`, `tu2018lstd`, `mania2019certainty`) and
+hardness results (`tsiamis2022learning`). Doyle's plant is the standard robustness
+counter-benchmark.
+
+**Reproducibility Constraints.** Fully deterministic given $(A,B,Q,R)$ — the ARE solution
+is unique under stabilizability + detectability, bit-reproducible, validated against a
+closed-form / library oracle rather than a statistical threshold. The one subtlety is the
+numerical conditioning of the ARE solve under poor scaling (echoing Week 12's
+rank-tolerance lesson). No seeds, no sampling — the opposite of the RL families.
+
+**Counter-Evidence.** The headline cautionary result is `doyle1978lqg`: LQG has **no
+guaranteed stability margins** (ch13 Prop 13.1, reproduced in the companion) — nominal
+optimality does not imply robustness, the gap robust control exists to close. LQR's own
+guarantees ($[\tfrac12,\infty)$ gain, $60^\circ$ phase margin) are *full-state* and
+evaporate under output feedback. The linear-quadratic assumptions are restrictive — real
+systems are nonlinear (Week 14), constrained (MPC, Week 15), and uncertain (adaptive
+control, Week 18); LQR is the local, unconstrained special case. And even this "easy"
+target can be hard to *learn*: `tsiamis2022learning` exhibits linear systems whose control
+has large sample complexity.
+
+---
+
+*The RL-foundations families (`01`–`03`) and the LQR/LQG family (`06`) are filled. The
+remaining control families (`04`, `05`, `07`–`10`) are filled in Part II as the curriculum
+reaches them (linear MPC `04` at Week 15, and so on).*

@@ -48,6 +48,11 @@ export default await defineBookConfig({
     '\\return': 'G', // return G_t (Week 7+)
     '\\ctrbmat': '\\mathcal{C}', // controllability matrix [B AB … Aⁿ⁻¹B] (Week 12)
     '\\obsvmat': '\\mathcal{O}', // observability matrix [C; CA; …; CAⁿ⁻¹] (Week 12)
+    '\\lqrgain': 'K', // LQR feedback gain K, u = -Kx (Week 13)
+    '\\riccati': 'P', // Riccati / cost-to-go matrix P (Week 13)
+    '\\costtogo': 'J', // optimal cost-to-go / cost functional J (Week 13)
+    '\\hamiltonian': '\\mathcal{H}', // Hamiltonian ℋ (Week 13)
+    '\\horizon': 'N', // finite-horizon length N (Week 13)
   },
   output: 'static',
   routes: { chapters: true },
