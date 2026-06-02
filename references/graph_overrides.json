@@ -1,0 +1,42 @@
+{
+  "_comment": "Curation overrides for the RL citation-graph export, keyed by node id. Applied post-merge by build_graph_export.py (apply_overrides_and_labels). research-kb supplies real title/authors/year for ingested arXiv papers (research-kb#20); this overlay covers only what the KB pipeline cannot canonicalize: (a) non-arXiv classics whose KB titles are filename-derived junk, (b) textbook nodes with incomplete KB metadata (partial overrides allowed), and (c) the DPG correction — paper_index.md mis-assigned arXiv id 1406.2199 to DPG, but that id is actually 'Two-Stream Convolutional Networks…'; the DPG paper (Silver et al., ICML 2014) has no arXiv id, so arxiv_id is cleared (null) and the PMLR proceedings linked instead. Keys beginning with '_' are ignored. Ported verbatim from the now-deleted brandon-behring.dev/scripts/enrich-citation-graph.mjs (bb.dev#3 / rl_and_control#1).",
+
+  "source:uuid:9ff4349b-11de-47b4-a3b7-19adc04d0970": {
+    "title": "A New Approach to Linear Filtering and Prediction Problems",
+    "authors": ["R. E. Kalman"],
+    "year": 1960
+  },
+  "source:uuid:036ec0aa-4a4f-498a-ba75-b3c24f2255ea": {
+    "title": "Contributions to the Theory of Optimal Control",
+    "authors": ["R. E. Kalman"],
+    "year": 1960
+  },
+  "source:uuid:1780be3f-c5f0-457f-8b7d-b23bec517cf1": {
+    "title": "Q-learning",
+    "authors": ["Christopher J. C. H. Watkins", "Peter Dayan"],
+    "year": 1992
+  },
+  "source:uuid:485af9e5-7f42-4b8c-b9f1-fa5b6b790b13": {
+    "title": "Policy Gradient Methods for Reinforcement Learning with Function Approximation",
+    "authors": ["Richard S. Sutton", "David McAllester", "Satinder P. Singh", "Yishay Mansour"],
+    "year": 2000
+  },
+  "source:arxiv:1406.2199": {
+    "title": "Deterministic Policy Gradient Algorithms",
+    "authors": ["David Silver", "Guy Lever", "Nicolas Heess", "Thomas Degris", "Daan Wierstra", "Martin Riedmiller"],
+    "year": 2014,
+    "arxiv_id": null,
+    "url": "https://proceedings.mlr.press/v32/silver14.html"
+  },
+  "source:uuid:34bc15ba-66aa-46f9-80b5-f4d38b3cde1f": {
+    "title": "Reinforcement Learning: An Introduction (2nd ed.)",
+    "authors": ["Richard S. Sutton", "Andrew G. Barto"],
+    "year": 2018
+  },
+  "source:uuid:fb0b20ac-254d-4ae4-98cf-a270ed15a5a5": {
+    "authors": ["Dimitri P. Bertsekas"]
+  },
+  "source:uuid:fd904023-8bdf-4112-97e1-2d22eb087254": {
+    "year": 2017
+  }
+}

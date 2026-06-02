@@ -9,15 +9,12 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import pytest
-
 # Add scripts/ to sys.path so the test file can import the modules.
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 import build_graph_export  # noqa: E402
 import sync_to_kb  # noqa: E402
-
 
 # ---------------------------------------------------------------------------
 # sync_to_kb.parse_paper_index
@@ -83,10 +80,15 @@ class TestUpdateStatusInLine:
     def test_basic_status_replacement(self):
         line = "| Bellman 1957 | Dynamic Programming | Foundational | 1957 | `[needed]` |"
         new_line = sync_to_kb.update_status_in_line(line, "downloaded")
-        assert new_line == "| Bellman 1957 | Dynamic Programming | Foundational | 1957 | `[downloaded]` |"
+        assert (
+            new_line
+            == "| Bellman 1957 | Dynamic Programming | Foundational | 1957 | `[downloaded]` |"
+        )
 
     def test_preserves_arxiv_link_in_id_cell(self):
-        line = "| [1707.06347](https://arxiv.org/abs/1707.06347) | PPO | x | 2017 | `[downloaded]` |"
+        line = (
+            "| [1707.06347](https://arxiv.org/abs/1707.06347) | PPO | x | 2017 | `[downloaded]` |"
+        )
         new_line = sync_to_kb.update_status_in_line(line, "in-kb")
         assert "[1707.06347](https://arxiv.org/abs/1707.06347)" in new_line
         assert "`[in-kb]`" in new_line
@@ -228,3 +230,163 @@ class TestMergeOverlay:
         assert merged["metadata"]["sections"] == ["1. Foundations", "2. Methods"]
         assert merged["metadata"]["overlay_node_count"] == 2
         assert merged["metadata"]["overlay_added_not_ingested"] == 2
+
+
+# ---------------------------------------------------------------------------
+# build_graph_export.short_label  (ported from enrich-citation-graph.mjs)
+# ---------------------------------------------------------------------------
+
+
+class TestShortLabel:
+    def test_no_authors_returns_year(self):
+        assert build_graph_export.short_label([], 2015) == "2015"
+        assert build_graph_export.short_label(None, 2015) == "2015"
+
+    def test_no_authors_no_year_returns_question_mark(self):
+        assert build_graph_export.short_label([], None) == "?"
+        assert build_graph_export.short_label(None, "") == "?"
+
+    def test_single_author_surname_and_year(self):
+        assert build_graph_export.short_label(["Richard S. Sutton"], 2018) == "Sutton 2018"
+        # multi-token name → last token is the surname
+        assert build_graph_export.short_label(["R. E. Kalman"], 1960) == "Kalman 1960"
+
+    def test_two_authors_ampersand(self):
+        assert (
+            build_graph_export.short_label(["Christopher J. C. H. Watkins", "Peter Dayan"], 1992)
+            == "Watkins & Dayan 1992"
+        )
+
+    def test_three_or_more_authors_et_al(self):
+        assert (
+            build_graph_export.short_label(
+                ["Volodymyr Mnih", "Koray Kavukcuoglu", "David Silver"], 2013
+            )
+            == "Mnih et al. 2013"
+        )
+
+    def test_single_author_missing_year_has_no_trailing_space(self):
+        assert build_graph_export.short_label(["Sutton"], None) == "Sutton"
+
+
+# ---------------------------------------------------------------------------
+# build_graph_export.apply_overrides_and_labels
+# ---------------------------------------------------------------------------
+
+
+class TestApplyOverridesAndLabels:
+    @staticmethod
+    def _graph(nodes):
+        return {"nodes": nodes, "edges": []}
+
+    def test_partial_override_authors_only_leaves_other_fields(self):
+        g = self._graph(
+            [{"id": "source:uuid:x", "label": "old", "data": {"title": "Keep", "year": 2017}}]
+        )
+        applied, junk, unmatched = build_graph_export.apply_overrides_and_labels(
+            g, {"source:uuid:x": {"authors": ["Dimitri P. Bertsekas"]}}
+        )
+        node = g["nodes"][0]
+        assert applied == 1 and junk == [] and unmatched == []
+        assert node["data"]["authors"] == ["Dimitri P. Bertsekas"]
+        assert node["data"]["title"] == "Keep"  # untouched
+        assert node["data"]["year"] == 2017  # untouched
+        assert node["label"] == "Bertsekas 2017"  # recomputed
+
+    def test_dpg_clears_arxiv_id_and_sets_url(self):
+        g = self._graph(
+            [
+                {
+                    "id": "source:arxiv:1406.2199",
+                    "label": "wrong",
+                    "data": {
+                        "title": "Two-Stream Convolutional Networks",
+                        "arxiv_id": "1406.2199",
+                        "year": 2014,
+                    },
+                }
+            ]
+        )
+        override = {
+            "source:arxiv:1406.2199": {
+                "title": "Deterministic Policy Gradient Algorithms",
+                "authors": ["David Silver", "Guy Lever", "Nicolas Heess"],
+                "year": 2014,
+                "arxiv_id": None,
+                "url": "https://proceedings.mlr.press/v32/silver14.html",
+            }
+        }
+        applied, junk, _ = build_graph_export.apply_overrides_and_labels(g, override)
+        data = g["nodes"][0]["data"]
+        assert applied == 1 and junk == []
+        assert "arxiv_id" not in data  # cleared (None)
+        assert data["title"] == "Deterministic Policy Gradient Algorithms"
+        assert data["url"] == "https://proceedings.mlr.press/v32/silver14.html"
+        assert g["nodes"][0]["label"] == "Silver et al. 2014"
+
+    def test_truthy_arxiv_id_is_set_not_cleared(self):
+        g = self._graph([{"id": "n", "label": "", "data": {}}])
+        build_graph_export.apply_overrides_and_labels(g, {"n": {"arxiv_id": "1234.5678"}})
+        assert g["nodes"][0]["data"]["arxiv_id"] == "1234.5678"
+
+    def test_filename_junk_title_is_flagged(self):
+        g = self._graph(
+            [
+                {
+                    "id": "source:arxiv:1312.5602",
+                    "label": "",
+                    "data": {"title": "1312.5602", "arxiv_id": "1312.5602"},
+                }
+            ]
+        )
+        _, junk, _ = build_graph_export.apply_overrides_and_labels(g, {})
+        assert junk == ["1312.5602"]
+
+    def test_unmatched_override_key_reported_as_stale(self):
+        g = self._graph([{"id": "present", "label": "", "data": {"year": 2020}}])
+        applied, _, unmatched = build_graph_export.apply_overrides_and_labels(
+            g, {"present": {"year": 2021}, "absent": {"year": 1999}}
+        )
+        assert applied == 1
+        assert unmatched == ["absent"]
+
+    def test_labels_recomputed_for_nodes_without_override(self):
+        g = self._graph(
+            [{"id": "n1", "label": "stale", "data": {"authors": ["Jane Roe"], "year": 2001}}]
+        )
+        build_graph_export.apply_overrides_and_labels(g, {})
+        assert g["nodes"][0]["label"] == "Roe 2001"
+
+    def test_empty_dict_override_counts_as_matched(self):
+        # An empty override dict means "this node id is curated, apply nothing" —
+        # it must count as applied and NOT be reported as stale/unmatched (mirrors
+        # the JS truthiness of {} in the original enrich script).
+        g = self._graph([{"id": "n", "label": "", "data": {"year": 2009}}])
+        applied, _, unmatched = build_graph_export.apply_overrides_and_labels(g, {"n": {}})
+        assert applied == 1
+        assert unmatched == []
+        assert g["nodes"][0]["label"] == "2009"  # label still recomputed
+
+
+# ---------------------------------------------------------------------------
+# build_graph_export.load_overrides
+# ---------------------------------------------------------------------------
+
+
+class TestLoadOverrides:
+    def test_ignores_underscore_doc_keys(self, tmp_path):
+        p = tmp_path / "ov.json"
+        p.write_text('{"_comment": "doc", "source:uuid:x": {"year": 2000}}')
+        ov = build_graph_export.load_overrides(p)
+        assert ov == {"source:uuid:x": {"year": 2000}}
+
+    def test_missing_file_returns_empty(self, tmp_path):
+        assert build_graph_export.load_overrides(tmp_path / "nope.json") == {}
+
+    def test_repo_overrides_file_has_dpg_correction(self):
+        ov = build_graph_export.load_overrides()  # references/graph_overrides.json
+        assert "_comment" not in ov  # doc keys stripped
+        assert len(ov) >= 8  # floor: the curated overrides (grows if more are added)
+        dpg = ov["source:arxiv:1406.2199"]
+        assert dpg["arxiv_id"] is None
+        assert dpg["title"] == "Deterministic Policy Gradient Algorithms"

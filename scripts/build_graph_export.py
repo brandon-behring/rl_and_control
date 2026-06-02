@@ -29,6 +29,7 @@ Env vars:
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -40,6 +41,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PAPER_INDEX = REPO_ROOT / "references" / "paper_index.md"
 DEFAULT_OUTPUT = REPO_ROOT / "exports" / "rl_citation_graph.json"
+OVERRIDES_PATH = REPO_ROOT / "references" / "graph_overrides.json"
 
 ROW_RE = re.compile(
     r"^\|\s*"
@@ -52,9 +54,7 @@ ROW_RE = re.compile(
     r"(?P<status_extra>.*?)"
     r"\s*\|\s*$"
 )
-ARXIV_LINK_RE = re.compile(
-    r"\[(?P<aid>\d{4}\.\d{4,5})\]\(https://arxiv\.org/abs/\d{4}\.\d{4,5}\)"
-)
+ARXIV_LINK_RE = re.compile(r"\[(?P<aid>\d{4}\.\d{4,5})\]\(https://arxiv\.org/abs/\d{4}\.\d{4,5}\)")
 SECTION_RE = re.compile(r"^##\s+(?P<num>[\w.+-]+?)\.?\s+(?P<title>.+?)\s*$")
 
 
@@ -210,6 +210,91 @@ def merge_overlay(raw_graph: dict, overlay_by_arxiv: dict[str, dict]) -> dict:
     return raw_graph
 
 
+def load_overrides(path: Path = OVERRIDES_PATH) -> dict[str, dict]:
+    """Load node-id-keyed curation overrides (see references/graph_overrides.json).
+
+    Keys beginning with ``_`` (e.g. ``_comment``) are documentation and ignored.
+    A missing file yields empty overrides — the export still succeeds, just
+    without the curation overlay.
+    """
+    if not path.exists():
+        print(
+            f"⚠ overrides file not found: {path} (skipping curation overlay)",
+            file=sys.stderr,
+        )
+        return {}
+    raw = json.loads(path.read_text())
+    return {k: v for k, v in raw.items() if not k.startswith("_")}
+
+
+def _norm_ws(s: object) -> str:
+    """Decode HTML entities and collapse whitespace (mirrors enrich.mjs normWs)."""
+    return re.sub(r"\s+", " ", html.unescape(str(s))).strip()
+
+
+def _surname(name: str) -> str:
+    """Last whitespace-delimited token of a normalized name ('R. E. Kalman' → 'Kalman')."""
+    parts = [p for p in _norm_ws(name).split(" ") if p]
+    return parts[-1] if parts else name
+
+
+def short_label(authors: list | None, year: object) -> str:
+    """Short author-year display label ('Mnih et al. 2013'), ported from enrich.mjs.
+
+    0 authors → the year (or '?'); 1 → 'Surname Y'; 2 → 'A & B Y'; 3+ → 'A et al. Y'.
+    """
+    y = "" if year is None else year
+    if not authors:
+        return str(y) if y else "?"
+    if len(authors) == 1:
+        return f"{_surname(authors[0])} {y}".strip()
+    if len(authors) == 2:
+        return f"{_surname(authors[0])} & {_surname(authors[1])} {y}".strip()
+    return f"{_surname(authors[0])} et al. {y}".strip()
+
+
+_JUNK_TITLE_RE = re.compile(r"^(arxiv:)?\d{4}\.\d{4,5}$", re.IGNORECASE)
+
+
+def apply_overrides_and_labels(
+    graph: dict, overrides: dict[str, dict]
+) -> tuple[int, list[str], list[str]]:
+    """Apply curation overrides + recompute short labels on every node, in place.
+
+    Mirrors the deleted brandon-behring.dev enrich-citation-graph.mjs:
+      - For a node whose id is in ``overrides``, set any present
+        title/authors/year/url/doi; for ``arxiv_id`` set-if-truthy else delete
+        (clears a wrong/absent id so the detail panel links via url/doi).
+      - Recompute ``node["label"]`` from the (possibly overridden) authors/year.
+      - Flag any node still carrying a filename-junk title (e.g. ``1312.5602``).
+
+    Returns ``(applied, still_junk, unmatched_override_keys)``.
+    """
+    applied = 0
+    still_junk: list[str] = []
+    used_keys: set[str] = set()
+    for node in graph.get("nodes", []):
+        data = node.setdefault("data", {})
+        override = overrides.get(node["id"])
+        if override is not None:
+            used_keys.add(node["id"])
+            for field in ("title", "authors", "year", "url", "doi"):
+                if field in override:
+                    data[field] = override[field]
+            if "arxiv_id" in override:
+                if override["arxiv_id"]:
+                    data["arxiv_id"] = override["arxiv_id"]
+                else:
+                    data.pop("arxiv_id", None)
+            applied += 1
+        node["label"] = short_label(data.get("authors"), data.get("year"))
+        title = data.get("title")
+        if title and _JUNK_TITLE_RE.match(str(title).strip()):
+            still_junk.append(data.get("arxiv_id") or node["id"])
+    unmatched = [k for k in overrides if k not in used_keys]
+    return applied, still_junk, unmatched
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Build merged RL citation graph JSON for brandon-behring.dev."
@@ -277,13 +362,24 @@ def main() -> None:
 
     merged = merge_overlay(raw_graph, overlay_by_arxiv)
 
+    overrides = load_overrides()
+    applied, still_junk, unmatched = apply_overrides_and_labels(merged, overrides)
+    merged["metadata"]["overrides_source"] = "references/graph_overrides.json"
+    merged["metadata"]["overrides_applied"] = applied
+    print(f"Curation: {applied} override(s) applied, " f"{len(merged['nodes'])} labels recomputed.")
+    if unmatched:
+        print(
+            f"  ⚠ {len(unmatched)} override key(s) matched no node (stale?): {unmatched}",
+            file=sys.stderr,
+        )
+
     n_nodes = len(merged.get("nodes", []))
     n_edges = len(merged.get("edges", []))
     n_overlay_added = merged["metadata"]["overlay_added_not_ingested"]
     n_sections = len(merged["metadata"]["sections"])
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(merged, indent=2, ensure_ascii=False))
+    args.output.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n")
     print(
         f"\n✓ Wrote {args.output}\n"
         f"  {n_nodes} nodes "
@@ -291,6 +387,13 @@ def main() -> None:
         f"  {n_edges} edges\n"
         f"  {n_sections} sections"
     )
+    if still_junk:
+        print(
+            f"\n⚠ {len(still_junk)} node(s) still carry filename-junk titles "
+            f"(not covered by research-kb#20): {still_junk}",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
 
 if __name__ == "__main__":

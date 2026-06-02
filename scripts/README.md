@@ -9,7 +9,7 @@ JSON consumed at `brandon-behring.dev/lab/research-graph/`.
 | Script | Purpose |
 |---|---|
 | `sync_to_kb.py` | Parse `references/paper_index.md`, subprocess research-kb's `ingest_rl_subset.py` for `[downloaded]` arxiv papers, update statuses in paper_index.md to `[in-kb]` (in-place). |
-| `build_graph_export.py` | Parse `references/paper_index.md`, subprocess `research-kb graph export`, merge overlay metadata (section, key_finding), write `exports/rl_citation_graph.json`. |
+| `build_graph_export.py` | Parse `references/paper_index.md`, subprocess `research-kb graph export`, merge overlay metadata (section, key_finding), apply node-id curation overrides from `references/graph_overrides.json` + recompute short display labels, write `exports/rl_citation_graph.json`. |
 
 ## Makefile targets
 
@@ -57,6 +57,13 @@ npm run build
 
 If steps 2-4 are already done (or if no new sources were ingested), you
 can skip them and just run steps 5-7.
+
+**Curation overrides** — non-arXiv classics whose KB titles are
+filename-junk, textbook metadata, and the DPG arXiv-id correction — live in
+`references/graph_overrides.json` (keyed by node id; partial overrides
+allowed). `build_graph_export.py` applies them and recomputes each node's
+short display label in step 5, so `brandon-behring.dev` consumes the JSON
+verbatim (no post-export step).
 
 ## Architecture notes
 

@@ -4,7 +4,7 @@
   "metadata": {
     "topic": "RL and optimal control",
     "source": "research-kb",
-    "generated_at": "2026-06-01T22:59:18.510282+00:00",
+    "generated_at": "2026-06-02T01:55:31.337041+00:00",
     "node_count": 95,
     "edge_count": 51,
     "ingested_count": 95,
@@ -41,13 +41,15 @@
       "E-A. Multi-Agent RL (Elective)",
       "E-C. Hierarchical RL (Elective)",
       "E-D. Sim-to-Real (Elective Supplement)"
-    ]
+    ],
+    "overrides_source": "references/graph_overrides.json",
+    "overrides_applied": 8
   },
   "nodes": [
     {
       "id": "source:arxiv:1312.5602",
       "type": "source",
-      "label": "Playing Atari with Deep Reinforcement Learning",
+      "label": "Mnih et al. 2013",
       "data": {
         "title": "Playing Atari with Deep Reinforcement Learning",
         "year": 2013,
@@ -74,15 +76,18 @@
     {
       "id": "source:arxiv:1406.2199",
       "type": "source",
-      "label": "Two-Stream Convolutional Networks for Action Recognition in Videos",
+      "label": "Silver et al. 2014",
       "data": {
-        "title": "Two-Stream Convolutional Networks for Action Recognition in Videos",
+        "title": "Deterministic Policy Gradient Algorithms",
         "year": 2014,
         "authors": [
-          "Karen Simonyan",
-          "Andrew Zisserman"
+          "David Silver",
+          "Guy Lever",
+          "Nicolas Heess",
+          "Thomas Degris",
+          "Daan Wierstra",
+          "Martin Riedmiller"
         ],
-        "arxiv_id": "1406.2199",
         "source_id": "aa2dfe22-94b1-45ac-99dc-201bf8219472",
         "kb_status": "ingested",
         "citation_authority": null,
@@ -90,13 +95,14 @@
         "section": "3. Off-Policy Continuous Control",
         "key_finding": "DPG: deterministic policy gradient theorem; foundation for DDPG",
         "paper_index_status": "downloaded",
-        "paper_index_year": 2014
+        "paper_index_year": 2014,
+        "url": "https://proceedings.mlr.press/v32/silver14.html"
       }
     },
     {
       "id": "source:arxiv:1502.05477",
       "type": "source",
-      "label": "Trust Region Policy Optimization",
+      "label": "Schulman et al. 2015",
       "data": {
         "title": "Trust Region Policy Optimization",
         "year": 2015,
@@ -121,7 +127,7 @@
     {
       "id": "source:arxiv:1504.00702",
       "type": "source",
-      "label": "End-to-End Training of Deep Visuomotor Policies",
+      "label": "Levine et al. 2015",
       "data": {
         "title": "End-to-End Training of Deep Visuomotor Policies",
         "year": 2015,
@@ -145,7 +151,7 @@
     {
       "id": "source:arxiv:1506.02438",
       "type": "source",
-      "label": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+      "label": "Schulman et al. 2015",
       "data": {
         "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
         "year": 2015,
@@ -170,7 +176,7 @@
     {
       "id": "source:arxiv:1509.02971",
       "type": "source",
-      "label": "Continuous control with deep reinforcement learning",
+      "label": "Lillicrap et al. 2015",
       "data": {
         "title": "Continuous control with deep reinforcement learning",
         "year": 2015,
@@ -198,7 +204,7 @@
     {
       "id": "source:arxiv:1509.06461",
       "type": "source",
-      "label": "Deep Reinforcement Learning with Double Q-learning",
+      "label": "Hasselt et al. 2015",
       "data": {
         "title": "Deep Reinforcement Learning with Double Q-learning",
         "year": 2015,
@@ -221,7 +227,7 @@
     {
       "id": "source:arxiv:1511.05952",
       "type": "source",
-      "label": "Prioritized Experience Replay",
+      "label": "Schaul et al. 2015",
       "data": {
         "title": "Prioritized Experience Replay",
         "year": 2015,
@@ -245,7 +251,7 @@
     {
       "id": "source:arxiv:1511.06581",
       "type": "source",
-      "label": "Dueling Network Architectures for Deep Reinforcement Learning",
+      "label": "Wang et al. 2015",
       "data": {
         "title": "Dueling Network Architectures for Deep Reinforcement Learning",
         "year": 2015,
@@ -271,7 +277,7 @@
     {
       "id": "source:arxiv:1602.01783",
       "type": "source",
-      "label": "Asynchronous Methods for Deep Reinforcement Learning",
+      "label": "Mnih et al. 2016",
       "data": {
         "title": "Asynchronous Methods for Deep Reinforcement Learning",
         "year": 2016,
@@ -299,7 +305,7 @@
     {
       "id": "source:arxiv:1609.05140",
       "type": "source",
-      "label": "The Option-Critic Architecture",
+      "label": "Bacon et al. 2016",
       "data": {
         "title": "The Option-Critic Architecture",
         "year": 2016,
@@ -322,7 +328,7 @@
     {
       "id": "source:arxiv:1703.01161",
       "type": "source",
-      "label": "FeUdal Networks for Hierarchical Reinforcement Learning",
+      "label": "Vezhnevets et al. 2017",
       "data": {
         "title": "FeUdal Networks for Hierarchical Reinforcement Learning",
         "year": 2017,
@@ -349,7 +355,7 @@
     {
       "id": "source:arxiv:1703.03400",
       "type": "source",
-      "label": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
+      "label": "Finn et al. 2017",
       "data": {
         "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
         "year": 2017,
@@ -372,7 +378,7 @@
     {
       "id": "source:arxiv:1703.06907",
       "type": "source",
-      "label": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
+      "label": "Tobin et al. 2017",
       "data": {
         "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
         "year": 2017,
@@ -398,7 +404,7 @@
     {
       "id": "source:arxiv:1706.02275",
       "type": "source",
-      "label": "Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments",
+      "label": "Lowe et al. 2017",
       "data": {
         "title": "Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments",
         "year": 2017,
@@ -424,7 +430,7 @@
     {
       "id": "source:arxiv:1707.01495",
       "type": "source",
-      "label": "Hindsight Experience Replay",
+      "label": "Andrychowicz et al. 2017",
       "data": {
         "title": "Hindsight Experience Replay",
         "year": 2017,
@@ -454,7 +460,7 @@
     {
       "id": "source:arxiv:1707.06347",
       "type": "source",
-      "label": "Proximal Policy Optimization Algorithms",
+      "label": "Schulman et al. 2017",
       "data": {
         "title": "Proximal Policy Optimization Algorithms",
         "year": 2017,
@@ -479,7 +485,7 @@
     {
       "id": "source:arxiv:1709.06560",
       "type": "source",
-      "label": "Deep Reinforcement Learning that Matters",
+      "label": "Henderson et al. 2017",
       "data": {
         "title": "Deep Reinforcement Learning that Matters",
         "year": 2017,
@@ -505,7 +511,7 @@
     {
       "id": "source:arxiv:1710.02298",
       "type": "source",
-      "label": "Rainbow: Combining Improvements in Deep Reinforcement Learning",
+      "label": "Hessel et al. 2017",
       "data": {
         "title": "Rainbow: Combining Improvements in Deep Reinforcement Learning",
         "year": 2017,
@@ -535,7 +541,7 @@
     {
       "id": "source:arxiv:1710.06537",
       "type": "source",
-      "label": "Sim-to-Real Transfer of Robotic Control with Dynamics Randomization",
+      "label": "Peng et al. 2017",
       "data": {
         "title": "Sim-to-Real Transfer of Robotic Control with Dynamics Randomization",
         "year": 2017,
@@ -559,7 +565,7 @@
     {
       "id": "source:arxiv:1712.01815",
       "type": "source",
-      "label": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+      "label": "Silver et al. 2017",
       "data": {
         "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
         "year": 2017,
@@ -592,7 +598,7 @@
     {
       "id": "source:arxiv:1801.01290",
       "type": "source",
-      "label": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+      "label": "Haarnoja et al. 2018",
       "data": {
         "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
         "year": 2018,
@@ -616,7 +622,7 @@
     {
       "id": "source:arxiv:1802.09477",
       "type": "source",
-      "label": "Addressing Function Approximation Error in Actor-Critic Methods",
+      "label": "Fujimoto et al. 2018",
       "data": {
         "title": "Addressing Function Approximation Error in Actor-Critic Methods",
         "year": 2018,
@@ -639,7 +645,7 @@
     {
       "id": "source:arxiv:1803.10122",
       "type": "source",
-      "label": "World Models",
+      "label": "Ha & Schmidhuber 2018",
       "data": {
         "title": "World Models",
         "year": 2018,
@@ -661,7 +667,7 @@
     {
       "id": "source:arxiv:1803.11485",
       "type": "source",
-      "label": "QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning",
+      "label": "Rashid et al. 2018",
       "data": {
         "title": "QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning",
         "year": 2018,
@@ -687,7 +693,7 @@
     {
       "id": "source:arxiv:1804.02717",
       "type": "source",
-      "label": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+      "label": "Peng et al. 2018",
       "data": {
         "title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
         "year": 2018,
@@ -711,7 +717,7 @@
     {
       "id": "source:arxiv:1805.00909",
       "type": "source",
-      "label": "Reinforcement Learning and Control as Probabilistic Inference: Tutorial and Review",
+      "label": "Levine 2018",
       "data": {
         "title": "Reinforcement Learning and Control as Probabilistic Inference: Tutorial and Review",
         "year": 2018,
@@ -732,7 +738,7 @@
     {
       "id": "source:arxiv:1805.08296",
       "type": "source",
-      "label": "Data-Efficient Hierarchical Reinforcement Learning",
+      "label": "Nachum et al. 2018",
       "data": {
         "title": "Data-Efficient Hierarchical Reinforcement Learning",
         "year": 2018,
@@ -756,7 +762,7 @@
     {
       "id": "source:arxiv:1805.12114",
       "type": "source",
-      "label": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+      "label": "Chua et al. 2018",
       "data": {
         "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
         "year": 2018,
@@ -780,7 +786,7 @@
     {
       "id": "source:arxiv:1806.09460",
       "type": "source",
-      "label": "A Tour of Reinforcement Learning: The View from Continuous Control",
+      "label": "Recht 2018",
       "data": {
         "title": "A Tour of Reinforcement Learning: The View from Continuous Control",
         "year": 2018,
@@ -801,7 +807,7 @@
     {
       "id": "source:arxiv:1808.00177",
       "type": "source",
-      "label": "Learning Dexterous In-Hand Manipulation",
+      "label": "OpenAI et al. 2018",
       "data": {
         "title": "Learning Dexterous In-Hand Manipulation",
         "year": 2018,
@@ -838,7 +844,7 @@
     {
       "id": "source:arxiv:1810.13400",
       "type": "source",
-      "label": "Differentiable MPC for End-to-end Planning and Control",
+      "label": "Amos et al. 2018",
       "data": {
         "title": "Differentiable MPC for End-to-end Planning and Control",
         "year": 2018,
@@ -863,7 +869,7 @@
     {
       "id": "source:arxiv:1811.00168",
       "type": "source",
-      "label": "Stochastic Control with Affine Dynamics and Extended Quadratic Costs",
+      "label": "Barratt & Boyd 2018",
       "data": {
         "title": "Stochastic Control with Affine Dynamics and Extended Quadratic Costs",
         "year": 2018,
@@ -885,7 +891,7 @@
     {
       "id": "source:arxiv:1811.04551",
       "type": "source",
-      "label": "Learning Latent Dynamics for Planning from Pixels",
+      "label": "Hafner et al. 2018",
       "data": {
         "title": "Learning Latent Dynamics for Planning from Pixels",
         "year": 2018,
@@ -912,7 +918,7 @@
     {
       "id": "source:arxiv:1812.05905",
       "type": "source",
-      "label": "Soft Actor-Critic Algorithms and Applications",
+      "label": "Haarnoja et al. 2018",
       "data": {
         "title": "Soft Actor-Critic Algorithms and Applications",
         "year": 2018,
@@ -943,7 +949,7 @@
     {
       "id": "source:arxiv:1906.08253",
       "type": "source",
-      "label": "When to Trust Your Model: Model-Based Policy Optimization",
+      "label": "Janner et al. 2019",
       "data": {
         "title": "When to Trust Your Model: Model-Based Policy Optimization",
         "year": 2019,
@@ -967,7 +973,7 @@
     {
       "id": "source:arxiv:1910.07113",
       "type": "source",
-      "label": "Solving Rubik's Cube with a Robot Hand",
+      "label": "OpenAI et al. 2019",
       "data": {
         "title": "Solving Rubik's Cube with a Robot Hand",
         "year": 2019,
@@ -1006,7 +1012,7 @@
     {
       "id": "source:arxiv:1911.08265",
       "type": "source",
-      "label": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model",
+      "label": "Schrittwieser et al. 2019",
       "data": {
         "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model",
         "year": 2019,
@@ -1038,7 +1044,7 @@
     {
       "id": "source:arxiv:1912.06680",
       "type": "source",
-      "label": "Dota 2 with Large Scale Deep Reinforcement Learning",
+      "label": "OpenAI et al. 2019",
       "data": {
         "title": "Dota 2 with Large Scale Deep Reinforcement Learning",
         "year": 2019,
@@ -1085,7 +1091,7 @@
     {
       "id": "source:arxiv:2002.04523",
       "type": "source",
-      "label": "Objective Mismatch in Model-based Reinforcement Learning",
+      "label": "Lambert et al. 2020",
       "data": {
         "title": "Objective Mismatch in Model-based Reinforcement Learning",
         "year": 2020,
@@ -1109,7 +1115,7 @@
     {
       "id": "source:arxiv:2004.04136",
       "type": "source",
-      "label": "CURL: Contrastive Unsupervised Representations for Reinforcement Learning",
+      "label": "Srinivas et al. 2020",
       "data": {
         "title": "CURL: Contrastive Unsupervised Representations for Reinforcement Learning",
         "year": 2020,
@@ -1132,7 +1138,7 @@
     {
       "id": "source:arxiv:2004.07584",
       "type": "source",
-      "label": "Reinforcement Learning for Safety-Critical Control under Model Uncertainty, using Control Lyapunov Functions and Control Barrier Functions",
+      "label": "Choi et al. 2020",
       "data": {
         "title": "Reinforcement Learning for Safety-Critical Control under Model Uncertainty, using Control Lyapunov Functions and Control Barrier Functions",
         "year": 2020,
@@ -1156,7 +1162,7 @@
     {
       "id": "source:arxiv:2005.01643",
       "type": "source",
-      "label": "Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems",
+      "label": "Levine et al. 2020",
       "data": {
         "title": "Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems",
         "year": 2020,
@@ -1180,7 +1186,7 @@
     {
       "id": "source:arxiv:2005.12729",
       "type": "source",
-      "label": "Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO",
+      "label": "Engstrom et al. 2020",
       "data": {
         "title": "Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO",
         "year": 2020,
@@ -1207,7 +1213,7 @@
     {
       "id": "source:arxiv:2006.04779",
       "type": "source",
-      "label": "Conservative Q-Learning for Offline Reinforcement Learning",
+      "label": "Kumar et al. 2020",
       "data": {
         "title": "Conservative Q-Learning for Offline Reinforcement Learning",
         "year": 2020,
@@ -1231,7 +1237,7 @@
     {
       "id": "source:arxiv:2006.07869",
       "type": "source",
-      "label": "Benchmarking Multi-Agent Deep Reinforcement Learning Algorithms in Cooperative Tasks",
+      "label": "Papoudakis et al. 2020",
       "data": {
         "title": "Benchmarking Multi-Agent Deep Reinforcement Learning Algorithms in Cooperative Tasks",
         "year": 2020,
@@ -1255,7 +1261,7 @@
     {
       "id": "source:arxiv:2009.05228",
       "type": "source",
-      "label": "Conditional Coupled Generative Adversarial Networks for Zero-Shot Domain Adaptation",
+      "label": "Wang & Jiang 2020",
       "data": {
         "title": "Conditional Coupled Generative Adversarial Networks for Zero-Shot Domain Adaptation",
         "year": 2020,
@@ -1277,7 +1283,7 @@
     {
       "id": "source:arxiv:2010.02193",
       "type": "source",
-      "label": "Mastering Atari with Discrete World Models",
+      "label": "Hafner et al. 2020",
       "data": {
         "title": "Mastering Atari with Discrete World Models",
         "year": 2020,
@@ -1301,7 +1307,7 @@
     {
       "id": "source:arxiv:2010.11251",
       "type": "source",
-      "label": "Learning Quadrupedal Locomotion over Challenging Terrain",
+      "label": "Lee et al. 2020",
       "data": {
         "title": "Learning Quadrupedal Locomotion over Challenging Terrain",
         "year": 2020,
@@ -1326,7 +1332,7 @@
     {
       "id": "source:arxiv:2011.03506",
       "type": "source",
-      "label": "The Value Equivalence Principle for Model-Based Reinforcement Learning",
+      "label": "Grimm et al. 2020",
       "data": {
         "title": "The Value Equivalence Principle for Model-Based Reinforcement Learning",
         "year": 2020,
@@ -1350,7 +1356,7 @@
     {
       "id": "source:arxiv:2103.01955",
       "type": "source",
-      "label": "The Surprising Effectiveness of PPO in Cooperative, Multi-Agent Games",
+      "label": "Yu et al. 2021",
       "data": {
         "title": "The Surprising Effectiveness of PPO in Cooperative, Multi-Agent Games",
         "year": 2021,
@@ -1377,7 +1383,7 @@
     {
       "id": "source:arxiv:2106.01345",
       "type": "source",
-      "label": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+      "label": "Chen et al. 2021",
       "data": {
         "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
         "year": 2021,
@@ -1406,7 +1412,7 @@
     {
       "id": "source:arxiv:2107.09645",
       "type": "source",
-      "label": "Mastering Visual Continuous Control: Improved Data-Augmented Reinforcement Learning",
+      "label": "Yarats et al. 2021",
       "data": {
         "title": "Mastering Visual Continuous Control: Improved Data-Augmented Reinforcement Learning",
         "year": 2021,
@@ -1430,7 +1436,7 @@
     {
       "id": "source:arxiv:2110.06169",
       "type": "source",
-      "label": "Offline Reinforcement Learning with Implicit Q-Learning",
+      "label": "Kostrikov et al. 2021",
       "data": {
         "title": "Offline Reinforcement Learning with Implicit Q-Learning",
         "year": 2021,
@@ -1453,7 +1459,7 @@
     {
       "id": "source:arxiv:2203.04955",
       "type": "source",
-      "label": "Temporal Difference Learning for Model Predictive Control",
+      "label": "Hansen et al. 2022",
       "data": {
         "title": "Temporal Difference Learning for Model Predictive Control",
         "year": 2022,
@@ -1476,7 +1482,7 @@
     {
       "id": "source:arxiv:2204.01464",
       "type": "source",
-      "label": "Value Gradient weighted Model-Based Reinforcement Learning",
+      "label": "Voelcker et al. 2022",
       "data": {
         "title": "Value Gradient weighted Model-Based Reinforcement Learning",
         "year": 2022,
@@ -1500,7 +1506,7 @@
     {
       "id": "source:arxiv:2205.10330",
       "type": "source",
-      "label": "A Review of Safe Reinforcement Learning: Methods, Theory and Applications",
+      "label": "Gu et al. 2022",
       "data": {
         "title": "A Review of Safe Reinforcement Learning: Methods, Theory and Applications",
         "year": 2022,
@@ -1527,7 +1533,7 @@
     {
       "id": "source:arxiv:2206.09328",
       "type": "source",
-      "label": "A Survey on Model-based Reinforcement Learning",
+      "label": "Luo et al. 2022",
       "data": {
         "title": "A Survey on Model-based Reinforcement Learning",
         "year": 2022,
@@ -1553,7 +1559,7 @@
     {
       "id": "source:arxiv:2209.00588",
       "type": "source",
-      "label": "Transformers are Sample-Efficient World Models",
+      "label": "Micheli et al. 2022",
       "data": {
         "title": "Transformers are Sample-Efficient World Models",
         "year": 2022,
@@ -1576,7 +1582,7 @@
     {
       "id": "source:arxiv:2301.04104",
       "type": "source",
-      "label": "Mastering Diverse Domains through World Models",
+      "label": "Hafner et al. 2023",
       "data": {
         "title": "Mastering Diverse Domains through World Models",
         "year": 2023,
@@ -1600,7 +1606,7 @@
     {
       "id": "source:arxiv:2301.08243",
       "type": "source",
-      "label": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+      "label": "Assran et al. 2023",
       "data": {
         "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
         "year": 2023,
@@ -1628,7 +1634,7 @@
     {
       "id": "source:arxiv:2303.03381",
       "type": "source",
-      "label": "Real-world humanoid locomotion with reinforcement learning",
+      "label": "Radosavovic et al. 2023",
       "data": {
         "title": "Real-world humanoid locomotion with reinforcement learning",
         "year": 2023,
@@ -1654,7 +1660,7 @@
     {
       "id": "source:arxiv:2306.09852",
       "type": "source",
-      "label": "Actor-Critic Model Predictive Control: Differentiable Optimization meets Reinforcement Learning for Agile Flight",
+      "label": "Romero et al. 2023",
       "data": {
         "title": "Actor-Critic Model Predictive Control: Differentiable Optimization meets Reinforcement Learning for Agile Flight",
         "year": 2023,
@@ -1678,7 +1684,7 @@
     {
       "id": "source:arxiv:2307.02064",
       "type": "source",
-      "label": "Facing Off World Model Backbones: RNNs, Transformers, and S4",
+      "label": "Deng et al. 2023",
       "data": {
         "title": "Facing Off World Model Backbones: RNNs, Transformers, and S4",
         "year": 2023,
@@ -1701,7 +1707,7 @@
     {
       "id": "source:arxiv:2310.06253",
       "type": "source",
-      "label": "A Unified View on Solving Objective Mismatch in Model-Based Reinforcement Learning",
+      "label": "Wei et al. 2023",
       "data": {
         "title": "A Unified View on Solving Objective Mismatch in Model-Based Reinforcement Learning",
         "year": 2023,
@@ -1726,7 +1732,7 @@
     {
       "id": "source:arxiv:2310.16828",
       "type": "source",
-      "label": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+      "label": "Hansen et al. 2023",
       "data": {
         "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
         "year": 2023,
@@ -1749,7 +1755,7 @@
     {
       "id": "source:arxiv:2312.06211",
       "type": "source",
-      "label": "Structured state-space models are deep Wiener models",
+      "label": "Bonassi et al. 2023",
       "data": {
         "title": "Structured state-space models are deep Wiener models",
         "year": 2023,
@@ -1773,7 +1779,7 @@
     {
       "id": "source:arxiv:2312.15521",
       "type": "source",
-      "label": "BP-MPC: Optimizing the Closed-Loop Performance of MPC using BackPropagation",
+      "label": "Zuliani et al. 2023",
       "data": {
         "title": "BP-MPC: Optimizing the Closed-Loop Performance of MPC using BackPropagation",
         "year": 2023,
@@ -1796,7 +1802,7 @@
     {
       "id": "source:arxiv:2403.04253",
       "type": "source",
-      "label": "Mastering Memory Tasks with World Models",
+      "label": "Samsami et al. 2024",
       "data": {
         "title": "Mastering Memory Tasks with World Models",
         "year": 2024,
@@ -1820,7 +1826,7 @@
     {
       "id": "source:arxiv:2404.08471",
       "type": "source",
-      "label": "Revisiting Feature Prediction for Learning Visual Representations from Video",
+      "label": "Bardes et al. 2024",
       "data": {
         "title": "Revisiting Feature Prediction for Learning Visual Representations from Video",
         "year": 2024,
@@ -1848,7 +1854,7 @@
     {
       "id": "source:arxiv:2406.00592",
       "type": "source",
-      "label": "Model Predictive Control and Reinforcement Learning: A Unified Framework Based on Dynamic Programming",
+      "label": "Bertsekas 2024",
       "data": {
         "title": "Model Predictive Control and Reinforcement Learning: A Unified Framework Based on Dynamic Programming",
         "year": 2024,
@@ -1869,7 +1875,7 @@
     {
       "id": "source:arxiv:2408.03539",
       "type": "source",
-      "label": "Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes",
+      "label": "Tang et al. 2024",
       "data": {
         "title": "Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes",
         "year": 2024,
@@ -1895,7 +1901,7 @@
     {
       "id": "source:arxiv:2410.08893",
       "type": "source",
-      "label": "Drama: Mamba-Enabled Model-Based Reinforcement Learning Is Sample and Parameter Efficient",
+      "label": "Wang et al. 2024",
       "data": {
         "title": "Drama: Mamba-Enabled Model-Based Reinforcement Learning Is Sample and Parameter Efficient",
         "year": 2024,
@@ -1920,7 +1926,7 @@
     {
       "id": "source:arxiv:2502.00021",
       "type": "source",
-      "label": "PixelBrax: Learning Continuous Control from Pixels End-to-End on the GPU",
+      "label": "McInroe & Garcin 2025",
       "data": {
         "title": "PixelBrax: Learning Continuous Control from Pixels End-to-End on the GPU",
         "year": 2025,
@@ -1942,7 +1948,7 @@
     {
       "id": "source:arxiv:2502.02133",
       "type": "source",
-      "label": "Synthesis of Model Predictive Control and Reinforcement Learning: Survey and Classification",
+      "label": "Reiter et al. 2025",
       "data": {
         "title": "Synthesis of Model Predictive Control and Reinforcement Learning: Survey and Classification",
         "year": 2025,
@@ -1971,7 +1977,7 @@
     {
       "id": "source:arxiv:2502.13187",
       "type": "source",
-      "label": "A Survey of Sim-to-Real Methods in RL: Progress, Prospects and Challenges with Foundation Models",
+      "label": "Da et al. 2025",
       "data": {
         "title": "A Survey of Sim-to-Real Methods in RL: Progress, Prospects and Challenges with Foundation Models",
         "year": 2025,
@@ -1997,7 +2003,7 @@
     {
       "id": "source:arxiv:2502.20168",
       "type": "source",
-      "label": "Accelerating Model-Based Reinforcement Learning with State-Space World Models",
+      "label": "Krinner et al. 2025",
       "data": {
         "title": "Accelerating Model-Based Reinforcement Learning with State-Space World Models",
         "year": 2025,
@@ -2021,7 +2027,7 @@
     {
       "id": "source:arxiv:2505.08238",
       "type": "source",
-      "label": "Motion Control of High-Dimensional Musculoskeletal Systems with Hierarchical Model-Based Planning",
+      "label": "Wei et al. 2025",
       "data": {
         "title": "Motion Control of High-Dimensional Musculoskeletal Systems with Hierarchical Model-Based Planning",
         "year": 2025,
@@ -2045,7 +2051,7 @@
     {
       "id": "source:arxiv:2505.17342",
       "type": "source",
-      "label": "A Survey of Safe Reinforcement Learning and Constrained MDPs: A Technical Survey on Single-Agent and Multi-Agent Safety",
+      "label": "Kushwaha et al. 2025",
       "data": {
         "title": "A Survey of Safe Reinforcement Learning and Constrained MDPs: A Technical Survey on Single-Agent and Multi-Agent Safety",
         "year": 2025,
@@ -2069,7 +2075,7 @@
     {
       "id": "source:arxiv:2505.22772",
       "type": "source",
-      "label": "Calibrated Value-Aware Model Learning with Probabilistic Environment Models",
+      "label": "Voelcker et al. 2025",
       "data": {
         "title": "Calibrated Value-Aware Model Learning with Probabilistic Environment Models",
         "year": 2025,
@@ -2095,7 +2101,7 @@
     {
       "id": "source:arxiv:2506.09985",
       "type": "source",
-      "label": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+      "label": "Assran et al. 2025",
       "data": {
         "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
         "year": 2025,
@@ -2145,7 +2151,7 @@
     {
       "id": "source:arxiv:2508.09128",
       "type": "source",
-      "label": "A Review On Safe Reinforcement Learning Using Lyapunov and Barrier Functions",
+      "label": "Kushwaha & Biron 2025",
       "data": {
         "title": "A Review On Safe Reinforcement Learning Using Lyapunov and Barrier Functions",
         "year": 2025,
@@ -2167,7 +2173,7 @@
     {
       "id": "source:arxiv:2510.06179",
       "type": "source",
-      "label": "Differentiable Model Predictive Control on the GPU",
+      "label": "Adabag et al. 2025",
       "data": {
         "title": "Differentiable Model Predictive Control on the GPU",
         "year": 2025,
@@ -2191,7 +2197,7 @@
     {
       "id": "source:arxiv:2603.28243",
       "type": "source",
-      "label": "Cost-Matching Model Predictive Control for Efficient Reinforcement Learning in Humanoid Locomotion",
+      "label": "Cai et al. 2026",
       "data": {
         "title": "Cost-Matching Model Predictive Control for Efficient Reinforcement Learning in Humanoid Locomotion",
         "year": 2026,
@@ -2215,7 +2221,7 @@
     {
       "id": "source:uuid:2272bf89-b5cd-4c55-8e23-fb8a72dbcd82",
       "type": "source",
-      "label": "Dynamic Programming and Markov Processes",
+      "label": "Howard 1960",
       "data": {
         "title": "Dynamic Programming and Markov Processes",
         "year": 1960,
@@ -2239,7 +2245,7 @@
     {
       "id": "source:uuid:1be28bd5-858b-4ecf-99e5-f9e2688c987c",
       "type": "source",
-      "label": "The Mathematical Theory of Optimal Processes",
+      "label": "Pontryagin et al. 1962",
       "data": {
         "title": "The Mathematical Theory of Optimal Processes",
         "year": 1962,
@@ -2266,7 +2272,7 @@
     {
       "id": "source:uuid:9d8aa8b7-6e6f-491e-95b6-6a76afe80f8f",
       "type": "source",
-      "label": "Dynamic Programming",
+      "label": "Bellman 1957",
       "data": {
         "title": "Dynamic Programming",
         "year": 1957,
@@ -2290,7 +2296,7 @@
     {
       "id": "source:uuid:350bc42b-735c-438c-b1ea-63abad1fbc59",
       "type": "source",
-      "label": "Abstract Dynamic Programming, 3rd Edition",
+      "label": "Bertsekas 2022",
       "data": {
         "title": "Abstract Dynamic Programming, 3rd Edition",
         "year": 2022,
@@ -2314,11 +2320,13 @@
     {
       "id": "source:uuid:9ff4349b-11de-47b4-a3b7-19adc04d0970",
       "type": "source",
-      "label": "Kalman Filtering 1960",
+      "label": "Kalman 1960",
       "data": {
-        "title": "Kalman Filtering 1960",
+        "title": "A New Approach to Linear Filtering and Prediction Problems",
         "year": 1960,
-        "authors": [],
+        "authors": [
+          "R. E. Kalman"
+        ],
         "arxiv_id": null,
         "doi": "10.1115/1.3662552",
         "isbn": null,
@@ -2336,11 +2344,13 @@
     {
       "id": "source:uuid:036ec0aa-4a4f-498a-ba75-b3c24f2255ea",
       "type": "source",
-      "label": "Kalman Optimal Control 1960",
+      "label": "Kalman 1960",
       "data": {
-        "title": "Kalman Optimal Control 1960",
+        "title": "Contributions to the Theory of Optimal Control",
         "year": 1960,
-        "authors": [],
+        "authors": [
+          "R. E. Kalman"
+        ],
         "arxiv_id": null,
         "doi": null,
         "isbn": null,
@@ -2358,11 +2368,14 @@
     {
       "id": "source:uuid:1780be3f-c5f0-457f-8b7d-b23bec517cf1",
       "type": "source",
-      "label": "Watkins Qlearning 1992",
+      "label": "Watkins & Dayan 1992",
       "data": {
-        "title": "Watkins Qlearning 1992",
+        "title": "Q-learning",
         "year": 1992,
-        "authors": [],
+        "authors": [
+          "Christopher J. C. H. Watkins",
+          "Peter Dayan"
+        ],
         "arxiv_id": null,
         "doi": null,
         "isbn": null,
@@ -2380,11 +2393,16 @@
     {
       "id": "source:uuid:485af9e5-7f42-4b8c-b9f1-fa5b6b790b13",
       "type": "source",
-      "label": "Sutton Pg 1999",
+      "label": "Sutton et al. 2000",
       "data": {
-        "title": "Sutton Pg 1999",
+        "title": "Policy Gradient Methods for Reinforcement Learning with Function Approximation",
         "year": 2000,
-        "authors": [],
+        "authors": [
+          "Richard S. Sutton",
+          "David McAllester",
+          "Satinder P. Singh",
+          "Yishay Mansour"
+        ],
         "arxiv_id": null,
         "doi": null,
         "isbn": null,
@@ -2402,11 +2420,13 @@
     {
       "id": "source:uuid:fb0b20ac-254d-4ae4-98cf-a270ed15a5a5",
       "type": "source",
-      "label": "Reinforcement Learning and Optimal Control",
+      "label": "Bertsekas 2019",
       "data": {
         "title": "Reinforcement Learning and Optimal Control",
         "year": 2019,
-        "authors": [],
+        "authors": [
+          "Dimitri P. Bertsekas"
+        ],
         "arxiv_id": null,
         "doi": null,
         "isbn": "978-1-886529-39-7",
@@ -2424,12 +2444,13 @@
     {
       "id": "source:uuid:34bc15ba-66aa-46f9-80b5-f4d38b3cde1f",
       "type": "source",
-      "label": "Reinforcement Learning An Introduction 2nd ed",
+      "label": "Sutton & Barto 2018",
       "data": {
-        "title": "Reinforcement Learning An Introduction 2nd ed",
-        "year": 1998,
+        "title": "Reinforcement Learning: An Introduction (2nd ed.)",
+        "year": 2018,
         "authors": [
-          "Richard S. Sutton"
+          "Richard S. Sutton",
+          "Andrew G. Barto"
         ],
         "arxiv_id": null,
         "doi": null,
@@ -2448,10 +2469,10 @@
     {
       "id": "source:uuid:fd904023-8bdf-4112-97e1-2d22eb087254",
       "type": "source",
-      "label": "Dynamic programming and optimal control. Vol.1",
+      "label": "Bertsekas 2017",
       "data": {
         "title": "Dynamic programming and optimal control. Vol.1",
-        "year": null,
+        "year": 2017,
         "authors": [
           "Dimitri P. Bertsekas"
         ],
