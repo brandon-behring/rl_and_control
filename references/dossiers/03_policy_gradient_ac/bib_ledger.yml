@@ -11,7 +11,9 @@ entries:
 - bibkey: williams1992simple
   primary_url: https://doi.org/10.1007/BF00992696
   title: 'Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'Crossref DOI 10.1007/BF00992696 resolves; title matches (Machine Learning 8, 1992). Cited in ch07.'
   claim_family: foundation
   authors: Williams (1992)
   venue: Machine Learning 8(3-4), 229-256
@@ -19,7 +21,9 @@ entries:
 - bibkey: sutton2000policy
   primary_url: https://papers.nips.cc/paper/1713-policy-gradient-methods-for-reinforcement-learning-with-function-approximation
   title: 'Policy Gradient Methods for Reinforcement Learning with Function Approximation'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'NIPS archive page resolves (HTTP 302 to canonical paper entry). Cited in ch07.'
   claim_family: foundation
   authors: Sutton, McAllester, Singh & Mansour (2000)
   venue: NIPS 1999 (Advances in Neural Information Processing Systems 12)

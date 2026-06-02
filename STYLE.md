@@ -87,10 +87,10 @@ Already available (verified in the installed package):
 | `\statespace` `\actionspace` | `\mathcal{S}` `\mathcal{A}` | state / action sets |
 | `\reward` `\transition` | `r` `p` | reward / dynamics |
 | `\defeq` | `\doteq` | "is defined as" |
+| `\advantage` `\return` | `A` `G` | advantage / return (wired Week 7) |
 
-**Deferred macros** (declare when first needed, per the lean rule): `\advantage`
-`\return` (later RL weeks); `\lqrgain` `\riccati` `\costtogo` `\hamiltonian`
-`\horizon` (Part II control, W11+).
+**Deferred macros** (declare when first needed, per the lean rule): `\lqrgain`
+`\riccati` `\costtogo` `\hamiltonian` `\horizon` (Part II control, W11+).
 
 When adding macros, verify the preset's base library still loads after the edit
 (see book-scaffold recipe `15-defining-styles.md`). Declare the macros a chapter

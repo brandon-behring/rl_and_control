@@ -44,6 +44,8 @@ export default await defineBookConfig({
     '\\reward': 'r', // reward r
     '\\transition': 'p', // dynamics p(s′,r∣s,a)
     '\\defeq': '\\doteq', // "is defined as" (matches sibling exemplar)
+    '\\advantage': 'A', // advantage function (Week 7+); write \advantage^\policy
+    '\\return': 'G', // return G_t (Week 7+)
   },
   output: 'static',
   routes: { chapters: true },
