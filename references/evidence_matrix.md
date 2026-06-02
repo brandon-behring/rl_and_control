@@ -128,5 +128,62 @@ real evidence is its per-component ablation, not the combined score alone).
 
 ---
 
-*Worksheet 3 (Policy-Gradient / Actor-Critic, `03`) is filled at Week 9; the control
-families (`04`–`10`) in Part II.*
+## Worksheet 3 — Policy-Gradient / Actor-Critic
+
+*Filled 2026-06-02 (Weeks 7–9: ch07 REINFORCE; ch08 A2C/GAE/PPO/TRPO; ch09 DDPG/TD3/SAC).
+Family `03_policy_gradient_ac`.*
+
+**Method Definition.** Optimize a parameterized policy by gradient ascent on expected
+return. **On-policy:** REINFORCE (Monte Carlo policy gradient, `williams1992simple` /
+`sutton2000policy`), advantage actor-critic with a learned critic (`konda2000actor`),
+and trust-region methods — TRPO's KL ball and PPO's clipped surrogate
+(`schulman2015trpo` / `schulman2017ppo`) — using generalized advantage estimation
+(`schulman2016gae`). **Off-policy continuous:** the deterministic policy gradient
+(`silver2014dpg`) made deep in DDPG (`lillicrap2015ddpg`), its twin-critic
+overestimation fix TD3 (`fujimoto2018td3`), and maximum-entropy SAC (`haarnoja2018sac`,
+auto-temperature `haarnoja2019sacapps`).
+
+**Complexity Claims.** Policy-gradient estimators are unbiased but high-variance
+(Monte Carlo); baselines and the GAE $\lambda$ dial trade bias for variance. On-policy
+methods are sample-inefficient (data discarded per update); the PPO clip buys a few
+epochs of reuse. Off-policy replay is more sample-efficient but reopens the deadly
+triad and overestimation (TD3's clipped double-Q). No global convergence guarantee
+under function approximation; two-timescale actor-critic converges with a linear critic
+(`konda2000actor`), and SAC's soft Bellman operator is a $\gamma$-contraction (soft
+value iteration converges).
+
+**Hardware Story.** State-based continuous control is the repo's sweet spot: the
+companions (REINFORCE/PPO on CartPole, TD3 on Pendulum) train on CPU in 1–3 minutes.
+Per-update cost is a small-MLP forward/backward, with twin critics for TD3 and several
+epochs for PPO. The 8 GB GPU is ample for state-based actors/critics; wall-clock is
+dominated by environment stepping and the on-policy rollout/epoch structure rather than
+by the networks.
+
+**Benchmark Scope.** Classic control (CartPole, Pendulum) for pedagogy and the
+companions; the MuJoCo continuous-control suite (`duan2016benchmarking`, pending) is the
+standard actor-critic benchmark; Atari for on-policy A2C/PPO. Companion instances:
+CartPole-v1 (REINFORCE, PPO) and Pendulum-v1 (TD3).
+
+**Reproducibility Constraints.** The most severe of any family here. Deep policy
+gradients are the canonical reproducibility-crisis case (`henderson2018deeprl`), and
+**implementation matters**: much of PPO's edge is code-level detail — advantage
+normalization, value clipping, learning-rate annealing, orthogonal init
+(`engstrom2020implementation`). Results are seed- and hyperparameter-sensitive, and
+torch multi-thread float reductions perturb exact reproduction. The companions
+therefore test the *math components* (the GAE recursion, the clip's value and gradient,
+the twin-critic minimum, the DPG/Boltzmann identities) and assert wide-margin learning,
+never a benchmark number.
+
+**Counter-Evidence.** No convergence guarantee under function approximation (the deadly
+triad). On-policy sample-inefficiency versus off-policy and model-based methods.
+DDPG is brittle and overestimating without TD3's three fixes. Trust regions are only
+approximate (the PPO clip is not the exact KL constraint TRPO solves). The
+reproducibility findings mean headline numbers require careful ablation, and SAC trades
+one hyperparameter (the temperature) for its robustness — mitigated, not eliminated, by
+automatic tuning.
+
+---
+
+*All three RL-foundations families (`01`–`03`) are now filled. The control families
+(`04`–`10`) are filled in Part II as the curriculum reaches them (LQR/LQG `06` at Week
+13, linear MPC `04` at Week 15, and so on).*

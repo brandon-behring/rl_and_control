@@ -144,7 +144,9 @@ entries:
 - bibkey: silver2014dpg
   primary_url: https://proceedings.mlr.press/v32/silver14.html
   title: 'Deterministic Policy Gradient Algorithms'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'PMLR v32 page resolves (HTTP 200). Cited in ch09.'
   claim_family: foundation
   authors: Silver, Lever, Heess, Degris, Wierstra & Riedmiller (2014)
   venue: ICML 2014
@@ -152,7 +154,9 @@ entries:
 - bibkey: lillicrap2015ddpg
   primary_url: https://arxiv.org/abs/1509.02971
   title: 'Continuous Control with Deep Reinforcement Learning'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1509.02971 abstract resolves (HTTP 200). Cited in ch09.'
   claim_family: algorithm
   authors: Lillicrap, Hunt, Pritzel, Heess, Erez, Tassa, Silver & Wierstra (2016)
   venue: ICLR 2016
@@ -160,7 +164,9 @@ entries:
 - bibkey: fujimoto2018td3
   primary_url: https://arxiv.org/abs/1802.09477
   title: 'Addressing Function Approximation Error in Actor-Critic Methods'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1802.09477 abstract resolves (HTTP 200). Cited in ch09.'
   claim_family: algorithm
   authors: Fujimoto, van Hoof & Meger (2018)
   venue: ICML 2018
@@ -168,7 +174,9 @@ entries:
 - bibkey: haarnoja2018sac
   primary_url: https://arxiv.org/abs/1801.01290
   title: 'Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1801.01290 abstract resolves (HTTP 200). Cited in ch09.'
   claim_family: max_entropy
   authors: Haarnoja, Zhou, Abbeel & Levine (2018)
   venue: ICML 2018
@@ -176,7 +184,9 @@ entries:
 - bibkey: haarnoja2019sacapps
   primary_url: https://arxiv.org/abs/1812.05905
   title: 'Soft Actor-Critic Algorithms and Applications'
-  status: unverified
+  status: verified
+  verified: 2026-06-02
+  verified_note: 'arXiv:1812.05905 abstract resolves (HTTP 200). Cited in ch09.'
   claim_family: max_entropy
   authors: Haarnoja, Zhou, Hartikainen, Tucker, Ha, Tan, Kumar, Zhu, Gupta, Abbeel & Levine (2018)
   venue: arXiv preprint
