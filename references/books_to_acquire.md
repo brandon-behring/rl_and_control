@@ -3,9 +3,16 @@
 Complete book reference for the RL and Control Theory curriculum.
 Organized by availability and priority.
 
-**Last updated**: 2026-03-31
+**Last updated**: 2026-06-02
 
-**Status key**: `[owned]` already in research-kb | `[free]` free PDF available | `[to-buy]` must purchase
+> **On-disk audit (2026-06-02).** A full machine inventory (research-kb toolkit + filesystem,
+> page-count-verified) shows the control/RL curriculum is **essentially fully owned** — see the
+> per-week matrix in [`reading_inventory.md`](reading_inventory.md). The genuine acquisition
+> collapses to **one book (~$45): Kellett & Braun for Week 14**; everything previously listed as
+> a buy (Bertsekas *RL+OC* 2019, Lewis, Rawlings, Ioannou-Sun, Slotine, …) is on disk. The FREE
+> entries below are also already downloaded under `research-kb/fixtures/`.
+
+**Status key**: `[owned]` on disk / in research-kb | `[free]` free PDF available | `[to-buy]` must purchase
 
 ---
 
@@ -220,199 +227,109 @@ Organized by availability and priority.
 
 ## Already Owned (in research-kb)
 
-| Title | Authors | Location |
-|-------|---------|----------|
-| Reinforcement Learning: An Introduction (2nd ed.) | Sutton, Barto | research-kb (see above) |
-| Dynamic Programming and Optimal Control, Vol I | Dimitri P. Bertsekas (2005) | research-kb |
-| Mathematical Control Theory | Eduardo D. Sontag (1998) | research-kb |
-| Nonlinear Dynamics and Chaos | Steven H. Strogatz (2018) | research-kb |
-| Linear System Theory and Design | Chi-Tsong Chen (1999) | research-kb |
-| A Course in Robust Control Theory | Geir E. Dullerud, Fernando Paganini | research-kb |
-| Adaptive Dynamic Programming with Applications | Derong Liu et al. | research-kb |
-| Machine Learning Control | Thomas Duriez, Steven L. Brunton, Bernd R. Noack | research-kb |
+Verified on disk 2026-06-02 (page counts via `pdfinfo`). Paths relative to
+`~/Claude/research-kb/fixtures/` unless noted. Full per-week mapping: [`reading_inventory.md`](reading_inventory.md).
+
+| Title (pages) | Authors | On-disk location |
+|-------|---------|------|
+| Reinforcement Learning: An Introduction 2e (548p) | Sutton, Barto | `library_books/reinforcement_learning/sutton_barto_rl_intro_2e_2018.pdf` |
+| A Course in Reinforcement Learning 2e (2025, 521p) | Bertsekas | `library_books/reinforcement_learning/bertsekas_course_in_rl_2e_2025.pdf` |
+| Reinforcement Learning and Optimal Control (2019 draft, 268p) | Bertsekas | `library_books/reinforcement_learning/bertsekas_rl_optimal_control_2019.pdf` |
+| Dynamic Programming and Optimal Control, Vol I (281p) | Bertsekas | `library_books/reinforcement_learning/bertsekas_dynamic_programming_vol1_2005.pdf` |
+| Abstract Dynamic Programming 3e; Lessons from AlphaZero | Bertsekas | `library_books/reinforcement_learning/bertsekas_{abstract_dp_3e,lessons_from_alphazero}.pdf` |
+| Algorithms for Reinforcement Learning (98p) | Szepesvári | `library_books/reinforcement_learning/szepesvari_algorithms_for_rl.pdf` |
+| Feedback Systems 2e (573p) | Åström, Murray | `textbooks/feedback_systems_astrom_murray_2020.pdf` |
+| Mathematical Control Theory (1998, 544p) | Sontag | `textbooks/sontag_mathematical_control_theory_1998.pdf` |
+| Linear System Theory and Design (1999, 350p) | Chen | `library_books/…Chen - Linear System Theory and Design…(1999).pdf` |
+| Optimal Control 3e (553p) | Lewis, Vrabie, Syrmos | `library_books/lewis_vrabie_syrmos_optimal_control_3e.pdf` |
+| Model Predictive Control 2e (821p) | Rawlings, Mayne, Diehl | `library_books/rawlings_mayne_diehl_mpc_2e.pdf` |
+| Robust Adaptive Control (834p) + Adaptive Control (196p) | Ioannou, Sun | `library_books/ioannou_sun_{robust_adaptive_control,adaptive_control}.pdf` |
+| Feedback Control Theory (219p) | Doyle, Francis, Tannenbaum | `library_books/doyle_francis_tannenbaum_feedback_control.pdf` |
+| Calculus of Variations and Optimal Control (254p) | Liberzon | `library_books/optimization/…Liberzon…(2012).pdf` |
+| Applied Nonlinear Control (1991, 476p) | Slotine, Li | `~/Downloads/Applied Nonlinear Control…Slotine…(1991).pdf` *(queued for KB ingestion)* |
+| A Course in Robust Control Theory | Dullerud, Paganini | `library_books/…Dullerud…(2010).pdf` |
+| Nonlinear Dynamics and Chaos | Strogatz | `library_books/…Strogatz…(2018).pdf` |
+| Adaptive DP (Liu); Robust ADP (Yu-Jiang); Machine Learning Control (Duriez/Brunton/Noack) | various | `library_books/…` |
 
 ---
 
-## P1 -- To Buy (~$180)
+## To Buy — the genuine acquisition (≈ $45)
 
-### Reinforcement Learning and Optimal Control
+The 2026-06-02 on-disk audit ([`reading_inventory.md`](reading_inventory.md)) shows the curriculum
+is essentially fully provisioned from owned material. **The only genuine book gap is Week 14
+(nonlinear control):** Khalil circulates only as a scan, and a clean modern primary + a peer are
+absent. (Bertsekas *RL and Optimal Control* 2019 — previously listed here as a ~$90 P1 buy — is
+**owned**; see "Already Owned".)
 
-> **Correction (2026-06-02):** "RL and Optimal Control" is a *single* 2019 volume — there is
-> no "Vol II". A previously-listed "Vol II" (ISBN 978-1-886529-44-1, tagged W22) was a
-> phantom: that ISBN is *Dynamic Programming and Optimal Control* Vol II (2012), and the
-> roadmap's W22 (World Models / Decision-Aware) reads PlaNet/Dreamer and needs no Bertsekas.
-
-| Field | Value |
-|-------|-------|
-| **Authors** | Dimitri P. Bertsekas |
-| **Edition** | 1st edition (single volume) |
-| **Publisher** | Athena Scientific |
-| **Year** | 2019 |
-| **ISBN-13** | 978-1-886529-39-7 |
-| **Est. Cost** | ~$90 |
-| **Priority** | **P1** |
-| **Why needed** | THE bridge textbook between RL and optimal control. Bertsekas frames value iteration, policy iteration, and rollout as DP operators, then shows the control-theoretic equivalents. No other book makes this connection as cleanly. |
-| **Free/owned substitute** | The free *A Course in Reinforcement Learning* (2025, mit.edu) covers the same DP-unification material; RL+OC 2019 is indexed in research-kb and the W19 primary reading (MPC+RL IFAC 2024) is on disk. Buying is optional enrichment, not a blocker. |
-| **Relevant weeks** | 19 |
-
-### Nonlinear Systems
+### Introduction to Nonlinear Control — W14 primary, ACQUIRE
 
 | Field | Value |
 |-------|-------|
-| **Authors** | Hassan K. Khalil |
-| **Edition** | 3rd edition |
-| **Publisher** | Prentice Hall |
-| **Year** | 2002 |
-| **ISBN-13** | 978-0-13-067389-3 |
-| **Est. Cost** | ~$90 |
-| **Priority** | **P1** |
-| **Why needed** | Standard reference for Lyapunov stability, input-output stability, feedback linearization, sliding mode control. The nonlinear control week cannot be taught without Khalil. |
-| **Relevant weeks** | 14 |
+| **Authors** | Christopher M. Kellett, Philipp Braun |
+| **Title** | Introduction to Nonlinear Control: Stability, Control Design, and Estimation |
+| **Publisher** | Princeton University Press |
+| **Year** | 2023 |
+| **ISBN-13** | 9780691240480 |
+| **Est. Cost** | **~$45 (clean PDF ebook)** |
+| **Priority** | **P1 — the one genuine buy** |
+| **Why needed** | Clean modern replacement for the scan-only Khalil. Dedicated Lyapunov / feedback-linearization / sliding-mode chapters + ISS, adaptive, MPC, observers; pairs with the MPC/RL weeks ahead. |
+| **Relevant weeks** | 14 (primary) |
+
+### Nonlinear Systems: Analysis, Stability, and Control — W14 peer, ACQUIRE
+
+| Field | Value |
+|-------|-------|
+| **Authors** | Shankar Sastry |
+| **Publisher** | Springer (Interdisciplinary Applied Mathematics 10) |
+| **Year** | 1999 |
+| **ISBN-13** | 978-0-387-98513-8 (SpringerLink DOI 10.1007/978-1-4757-3108-8) |
+| **Est. Cost** | free with institutional/library access (SpringerLink), else ~$70 |
+| **Priority** | **P1 — peer** |
+| **Why needed** | The classic Khalil peer: rigorous geometric nonlinear control (Lyapunov, feedback linearization, sliding mode, zero dynamics). Clean Springer ebook. Not on disk. |
+| **Relevant weeks** | 14 (peer) |
 
 ---
 
-## P2 -- To Buy (~$190)
+## Optional — classics whose content is already owned (no purchase needed)
 
-### Adaptive Control
+Each below is a fine classic, but the curriculum's need is already met by an owned text (see
+"Already Owned" / [`reading_inventory.md`](reading_inventory.md)). Listed for reference; acquire
+only if you specifically want that treatment.
 
-| Field | Value |
-|-------|-------|
-| **Authors** | Karl Johan Astrom, Bjorn Wittenmark |
-| **Edition** | Dover reprint |
-| **Publisher** | Dover Publications |
-| **Year** | 2008 |
-| **ISBN-13** | 978-0-486-46278-3 |
-| **Est. Cost** | ~$30 |
-| **Priority** | **P2** |
-| **Why needed** | Classic treatment of self-tuning regulators, MRAC, and gain scheduling. Complements Ioannou/Sun with more emphasis on practical design. |
-| **Free/owned substitute** | Ioannou & Sun *Robust Adaptive Control* is free (flyingv.ucsd.edu) and research-kb holds Liu *Adaptive DP* + Yu–Jiang *Robust ADP* — so this is optional enrichment, not a blocker. |
-| **Relevant weeks** | 17 |
-
-### Optimal Control Theory: An Introduction
-
-| Field | Value |
-|-------|-------|
-| **Authors** | Donald E. Kirk |
-| **Edition** | Dover reprint |
-| **Publisher** | Dover Publications |
-| **Year** | 2004 |
-| **ISBN-13** | 978-0-486-43484-1 |
-| **Est. Cost** | ~$20 |
-| **Priority** | **P2** |
-| **Why needed** | Gentle introduction to calculus of variations, Pontryagin, dynamic programming. Good warm-up before Lewis or Liberzon. |
-| **Relevant weeks** | 13 (supplement) |
-
-### Optimal Control and Estimation
-
-| Field | Value |
-|-------|-------|
-| **Authors** | Robert F. Stengel |
-| **Edition** | Dover reprint |
-| **Publisher** | Dover Publications |
-| **Year** | 1994 |
-| **ISBN-13** | 978-0-486-68200-6 |
-| **Est. Cost** | ~$20 |
-| **Priority** | **P2** |
-| **Why needed** | Stochastic optimal control and estimation (Kalman filtering, LQG). Bridges deterministic OC into the stochastic world that RL naturally inhabits. |
-| **Relevant weeks** | 13 (supplement) |
-
-### Markov Decision Processes: Discrete Stochastic Dynamic Programming
-
-| Field | Value |
-|-------|-------|
-| **Authors** | Martin L. Puterman |
-| **Edition** | 1st edition |
-| **Publisher** | Wiley |
-| **Year** | 2005 |
-| **ISBN-13** | 978-0-471-72782-8 |
-| **Est. Cost** | ~$70 |
-| **Priority** | **P2** |
-| **Why needed** | Definitive mathematical treatment of MDPs: policy iteration convergence, LP formulation, average reward criteria. For when Sutton/Barto handwaves and you need the proof. |
-| **Relevant weeks** | 1--2 |
-
-### Applied Nonlinear Control
-
-| Field | Value |
-|-------|-------|
-| **Authors** | Jean-Jacques E. Slotine, Weiping Li |
-| **Edition** | 1st edition |
-| **Publisher** | Prentice Hall |
-| **Year** | 1991 |
-| **ISBN-13** | 978-0-13-040890-7 |
-| **Est. Cost** | ~$50 |
-| **Priority** | **P2** |
-| **Why needed** | Practical complement to Khalil. More examples, sliding mode design recipes, adaptive control of robots. Better for building intuition. |
-| **Relevant weeks** | 14 (supplement) |
-
----
-
-## P3 -- Enrichment (~$200)
-
-### Neuro-Dynamic Programming
-
-| Field | Value |
-|-------|-------|
-| **Authors** | Dimitri P. Bertsekas, John N. Tsitsiklis |
-| **Edition** | 1st edition |
-| **Publisher** | Athena Scientific |
-| **Year** | 1996 |
-| **ISBN-13** | 978-1-886529-10-6 |
-| **Est. Cost** | ~$60 |
-| **Priority** | **P3** |
-| **Why needed** | The original approximate DP book. Historical importance: coined "neuro-dynamic programming" before "deep RL" existed. Convergence theory for TD with function approximation. |
-| **Relevant weeks** | Enrichment |
-
-### Robust and Optimal Control
-
-| Field | Value |
-|-------|-------|
-| **Authors** | Kemin Zhou, John C. Doyle, Keith Glover |
-| **Edition** | 1st edition |
-| **Publisher** | Prentice Hall |
-| **Year** | 1996 |
-| **ISBN-13** | 978-0-13-456567-5 |
-| **Est. Cost** | ~$70 |
-| **Priority** | **P3** |
-| **Why needed** | Full H-infinity and mu-synthesis theory. The definitive robust control reference. Heavy but complete. |
-| **Relevant weeks** | 18 |
-
-### Essentials of Robust Control
-
-| Field | Value |
-|-------|-------|
-| **Authors** | Kemin Zhou, John C. Doyle |
-| **Edition** | 1st edition |
-| **Publisher** | Prentice Hall |
-| **Year** | 1998 |
-| **ISBN-13** | 978-0-13-790874-1 |
-| **Est. Cost** | ~$70 |
-| **Priority** | **P3** |
-| **Why needed** | More accessible version of Zhou/Doyle/Glover. Covers the same ground with better exposition and more examples. Choose one of the two Zhou/Doyle books. |
-| **Relevant weeks** | 18 |
+| Title | Author(s) | ISBN-13 | Wk | Owned substitute |
+|-------|-----------|---------|----|------------------|
+| Nonlinear Systems 3e (2002) — *scan-only* | Khalil | 978-0-13-067389-3 | 14 | Superseded as primary by Kellett-Braun (clean); owned Slotine + Sontag |
+| Applied Nonlinear Control (1991) | Slotine, Li | 978-0-13-040890-7 | 14 | **Owned** (`~/Downloads`, queued for KB ingestion) |
+| Adaptive Control (Dover 2008) | Åström, Wittenmark | 978-0-486-46278-3 | 17 | Owned Ioannou-Sun (×2) + Liu / Yu-Jiang ADP |
+| Optimal Control Theory (Dover 2004) | Kirk | 978-0-486-43484-1 | 13/16 | Owned Liberzon + Macki-Strauss + Troutman + Francis Clarke |
+| Optimal Control and Estimation (Dover 1994) | Stengel | 978-0-486-68200-6 | 13 | Owned Lewis + Åström-Murray (LQG / Kalman) |
+| Markov Decision Processes (Wiley 2005) | Puterman | 978-0-471-72782-8 | 1–2 | Owned Bertsekas *Course in RL* + DP&OC Vol I |
+| Neuro-Dynamic Programming (1996) | Bertsekas, Tsitsiklis | 978-1-886529-10-6 | enrich | Owned Bertsekas *RL+OC* + *A Course in RL* |
+| Robust and Optimal Control (1996) / Essentials of Robust Control (1998) | Zhou, Doyle, (Glover) | 978-0-13-456567-5 / 978-0-13-790874-1 | 18 | Owned Dullerud-Paganini + Doyle-Francis-Tannenbaum |
 
 ---
 
 ## Acquisition Order
 
-Chronological by curriculum need:
+The on-disk audit (2026-06-02) collapsed the buy-list to essentially one book:
 
-1. **Immediate**: All free downloads (11 PDFs + 2 web-only + 1 verify)
-2. **Before W14**: Khalil (~$90) + Slotine/Li (~$50)
-3. **Before W17**: Astrom/Wittenmark (~$30)
-4. **Before W19**: Bertsekas RL+OC Vol I (~$90)
-5. **Before W22**: Bertsekas RL+OC Vol II (~$90)
-6. **As needed**: Kirk (~$20), Stengel (~$20), Puterman (~$70)
-7. **If depth needed**: P3 items
+1. **Now (free / already owned):** all FREE downloads + the "Already Owned" set — the entire
+   W1–13, W15–28 book spine is in hand (see [`reading_inventory.md`](reading_inventory.md)).
+2. **Before W14:** **Kellett & Braun, *Introduction to Nonlinear Control*** (~$45, clean ebook) —
+   the one genuine purchase. Optionally **Sastry** (free via SpringerLink/library, else ~$70).
+3. **As wanted (optional):** the classics in the "Optional" table above — none required
+   (substitutes owned).
 
 ---
 
 ## Cost Summary
 
-| Category | Books | Cost |
+| Category | Items | Cost |
 |----------|-------|------|
-| Free | 14 | $0 |
-| Already owned | 8 | $0 |
-| P1 | 2 | ~$180 |
-| P2 | 5 | ~$190 |
-| P3 | 3 | ~$200 |
-| **Total to buy** | **10** | **~$570** |
+| Free / already owned (verified on disk 2026-06-02) | 30+ | $0 |
+| **To buy — W14 nonlinear control (Kellett-Braun)** | **1** | **≈ $45** |
+| W14 peer (Sastry) | 1 | $0 with library access, else ~$70 |
+| Optional classics (substitutes owned) | 8 | $0 needed |
+| **Genuine must-buy** | **1** | **≈ $45** |
+
+_Was ~$570 / 10 books before the audit; the overlap with the owned library was the difference._

@@ -366,7 +366,9 @@ breaks.
 **Core question**: What tools replace eigenvalues and Riccati equations when the
 plant is nonlinear?
 
-**Read**: Khalil; Slotine/Li; Astrom/Murray nonlinear sections.
+**Read**: Kellett/Braun *Introduction to Nonlinear Control* (clean primary, to acquire);
+Sastry *Nonlinear Systems* (peer); Slotine/Li (owned); Astrom/Murray nonlinear sections
+(owned); ETH-Zurich nonlinear-systems notes (free). Khalil (classic reference; scan-only).
 
 **Code**: Implement feedback linearization, sliding-mode control, and a
 Lyapunov-designed controller on a pendulum or unicycle model.
