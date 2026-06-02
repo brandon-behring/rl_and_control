@@ -271,3 +271,13 @@ onward. New deliberate deviations get an entry in §13.
   manually as `"<week>.<k>"` (e.g. `1.1`, `1.2`) — a per-kind counter within the
   chapter. Corollaries and proofs take the slug-only id form (no prefix in the
   linter's allowed set).
+- **Survey / `chapter_only` exercises.** §7's "at least one (Prove) and one
+  (Implement)" presupposes a companion. A reading-and-synthesis chapter with no
+  companion (e.g. Week 10's robotics survey, `ch10`) may use analysis/extension tags
+  — (Compute) / (Derive) / (Extend) — instead; the absence of (Prove)/(Implement)
+  there is intentional, not a defect.
+- **Inline math on one source line.** Every inline `$…$` must open and close on the
+  same source line (display `$$…$$` blocks may span lines). A wrapped inline span whose
+  continuation line carries `{…}` is parsed as a JSX expression by MDX/acorn and fails
+  the build (`ReferenceError: <var> is not defined`); bit ch01 (list-marker variant)
+  and ch08 (prose + proof).

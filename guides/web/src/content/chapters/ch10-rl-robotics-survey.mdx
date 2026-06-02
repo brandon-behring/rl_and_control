@@ -1,0 +1,185 @@
+---
+week: 10
+part: foundations
+title: 'Reinforcement Learning in the Real World: A Robotics Survey'
+status: chapter_only
+description: 'Where reinforcement learning has actually worked on real hardware — dexterous manipulation, legged locomotion, champion drone racing, and tokamak plasma control — and the recipe behind those successes: abundant simulation, domain randomization, and RL reserved for where models are hard or adaptation is required. The empirical case for RL, and why it sets up Part II.'
+roadmap_lines: [286, 303]
+---
+
+import NoteBox from '@brandon_m_behring/book-scaffold-astro/components/NoteBox.astro';
+import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
+import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
+
+{/* Survey chapter (status: chapter_only) — prose + an evidence table, no companion and
+    no new KaTeX macros. See STYLE.md §1 (status taxonomy) and §7. */}
+
+# Reinforcement Learning in the Real World: A Robotics Survey
+
+**Where we are.** Part I built the algorithms — dynamic programming, Monte Carlo and
+temporal difference, deep value learning, and policy-gradient and actor-critic methods
+through continuous control. This capstone asks the empirical question those chapters
+deferred: **where has reinforcement learning actually worked on real hardware, and
+what conditions made it work?** The honest answer is both encouraging and narrowing —
+a handful of genuine, high-profile successes that share a remarkably consistent
+recipe, and which together explain *when* to reach for RL and when classical control
+still wins. This is a reading-and-synthesis week: no new algorithm, a small evidence
+table, and the argument it supports.
+
+<NoteBox title="Chapter 10 — at a glance">
+**Goal.** Survey the landmark real-world RL deployments; extract the common enabling
+conditions (abundant simulation, domain randomization / sim-to-real, RL where modeling
+is hard); and assemble an evidence table that makes the pattern explicit.
+
+**Reading time.** ~30 minutes.
+
+**Key insight — the DP bridge.** Every success here is *model-free* RL (Part I) — yet
+each one is trained inside a **model**: a simulator, deliberately randomized. "Model-free"
+learning conquers the real world by exploiting an abundant *approximate* model and
+bridging the reality gap. That paradox is exactly the seam Part II works: when a good
+model *is* available, control theory (LQR, MPC) uses it directly rather than learning
+around it.
+</NoteBox>
+
+## The cases
+
+**Dexterous manipulation.** OpenAI's Rubik's-Cube hand <Cite key="akkaya2019rubik" />
+trained a Shadow Hand entirely in simulation and transferred to physical hardware via
+**automatic domain randomization** (ADR) — progressively widening the distribution of
+simulated physics (friction, masses, latencies) until the real robot looked like just
+another sample. The policy solved a Rubik's cube one-handed despite never touching a
+real cube during training.
+
+**Legged locomotion.** The most mature success story. Lee et&nbsp;al.
+<Cite key="lee2020quadruped" /> trained a blind quadruped to traverse challenging
+terrain by **teacher–student distillation**: a privileged teacher with full state
+trains a proprioception-only student deployable on hardware. Miki et&nbsp;al.
+<Cite key="miki2022locomotion" /> added exteroception, producing robust *perceptive*
+locomotion over stairs, gaps, and obstacles outdoors. Radosavovic et&nbsp;al.
+<Cite key="radosavovic2024humanoid" /> carried the same sim-to-real recipe to a
+full-size **humanoid**, walking zero-shot in outdoor environments.<MarginNote variant="note" label="Why legs?">Contact-rich legged dynamics are exactly where analytic models are weakest and where abundant simulation is cheapest — the sweet spot for RL. It is no accident that locomotion is the densest cluster of successes.</MarginNote>
+
+**Agile flight.** Kaufmann et&nbsp;al. <Cite key="kaufmann2023drone" /> trained an
+RL policy that beat human world champions at physical first-person-view **drone
+racing** — a regime where split-second control at the edge of the dynamics envelope
+defeats hand-tuned controllers.
+
+**Scientific and industrial control.** The standout non-locomotion case: Degrave
+et&nbsp;al. <Cite key="degrave2022tokamak" /> used deep RL to **magnetically control
+the plasma shape in a real tokamak**, coordinating dozens of control coils against
+many simultaneous constraints — a problem where accurate first-principles control is
+genuinely hard and the payoff of learned control is large.
+
+Human-in-the-loop methods (collecting corrective feedback during training) are an
+active frontier for precise manipulation, pushing RL toward sub-millimeter industrial
+tasks; the cross-cutting survey of deployed systems by Tang et&nbsp;al.
+<Cite key="tang2025survey" /> catalogues these and the recurring sim-to-real patterns.
+
+## An evidence table
+
+The roadmap's deliverable for this week is an evidence table, not code — laying the
+cases side by side exposes the shared recipe.
+
+| System | Task | Trained in | Real hardware | Sim-to-real / adaptation | Control baseline beaten |
+|---|---|---|---|---|---|
+| Rubik's hand <Cite key="akkaya2019rubik" /> | dexterous manipulation | MuJoCo sim | Shadow Hand | automatic domain randomization | no prior model-based in-hand dexterity controller |
+| Quadruped <Cite key="lee2020quadruped" /> | blind rough-terrain locomotion | rigid-body sim | ANYmal | teacher–student distillation | model-based gait controllers |
+| Quadruped (wild) <Cite key="miki2022locomotion" /> | perceptive locomotion | rigid-body sim | ANYmal | proprio + exteroception, randomization | model-based perceptive control |
+| Humanoid <Cite key="radosavovic2024humanoid" /> | bipedal walking | sim | full-size humanoid | zero-shot sim-to-real | model-based whole-body control |
+| Drone racing <Cite key="kaufmann2023drone" /> | agile FPV flight | sim + identified dynamics | racing quadrotor | system identification + randomization | human world champions (and prior autonomous baselines) |
+| Tokamak <Cite key="degrave2022tokamak" /> | plasma magnetic control | physics simulator | TCV tokamak | sim-to-real on a calibrated model | conventional multi-loop controllers |
+
+## The empirical case for RL
+
+Read down the table and the same three conditions recur — the conditions under which
+RL is the right tool <Cite key="tang2025survey" />:
+
+1. **Model accuracy is hard.** Contact-rich locomotion, dexterous manipulation, and
+   plasma dynamics resist accurate first-principles models. RL learns from interaction
+   what is painful to derive.
+2. **Adaptation is required.** Terrain, disturbances, and hardware variation demand a
+   policy robust across conditions; **domain randomization** turns that need into a
+   training distribution the policy generalizes over.
+3. **Simulation is abundant.** Every case generates its training data in a fast,
+   parallel simulator — the millions of samples RL needs are free there and ruinously
+   expensive on hardware.
+
+Where these fail to hold — no faithful simulator, safety-critical systems with no
+simulation budget, or problems with good analytic models — classical and optimal
+control remain the better choice. The successes are real but *conditional*, and naming
+the conditions is the point of the survey.
+
+## The simulation paradox, and the bridge to Part II
+
+The deepest lesson is a paradox. These are triumphs of **model-free** *policy* learning
+— the deployed policy plans through no learned dynamics model — yet not one of them
+learned on hardware from scratch. Each trained inside a
+**simulator** (a model) and randomized it to cross the reality gap. Model-free RL
+conquers the physical world precisely by leaning on an abundant, deliberately imperfect
+*model*. Stated that way, the question Part II answers comes into focus: **when you
+already have a good model, why learn around it?** Control theory — Lyapunov stability,
+the LQR's closed-form optimal feedback, model predictive control's online
+re-optimization — exploits the model directly, with guarantees RL cannot offer. Part
+III then fuses the two: MPC that learns its model or cost, and RL warm-started or
+constrained by a controller. The robotics successes are where the model-free spine of
+Part I meets reality; the model-based spine of Part II is the other half of the same
+fixed point.
+
+## What's next
+
+- **Part II (Week 11+)** changes register from learning to **control theory**: dynamical
+  systems and Lyapunov stability, the linear-quadratic regulator as the exactly-solvable
+  optimal control problem (the Bellman fixed point in closed form), and model predictive
+  control as online approximate dynamic programming. The discount-contraction spine of
+  Part I reappears as the Riccati equation and the receding horizon.
+
+## Exercises
+
+1. **(Compute)** Add one more deployed RL system to the evidence table (e.g. a
+   warehouse, autonomous-driving, or data-center cooling deployment) and fill all six
+   columns from its paper. Which of the three conditions does it satisfy?
+   <details>
+   <summary>Solution</summary>
+
+   Most deployed cases satisfy all three (hard model, adaptation, abundant sim);
+   data-center cooling is the interesting partial case — a learned model substitutes for
+   a hard-to-build simulator, stretching condition 3. The exercise is to make the
+   classification explicit and defend it from the paper's methods section.
+   </details>
+
+2. **(Derive)** From the six cases, state the three enabling conditions precisely, and
+   give a concrete robotics task that fails at least one — predicting that classical
+   control should win there.
+   <details>
+   <summary>Solution</summary>
+
+   A safety-critical task with no faithful simulator and a tight real-data budget (e.g.
+   a one-off surgical manipulator) fails conditions 1 and 3: RL's sample appetite cannot
+   be met and the reality gap cannot be closed, so model-based / optimal control with
+   formal guarantees is the appropriate tool.
+   </details>
+
+3. **(Extend)** Implement a tiny **domain-randomization** toy: train a policy (e.g. the
+   Week-7 REINFORCE or Week-9 TD3 companion) on a Gymnasium env whose dynamics are
+   randomized each episode (mass, gravity, or action scale), and measure its robustness
+   to a held-out dynamics setting versus a policy trained without randomization.
+   <details>
+   <summary>Solution</summary>
+
+   Randomizing a physics parameter each reset trains a policy over a distribution of
+   dynamics; on a held-out setting it should degrade far less than the non-randomized
+   policy, reproducing in miniature the sim-to-real mechanism every case above relies on.
+   This is the one optional code task of an otherwise reading-only week.
+   </details>
+
+4. **(Extend)** Pick one case and argue where a Part-II model-based controller (LQR or
+   MPC) could *replace* or *augment* the learned policy. What would each approach require?
+   <details>
+   <summary>Solution</summary>
+
+   The tokamak is the natural candidate: a calibrated plasma model already exists, so an
+   MPC could in principle re-optimize the coil currents online — at the cost of solving a
+   constrained optimization every control step, which is exactly what RL amortizes into a
+   fast policy. The trade is online compute and model fidelity (MPC) versus training cost
+   and the reality gap (RL) — the Part III hybrid uses both.
+   </details>
