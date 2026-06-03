@@ -95,6 +95,23 @@ Sastry scan); everything else is owned or free.
   2026-06-03** (source `722218f5`, 2,295 chunks, 1,539 `$$`-LaTeX chunks, 0 gaps, embedded; an ISS /
   converse-Lyapunov search returns it cleanly — the MS-Print-to-PDF / no-ToUnicode prose came through
   fine via MinerU's vision pipeline). **Issue #3 CLOSED.** Sastry (scan) stays human-read-only.
+- **Control-theory spine bulk-ingested via MinerU 2026-06-03** (domain `reinforcement_learning`, all
+  **whole-book** — the two ~800-pp books did NOT need splitting, refuting the OOM assumption; 10,252 chunks /
+  6,792 `$$`-LaTeX, all embedded, KB-wide NULL=0): **Lewis/Vrabie/Syrmos *Optimal Control 3e*** (W13;
+  1,937 chunks / 1,327 eq), **Rawlings/Mayne/Diehl *MPC 2e*** (W15–16; 2,948 / 1,616),
+  **Ioannou-Sun *Robust Adaptive Control*** (W17; 3,266 / 2,327), **Doyle-Francis-Tannenbaum *Feedback
+  Control*** (W18; 696 / 518), **Dullerud-Paganini *Robust Control Theory*** (W18; 1,405 / 1,004). This
+  dated entry is the authoritative ingestion record (supersedes any stale per-week `[KB]` table markers).
+- **Ingest-status check = DB `sources` title-OR-authors scan, NOT semantic search** (which false-negatived
+  Chen and Clarke). Already-ingested (no action): Chen (`dynamical_systems`), Liberzon, Macki-Strauss,
+  Troutman, Liu ADP, Yu-Jiang Robust ADP, Lebedev-Cloud, Francis Clarke (`analysis`, 3 parts). Genuinely
+  not-on-disk: Neuro-DP. Papers (JIT, not ingested as books): farahmand VAML.
+- **Citation graph deferred** for all recent ingest_one-path sources (Slotine, Kellett, + the 5 above): they
+  have 0 extracted citations (the batch path skips `extract_citations`); run extract+build as one follow-up
+  batch when wanted. Search/lit-review are unaffected.
+- **Infra (2026-06-03):** a reboot mid-batch broke BOTH the MinerU venv and research-kb's main `.venv` — same
+  VS Code-snap-revision dangling-symlink cause — both repointed to non-snap CPython (durable). Check both
+  after any reboot.
 - Citations are added to `guides/web/bibliography.bib` and verified just-in-time as each
   chapter is authored (per the per-week playbook) — this inventory tracks *holdings*, not
   citations.
