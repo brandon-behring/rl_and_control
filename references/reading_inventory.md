@@ -85,12 +85,14 @@ Sastry scan); everything else is owned or free.
 
 ## Notes
 
-- **Slotine** was **ingested into research-kb 2026-06-02** (domain `reinforcement_learning`,
-  source `a2be75f0`, 911 chunks via Docling). Prose/concepts are searchable (181 chunks mention
-  Lyapunov), but Docling **dropped the equations** (not formula-aware; the MinerU venv is absent),
-  so the math-dense feedback-linearization / sliding-mode content is only partially searchable —
-  re-ingest with MinerU for full fidelity (backlog #3). **Kellett-Braun** (clean) and **Sastry**
-  (scan) were acquired 2026-06-02; Kellett-Braun KB-ingest is also backlogged (#3).
+- **Slotine** was ingested 2026-06-02 (Docling) then **RE-EXTRACTED with MinerU 2026-06-03** (domain
+  `reinforcement_learning`, source `a2be75f0`): 911→**1,433 chunks**, formula-gaps **450→0**, **820
+  chunks now carry `$$` LaTeX equations**, all embedded. A "sliding mode / feedback linearization"
+  search now returns Slotine 5/5 *with the math* — closing the gap the earlier lit-review flagged.
+  (The MinerU venv was never absent — only a dangling interpreter symlink from VS Code-snap revision
+  churn; fixed durably 2026-06-03 by repointing it to a non-snap CPython-3.12.) **Kellett-Braun**
+  (clean) and **Sastry** (scan) were acquired 2026-06-02; **Kellett-Braun KB-ingest remains
+  backlogged (#3)** — now unblocked, since MinerU works.
 - Citations are added to `guides/web/bibliography.bib` and verified just-in-time as each
   chapter is authored (per the per-week playbook) — this inventory tracks *holdings*, not
   citations.
