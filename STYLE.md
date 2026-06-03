@@ -90,6 +90,7 @@ Already available (verified in the installed package):
 | `\advantage` `\return` | `A` `G` | advantage / return (wired Week 7) |
 | `\ctrbmat` `\obsvmat` | `\mathcal{C}` `\mathcal{O}` | controllability / observability matrices (wired Week 12) |
 | `\lqrgain` `\riccati` `\costtogo` `\hamiltonian` `\horizon` | `K` `P` `J` `\mathcal{H}` `N` | LQR gain / Riccati matrix / cost-to-go / Hamiltonian / horizon (wired Week 13) |
+| `\lyap` `\liederiv` `\classK` | `V` `\mathcal{L}` `\mathcal{K}` | Lyapunov function / Lie derivative / class-𝒦 functions (wired Week 14) |
 
 **Deferred macros:** none — the Part II control set is fully wired. Declare any further
 macro when a chapter first needs it (the lean rule, §12).

@@ -53,6 +53,9 @@ export default await defineBookConfig({
     '\\costtogo': 'J', // optimal cost-to-go / cost functional J (Week 13)
     '\\hamiltonian': '\\mathcal{H}', // Hamiltonian ℋ (Week 13)
     '\\horizon': 'N', // finite-horizon length N (Week 13)
+    '\\lyap': 'V', // Lyapunov function V (Week 14)
+    '\\liederiv': '\\mathcal{L}', // Lie derivative ℒ_f h (Week 14)
+    '\\classK': '\\mathcal{K}', // class-𝒦 comparison functions, for ISS (Week 14)
   },
   output: 'static',
   routes: { chapters: true },
