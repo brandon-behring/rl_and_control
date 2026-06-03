@@ -106,14 +106,16 @@ Sastry scan); everything else is owned or free.
   Chen and Clarke). Already-ingested (no action): Chen (`dynamical_systems`), Liberzon, Macki-Strauss,
   Troutman, Liu ADP, Yu-Jiang Robust ADP, Lebedev-Cloud, Francis Clarke (`analysis`, 3 parts). Genuinely
   not-on-disk: Neuro-DP. Papers (JIT, not ingested as books): farahmand VAML.
-- **Citations extracted 2026-06-03** for all 7 recent control texts (Slotine, Kellett, + the 5) via GROBID:
-  **1,500 citations**; graph rebuilt → **28 corpus edges** (25 textbook→textbook, 3 textbook→paper). Per book
-  (real = carries a year): Rawlings 528/412, Slotine 342/337, Ioannou 244/240, Kellett 176/171, Lewis 156/153,
-  Doyle-FT 52/52, **Dullerud 2/0 — outlier, GROBID missed its bibliography (revisit via bib-page slice if
-  wanted)**. **GROBID lesson:** the client `REQUEST_TIMEOUT=60s` (`grobid_client.py:22`) times out
-  `processFulltextDocument` on 800-pp textbooks (Rawlings needs 77s) → bump to ~300s for big books.
-  `processReferences` is NOT a fix — same biblStruct list, and on a theorem-heavy textbook it mis-parses
-  numbered Propositions/Assumptions as references (Rawlings ~22% noise).
+- **Citations extracted 2026-06-03** for all 7 recent control texts (Slotine, Kellett, + the 5) via GROBID
+  (~**1,389 citations** after filtering; graph → **28 corpus edges**: 25 textbook→textbook, 3 textbook→paper).
+  Per book: Rawlings **417** (111 mis-parsed proposition/example entries filtered out), Slotine 342, Ioannou
+  244, Kellett 176, Lewis 156, Doyle-FT 52, **Dullerud 2 — left as-is: it uses per-chapter "Notes and
+  References" (not one consolidated bibliography), so GROBID can't aggregate it and a single bib-page slice
+  won't help (would need ~8 per-chapter slices; low value)**. **GROBID lessons:** (1) client
+  `REQUEST_TIMEOUT=60s` (`grobid_client.py:22`) times out `processFulltextDocument` on 800-pp textbooks
+  (Rawlings needs 77s) → bump to ~300s; (2) `processReferences` is NOT a shortcut (same biblStruct list, and
+  on a theorem-heavy textbook it mis-parses numbered Propositions/Assumptions as references → filter by
+  requiring year/authors); (3) per-chapter-reference books (Dullerud) would need per-chapter slices, rarely worth it.
 - **Infra (2026-06-03):** a reboot mid-batch broke BOTH the MinerU venv and research-kb's main `.venv` — same
   VS Code-snap-revision dangling-symlink cause — both repointed to non-snap CPython (durable). Check both
   after any reboot.
