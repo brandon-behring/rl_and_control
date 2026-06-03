@@ -73,20 +73,24 @@ indexed/searchable in research-kb. Page counts from `pdfinfo`.
 
 | Title | Week | Status | Action |
 |-------|------|--------|--------|
-| Kellett & Braun, *Introduction to Nonlinear Control* (Princeton 2023, ISBN 9780691240480) | 14 | absent | **Acquire — clean PDF ebook ~$45 (W14 primary)** |
-| Sastry, *Nonlinear Systems* (Springer 1999, ISBN 978-0-387-98513-8) | 14 | absent | **Acquire — clean SpringerLink ebook (free w/ library access, else ~$70; W14 peer)** |
+| Kellett & Braun, *Introduction to Nonlinear Control* (Princeton 2023, ISBN 9780691240480) | 14 | **ACQUIRED 2026-06-02** | ✅ clean born-digital (verified); ch14 cites it. KB-ingest backlogged (#3, MinerU) |
+| Sastry, *Nonlinear Systems* (Springer 1999, ISBN 978-0-387-98513-8) | 14 | **ACQUIRED 2026-06-02** | ⚠️ but a SCAN (no text layer); human-read backup; fetch born-digital SpringerLink PDF for search |
 | Khalil, *Nonlinear Systems* 3e (2002) | 14 | scan-only | Optional classic; superseded as primary by Kellett-Braun |
 | Isidori / Vidyasagar (nonlinear control) | 14 | absent | Optional enrichment (Kellett-Braun + Sastry + Slotine suffice) |
 | Åström-Wittenmark *Adaptive Control* (Dover 2008) | 17 | absent | Optional — owned Ioannou-Sun covers W17 |
 | Kirk / Puterman / Stengel / Bryson-Ho / Neuro-DP | 13/16/19/21 | absent | Optional — owned Liberzon/Macki/Troutman/Clarke + Bertsekas cover the content |
 
-**Net genuine purchase: ≈ $45** (Kellett & Braun) — everything else is owned or free.
+**Net genuine purchase outstanding: $0.** Both W14 texts acquired 2026-06-02 (Kellett-Braun clean,
+Sastry scan); everything else is owned or free.
 
 ## Notes
 
-- **Slotine** (`~/Downloads`, added 2026-06-02) is the only nonlinear-control text on disk
-  and is queued for research-kb ingestion (closes the KB's feedback-linearization /
-  sliding-mode coverage gap surfaced by the literature review).
+- **Slotine** was **ingested into research-kb 2026-06-02** (domain `reinforcement_learning`,
+  source `a2be75f0`, 911 chunks via Docling). Prose/concepts are searchable (181 chunks mention
+  Lyapunov), but Docling **dropped the equations** (not formula-aware; the MinerU venv is absent),
+  so the math-dense feedback-linearization / sliding-mode content is only partially searchable —
+  re-ingest with MinerU for full fidelity (backlog #3). **Kellett-Braun** (clean) and **Sastry**
+  (scan) were acquired 2026-06-02; Kellett-Braun KB-ingest is also backlogged (#3).
 - Citations are added to `guides/web/bibliography.bib` and verified just-in-time as each
   chapter is authored (per the per-week playbook) — this inventory tracks *holdings*, not
   citations.

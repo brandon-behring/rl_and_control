@@ -7,8 +7,9 @@ Organized by availability and priority.
 
 > **On-disk audit (2026-06-02).** A full machine inventory (research-kb toolkit + filesystem,
 > page-count-verified) shows the control/RL curriculum is **essentially fully owned** — see the
-> per-week matrix in [`reading_inventory.md`](reading_inventory.md). The genuine acquisition
-> collapses to **one book (~$45): Kellett & Braun for Week 14**; everything previously listed as
+> per-week matrix in [`reading_inventory.md`](reading_inventory.md). The sole genuine gap was the
+> Week-14 nonlinear-control text; **both W14 texts (Kellett-Braun, Sastry) were acquired 2026-06-02**
+> (Kellett-Braun clean, Sastry a scan) — **no purchase outstanding.** Everything previously listed as
 > a buy (Bertsekas *RL+OC* 2019, Lewis, Rawlings, Ioannou-Sun, Slotine, …) is on disk. The FREE
 > entries below are also already downloaded under `research-kb/fixtures/`.
 
@@ -246,22 +247,24 @@ Verified on disk 2026-06-02 (page counts via `pdfinfo`). Paths relative to
 | Robust Adaptive Control (834p) + Adaptive Control (196p) | Ioannou, Sun | `library_books/ioannou_sun_{robust_adaptive_control,adaptive_control}.pdf` |
 | Feedback Control Theory (219p) | Doyle, Francis, Tannenbaum | `library_books/doyle_francis_tannenbaum_feedback_control.pdf` |
 | Calculus of Variations and Optimal Control (254p) | Liberzon | `library_books/optimization/…Liberzon…(2012).pdf` |
-| Applied Nonlinear Control (1991, 476p) | Slotine, Li | `~/Downloads/Applied Nonlinear Control…Slotine…(1991).pdf` *(queued for KB ingestion)* |
+| Applied Nonlinear Control (1991, 476p) | Slotine, Li | `library_books/reinforcement_learning/slotine_li_applied_nonlinear_control_1991.pdf` *(INGESTED into research-kb 2026-06-02 — Docling; prose searchable, equations dropped, MinerU re-ingest backlogged #3)* |
 | A Course in Robust Control Theory | Dullerud, Paganini | `library_books/…Dullerud…(2010).pdf` |
 | Nonlinear Dynamics and Chaos | Strogatz | `library_books/…Strogatz…(2018).pdf` |
 | Adaptive DP (Liu); Robust ADP (Yu-Jiang); Machine Learning Control (Duriez/Brunton/Noack) | various | `library_books/…` |
 
 ---
 
-## To Buy — the genuine acquisition (≈ $45)
+## Acquired 2026-06-02 — the W14 nonlinear-control texts (in hand)
 
-The 2026-06-02 on-disk audit ([`reading_inventory.md`](reading_inventory.md)) shows the curriculum
-is essentially fully provisioned from owned material. **The only genuine book gap is Week 14
-(nonlinear control):** Khalil circulates only as a scan, and a clean modern primary + a peer are
-absent. (Bertsekas *RL and Optimal Control* 2019 — previously listed here as a ~$90 P1 buy — is
-**owned**; see "Already Owned".)
+The 2026-06-02 on-disk audit ([`reading_inventory.md`](reading_inventory.md)) showed the curriculum
+essentially fully provisioned from owned material, with the only genuine book gap at Week 14
+(nonlinear control). **Both W14 texts were acquired 2026-06-02** and quality-verified
+(`pdfinfo`/`pdffonts`/`pdfimages`): **Kellett-Braun is a clean born-digital text** (the escape from
+the scan-only Khalil), **Sastry is a scan** (image-only, no text layer). **W14 is no longer blocked**
+— the clean primary is in hand and ch14 is authored. (Bertsekas *RL and Optimal Control* 2019 — once
+listed here as a ~$90 P1 buy — is **owned**; see "Already Owned".)
 
-### Introduction to Nonlinear Control — W14 primary, ACQUIRE
+### Introduction to Nonlinear Control — W14 primary — ACQUIRED ✅ (clean, verified)
 
 | Field | Value |
 |-------|-------|
@@ -270,12 +273,11 @@ absent. (Bertsekas *RL and Optimal Control* 2019 — previously listed here as a
 | **Publisher** | Princeton University Press |
 | **Year** | 2023 |
 | **ISBN-13** | 9780691240480 |
-| **Est. Cost** | **~$45 (clean PDF ebook)** |
-| **Priority** | **P1 — the one genuine buy** |
-| **Why needed** | Clean modern replacement for the scan-only Khalil. Dedicated Lyapunov / feedback-linearization / sliding-mode chapters + ISS, adaptive, MPC, observers; pairs with the MPC/RL weeks ahead. |
+| **Status** | **ACQUIRED 2026-06-02** (`~/Downloads`, 553p) — **clean born-digital** (text layer + figures), verified. KB ingestion **backlogged** ([issue #3](https://github.com/brandon-behring/rl_and_control/issues/3)): Docling drops equations on this MS-Print-to-PDF text, so re-ingest with MinerU once its venv is built. |
+| **Why** | Clean modern replacement for the scan-only Khalil. Dedicated Lyapunov / feedback-linearization / sliding-mode chapters + ISS, adaptive, MPC, observers. The W14 chapter (`ch14`) cites it (`kellett2023nonlinear`). |
 | **Relevant weeks** | 14 (primary) |
 
-### Nonlinear Systems: Analysis, Stability, and Control — W14 peer, ACQUIRE
+### Nonlinear Systems: Analysis, Stability, and Control — W14 peer — ACQUIRED ⚠️ (scan)
 
 | Field | Value |
 |-------|-------|
@@ -283,10 +285,9 @@ absent. (Bertsekas *RL and Optimal Control* 2019 — previously listed here as a
 | **Publisher** | Springer (Interdisciplinary Applied Mathematics 10) |
 | **Year** | 1999 |
 | **ISBN-13** | 978-0-387-98513-8 (SpringerLink DOI 10.1007/978-1-4757-3108-8) |
-| **Est. Cost** | free with institutional/library access (SpringerLink), else ~$70 |
-| **Priority** | **P1 — peer** |
-| **Why needed** | The classic Khalil peer: rigorous geometric nonlinear control (Lyapunov, feedback linearization, sliding mode, zero dynamics). Clean Springer ebook. Not on disk. |
-| **Relevant weeks** | 14 (peer) |
+| **Status** | **ACQUIRED 2026-06-02** (`~/Downloads`, 697p) — but a **SCAN** (1-bit CCITT, no text layer): human-readable backup only, **not KB-ingestable without OCR**. For a searchable copy, fetch the born-digital SpringerLink PDF (free w/ library). |
+| **Why** | The classic Khalil peer: rigorous geometric nonlinear control. Optional — Kellett-Braun (clean) + owned Slotine + Sontag already cover W14; ch14 cites it (`sastry1999nonlinear`). |
+| **Relevant weeks** | 14 (peer, optional) |
 
 ---
 
@@ -299,7 +300,7 @@ only if you specifically want that treatment.
 | Title | Author(s) | ISBN-13 | Wk | Owned substitute |
 |-------|-----------|---------|----|------------------|
 | Nonlinear Systems 3e (2002) — *scan-only* | Khalil | 978-0-13-067389-3 | 14 | Superseded as primary by Kellett-Braun (clean); owned Slotine + Sontag |
-| Applied Nonlinear Control (1991) | Slotine, Li | 978-0-13-040890-7 | 14 | **Owned** (`~/Downloads`, queued for KB ingestion) |
+| Applied Nonlinear Control (1991) | Slotine, Li | 978-0-13-040890-7 | 14 | **Owned + ingested** (research-kb 2026-06-02, Docling) |
 | Adaptive Control (Dover 2008) | Åström, Wittenmark | 978-0-486-46278-3 | 17 | Owned Ioannou-Sun (×2) + Liu / Yu-Jiang ADP |
 | Optimal Control Theory (Dover 2004) | Kirk | 978-0-486-43484-1 | 13/16 | Owned Liberzon + Macki-Strauss + Troutman + Francis Clarke |
 | Optimal Control and Estimation (Dover 1994) | Stengel | 978-0-486-68200-6 | 13 | Owned Lewis + Åström-Murray (LQG / Kalman) |
@@ -315,8 +316,8 @@ The on-disk audit (2026-06-02) collapsed the buy-list to essentially one book:
 
 1. **Now (free / already owned):** all FREE downloads + the "Already Owned" set — the entire
    W1–13, W15–28 book spine is in hand (see [`reading_inventory.md`](reading_inventory.md)).
-2. **Before W14:** **Kellett & Braun, *Introduction to Nonlinear Control*** (~$45, clean ebook) —
-   the one genuine purchase. Optionally **Sastry** (free via SpringerLink/library, else ~$70).
+2. **W14 — DONE (acquired 2026-06-02):** **Kellett & Braun** (clean, in hand) + **Sastry** (scan, in
+   hand). ch14 is authored; Kellett-Braun KB-ingestion is backlogged (#3). No purchase outstanding.
 3. **As wanted (optional):** the classics in the "Optional" table above — none required
    (substitutes owned).
 
@@ -327,9 +328,8 @@ The on-disk audit (2026-06-02) collapsed the buy-list to essentially one book:
 | Category | Items | Cost |
 |----------|-------|------|
 | Free / already owned (verified on disk 2026-06-02) | 30+ | $0 |
-| **To buy — W14 nonlinear control (Kellett-Braun)** | **1** | **≈ $45** |
-| W14 peer (Sastry) | 1 | $0 with library access, else ~$70 |
+| **W14 nonlinear control (Kellett-Braun + Sastry)** | **2** | **acquired 2026-06-02** |
 | Optional classics (substitutes owned) | 8 | $0 needed |
-| **Genuine must-buy** | **1** | **≈ $45** |
+| **Genuine must-buy outstanding** | **0** | **$0** |
 
 _Was ~$570 / 10 books before the audit; the overlap with the owned library was the difference._
