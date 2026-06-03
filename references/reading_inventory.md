@@ -91,8 +91,10 @@ Sastry scan); everything else is owned or free.
   search now returns Slotine 5/5 *with the math* — closing the gap the earlier lit-review flagged.
   (The MinerU venv was never absent — only a dangling interpreter symlink from VS Code-snap revision
   churn; fixed durably 2026-06-03 by repointing it to a non-snap CPython-3.12.) **Kellett-Braun**
-  (clean) and **Sastry** (scan) were acquired 2026-06-02; **Kellett-Braun KB-ingest remains
-  backlogged (#3)** — now unblocked, since MinerU works.
+  (clean) and **Sastry** (scan) were acquired 2026-06-02. **Kellett-Braun was INGESTED via MinerU
+  2026-06-03** (source `722218f5`, 2,295 chunks, 1,539 `$$`-LaTeX chunks, 0 gaps, embedded; an ISS /
+  converse-Lyapunov search returns it cleanly — the MS-Print-to-PDF / no-ToUnicode prose came through
+  fine via MinerU's vision pipeline). **Issue #3 CLOSED.** Sastry (scan) stays human-read-only.
 - Citations are added to `guides/web/bibliography.bib` and verified just-in-time as each
   chapter is authored (per the per-week playbook) — this inventory tracks *holdings*, not
   citations.
