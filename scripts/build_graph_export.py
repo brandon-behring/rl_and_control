@@ -232,10 +232,19 @@ def _norm_ws(s: object) -> str:
     return re.sub(r"\s+", " ", html.unescape(str(s))).strip()
 
 
+# Nobiliary/locative particles that belong to the surname ('Benjamin Van Roy' → 'Van Roy').
+_SURNAME_PARTICLES = {"van", "von", "de", "der", "den", "del", "della", "da", "di", "la", "le", "ter", "ten"}
+
+
 def _surname(name: str) -> str:
-    """Last whitespace-delimited token of a normalized name ('R. E. Kalman' → 'Kalman')."""
+    """Surname of a normalized name ('R. E. Kalman' → 'Kalman'), keeping particles ('Van Roy')."""
     parts = [p for p in _norm_ws(name).split(" ") if p]
-    return parts[-1] if parts else name
+    if not parts:
+        return name
+    i = len(parts) - 1
+    while i > 0 and parts[i - 1].rstrip(".").lower() in _SURNAME_PARTICLES:
+        i -= 1
+    return " ".join(parts[i:])
 
 
 def short_label(authors: list | None, year: object) -> str:

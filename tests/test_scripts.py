@@ -268,6 +268,19 @@ class TestShortLabel:
     def test_single_author_missing_year_has_no_trailing_space(self):
         assert build_graph_export.short_label(["Sutton"], None) == "Sutton"
 
+    def test_surname_particles_are_kept(self):
+        assert (
+            build_graph_export.short_label(["John N. Tsitsiklis", "Benjamin Van Roy"], 1997)
+            == "Tsitsiklis & Van Roy 1997"
+        )
+        assert (
+            build_graph_export.short_label(["Hado van Hasselt", "Arthur Guez", "David Silver"], 2016)
+            == "van Hasselt et al. 2016"
+        )
+
+    def test_particle_only_name_is_returned_whole(self):
+        assert build_graph_export.short_label(["Van Roy"], 1997) == "Van Roy 1997"
+
 
 # ---------------------------------------------------------------------------
 # build_graph_export.apply_overrides_and_labels
