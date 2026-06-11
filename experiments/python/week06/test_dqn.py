@@ -9,7 +9,7 @@ the random-return baseline. Heavy pixel envs are a deferred showcase, not graded
 Run::
 
     PYTHONPATH=. pytest experiments/python/week06/test_dqn.py -q
-    PYTHONPATH=. pytest experiments/python/week06/test_dqn.py -q -m "not slow"   # components only
+    PYTHONPATH=. pytest experiments/python/week06/test_dqn.py -q -m tier1   # components only
 """
 
 from __future__ import annotations
@@ -31,6 +31,8 @@ from dqn import (  # noqa: E402
     soft_update,
     td_target,
 )
+
+pytestmark = pytest.mark.tier1
 
 
 def test_replay_buffer_circular_overwrite() -> None:
@@ -56,11 +58,14 @@ def test_hard_update_copies_weights() -> None:
     online, target = QNetwork(4, 2), QNetwork(4, 2)
     # Initially different; after a hard update every parameter matches.
     hard_update(target, online)
-    for tp, p in zip(target.parameters(), online.parameters()):
+    for tp, p in zip(target.parameters(), online.parameters(), strict=True):
         assert torch.allclose(tp, p)
     with torch.no_grad():
         next(online.parameters()).add_(1.0)  # perturb online
-    assert not all(torch.allclose(tp, p) for tp, p in zip(target.parameters(), online.parameters()))
+    assert not all(
+        torch.allclose(tp, p)
+        for tp, p in zip(target.parameters(), online.parameters(), strict=True)
+    )
 
 
 def test_soft_update_polyak() -> None:
@@ -110,7 +115,7 @@ def test_dueling_output_shape() -> None:
     assert q.shape == (7, 3)
 
 
-@pytest.mark.slow
+@pytest.mark.tier3  # 55s measured: 30k-step seeded CartPole training run
 def test_dqn_learns_cartpole_above_random() -> None:
     # Seeded CartPole run: the mean return over the last 20 episodes must clear the
     # ~22 random-policy baseline by a wide margin (genuine learning, not "it runs").

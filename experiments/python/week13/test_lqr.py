@@ -40,6 +40,8 @@ try:
 except ImportError:  # pragma: no cover
     _HAVE_CONTROL = False
 
+pytestmark = pytest.mark.tier1
+
 # discrete double integrator (controllable; Q = I detectable -> DARE well-posed)
 A_D = np.array([[1.0, 1.0], [0.0, 1.0]])
 B_D = np.array([[0.5], [1.0]])

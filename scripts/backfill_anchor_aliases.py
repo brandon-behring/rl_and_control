@@ -45,7 +45,6 @@ from research_kb_storage import (  # noqa: E402
     get_connection_pool,
 )
 
-
 # Each entry: uuid, new_title (or None to leave), new_year (or 'unchanged'),
 # new_aliases (always merged into existing, dedup), extra metadata.
 # 'unchanged' is the year sentinel so we can distinguish "set NULL" from "skip".
@@ -153,10 +152,7 @@ async def apply_patch(conn, patch: dict) -> dict:
     new_title = patch["new_title"] if patch["new_title"] is not None else existing["title"]
 
     # Update year if requested (distinguishing 'set NULL' from 'unchanged').
-    if patch["new_year"] is _UNCHANGED:
-        new_year = existing["year"]
-    else:
-        new_year = patch["new_year"]
+    new_year = existing["year"] if patch["new_year"] is _UNCHANGED else patch["new_year"]
 
     # Build merged metadata. Preserve existing keys; overlay new fields;
     # merge aliases as a list; merge extra_metadata.

@@ -1,13 +1,20 @@
-# Pre-commit config — all hooks route through the Makefile so the local gate,
+# Pre-commit config — guide hooks route through the Makefile so the local gate,
 # `make check`, and CI (.github/workflows/validate.yml) use byte-identical commands.
+# Code hooks (ruff/black/tier1) mirror .github/workflows/tests.yml the same way.
 #
-# Install once (user-global, not a project dep):
-#   uv tool install pre-commit   # or: pipx install pre-commit
-#   pre-commit install           # in the repo root
+# Install once (project dev dep — user-global uv-tool shims are snap-redirected
+# on this machine and dangle on VS Code snap rolls):
+#   uv sync --extra dev
+#   .venv/bin/pre-commit install --hook-type pre-commit --hook-type pre-push
 #
-# Ported from ssm-foundations/.pre-commit-config.yaml, retargeted to guides/web/.
+# Guide gates ported from ssm-foundations; code gates from double_ml_time_series.
 
 repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+
   - repo: local
     hooks:
       # Bibkey gate — fires on bibliography.bib or any chapter MDX edit
@@ -49,4 +56,50 @@ repos:
         language: system
         pass_filenames: false
         files: ^(guides/web/src/content/chapters/.*\.mdx|guides/web/src/content\.config\.ts|guides/web/astro\.config\.mjs|guides/web/bibliography\.bib)$
+        stages: [pre-commit]
+
+      # ---- Code gates (fire only on Python/companion edits) ----------------
+
+      - id: ruff-check
+        name: ruff check (lint, autofix)
+        entry: .venv/bin/python -m ruff check --fix --exit-non-zero-on-fix experiments tests scripts
+        language: system
+        pass_filenames: false
+        files: ^(experiments|tests|scripts)/.*\.py$
+        stages: [pre-commit]
+
+      - id: black
+        name: black (format)
+        entry: .venv/bin/python -m black experiments tests scripts
+        language: system
+        pass_filenames: false
+        files: ^(experiments|tests|scripts)/.*\.py$
+        stages: [pre-commit]
+
+      # tier1 only (~10s incl. torch import) — the fast feedback gate.
+      # Routes through make so the tier expression lives in exactly one place.
+      - id: unit-tests
+        name: make test-unit (tier1 companion tests)
+        entry: make test-unit
+        language: system
+        pass_filenames: false
+        files: ^(experiments/.*\.py|pyproject\.toml)$
+        stages: [pre-commit]
+
+      # tier1+tier2 (~2min) — runs on push, not per-commit.
+      - id: integration-tests
+        name: make test-integration (tier1+tier2 pre-push gate)
+        entry: make test-integration
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
+      # Large-commit nudge (never blocks): >500 lines added suggests a plan doc.
+      - id: large-commit-warning
+        name: large commit plan-document nudge
+        entry: bash -c 'LINES=$(git diff --cached --numstat | awk "{sum+=\$1} END {print sum}"); if [ "${LINES:-0}" -gt 500 ]; then echo "Large commit detected ($LINES lines added). Plan document updated in docs/plans/active/?"; fi; exit 0'
+        language: system
+        always_run: true
+        pass_filenames: false
         stages: [pre-commit]

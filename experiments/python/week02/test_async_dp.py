@@ -24,6 +24,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week01"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -33,6 +34,8 @@ from async_dp import (  # noqa: E402
     prioritized_sweeping,
 )
 from gridworld import gridworld_mdp  # noqa: E402
+
+pytestmark = pytest.mark.tier1
 
 GAMMA = 0.95
 
@@ -52,6 +55,7 @@ def test_gauss_seidel_matches_value_iteration() -> None:
     np.testing.assert_allclose(gs_values, pi.values, atol=1e-6)
 
 
+@pytest.mark.tier2
 def test_prioritized_sweeping_matches_optimum() -> None:
     # Prioritized sweeping converges to the same v_* as the reference solvers.
     P, R = _grid()
@@ -60,6 +64,7 @@ def test_prioritized_sweeping_matches_optimum() -> None:
     np.testing.assert_allclose(ps_values, pi.values, atol=1e-6)
 
 
+@pytest.mark.tier2
 def test_prioritized_sweeping_uses_fewer_backups_at_target_accuracy() -> None:
     # The chapter's efficiency claim, stated correctly: to reach a *target accuracy*
     # eps, residual-ordered backups beat a uniform sweep schedule (Exercise 4). The
@@ -84,6 +89,7 @@ def test_gauss_seidel_no_more_sweeps_than_synchronous() -> None:
     assert gs_sweeps <= vi.n_iter
 
 
+@pytest.mark.tier2  # 9s measured: PS from a random init grinds the queue to theta=1e-10
 def test_async_converges_from_arbitrary_start() -> None:
     # Theorem 2.1 holds for any V_0, not just zero: seed with a random vector.
     P, R = _grid()

@@ -27,6 +27,9 @@ import dp  # noqa: E402
 from mc import first_visit_mc_prediction, off_policy_mc_value  # noqa: E402
 from randomwalk import random_walk_mdp, uniform_policy  # noqa: E402
 
+# Every test here is sampling-based (25k-40k episodes against an analytic value).
+pytestmark = pytest.mark.tier2
+
 GAMMA = 0.9
 START = 3  # middle non-terminal of the 5-state walk (states 0..6)
 

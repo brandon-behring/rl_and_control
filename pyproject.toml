@@ -17,14 +17,24 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
+    "pytest-timeout>=2.2",
+    "pytest-watcher>=0.4",
     "ipykernel>=6.0",
     "black>=24.0",
     "ruff>=0.3",
+    # Project dep, not user-global (dml pattern): snap-redirected uv-tool shims
+    # (~/.local/bin -> ~/snap/code/NNN/...) dangle on every VS Code snap roll.
+    "pre-commit>=3.5",
 ]
+# CPU-safe JAX (CI and parity tests). GPU + Brax live in jax-cuda.
 jax = [
-    "jax[cuda12]>=0.4",
+    "jax>=0.4",
     "flax>=0.8",
     "optax>=0.2",
+]
+jax-cuda = [
+    "rl-and-control[jax]",
+    "jax[cuda12]>=0.4",
     "brax>=0.10",
 ]
 mpc = [
@@ -35,22 +45,33 @@ mujoco = [
     "mujoco>=3.0",
 ]
 full = [
-    "rl-and-control[jax,mpc,mujoco]",
+    "rl-and-control[jax-cuda,mpc,mujoco]",
 ]
 
 [tool.pytest.ini_options]
 python_files = ["test_*.py"]
-addopts = "--import-mode=importlib"
+addopts = "--import-mode=importlib --strict-markers"
+# Tier taxonomy (enforced for experiments/ in experiments/conftest.py — every test
+# there must carry exactly one tierN marker; highest tier wins on overlap):
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
-    "gpu: marks tests requiring GPU",
-    "jax: marks tests using JAX",
-    "julia: marks tests requiring Julia",
+    "tier1: pure logic/shapes/analytic identities; no rollouts, no training (<100ms)",
+    "tier2: deterministic small-env convergence or seeded sampling (<60s)",
+    "tier3: stochastic training to a measured performance bar, fixed seeds (<5min)",
+    "tier4: replication/benchmark, multi-seed statistics (<30min)",
+    "gpu: requires CUDA; auto-skipped when unavailable (orthogonal facet)",
+    "jax: uses JAX (orthogonal facet)",
 ]
 
 [tool.black]
 line-length = 100
+target-version = ["py311", "py312", "py313"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.ruff.lint]
+# No pep8-naming ("N"): uppercase P/R/V/Q/A/B/K is the mathematical notation this
+# repo's companions deliberately mirror from the chapters.
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501"]  # line length is black's job (100 chars)

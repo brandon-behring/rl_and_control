@@ -129,7 +129,7 @@ def td3_target(
 
 def soft_update(target: nn.Module, source: nn.Module, tau: float) -> None:
     """Polyak averaging: theta_target <- tau theta + (1 - tau) theta_target."""
-    for tp, p in zip(target.parameters(), source.parameters()):
+    for tp, p in zip(target.parameters(), source.parameters(), strict=True):
         tp.data.mul_(1.0 - tau).add_(tau * p.data)
 
 

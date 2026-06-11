@@ -19,6 +19,7 @@ from pathlib import Path
 
 import control
 import numpy as np
+import pytest
 import scipy.linalg as sla
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -28,6 +29,8 @@ from state_space import (  # noqa: E402
     freq_response,
     mass_spring_damper,
 )
+
+pytestmark = pytest.mark.tier1
 
 M, C, K = 1.0, 0.4, 2.0
 

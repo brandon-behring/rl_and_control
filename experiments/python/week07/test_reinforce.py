@@ -7,7 +7,7 @@ the gradient estimator's variance — plus a seeded CartPole convergence check.
 Run::
 
     PYTHONPATH=. pytest experiments/python/week07/test_reinforce.py -q
-    PYTHONPATH=. pytest experiments/python/week07/test_reinforce.py -q -m "not slow"
+    PYTHONPATH=. pytest experiments/python/week07/test_reinforce.py -q -m tier1
 """
 
 from __future__ import annotations
@@ -21,6 +21,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reinforce import PolicyNetwork, compute_returns  # noqa: E402
+
+pytestmark = pytest.mark.tier1
 
 
 def test_compute_returns_matches_hand_calculation() -> None:
@@ -61,7 +63,7 @@ def test_baseline_reduces_gradient_variance() -> None:
     assert g_yes.var(axis=0).sum() < g_no.var(axis=0).sum()
 
 
-@pytest.mark.slow
+@pytest.mark.tier3  # 103s measured: 600-episode seeded CartPole training run
 def test_reinforce_learns_cartpole_above_random() -> None:
     # Seeded CartPole run with the value baseline: mean return over the last 50 episodes
     # must clear the ~22 random baseline by a wide margin (genuine learning).

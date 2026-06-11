@@ -22,6 +22,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dp  # noqa: E402
 
+pytestmark = pytest.mark.tier1
+
 GAMMA = 0.9
 
 # Analytic two-state MDP (Chapter 1, Exercise 3). States {A=0, B=1};
@@ -133,6 +135,7 @@ def test_invalid_mdp_fails_fast() -> None:
         dp.value_iteration(bad_P, R, gamma)
 
 
+@pytest.mark.tier2
 def test_frozenlake_value_and_policy_iteration_agree() -> None:
     # Canonical-environment check; runs only when the optional extra is installed.
     pytest.importorskip("gymnasium")

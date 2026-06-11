@@ -13,7 +13,8 @@ GUIDE := guides/web
 .PHONY: help \
 	validate build-bib build-labels build dev \
 	status-snapshot status-check check-bibkeys check-xrefs lint check \
-	test script-test sync-to-kb sync-to-kb-dry-run graph-export clean
+	test test-unit test-integration test-validation test-watch test-julia \
+	script-test sync-to-kb sync-to-kb-dry-run graph-export clean
 
 # Default — print available targets.
 help:
@@ -33,7 +34,12 @@ help:
 	@echo "    check           - lint + status-check + build (the gate; build catches MDX/KaTeX)"
 	@echo ""
 	@echo "  Code + pipeline:"
-	@echo "    test            - Python/JAX pytest suites (experiments/)"
+	@echo "    test            - full Python/JAX pytest suites (experiments/)"
+	@echo "    test-unit       - tier1 only (~seconds; the pre-commit gate)"
+	@echo "    test-integration- tier1+tier2 (~2min; the pre-push/CI gate)"
+	@echo "    test-validation - tier1+tier2+tier3 (~10min; nightly)"
+	@echo "    test-watch      - auto-rerun tier1 on save (pytest-watcher)"
+	@echo "    test-julia      - Julia companion suites (experiments/julia)"
 	@echo "    script-test     - unit tests for scripts/ parsers"
 	@echo "    sync-to-kb      - sync paper_index.md ingestion state with research-kb"
 	@echo "    graph-export    - build citation graph JSON for brandon-behring.dev"
@@ -85,13 +91,38 @@ check: lint status-check build
 
 # ---- Code + research-kb pipeline ------------------------------------------
 
-# Python/JAX tests (run once experiments are implemented).
+# Python/JAX tests. Tier taxonomy (tier1..tier4) is enforced in
+# experiments/conftest.py — every companion test must carry a tier marker.
 test:
 	.venv/bin/python -m pytest experiments/python/ experiments/jax/ -v
 
+# Tier markers COMPOSE (a module-level tier1 plus a per-test tier3 leaves both on
+# the item), so gate selections must exclude the higher tiers explicitly. Keep
+# these expressions in sync with .github/workflows/{tests,nightly}.yml.
+TIER1_EXPR := tier1 and not (tier2 or tier3 or tier4)
+TIER12_EXPR := (tier1 or tier2) and not (tier3 or tier4)
+TIER123_EXPR := (tier1 or tier2 or tier3) and not tier4
+
+test-unit:
+	.venv/bin/python -m pytest experiments -m "$(TIER1_EXPR)" -q
+
+test-integration:
+	.venv/bin/python -m pytest experiments -m "$(TIER12_EXPR)" -q
+
+test-validation:
+	.venv/bin/python -m pytest experiments -m "$(TIER123_EXPR)" -q
+
+# TDD watch mode — reruns tier1 on every save.
+test-watch:
+	.venv/bin/ptw experiments -- -m "$(TIER1_EXPR)" -q
+
+# Julia companion suites (shared env at experiments/julia/Project.toml).
+test-julia:
+	julia --project=experiments/julia experiments/julia/runtests.jl
+
 # Unit tests for scripts/ (sync_to_kb, build_graph_export parser logic).
 script-test:
-	python3 -m pytest tests/test_scripts.py -v
+	.venv/bin/python -m pytest tests/test_scripts.py -v
 
 # Sync paper_index.md ingestion state with research-kb. Review via git diff.
 sync-to-kb:

@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nonlinear import (  # noqa: E402
@@ -34,10 +35,12 @@ from nonlinear import (  # noqa: E402
     reaching_time,
     simulate,
     simulate_linear,
-    sliding_surface,
     sliding_mode_control,
+    sliding_surface,
     target_closed_loop,
 )
+
+pytestmark = pytest.mark.tier1
 
 DAMPED = Pendulum(d=0.2)
 ANTIDAMPED = Pendulum(d=-0.2)
@@ -67,6 +70,7 @@ def test_lyapunov_certifies_damped_not_antidamped() -> None:
     assert lyapunov_certifies_stability(ANTIDAMPED) is False
 
 
+@pytest.mark.tier2  # 8000-step ODE simulation
 def test_damped_pendulum_energy_decreases_and_converges() -> None:
     # LaSalle: energy is non-increasing and the state settles to the origin. Use a
     # well-damped pendulum (zeta ~ 0.16) so 40 s of simulation reaches the origin.
@@ -82,6 +86,7 @@ def test_damped_pendulum_energy_decreases_and_converges() -> None:
 # ── 2. Feedback linearization ───────────────────────────────────────────────
 
 
+@pytest.mark.tier2  # 1500-step ODE simulation
 def test_feedback_linearization_equals_target_linear_system() -> None:
     # The nonlinear closed loop must reproduce x_dot = [[0,1],[-k1,-k2]] x exactly.
     k1, k2 = 4.0, 4.0
@@ -103,6 +108,7 @@ def test_feedback_linearization_places_poles() -> None:
     assert np.all(poles.real < 0.0)  # chosen Hurwitz
 
 
+@pytest.mark.tier2  # 3000-step ODE simulation
 def test_feedback_linearization_stabilizes_upright() -> None:
     pend = Pendulum(d=0.3)
     traj = simulate(
@@ -118,6 +124,7 @@ def test_feedback_linearization_stabilizes_upright() -> None:
 # ── 3. Sliding-mode control ─────────────────────────────────────────────────
 
 
+@pytest.mark.tier2  # 4000-step ODE simulation
 def test_sliding_mode_reaches_surface_in_bounded_time() -> None:
     pend = Pendulum(d=0.1)
     lam, eta, boundary = 3.0, 8.0, 0.02
@@ -139,6 +146,7 @@ def test_sliding_mode_reaches_surface_in_bounded_time() -> None:
     assert np.max(np.abs(s_after)) <= 1.5 * boundary
 
 
+@pytest.mark.tier2  # 6000-step ODE simulation
 def test_sliding_mode_drives_state_to_origin() -> None:
     pend = Pendulum(d=0.1)
     traj = simulate(
@@ -151,6 +159,7 @@ def test_sliding_mode_drives_state_to_origin() -> None:
     assert np.linalg.norm(traj[-1]) < 5e-2  # boundary-layer SMC: small residual set
 
 
+@pytest.mark.tier2  # 5000-step ODE simulation
 def test_sliding_mode_robust_to_matched_parameter_error() -> None:
     # Controller built with a *wrong* gravity estimate still reaches the surface, because
     # the gravity term enters through the same channel as the control (matched uncertainty).

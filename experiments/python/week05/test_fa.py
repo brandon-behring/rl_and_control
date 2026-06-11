@@ -19,14 +19,17 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week01"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week03"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dp  # noqa: E402
-from baird import run_baird, update_matrix, baird_features  # noqa: E402
+from baird import baird_features, run_baird, update_matrix  # noqa: E402
 from fa import lstd, semi_gradient_td  # noqa: E402
 from randomwalk import random_walk_mdp, uniform_policy  # noqa: E402
+
+pytestmark = pytest.mark.tier1
 
 GAMMA = 0.95
 NONTERMINAL = [1, 2, 3, 4, 5]
@@ -38,6 +41,7 @@ def _polynomial_features(n_states: int) -> np.ndarray:
     return np.stack([np.ones(n_states), x, x**2], axis=1)
 
 
+@pytest.mark.tier2
 def test_onpolicy_semigrad_td_recovers_v_pi_tabular() -> None:
     # With tabular-complete (one-hot) features the projection error is zero, so
     # semi-gradient TD converges to the exact v_pi (Prop. 5.1) and stays bounded.
@@ -51,6 +55,7 @@ def test_onpolicy_semigrad_td_recovers_v_pi_tabular() -> None:
     assert np.linalg.norm(theta) < 100.0  # bounded -- the on-policy contrast to Baird
 
 
+@pytest.mark.tier2
 def test_lstd_recovers_v_pi_tabular() -> None:
     # LSTD solves the TD fixed point directly; with one-hot features it is v_pi exactly.
     P, R, terminals = random_walk_mdp(5)
@@ -61,6 +66,7 @@ def test_lstd_recovers_v_pi_tabular() -> None:
     assert np.abs((Phi @ theta)[NONTERMINAL] - v_exact[NONTERMINAL]).max() < 0.02
 
 
+@pytest.mark.tier2  # 19s measured: 60k semi-gradient TD steps
 def test_semigrad_td_matches_lstd_with_reduced_features() -> None:
     # Genuine function approximation (d=3 < |S|): semi-gradient TD and LSTD converge to
     # the SAME projected fixed point, so their value predictions agree.

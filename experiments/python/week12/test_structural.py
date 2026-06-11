@@ -44,6 +44,8 @@ try:
 except ImportError:  # pragma: no cover
     _HAVE_CONTROL = False
 
+pytestmark = pytest.mark.tier1
+
 
 def test_hurwitz_and_schur_match_eigenvalues() -> None:
     A_stable = np.array([[-1.0, 2.0], [0.0, -3.0]])  # eigenvalues -1, -3

@@ -233,7 +233,21 @@ def _norm_ws(s: object) -> str:
 
 
 # Nobiliary/locative particles that belong to the surname ('Benjamin Van Roy' → 'Van Roy').
-_SURNAME_PARTICLES = {"van", "von", "de", "der", "den", "del", "della", "da", "di", "la", "le", "ter", "ten"}
+_SURNAME_PARTICLES = {
+    "van",
+    "von",
+    "de",
+    "der",
+    "den",
+    "del",
+    "della",
+    "da",
+    "di",
+    "la",
+    "le",
+    "ter",
+    "ten",
+}
 
 
 def _surname(name: str) -> str:

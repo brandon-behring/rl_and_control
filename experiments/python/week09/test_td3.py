@@ -7,7 +7,7 @@ a seeded Pendulum convergence check.
 Run::
 
     PYTHONPATH=. pytest experiments/python/week09/test_td3.py -q
-    PYTHONPATH=. pytest experiments/python/week09/test_td3.py -q -m "not slow"
+    PYTHONPATH=. pytest experiments/python/week09/test_td3.py -q -m tier1
 """
 
 from __future__ import annotations
@@ -21,6 +21,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from td3 import Actor, Critic, smooth_target_action, soft_update, td3_target  # noqa: E402
+
+pytestmark = pytest.mark.tier1
 
 
 def test_smooth_target_action_clips() -> None:
@@ -67,7 +69,7 @@ def test_soft_update_polyak() -> None:
     assert torch.allclose(next(tgt.parameters()), (1 - tau) * p0 + tau * q0, atol=1e-6)
 
 
-@pytest.mark.slow
+@pytest.mark.tier3  # 181s measured: 25k-step seeded TD3 Pendulum run
 def test_td3_learns_pendulum_above_random() -> None:
     # Seeded TD3 run: the mean return over the last 10 episodes clears the ~-1200 random
     # baseline by a wide margin (Pendulum is solved around -150).

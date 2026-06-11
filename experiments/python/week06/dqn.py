@@ -137,7 +137,7 @@ def hard_update(target_net: nn.Module, online_net: nn.Module) -> None:
 
 def soft_update(target_net: nn.Module, online_net: nn.Module, tau: float) -> None:
     """Polyak average: theta^- <- tau theta + (1 - tau) theta^-."""
-    for tp, p in zip(target_net.parameters(), online_net.parameters()):
+    for tp, p in zip(target_net.parameters(), online_net.parameters(), strict=True):
         tp.data.mul_(1.0 - tau).add_(tau * p.data)
 
 

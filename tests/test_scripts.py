@@ -274,7 +274,9 @@ class TestShortLabel:
             == "Tsitsiklis & Van Roy 1997"
         )
         assert (
-            build_graph_export.short_label(["Hado van Hasselt", "Arthur Guez", "David Silver"], 2016)
+            build_graph_export.short_label(
+                ["Hado van Hasselt", "Arthur Guez", "David Silver"], 2016
+            )
             == "van Hasselt et al. 2016"
         )
 

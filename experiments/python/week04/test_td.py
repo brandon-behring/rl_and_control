@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week01"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week03"))
@@ -28,6 +29,9 @@ import dp  # noqa: E402
 from cliffwalk import cliff_mdp  # noqa: E402
 from randomwalk import random_walk_mdp, uniform_policy  # noqa: E402
 from td import q_learning, sarsa, td0_prediction  # noqa: E402
+
+# Every test here trains TD/Q-learning/SARSA for 4k-20k episodes (seeded).
+pytestmark = pytest.mark.tier2
 
 GAMMA = 0.95
 

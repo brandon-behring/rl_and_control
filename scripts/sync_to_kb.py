@@ -39,21 +39,19 @@ PAPER_INDEX = REPO_ROOT / "references" / "paper_index.md"
 # (e.g. ``\`[also: post_transformers]\``) are captured in `status_extra`
 # so rewrites preserve them.
 ROW_RE = re.compile(
-    r"^\|\s*"                                  # leading pipe + ws
-    r"(?P<id_cell>.+?)"                        # ID/Reference cell
-    r"\s*\|\s*(?P<paper>.+?)"                  # Paper cell
-    r"\s*\|\s*(?P<finding>.+?)"                # Key Finding cell
-    r"\s*\|\s*(?P<year>\d{4})"                 # Year (4 digits)
+    r"^\|\s*"  # leading pipe + ws
+    r"(?P<id_cell>.+?)"  # ID/Reference cell
+    r"\s*\|\s*(?P<paper>.+?)"  # Paper cell
+    r"\s*\|\s*(?P<finding>.+?)"  # Key Finding cell
+    r"\s*\|\s*(?P<year>\d{4})"  # Year (4 digits)
     r"\s*\|\s*"
-    r"`\[(?P<status>[a-z+-]+)\]`"              # primary status cell
-    r"(?P<status_extra>.*?)"                   # any extra tags on same cell
+    r"`\[(?P<status>[a-z+-]+)\]`"  # primary status cell
+    r"(?P<status_extra>.*?)"  # any extra tags on same cell
     r"\s*\|\s*$"
 )
 
 # Extract arxiv ID if id_cell is `[XXXX.XXXXX](https://arxiv.org/abs/...)`.
-ARXIV_LINK_RE = re.compile(
-    r"\[(?P<aid>\d{4}\.\d{4,5})\]\(https://arxiv\.org/abs/\d{4}\.\d{4,5}\)"
-)
+ARXIV_LINK_RE = re.compile(r"\[(?P<aid>\d{4}\.\d{4,5})\]\(https://arxiv\.org/abs/\d{4}\.\d{4,5}\)")
 
 
 def parse_paper_index(text: str) -> list[dict]:

@@ -8,7 +8,7 @@ range — plus a seeded PPO CartPole convergence check.
 Run::
 
     PYTHONPATH=. pytest experiments/python/week08/test_ppo.py -q
-    PYTHONPATH=. pytest experiments/python/week08/test_ppo.py -q -m "not slow"
+    PYTHONPATH=. pytest experiments/python/week08/test_ppo.py -q -m tier1
 """
 
 from __future__ import annotations
@@ -22,6 +22,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ppo import compute_gae, normalize, ppo_clip_objective  # noqa: E402
+
+pytestmark = pytest.mark.tier1
 
 GAMMA, LAM = 0.99, 0.95
 
@@ -96,7 +98,7 @@ def test_ppo_clip_gradient_zero_when_clipped() -> None:
     assert torch.allclose(r_clip.grad, torch.tensor([0.0]))
 
 
-@pytest.mark.slow
+@pytest.mark.tier3  # 19s measured: 40-update seeded PPO CartPole run
 def test_ppo_learns_cartpole_above_random() -> None:
     # Seeded PPO run: the mean return over the last 20 episodes clears the ~22 random
     # baseline by a wide margin.
