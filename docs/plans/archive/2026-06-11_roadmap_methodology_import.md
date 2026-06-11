@@ -1,9 +1,9 @@
 # Plan: Roadmap Refinement + Methodology Import (dml + ssm)
 
 **Date**: 2026-06-11
-**Status**: executed 2026-06-11 (6 commits, local). Remaining before archive:
-push to origin (triggers tests.yml first run) + the one-time Cloudflare
-dashboard steps in `.github/workflows/deploy.yml`'s header.
+**Status**: COMPLETE 2026-06-11 — executed (8 commits incl. the CI setuptools
+fix), pushed, all workflows green, secrets set, first deploy live, custom
+domain `rl-and-control-guide.brandon-behring.dev` attached and serving.
 **Source plan**: approved Claude Code plan (`~/.claude/plans/review-everything-in-this-eager-phoenix.md`)
 
 ## Problem
