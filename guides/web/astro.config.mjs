@@ -20,7 +20,10 @@
 import { defineBookConfig, academicStyle } from '@brandon_m_behring/book-scaffold-astro';
 
 export default await defineBookConfig({
-  site: 'https://rl-and-control.brandon-behring.dev',
+  // `-guide` suffix per the brandon-behring.dev subdomain convention: this repo
+  // holds research code AND the book, so the book surface takes the semantic
+  // suffix (post_transformers precedent).
+  site: 'https://rl-and-control-guide.brandon-behring.dev',
   title: 'rl-and-control',
   description:
     '28-week guide to reinforcement learning and control theory — from tabular dynamic programming through LQR, MPC, model-based RL, and modern MPC/RL hybrids, organized around dynamic programming as the unifying spine.',

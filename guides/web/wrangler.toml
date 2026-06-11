@@ -1,8 +1,13 @@
 # wrangler.toml — Cloudflare Workers + Static Assets deploy.
 # Run: npx wrangler deploy
 # Set up: https://developers.cloudflare.com/workers/static-assets/
+#
+# Custom domain (attached in the Cloudflare dashboard, never the apex):
+#   rl-and-control-guide.brandon-behring.dev
+# (`-guide` suffix per the brandon-behring.dev subdomain convention — this repo
+# holds research code and the book.)
 
-name = "brandon-behring-rl-and-control"
+name = "brandon-behring-rl-and-control-guide"
 compatibility_date = "2026-05-22"
 
 [assets]

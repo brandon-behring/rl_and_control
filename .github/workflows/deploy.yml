@@ -1,45 +1,42 @@
 name: Deploy
 
-# DORMANT until the first chapter is published (Q5 decision). Triggers ONLY on
-# manual workflow_dispatch, so it can never fail red before Cloudflare is set up.
-# To go live: add an `on: push` paths filter (src/**, package.json, etc.),
-# configure the CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID repo secrets, and a
-# Cloudflare Worker named per guides/web/wrangler.toml
-# (brandon-behring-rl-and-control → rl-and-control.brandon-behring.dev).
+# Production deploy to Cloudflare Workers via the reusable workflow
+# (brandon-behring/deploy-workflows), mirroring ssm-foundations. Activated
+# 2026-06-11 (14 chapters live behind a PreReleaseBanner).
 #
-# Note: `npm run build` runs `pagefind --site dist`; ensure pagefind is available
-# in CI (add to devDependencies or an install step) before first real deploy.
+# Paths filter: guide content/config only — docs/, audits/, experiments/, and
+# notes/ changes validate (validate.yml / tests.yml) but never trigger a deploy.
+#
+# One-time setup (manual, Cloudflare dashboard):
+#   gh secret set CLOUDFLARE_API_TOKEN && gh secret set CLOUDFLARE_ACCOUNT_ID
+#   first deploy creates the worker; then attach the custom domain
+#   rl-and-control-guide.brandon-behring.dev (never the apex) and record it in
+#   the brandon-behring.dev subdomain table.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'guides/web/src/**'
+      - 'guides/web/public/**'
+      - 'guides/web/package.json'
+      - 'guides/web/package-lock.json'
+      - 'guides/web/astro.config.mjs'
+      - 'guides/web/wrangler.toml'
+      - 'guides/web/bibliography.bib'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
+  deployments: write
+  actions: read
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: guides/web
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: guides/web/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build static site
-        run: npm run build
-
-      - name: Deploy to Cloudflare Workers
-        run: npx wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  deploy-production:
+    if: github.ref == 'refs/heads/main'
+    uses: brandon-behring/deploy-workflows/.github/workflows/deploy-astro-worker.yml@v1
+    secrets: inherit
+    with:
+      working-directory: guides/web
+      validate-command: validate

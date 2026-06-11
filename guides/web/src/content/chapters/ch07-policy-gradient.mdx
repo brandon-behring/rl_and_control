@@ -9,10 +9,13 @@ code_path: experiments/python/week07/reinforce.py
 tests_path: experiments/python/week07/test_reinforce.py
 ---
 
+import PreReleaseBanner from '@brandon_m_behring/book-scaffold-astro/components/PreReleaseBanner.astro';
 import NoteBox from '@brandon_m_behring/book-scaffold-astro/components/NoteBox.astro';
 import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.astro';
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
+
+<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
     \policy \valuefn \qfn \advantage \return \discount \transition \defeq — plus

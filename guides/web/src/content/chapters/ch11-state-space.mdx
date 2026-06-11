@@ -9,10 +9,13 @@ code_path: experiments/python/week11/state_space.py
 tests_path: experiments/python/week11/test_state_space.py
 ---
 
+import PreReleaseBanner from '@brandon_m_behring/book-scaffold-astro/components/PreReleaseBanner.astro';
 import NoteBox from '@brandon_m_behring/book-scaffold-astro/components/NoteBox.astro';
 import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.astro';
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
+
+<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used: preset base state-space macros \statevec (x) \statemat (A) \inputmat (B)
     \outputmat (C) \feedmat (D) \stepsize (Δ) \discA (A_d) \discB (B_d), plus \R \defeq.
