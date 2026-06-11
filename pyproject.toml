@@ -48,6 +48,15 @@ full = [
     "rl-and-control[jax-cuda,mpc,mujoco]",
 ]
 
+# Not a distributable package — experiments/ are per-week companion scripts.
+# Without this, `pip install -e .` (CI) trips setuptools flat-layout
+# auto-discovery on the repo's multiple top-level dirs and refuses to build;
+# declaring zero packages makes pip install only the dependency lists.
+# (uv sync is unaffected: with no [build-system] it never builds the project.)
+[tool.setuptools]
+packages = []
+py-modules = []
+
 [tool.pytest.ini_options]
 python_files = ["test_*.py"]
 addopts = "--import-mode=importlib --strict-markers"
