@@ -10,6 +10,8 @@ venv/
 
 # Julia
 Manifest.toml
+# …except the shared companion env (committed: CI cache key + reproducibility)
+!experiments/julia/Manifest.toml
 
 # JAX
 *.npy

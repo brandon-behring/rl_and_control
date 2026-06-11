@@ -22,3 +22,9 @@ regexes = [
   '''@\w+\{[a-z]+(?:19|20)[0-9]{2}[a-z][a-z0-9]*,''',
   '''bibkey:\s*[a-z]+(?:19|20)[0-9]{2}[a-z][a-z0-9]*''',
 ]
+# Julia env manifests: package UUIDs (e.g. AxisKeys = "94b1ba4f-…") are PUBLIC
+# registry identifiers, not credentials, but trip generic-api-key by entropy.
+paths = [
+  '''experiments/julia/Manifest\.toml''',
+  '''experiments/julia/Project\.toml''',
+]

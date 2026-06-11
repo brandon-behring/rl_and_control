@@ -1,0 +1,23 @@
+# JuliaFormatter config for rl_and_control companion code (experiments/julia).
+#
+# Style + margin chosen to match the post_transformers convention
+# (per CLAUDE.md "Code Style: Julia: SciML formatting,
+# 92-char lines, immutability by default"), so derived/ported code stays
+# byte-identical in style across both repos.
+#
+# Apply by running `julia -e 'using JuliaFormatter; format("experiments/julia")'`
+# from the repo root, or per-file via `format("experiments/julia/week11/state_space.jl")`.
+
+style = "sciml"
+margin = 92
+indent = 4
+whitespace_typedefs = true
+whitespace_ops_in_indices = true
+remove_extra_newlines = true
+import_to_using = false
+pipe_to_function_call = false
+short_to_long_function_def = false
+always_use_return = false
+whitespace_in_kwargs = false
+annotate_untyped_fields_with_any = false
+format_docstrings = true
