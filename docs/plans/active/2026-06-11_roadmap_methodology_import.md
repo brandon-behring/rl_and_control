@@ -1,7 +1,9 @@
 # Plan: Roadmap Refinement + Methodology Import (dml + ssm)
 
 **Date**: 2026-06-11
-**Status**: active → (implemented when Phase 7 closes)
+**Status**: executed 2026-06-11 (6 commits, local). Remaining before archive:
+push to origin (triggers tests.yml first run) + the one-time Cloudflare
+dashboard steps in `.github/workflows/deploy.yml`'s header.
 **Source plan**: approved Claude Code plan (`~/.claude/plans/review-everything-in-this-eager-phoenix.md`)
 
 ## Problem

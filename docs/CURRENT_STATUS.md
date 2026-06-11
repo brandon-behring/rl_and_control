@@ -24,7 +24,7 @@ until the W19 gate.
 Gates re-run this pass (what the auto-snapshot cannot capture):
 
 - `make check` — all gates passed (lint + status + full Astro build).
-- `pytest experiments/python --durations=0 -q` — 92 passed, 7:28.
+- `make test` (full suite, python + jax, all tiers) — 101 passed, 7:22.
 - `make test-unit` (tier1) — 66 passed, 26 deselected, ~4 s.
 - `make test-integration` (tier1+2) — 88 passed, 4 deselected, ~93 s.
 - `experiments/jax/week01` — 9 passed (parity < 1e-9 vs NumPy, x64).
