@@ -4,6 +4,15 @@ Periodic self-audits of the repo (roadmap ↔ dossiers ↔ evidence matrix ↔ p
 index consistency, chapter truthfulness, build/tooling health, source freshness).
 Patterned on `post_transformers/audits/`.
 
+## Current canonical audit
+
+**[`2026-06-11_roadmap_reality_audit.md`](2026-06-11_roadmap_reality_audit.md)** —
+roadmap/CLAUDE/STYLE/paper-index claims vs artifacts; F1–F10.
+
+This audit is the current truth source: older claims in `roadmap.md`, `CLAUDE.md`,
+or `notes/` are not current status unless this audit or `docs/CURRENT_STATUS.md`
+revalidates them.
+
 ## Rotation protocol
 
 - **One canonical audit** lives at the top of `audits/` (most recent dated file).
@@ -22,10 +31,13 @@ Prefer command output + primary sources over documentation claims. Every finding
 cites concrete evidence (a `make check` failure, a `file:line`, a dead URL). Do
 not invent findings to seem thorough.
 
+**Live gate table.** Every audit opens with a gate table — command, claimed value,
+observed value, verdict — where every command is re-run in that audit pass, never
+copied from a previous audit or from docs.
+
 ## When to audit
 
 - Before a release/deploy milestone.
 - After a batch of chapters lands (drift accumulates fastest in authoring conventions).
 - Quarterly, aligned with the `notes/watchlist.md` refresh.
 
-*(No audits yet — the first one is written once Week 1+ content exists.)*
