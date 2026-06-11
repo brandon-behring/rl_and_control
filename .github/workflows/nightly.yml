@@ -1,0 +1,50 @@
+name: Nightly
+
+# Heavy lanes (dml pattern): tier3 training runs daily; the full suite (the
+# future tier4 replication lane) weekly. Both manual-dispatchable. Expressions
+# mirror the Makefile (TIER123_EXPR); see .github/workflows/tests.yml for the
+# per-push lanes.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # daily 06:00 UTC — tier1+2+3
+    - cron: '0 8 * * 0'   # Sunday 08:00 UTC — full suite (incl. future tier4)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+      - name: Install (CPU torch + CPU jax)
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,jax]"
+      - name: Tier1+2+3 (daily)
+        if: github.event.schedule == '0 6 * * *'
+        run: python -m pytest experiments -m "(tier1 or tier2 or tier3) and not tier4" -q
+      - name: Full suite (weekly / manual)
+        if: github.event.schedule != '0 6 * * *'
+        run: python -m pytest experiments -q
+
+  julia-nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+      - uses: julia-actions/cache@v2
+      - name: Instantiate companion env
+        run: julia --project=experiments/julia -e 'using Pkg; Pkg.instantiate()'
+      - name: Run Julia suites
+        run: julia --project=experiments/julia experiments/julia/runtests.jl

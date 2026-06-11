@@ -1,0 +1,100 @@
+name: Tests
+
+# Companion-code gate (adapted from double_ml_time_series): lint -> tier1 ->
+# tier1+tier2, plus the Julia suite. Tier expressions mirror the Makefile
+# (TIER1_EXPR / TIER12_EXPR) — markers compose, so higher tiers are excluded
+# explicitly. tier3/tier4 run on the nightly/weekly crons (nightly.yml), never
+# per-push. GPU-marked tests auto-skip on CUDA-less runners
+# (experiments/conftest.py). Guide content has its own gate (validate.yml).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+      - name: Install (CPU torch + CPU jax)
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,jax]"
+      - name: Ruff
+        run: python -m ruff check experiments tests scripts
+      - name: Black
+        run: python -m black --check experiments tests scripts
+      - name: Tier-marker enforcement (collection)
+        run: python -m pytest experiments --collect-only -q
+      - name: Script tests
+        run: python -m pytest tests/test_scripts.py -q
+
+  tier1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+      - name: Install (CPU torch + CPU jax)
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,jax]"
+      - name: Tier1 (keep in sync with Makefile TIER1_EXPR)
+        run: python -m pytest experiments -m "tier1 and not (tier2 or tier3 or tier4)" -q
+
+  tier2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: tier1
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+      - name: Install (CPU torch + CPU jax)
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,jax]"
+      - name: Tier1+Tier2 (keep in sync with Makefile TIER12_EXPR)
+        run: python -m pytest experiments -m "(tier1 or tier2) and not (tier3 or tier4)" -q
+
+  julia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+      - uses: julia-actions/cache@v2
+      - name: Instantiate companion env
+        run: julia --project=experiments/julia -e 'using Pkg; Pkg.instantiate()'
+      - name: Run Julia suites
+        run: julia --project=experiments/julia experiments/julia/runtests.jl
