@@ -19,7 +19,7 @@ modern MPC/RL hybrids.
 
 The guide itself is published (pre-release) at
 **https://rl-and-control-guide.brandon-behring.dev** — 14 of 28 chapters
-drafted (domain attach pending; workers.dev URL until then).
+drafted; auto-deploys from `main` on guide-content changes.
 
 ## Shape Of The Guide
 
