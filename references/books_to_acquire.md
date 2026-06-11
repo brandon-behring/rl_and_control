@@ -247,7 +247,7 @@ Verified on disk 2026-06-02 (page counts via `pdfinfo`). Paths relative to
 | Robust Adaptive Control (834p) + Adaptive Control (196p) | Ioannou, Sun | `library_books/ioannou_sun_{robust_adaptive_control,adaptive_control}.pdf` |
 | Feedback Control Theory (219p) | Doyle, Francis, Tannenbaum | `library_books/doyle_francis_tannenbaum_feedback_control.pdf` |
 | Calculus of Variations and Optimal Control (254p) | Liberzon | `library_books/optimization/…Liberzon…(2012).pdf` |
-| Applied Nonlinear Control (1991, 476p) | Slotine, Li | `library_books/reinforcement_learning/slotine_li_applied_nonlinear_control_1991.pdf` *(INGESTED into research-kb 2026-06-02 — Docling; prose searchable, equations dropped, MinerU re-ingest backlogged #3)* |
+| Applied Nonlinear Control (1991, 476p) | Slotine, Li | `library_books/reinforcement_learning/slotine_li_applied_nonlinear_control_1991.pdf` *(re-extracted with MinerU 2026-06-03 — gaps 450→0, 820 eq-chunks; issue #3 CLOSED)* |
 | A Course in Robust Control Theory | Dullerud, Paganini | `library_books/…Dullerud…(2010).pdf` |
 | Nonlinear Dynamics and Chaos | Strogatz | `library_books/…Strogatz…(2018).pdf` |
 | Adaptive DP (Liu); Robust ADP (Yu-Jiang); Machine Learning Control (Duriez/Brunton/Noack) | various | `library_books/…` |
@@ -273,7 +273,7 @@ listed here as a ~$90 P1 buy — is **owned**; see "Already Owned".)
 | **Publisher** | Princeton University Press |
 | **Year** | 2023 |
 | **ISBN-13** | 9780691240480 |
-| **Status** | **ACQUIRED 2026-06-02** (`~/Downloads`, 553p) — **clean born-digital** (text layer + figures), verified. KB ingestion **backlogged** ([issue #3](https://github.com/brandon-behring/rl_and_control/issues/3)): Docling drops equations on this MS-Print-to-PDF text, so re-ingest with MinerU once its venv is built. |
+| **Status** | **ACQUIRED 2026-06-02** (`~/Downloads`, 553p) — **clean born-digital** (text layer + figures), verified. KB ingestion **done 2026-06-03** (MinerU; source `722218f5`, 2295 chunks, 1539 eq-chunks, 0 gaps, embedded — [issue #3](https://github.com/brandon-behring/rl_and_control/issues/3) CLOSED). |
 | **Why** | Clean modern replacement for the scan-only Khalil. Dedicated Lyapunov / feedback-linearization / sliding-mode chapters + ISS, adaptive, MPC, observers. The W14 chapter (`ch14`) cites it (`kellett2023nonlinear`). |
 | **Relevant weeks** | 14 (primary) |
 

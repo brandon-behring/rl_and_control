@@ -42,9 +42,27 @@ description: '<one-sentence description, shown in TOC + meta tags>'
 The 7-state `status` taxonomy is documented in `CLAUDE.md` §"Status taxonomy
 (7-state)"; `docs/STATUS.md` is generated from it (do not hand-edit).
 
-**Caveat (part enum).** The academic schema's `part` enum currently differs from
-the curriculum's three parts; only `foundations` validates today — see §13 for the
-constraint and the pre-Week-11 fix.
+All three `part` values validate: `guides/web/src/content.config.ts` extends
+the academic schema's enum with `control`/`convergence` (resolved 2026-06-11;
+ch11-ch14 ship with `part: control` CI-green — see §13).
+
+**Optional `provenance:` block** *(ssm-foundations import; adopt from ch15
+forward, no backfill)* — an audit trail appended after the five required fields:
+
+```yaml
+provenance:
+  ai_tools: [Claude Code]
+  audit_history:
+    - { date: 2026-06-11, type: roadmap-reality, file: audits/2026-06-11_roadmap_reality_audit.md }
+  citation_backstop: research-kb
+```
+
+Every `file:` referenced must exist in this repo.
+
+**Pre-release banner.** While the site is pre-release, every chapter carries
+`<PreReleaseBanner state="alpha" … />` immediately after its import block
+(stamped across ch01-ch14 on 2026-06-11; new chapters copy the line from any
+existing chapter). Remove repo-wide at the 1.0 release.
 
 **Opening NoteBox.** Every chapter opens with a single `<NoteBox>` titled
 "Chapter X — at a glance" containing **Goal** (1–2 sentences), **Reading time**,
@@ -205,14 +223,45 @@ or `ssm-foundations` cites its source in the first docstring/comment block with
 an absolute GitHub URL pinned to `main`.
 
 **Tests** validate mathematical correctness (convergence to known optima, not
-just "runs") — see `CLAUDE.md` testing standards.
+just "runs") — see `CLAUDE.md` testing standards. Every test carries a tier
+marker (tier1-tier4; enforced at collection by `experiments/conftest.py`).
+
+**Testing bar** *(ssm-foundations import, 2026-06-11)*. Numeric assertions,
+never smoke tests:
+
+- Exact identities within one framework: `< 1e-12` at float64 (Bellman
+  residuals at the fixed point, Riccati/Lyapunov equation residuals).
+- Cross-framework parity (NumPy ↔ JAX ↔ Julia) for deterministic objects —
+  value-iteration fixed points, LQR gains, Gramians, QP solutions at matched
+  solver tolerances: `< 1e-9` at float64. JAX parity code must enable x64
+  (`jax.config.update("jax_enable_x64", True)`) — the bar is unreachable at
+  float32. Julia parity is pinned via *shared literal constants* (both suites
+  assert the same closed-form numbers; no runtime cross-calls) — see
+  `experiments/julia/week11/runtests.jl`.
+- Stochastic training (DQN/PPO/TD3/SAC) cannot meet 1e-9: pin fixed-seed
+  statistical thresholds (mean return ≥ bound on a named small env) AND exact
+  parity for the deterministic subcomponents (GAE on fixed arrays, target
+  computation, replay sampling under a fixed RNG).
+- Every figure's load-bearing quantity is pinned in a test, not just plotted;
+  the caption names the test.
+
+**Three-language layout.** Each language mirrors the Python reference
+name-for-name: `experiments/jax/weekNN/<module>_jax.py` + `test_<module>_jax.py`
+(marked `pytest.mark.jax`; parity tests import the Python original via
+`sys.path`); `experiments/julia/weekNN/<module>.jl` + `runtests.jl` (shared env
+`experiments/julia/Project.toml`, committed Manifest; `make test-julia` runs
+the aggregator). Exemplars: `experiments/jax/week01/`,
+`experiments/julia/week11/`.
 
 **Dependencies & running.** Companions use the **repo-root `pyproject.toml`**
-(numpy/scipy/matplotlib/gymnasium core; `[dev]` = pytest/black/ruff) — not per-week
-configs. Keep the *core* module and its correctness test dependency-light (NumPy
-only); isolate environment dependencies (Gymnasium, …) in a separate showcase file
-with a guarded import, and skip env-dependent tests via `pytest.importorskip`. Run
-from the repo root: `PYTHONPATH=. pytest experiments/python/weekNN/ -q`.
+(numpy/scipy/matplotlib/gymnasium core; `[dev]` = pytest/black/ruff; `[jax]` =
+CPU JAX for CI/parity; `[jax-cuda]` adds CUDA + Brax for local training) — not
+per-week configs. Keep the *core* module and its correctness test
+dependency-light (NumPy only); isolate environment dependencies (Gymnasium, …)
+in a separate showcase file with a guarded import, and skip env-dependent tests
+via `pytest.importorskip`. Run from the repo root:
+`PYTHONPATH=. pytest experiments/python/weekNN/ -q`, or via the tier gates
+(`make test-unit` / `test-integration` / `test-validation`).
 
 ## 9. Margin notes
 
@@ -263,13 +312,11 @@ onward. New deliberate deviations get an entry in §13.
 
 ## 13. Known exceptions
 
-- **`part` enum divergence (resolve before Week 11).** The academic schema in
-  `book-scaffold-astro` enforces `part ∈ {foundations, ssm-core, beyond-ssm,
-  integration, synthesis}` — SSM-flavoured. Only `foundations` overlaps this
-  repo's curriculum parts (`foundations | control | convergence`). Ch. 1 uses
-  `foundations` and validates; **Weeks 11+ (control) and 19+ (convergence) require
-  the schema's `part` field overridden** in `guides/web/src/content.config.ts`
-  (Zod `.extend()`) to accept the three curriculum parts. Pre-Week-11 task.
+- **`part` enum divergence — RESOLVED (audit F6, 2026-06-11).** The academic
+  schema's SSM-flavoured `part` enum is overridden in
+  `guides/web/src/content.config.ts` (spread + re-declare pattern) to accept
+  `control` and `convergence`; ch11-ch14 ship with `part: control` CI-green.
+  Kept here as the record of a deliberate schema deviation from upstream.
 - **Theorem numbering.** Auto-numbering is deferred upstream, so `n=` is passed
   manually as `"<week>.<k>"` (e.g. `1.1`, `1.2`) — a per-kind counter within the
   chapter. Corollaries and proofs take the slug-only id form (no prefix in the

@@ -4,11 +4,23 @@ This is the canonical learning syllabus for `rl_and_control`: a 28-week path fro
 finite Markov decision processes to modern MPC/RL hybrids, with dynamic
 programming as the through-line.
 
-The guide is meant to become an authored technical book in the style of
-`post_transformers`: narrative chapters, evidence-backed claims, companion code,
-and synthesis notes. It is not a project backlog. Current progress belongs in
-`docs/STATUS.md`; implementation details belong in `experiments/`; literature
-evidence belongs in `references/`.
+The guide is an authored technical book in the style of `post_transformers`:
+narrative chapters, evidence-backed claims, companion code, and synthesis notes.
+This file is not a project backlog.
+
+## Plan vs Reality
+
+This file is the canonical *plan*; it changes rarely. Reality lives elsewhere:
+
+- `docs/STATUS.md` — mechanical per-chapter snapshot (auto-generated; never
+  hand-edit).
+- `docs/CURRENT_STATUS.md` — canonical narrative status: verified baseline,
+  track state, working rules.
+- `audits/` — the current canonical audit is the truth source when this file
+  and the repo disagree.
+
+If a week below claims an artifact that does not exist yet, the claim is
+*scheduled*, not done; Track 2 below says when.
 
 ## Thesis
 
@@ -44,13 +56,51 @@ Secondary readers: future agents and collaborators who need a grounded map of
 the repository. The syllabus should therefore name the evidence trail for each
 claim: readings, dossiers, experiment paths, and synthesis notes.
 
-## Time Budget And Tracks
+## Execution Model: Three Tracks
 
-- **Fast track**: 5-6 hours/week. Python-first. Skip most `[JAX]`, `[JL]`, and
-  heavy benchmark variants. About 140-170 hours.
-- **Full track**: 7-10 hours/week. Complete Python, JAX/Brax, and Julia/control
-  variants where listed. About 200-280 hours.
-- **Elapsed cadence**: about 7 months at one week per week.
+Work proceeds on three concurrent tracks. **Full track**: 7-10 hours/week
+(~200-280 hours total) runs all three. **Fast track**: 5-6 hours/week
+(~140-170 hours) runs Track 1 Python-only and defers Track 2 entirely.
+Elapsed cadence: about 7 months at one week per week.
+
+### Track 1 — Chapter spine (W15 → W28)
+
+One chapter per elapsed week, in syllabus order, per the Weekly Chapter
+Contract. The spine never blocks on Track 2.
+
+### Track 2 — Companion backfill (JAX + Julia)
+
+The three-language commitment stands, scheduled honestly. Language roles per
+part:
+
+| Part | Python | JAX | Julia |
+|---|---|---|---|
+| I (W1-10) | primary (done) | backfill B2/B4 | not scheduled |
+| II (W11-18) | parity reference (W11-14 done) | — | primary: native W15-18, backfill B1/B3 |
+| III (W19-28) | primary | primary W21-24 (Brax/PureJaxRL/diff-MPC) | W25 safety filters (optional) |
+
+Backfill units, in order, each paired with a Track 1 week so neither track
+stalls the other:
+
+| Unit | Scope | Why this order | Paired with |
+|---|---|---|---|
+| B1 | Julia W12-13 (Gramians, Lyapunov, LQR/Riccati) | W15-16 MPC is authored Julia-first and needs the Julia control base; W11 exemplar landed 2026-06-11 | W15 |
+| B2 | JAX W7 + W9 (REINFORCE via `jax.grad`; SAC on Brax) | gateway to all of W21+ and capstone options O1-O3 | W16-17 |
+| B3 | Julia W14 (pendulum, DifferentialEquations.jl phase portraits) | completes Part II Julia | W18 |
+| B4 | JAX W5 + W8 (linear FA/LSTD; minimal PPO, PureJaxRL port-credit) | rounds out deep-RL-in-JAX before W21 | W19-20 |
+| B5 | JAX W1-4, W6 (tabular, DQN) | low marginal value — W1 exemplar exists; PyTorch covers the rest | deferred — see Deferred Work |
+
+Exemplars setting the pattern (landed 2026-06-11): `experiments/jax/week01/`
+(value-iteration parity vs the NumPy reference, < 1e-9) and
+`experiments/julia/week11/` (ControlSystems.jl pinning the same literal
+constants as the Python suite). Every backfill companion meets the STYLE.md §8
+testing bar. Julia W1-10 is out of scope (Julia is the control language), and
+B5 remains deferred unless a specific Part III chapter proves otherwise.
+
+### Track 3 — Capstone pilot (gated at W19)
+
+See the Capstone Gate section below. Until the gate: no capstone code, only
+the dependency matrix in `notes/curriculum_design.md` §2.
 
 ## Hardware
 
@@ -60,40 +110,73 @@ claim: readings, dossiers, experiment paths, and synthesis notes.
 - Weeks 6-10: GPU helpful for DQN/Atari and continuous-control baselines.
 - Weeks 11-18: mostly CPU, Julia, CasADi, and control tooling.
 - Weeks 19-28: RTX 2070S is enough for state-based work; pixel world models and
-  large sim-to-real are deferred until 24 GB GPU hardware is available.
+  large sim-to-real are deferred until 24 GB GPU hardware is available (tracked
+  in `docs/plans/active/DEFERRED_IDEAS.md`).
 
 ## Publishing Direction
 
-Astro will become the primary public guide surface, mirroring the
-`post_transformers` web guide pattern. The existing LaTeX tree under `guides/`
-is transitional and remains useful for typography experiments, PDF output, and
-notation migration. Do not start Astro scaffolding until this syllabus and the
-first authored chapter contract are stable.
+The public surface is the Astro/MDX academic book at `guides/web/`
+(book-scaffold-astro, academic profile); the legacy LaTeX tree is archived at
+`guides/chapters-latex-archive/` (notation reference only). `make check` is the
+content gate; deploy to Cloudflare Workers was activated 2026-06-11
+(`.github/workflows/deploy.yml`, reusable `deploy-workflows@v1`), publishing to
+`rl-and-control-guide.brandon-behring.dev` behind a site-wide pre-release
+banner. The 14 authored chapters (W1-14) are public drafts; W15+ publish as
+they land.
 
 ## Repository Contract
 
-- `roadmap.md`: learning syllabus and week contract.
-- `docs/STATUS.md`: progress snapshot, blockers, and next milestone.
-- `guides/chapters/weekNN.tex`: current LaTeX stubs and transitional prose.
-- Future `guides/web/`: Astro/MDX guide once publishing work starts.
+- `roadmap.md`: learning syllabus and week contract (the plan).
+- `docs/CURRENT_STATUS.md`: canonical narrative status — verified baseline,
+  track state, working rules.
+- `docs/STATUS.md`: mechanical progress snapshot (auto-generated).
+- `docs/plans/active/`: active plan documents and `DEFERRED_IDEAS.md`.
+- `audits/`: dated claim-vs-artifact audits; exactly one canonical at a time.
+- `guides/web/`: the Astro/MDX guide (active public surface; LaTeX archived at
+  `guides/chapters-latex-archive/`).
 - `experiments/python/`: PyTorch/Gymnasium/SB3 and baseline RL work.
 - `experiments/jax/`: Brax, vectorized RL, differentiable MPC, world models.
 - `experiments/julia/`: ControlSystems.jl, JuMP, MPC, Lyapunov, adaptive control.
 - `references/`: paper index, courses, repos, dossiers, and evidence matrix.
-- `notes/`: synthesis essays and learning-journal material.
+- `notes/`: synthesis essays, learning-journal material, and
+  `curriculum_design.md` (design rationale + week-to-capstone matrix).
 
 ## Weekly Chapter Contract
 
-Every week should eventually produce four artifacts:
+Every week should eventually satisfy this contract:
 
 1. **Read**: primary readings plus dossier/evidence pointers.
 2. **Code**: one core implementation with tests or numerical checks.
 3. **Write**: one synthesis note that connects RL and control vocabulary.
 4. **Extend**: optional JAX, Julia, benchmark, or deeper-theory variants.
+5. **Languages**: the Track 2 table names which languages are due at authoring
+   time vs backfill. A chapter may reach `implemented` with the Python
+   companion only if its other-language work is named in a Track 2 unit.
 
 The authored guide chapter should open with the core question, state the
 production or research relevance, then walk from math to implementation to
 evidence. A week is complete only when the code and prose reinforce each other.
+
+## Capstone Gate (End of Week 19)
+
+By the end of Week 19, exactly one of the four `notes/project_ideas.md`
+capstone options is selected. The decision is recorded in the
+`notes/curriculum_design.md` §6 decision log and in `docs/CURRENT_STATUS.md`;
+the three unchosen options move to `docs/plans/active/DEFERRED_IDEAS.md` with
+their dependency-matrix rows preserved.
+
+**Gate inputs**: the W9-W19 chapters and companions actually produced, the
+week-to-capstone dependency matrix (`notes/curriculum_design.md` §2), and
+hardware state (O2's pixel-based variant requires the 24 GB GPU; its
+state-based variant does not).
+
+**Consequence (pilot-driven authoring, the ssm-foundations pattern)**: Weeks
+20-26 are authored with the chosen capstone as the primary use case — its
+"core" weeks get full companion depth and figures; other weeks keep the Python
+minimum. W27 *executes* the capstone selected here; it is not a selection week.
+
+The gate may not be skipped: if no option is clearly ahead, W19's Write
+artifact must argue the tie-break explicitly and pick anyway.
 
 ## Evidence Map
 
@@ -366,7 +449,7 @@ breaks.
 **Core question**: What tools replace eigenvalues and Riccati equations when the
 plant is nonlinear?
 
-**Read**: Kellett/Braun *Introduction to Nonlinear Control* (clean primary, to acquire);
+**Read**: Kellett/Braun *Introduction to Nonlinear Control* (primary; MinerU-ingested in research-kb);
 Sastry *Nonlinear Systems* (peer); Slotine/Li (owned); Astrom/Murray nonlinear sections
 (owned); ETH-Zurich nonlinear-systems notes (free). Khalil (classic reference; scan-only).
 
@@ -467,7 +550,8 @@ survey.
 continuous-control problem.
 
 **Write**: A critical reconstruction of the Newton-step-on-Bellman thesis:
-rigorous for LQR, more delicate for nonlinear systems.
+rigorous for LQR, more delicate for nonlinear systems. Plus the Capstone Gate
+decision memo (see Capstone Gate above) — this week closes Track 3's selection.
 
 **Evidence**: `notes/rl_mpc_synthesis.md`,
 `references/dossiers/08_mpc_rl_hybrids/agent_index/05_theory_bridges.md`.
@@ -609,8 +693,9 @@ available hardware?
 
 **Read**: `notes/project_ideas.md`; relevant dossier for the selected capstone.
 
-**Code**: Choose one capstone and implement it as a tested, reproducible
-experiment:
+**Code**: Implement the capstone selected at the W19 gate as a tested,
+reproducible experiment. The historical option set (selection happened at W19,
+not here):
 
 - Gros-Zanon demonstrator.
 - SSM world model for control.
@@ -666,3 +751,12 @@ connects to receding-horizon planning.
 
 Deferred until RTX 3090-class hardware. Focus on IsaacLab, legged locomotion,
 domain randomization, and large-batch simulation.
+
+---
+
+## Deferred Work
+
+Deferred scope lives in `docs/plans/active/DEFERRED_IDEAS.md` with per-item
+rationale and re-entry conditions. Standing rule (escape clause): a deferred
+item remains deferred unless a specific chapter, capstone, or audit finding
+proves otherwise — deferrals are re-argued from artifacts, not vibes.
