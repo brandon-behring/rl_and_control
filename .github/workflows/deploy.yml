@@ -35,7 +35,7 @@ permissions:
 jobs:
   deploy-production:
     if: github.ref == 'refs/heads/main'
-    uses: brandon-behring/deploy-workflows/.github/workflows/deploy-astro-worker.yml@v1
+    uses: brandon-behring/deploy-workflows/.github/workflows/deploy-astro-worker.yml@v2.0.2
     secrets: inherit
     with:
       working-directory: guides/web
