@@ -15,9 +15,9 @@ then exploring their convergence. Implementations, experiments, and a Tufte-styl
 | JAX | Brax GPU physics, differentiable MPC, PureJaxRL, vectorized envs | `experiments/jax/` |
 | Julia | Control theory: transfer functions, MPC (JuMP), Lyapunov, adaptive control | `experiments/julia/` |
 
-Reality vs promise: Python covers W1-14; JAX and Julia each have one
-parity-locked exemplar (`jax/week01`, `julia/week11`) and the rest is
-scheduled as Track 2 backfill units B1-B5 in `roadmap.md` §Execution Model.
+Current coverage: Python covers W1-14; JAX has the `jax/week01` parity exemplar
+and Julia covers `julia/week11-13` (B1 backfill complete); the remaining JAX/Julia
+units are scheduled as Track 2 backfill B2-B5 in `roadmap.md` §Execution Model.
 Current state: `docs/CURRENT_STATUS.md`.
 
 ## Hardware Constraints
@@ -42,7 +42,6 @@ Current state: `docs/CURRENT_STATUS.md`.
 - **Upstream repos**: `references/upstream_repos.md` (~30 repos, 4-role taxonomy)
 - **Evidence matrix**: `references/evidence_matrix.md` (10 method family worksheets)
 - **Synthesis notes**: `notes/rl_mpc_synthesis.md` (inspiration document)
-- **Transfer assessment**: `notes/phd_transfer_assessment.md` (incremental learning journal)
 
 ## Curriculum Structure
 

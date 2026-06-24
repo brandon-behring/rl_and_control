@@ -1,9 +1,38 @@
 # rl_and_control
 
-Reinforcement learning and control theory from fundamentals to convergence.
-This repo is a self-study and research guide built around one spine: dynamic
-programming as the bridge from tabular RL to LQR, MPC, model-based RL, and
-modern MPC/RL hybrids.
+A 28-week curriculum bridging reinforcement learning and control theory from
+fundamentals to convergence, built around one spine: **dynamic programming as
+the bridge** from tabular RL to LQR, MPC, model-based RL, and modern MPC/RL
+hybrids.
+
+> **Status — alpha (updated 2026-06-24)**: 14 of 28 chapters authored (13
+> `implemented`, ch10 `chapter_only`). The arc spans RL foundations (W1–10),
+> control theory (W11–18), and convergence (W19–28). Python companions cover
+> W1–14, with JAX (`week01`) and Julia (`week11–13`) parity exemplars. The
+> Astro/MDX guide is live (pre-release) at
+> **[rl-and-control-guide.brandon-behring.dev](https://rl-and-control-guide.brandon-behring.dev)**.
+> Expect breaking changes to chapter structure and prose; substantive feedback
+> welcome via issues.
+
+---
+
+## Who this is for
+
+- Graduate students in RL or control theory who want the fundamentals explicit,
+  not assumed.
+- ML practitioners with a numerical-analysis or systems background who want
+  RL/control framed in their native vocabulary.
+- Anyone choosing between model-free RL, policy gradient, actor-critic, LQR,
+  MPC, and model-based RL who wants a non-empirical-only basis for the choice.
+
+## Reading paths
+
+- **RL foundations only** (W1–10): a self-contained primer on Bellman operators,
+  sampling, function approximation, and policy optimization.
+- **Full curriculum** (W1–28): the 28-week design — see [`roadmap.md`](roadmap.md)
+  for the week-at-a-glance and the curriculum arc.
+- **Control-theory focus** (W11–18): readable with W1–3 as the RL/control bridge
+  prerequisites.
 
 ## Start Here
 
@@ -17,18 +46,42 @@ modern MPC/RL hybrids.
 5. Browse [`references/`](references/) for papers, courses, repos, and evidence
    tracking.
 
-The guide itself is published (pre-release) at
-**https://rl-and-control-guide.brandon-behring.dev** — 14 of 28 chapters
-drafted; auto-deploys from `main` on guide-content changes.
+## Weeks
 
-## Shape Of The Guide
+28 weeks in three parts. `Status` is the 7-state taxonomy (defined in
+[`CLAUDE.md`](CLAUDE.md)); the live per-chapter metric snapshot (lines, theorems,
+exercises, companions) lives in [`docs/STATUS.md`](docs/STATUS.md).
 
-The guide feels like `post_transformers`: authored chapters, companion
-implementations, notebooks/figures, and evidence-backed synthesis. The
-publishing surface is an **Astro/MDX academic book** under `guides/web/`
-(built on `@brandon_m_behring/book-scaffold-astro`, academic profile). The
-legacy LaTeX guide is archived under `guides/chapters-latex-archive/` and kept
-for notation reference only.
+| Week | Status | Part | Topic |
+|-----:|--------|------|-------|
+| 1 | `implemented` | foundations | MDP formalism and dynamic programming |
+| 2 | `implemented` | foundations | Value/policy iteration, asynchronous DP |
+| 3 | `implemented` | foundations | Monte Carlo methods |
+| 4 | `implemented` | foundations | TD learning, SARSA, Q-learning |
+| 5 | `implemented` | foundations | Function approximation and the deadly triad |
+| 6 | `implemented` | foundations | DQN family |
+| 7 | `implemented` | foundations | Policy gradient foundations |
+| 8 | `implemented` | foundations | Actor-critic, GAE, PPO, TRPO |
+| 9 | `implemented` | foundations | Off-policy continuous control |
+| 10 | `chapter_only` | foundations | RL robotics survey |
+| 11 | `implemented` | control | State-space models and transfer functions |
+| 12 | `implemented` | control | Stability, controllability, observability |
+| 13 | `implemented` | control | LQR/LQG — the exact DP-control meeting point |
+| 14 | `implemented` | control | Nonlinear control |
+| 15 | `planned` | control | MPC fundamentals |
+| 16 | `planned` | control | Nonlinear and economic MPC |
+| 17 | `planned` | control | Adaptive control |
+| 18 | `planned` | control | Robust control essentials |
+| 19 | `planned` | convergence | The DP unification thesis |
+| 20 | `planned` | convergence | Gros-Zanon: RL-tuned MPC with wrong models |
+| 21 | `planned` | convergence | Model-based RL |
+| 22 | `planned` | convergence | World models and decision-aware learning |
+| 23 | `planned` | convergence | TD-MPC and differentiable MPC |
+| 24 | `planned` | convergence | SSM world models — bridge to post_transformers |
+| 25 | `planned` | convergence | Offline RL, safe RL, control-theoretic safety |
+| 26 | `planned` | convergence | Representation learning and computational arithmetic |
+| 27 | `planned` | convergence | Capstone project |
+| 28 | `planned` | convergence | Research directions and critical assessment |
 
 ## Repository Layout
 
@@ -41,27 +94,25 @@ audits/                Dated claim-vs-artifact audits (one canonical at a time)
 experiments/
   python/              PyTorch/Gymnasium/SB3 RL implementations (W1-14)
   jax/                 Brax, differentiable MPC, vectorized RL (exemplar: week01)
-  julia/               ControlSystems.jl, JuMP MPC, Lyapunov (exemplar: week11)
+  julia/               ControlSystems.jl, JuMP MPC, Lyapunov (exemplars: week11-13)
   refs/                Cloned reference repos, gitignored
 guides/
   web/                 Astro/MDX academic book (book-scaffold-astro) — primary surface
   chapters-latex-archive/  Archived LaTeX guide (notation reference only)
 references/            Paper index, courses, upstream repos, dossiers
-notes/                 Synthesis essays, learning journal, curriculum_design.md
+notes/                 Synthesis essays, curriculum_design.md
 ```
 
-## Curriculum Arc
+## Lineage
 
-| Part | Weeks | Focus | Through-line |
-|---|---:|---|---|
-| I | 1-10 | RL foundations | Bellman operators, sampling, approximation, policy optimization |
-| II | 11-18 | Control theory | state-space systems, stability, LQR/LQG, nonlinear/MPC/adaptive/robust control |
-| III | 19-28 | Convergence | DP unification, RL-tuned MPC, model-based RL, TD-MPC, safe RL, capstone |
-
-## Companion Repo
-
-[`post_transformers`](../post_transformers/) is the SSM/Mamba companion guide.
-The main bridge is Week 24: SSM world models for control.
+- **Companion curriculum**: the SSM/Mamba sibling — its public book is
+  [`ssm-foundations`](https://github.com/brandon-behring/ssm-foundations)
+  ([site](https://ssm-foundations.brandon-behring.dev)). The **Week 24 bridge**
+  (SSM world models for control) connects the two; both share notation where
+  applicable and query the same research knowledge base.
+- **Design rationale**: [`roadmap.md`](roadmap.md) (the 28-week syllabus) and
+  [`notes/curriculum_design.md`](notes/curriculum_design.md) (why this ordering;
+  the week → capstone matrix).
 
 ## Build
 
@@ -81,3 +132,18 @@ make test-integration   # tier1+2, ~2 min (pre-push/CI gate)
 make test               # full Python/JAX suite
 make test-julia         # Julia suites (shared env experiments/julia/)
 ```
+
+Built with
+[`@brandon_m_behring/book-scaffold-astro`](https://github.com/brandon-behring/book-scaffold-astro)
+(academic profile).
+
+## License
+
+Code (`experiments/`, `scripts/`, the Astro site under `guides/web/`) is
+[MIT](LICENSE); prose (chapter MDX, `audits/`, `notes/`, `STYLE.md`, this README)
+is [CC BY 4.0](LICENSE-CONTENT). See [`CONTRIBUTING.md`](CONTRIBUTING.md) to get
+involved.
+
+## Author
+
+Brandon Behring (PhD applied math, NJIT 2020; vortex-dynamics specialization).
