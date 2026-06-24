@@ -109,9 +109,10 @@ Already available (verified in the installed package):
 | `\ctrbmat` `\obsvmat` | `\mathcal{C}` `\mathcal{O}` | controllability / observability matrices (wired Week 12) |
 | `\lqrgain` `\riccati` `\costtogo` `\hamiltonian` `\horizon` | `K` `P` `J` `\mathcal{H}` `N` | LQR gain / Riccati matrix / cost-to-go / Hamiltonian / horizon (wired Week 13) |
 | `\lyap` `\liederiv` `\classK` | `V` `\mathcal{L}` `\mathcal{K}` | Lyapunov function / Lie derivative / class-𝒦 functions (wired Week 14) |
+| `\mpcvalue` `\xset` `\uset` `\termset` | `V_N` `\mathcal{X}` `\mathcal{U}` `\mathcal{X}_f` | MPC value / state / input / terminal constraint sets (wired Week 15) |
 
-**Deferred macros:** none — the Part II control set is fully wired. Declare any further
-macro when a chapter first needs it (the lean rule, §12).
+**Deferred macros:** none — the Part II control set is fully wired through MPC. Declare any
+further macro when a chapter first needs it (the lean rule, §12).
 
 When adding macros, verify the preset's base library still loads after the edit
 (see book-scaffold recipe `15-defining-styles.md`). Declare the macros a chapter

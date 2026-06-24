@@ -129,7 +129,7 @@ entries:
 - bibkey: mayne2000constrained
   primary_url: https://doi.org/10.1016/S0005-1098%2899%2900214-9
   title: 'Constrained model predictive control: Stability and optimality'
-  status: unverified
+  status: verified   # 2026-06-24 Crossref (ch15); the terminal-ingredient theorem
   claim_family: stability
   authors: Mayne, Rawlings, Rao & Scokaert (2000)
   venue: Automatica 36(6), 789-814
@@ -161,7 +161,7 @@ entries:
 - bibkey: rawlings2017mpc
   primary_url: http://www.nobhillpublishing.com/mpc-paperback/index-mpc.html
   title: 'Model Predictive Control: Theory, Computation, and Design (2nd Edition)'
-  status: unverified
+  status: verified   # 2026-06-24: canonical Rawlings key in bibliography.bib (ch15); see 04 ledger rawlings2017model
   claim_family: pedagogy
   authors: Rawlings, Mayne & Diehl (2017)
   venue: Nob Hill Publishing

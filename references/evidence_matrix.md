@@ -184,6 +184,66 @@ automatic tuning.
 
 ---
 
+## Worksheet 4 — Linear MPC
+
+*Filled 2026-06-24 (Week 15: ch15 — constrained finite-horizon LQ-MPC as a QP, the
+MPC≡LQR identity, terminal ingredients, stability and recursive feasibility).
+Family `04_linear_mpc`.*
+
+**Method Definition.** At each state, solve the constrained finite-horizon LQ problem
+(ch15 Def 15.1) as a convex **quadratic program** — quadratic stage + terminal cost,
+linear dynamics equalities, polyhedral state/input constraints — apply the first move,
+and re-solve at the next state (receding horizon). The control law is *implicit*: the
+optimizer, not a stored gain. With terminal cost = the DARE solution $P$ and no active
+constraints, MPC reproduces LQR for every horizon (ch15 Prop 15.1). **Terminal
+ingredients** — a terminal cost and an invariant terminal set with a local controller
+(`mayne2000constrained`) — make the value function a Lyapunov function, giving
+closed-loop stability and recursive feasibility. **Explicit MPC** (`bemporad2002explicit`)
+precomputes the piecewise-affine solution map offline.
+
+**Complexity Claims.** Per step = one QP solve. The *condensed* dense QP eliminates
+states for an $O((mN)^3)$ factorization; the *sparse* banded KKT system is
+Riccati-structured and solves in $O(N(n+m)^3)$ — linear in the horizon. First-order
+operator splitting (OSQP, `stellato2020osqp`) gives $O(1/k)$ ergodic convergence with
+cheap, warm-startable iterations to $\sim10^{-3}$–$10^{-6}$ tolerance; active-set
+(`ferreau2014qpoases`) and interior-point (`frison2020hpipm`) trade per-iteration cost
+for accuracy. There is **no $(1-\gamma)^{-1}$ horizon factor** — it is a direct QP, not
+iterate-to-$\varepsilon$ value iteration; stability and feasibility are *guarantees*, not
+convergence rates.
+
+**Hardware Story.** CPU-bound; QP solves run in microseconds-to-milliseconds, and
+embedded real-time deployment is the explicit design target (online optimization,
+`wang2010fastmpc`; code generation, `mattingley2012cvxgen`). The repo companion is Julia
+(`JuMP` + `OSQP`) on the 2-state double integrator — trivial compute; the 64-core / 256 GB
+workstation vastly exceeds what linear MPC needs. No GPU. The binding cost is solver
+iterations × problem size, not memory.
+
+**Benchmark Scope.** Pedagogically, the discrete double integrator with the closed-form
+LQR oracle: the MPC≡LQR identity is the correctness anchor, checked on two rails. Standard
+practice benchmarks are process-control and mechatronic regulation; the community
+`caron2024qpbenchmark` suite compares QP solvers head-to-head. Companion instance: double
+integrator, terminal cost = DARE $P$, box input/state/terminal constraints, horizons
+$\horizon\in\{1,\dots,40\}$.
+
+**Reproducibility Constraints.** The QP solution is unique (strictly convex, $R\succ0$),
+so the *minimizer* is deterministic — no seeds, no sampling, the opposite of the RL
+families. But a first-order solver reports to a finite tolerance, so the companion runs
+**two rails**: the analytic condensed-KKT solve carries the $<10^{-9}$ bar, while the OSQP
+rail is checked to $\sim10^{-6}$ with polishing and tightened tolerances. Never claim ADMM
+precision it cannot deliver — the rail discipline is the reproducibility contract.
+
+**Counter-Evidence.** The guarantees are **nominal**: a disturbance or model error can
+violate the constraints the plan respects — robust and tube MPC (`mayne2005robust`,
+Week 16) tighten constraints to recover them, the gap MPC shares with LQR's Doyle warning
+(`doyle1978lqg`). Computing an invariant terminal set is nontrivial in general; the
+companion uses the ellipsoidal Lyapunov sublevel set $\{x:x^\top P x\le c\}$, imposed as a
+*verified invariant plus terminal cost* rather than a QCQP constraint (OSQP solves QPs).
+Short horizons shrink the feasible set — recursive feasibility needs a horizon long enough
+to reach the terminal region. And explicit MPC's piecewise-affine map grows combinatorially
+in the number of regions as dimension and constraints increase.
+
+---
+
 ## Worksheet 6 — LQR/LQG
 
 *Filled 2026-06-02 (Week 13: ch13 — LQR as exact DP, the backward Riccati recursion, the
@@ -242,6 +302,6 @@ has large sample complexity.
 
 ---
 
-*The RL-foundations families (`01`–`03`) and the LQR/LQG family (`06`) are filled. The
-remaining control families (`04`, `05`, `07`–`10`) are filled in Part II as the curriculum
-reaches them (linear MPC `04` at Week 15, and so on).*
+*The RL-foundations families (`01`–`03`), the LQR/LQG family (`06`), and linear MPC (`04`)
+are filled. The remaining control families (`05`, `07`–`10`) are filled in Part II/III as
+the curriculum reaches them (nonlinear MPC `05` at Week 16, and so on).*

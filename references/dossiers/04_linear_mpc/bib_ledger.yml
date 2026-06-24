@@ -11,7 +11,7 @@ entries:
 - bibkey: garcia1989mpcsurvey
   primary_url: https://doi.org/10.1016/0005-1098%2889%2990002-2
   title: 'Model predictive control: Theory and practice—A survey'
-  status: unverified
+  status: verified   # 2026-06-24 Crossref (ch15); cited as the receding-horizon survey
   claim_family: foundation
   authors: Garcia, Prett & Morari (1989)
   venue: Automatica 25(3), 335-348
@@ -27,7 +27,7 @@ entries:
 - bibkey: mayne2014model
   primary_url: https://doi.org/10.1016/j.automatica.2014.10.128
   title: 'Model predictive control: Recent developments and future promise'
-  status: unverified
+  status: verified   # 2026-06-24 Crossref (ch15); cited as the W16 recent-developments pointer
   claim_family: foundation
   authors: Mayne (2014)
   venue: Automatica 50(12), 2967-2986
@@ -37,7 +37,7 @@ entries:
 - bibkey: stellato2020osqp
   primary_url: https://arxiv.org/abs/1711.08013
   title: 'OSQP: An Operator Splitting Solver for Quadratic Programs'
-  status: unverified
+  status: verified   # 2026-06-24 Crossref (ch15); the companion's QP backend
   claim_family: solver
   authors: Stellato, Banjac, Goulart, Bemporad & Boyd (2020)
   venue: Mathematical Programming Computation 12(4), 637-672
@@ -91,7 +91,8 @@ entries:
 - bibkey: rawlings2017model
   primary_url: https://sites.engineering.ucsb.edu/~jbraw/mpc/
   title: 'Model Predictive Control: Theory, Computation, and Design (2nd Edition)'
-  status: unverified
+  status: verified   # 2026-06-24: canonicalized to `rawlings2017mpc` (Topic 05 ledger)
+  canonical_bibkey: rawlings2017mpc   # the single Rawlings key in bibliography.bib; ch15 cites that
   claim_family: pedagogy
   authors: Rawlings, Mayne & Diehl (2017)
   venue: Nob Hill Publishing

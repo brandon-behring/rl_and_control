@@ -59,6 +59,10 @@ export default await defineBookConfig({
     '\\lyap': 'V', // Lyapunov function V (Week 14)
     '\\liederiv': '\\mathcal{L}', // Lie derivative ℒ_f h (Week 14)
     '\\classK': '\\mathcal{K}', // class-𝒦 comparison functions, for ISS (Week 14)
+    '\\xset': '\\mathcal{X}', // state constraint set 𝒳 (Week 15)
+    '\\uset': '\\mathcal{U}', // input constraint set 𝒰 (Week 15)
+    '\\termset': '\\mathcal{X}_f', // terminal constraint set 𝒳_f (Week 15)
+    '\\mpcvalue': 'V_N', // MPC value function / optimal N-horizon cost (Week 15)
   },
   output: 'static',
   routes: { chapters: true },
