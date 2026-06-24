@@ -1,0 +1,44 @@
+name: Companion code issue (Python / JAX / Julia)
+description: Bug, missing test, or rigor gap in `experiments/`.
+labels: ["companion"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Companion language
+      options:
+        - Python (PyTorch / Gymnasium / SB3)
+        - JAX (Brax / differentiable MPC)
+        - Julia (ControlSystems.jl / JuMP)
+        - Shared (experiments/_shared/)
+    validations:
+      required: true
+
+  - type: textarea
+    id: location
+    attributes:
+      label: File path
+      description: e.g. `experiments/python/week02/value_iteration.py` or `experiments/julia/week13/lqr.jl`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What's wrong?
+      description: >-
+        Reproduction steps (the exact `python ...`, `pytest ...`, or
+        `julia --project=...` invocation), observed output, expected output.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: rigor-checklist
+    attributes:
+      label: Rigor checklist (mark what applies to your concern)
+      options:
+        - label: Missing or stub-only test (real assertions expected, not smoke wraps)
+        - label: Cross-language parity gap (self < 1e-12, cross-framework < 1e-9; STYLE.md §8)
+        - label: Formatter / lint violation (pyproject.toml / Project.toml / JuliaFormatter.toml)
+        - label: Caption / docstring overstates magnitudes vs measured output
+        - label: Missing tier marker (experiments/conftest.py enforces tier1-4)

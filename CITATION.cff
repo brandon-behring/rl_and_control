@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this book, please cite it as below."
+type: software
+title: "rl_and_control"
+abstract: >-
+  A 28-week curriculum bridging reinforcement learning and control theory
+  from fundamentals to convergence, with dynamic programming as the spine
+  connecting tabular RL to LQR, MPC, model-based RL, and modern MPC/RL
+  hybrids.
+authors:
+  - family-names: Behring
+    given-names: Brandon
+    email: brandon.m.behring@gmail.com
+repository-code: "https://github.com/brandon-behring/rl_and_control"
+url: "https://rl-and-control-guide.brandon-behring.dev"
+license: MIT
+keywords:
+  - reinforcement-learning
+  - control-theory
+  - dynamic-programming
+  - lqr
+  - mpc
+  - model-based-rl

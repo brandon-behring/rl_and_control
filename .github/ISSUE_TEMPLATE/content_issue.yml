@@ -1,0 +1,62 @@
+name: Content issue (guide prose)
+description: Typo, factual error, broken cross-reference, or magnitude-checking concern in chapter prose, exercises, or audit reports.
+labels: ["content"]
+body:
+  - type: dropdown
+    id: week
+    attributes:
+      label: Week / chapter
+      description: Which week does this concern? Pick a range row for spans; `Other` for audit reports, STYLE.md, README, etc.
+      options:
+        - Week 1 — MDP formalism and dynamic programming
+        - Week 2 — Value/policy iteration and asynchronous DP
+        - Week 3 — Monte Carlo methods
+        - Week 4 — TD learning, SARSA, Q-learning
+        - Week 5 — Function approximation and the deadly triad
+        - Week 6 — DQN family
+        - Week 7 — Policy gradient foundations
+        - Week 8 — Actor-critic, GAE, PPO, TRPO
+        - Week 9 — Off-policy continuous control
+        - Week 10 — RL robotics survey
+        - Week 11 — State-space models and transfer functions
+        - Week 12 — Stability, controllability, observability
+        - Week 13 — LQR/LQG, the DP-control meeting point
+        - Week 14 — Nonlinear control
+        - Weeks 15-18 — MPC, adaptive, robust control (planned)
+        - Weeks 19-28 — Convergence: DP unification to capstone (planned)
+        - Other (audit / STYLE.md / README / etc.)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Typo or formatting
+        - Broken cross-reference (link, figure, theorem)
+        - Math error or imprecise claim
+        - Empirical claim contradicts companion code/test
+        - Structural / pedagogical concern
+    validations:
+      required: true
+
+  - type: textarea
+    id: location
+    attributes:
+      label: Location
+      description: File path + line number(s) if known.
+      placeholder: guides/web/src/content/chapters/ch13-lqr-lqg.mdx:137
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and proposed correction
+      description: >-
+        What's wrong, ideally backed by a citation or a companion-code reproduction.
+        For empirical-claim issues, name the (parameters, observed value, expected value)
+        triple.
+    validations:
+      required: true

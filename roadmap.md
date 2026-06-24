@@ -644,8 +644,8 @@ control task. Compare recurrent rollout stability with an MLP dynamics model.
 **Write**: SSM world models as linear-time state observers, and where the analogy
 breaks.
 
-**Evidence**: `references/paper_index.md` section 10 and
-`~/Claude/post_transformers/roadmap.md`.
+**Evidence**: `references/paper_index.md` section 10 and the `post_transformers`
+roadmap (private companion repo; public book: `ssm-foundations`).
 
 **Extend**: Cross-link shared notation and operator properties with the
 post-transformers evidence matrix.

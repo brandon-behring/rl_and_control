@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Toolkit issue (book-scaffold-astro)
+    url: https://github.com/brandon-behring/book-scaffold-astro/issues/new?labels=consumer%3Arl-and-control
+    about: >-
+      Issues with the build infrastructure (Astro components, validation,
+      KaTeX, label resolution, etc.) belong in book-scaffold-astro. Use
+      the `consumer:rl-and-control` label so they surface in this guide's
+      consumer-feedback view.
