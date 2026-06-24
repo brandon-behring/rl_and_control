@@ -1,6 +1,6 @@
 # W15 — MPC Fundamentals (ch15, Julia-first) + B1 backfill (Julia W12–13)
 
-**Status**: PLANNED (approved decisions locked 2026-06-11; execution not started)
+**Status**: COMPLETE 2026-06-24 (Phase A `d138f19`; Phase B `b638a57`; CI green)
 **Track**: 1 (chapter spine) + 2 (backfill unit B1, paired with W15 per
 `roadmap.md` §Execution Model)
 **Owner docs**: `roadmap.md` §Week 15 · `docs/CURRENT_STATUS.md` §Tracks ·
@@ -168,3 +168,34 @@ suite, SciML 92-char formatting).
 Python week15 twin (D3) · nonlinear/economic MPC (W16) · tube/robust MPC
 (ch15 margin note at most; dossier A5 is W18-adjacent) · explicit MPC beyond a
 margin note · acados/do-mpc (W16 tooling) · B2 (paired with W16–17).
+
+---
+
+## Phase B sub-decisions (2026-06-24, via `/exploring-options`)
+
+Authoring-time decisions taken during Phase B execution (D1–D5 above were the
+2026-06-11 architectural locks; these refine them). Recorded for posthoc traceability
+(Large Task Protocol):
+
+- **R1** Terminal ingredients = terminal cost `P` + Lyapunov sublevel set
+  `Ω={x:x'Px≤c}`. Ω is quadratic ⇒ the companion imposes the terminal *cost* (and a
+  linear terminal box for the feasibility study) and *verifies* Ω-invariance rather than
+  encoding a QCQP (OSQP is QP-only).
+- **R2** Analytic rail = condensed dense QP (`kkt_solve_unconstrained`), distinct from week13 Riccati.
+- **R3** Provenance = minimal (`ai_tools` + `citation_backstop`; no `audit_history`) — the ch16-28 template.
+- **R4** All 5 review subagents before `implemented`; **R14** run sequentially, ordered.
+- **R5** Decomposed theorem: Def → Lemma (value descent) → Thm (stability) → Thm (recursive feasibility).
+- **R6** Figure = closed-loop trajectory + Ω ellipse + value-decrease; **R9** Julia exports data → matplotlib renders (no plotting dep in the Julia env).
+- **R7** Citations = core five only; Bertsekas IFAC-2024 prose pointer (formal cite deferred to W19).
+- **R8** 6 exercises + a full "MPC as online approximate DP" section.
+- **R10** Title "...Receding-Horizon Optimization as Implicit Feedback".
+- **R11** MPC≡LQR stated as formal Proposition 15.1.
+- **R12** Companion API = separate `build_mpc_qp` + `solve_mpc`.
+- **R13** Practical scope strict (soft constraints / warm-start / RTI → one-line W16 preview).
+- **R15** These decisions logged here before archiving (this section).
+- **R16** Three margin notes: Doyle robustness cross-ref; OSQP-ADMM precision; Ω quadratic.
+
+**Outcome.** ch15 `implemented`; `experiments/julia/week15` (mpc.jl + runtests.jl, 62 tests;
+`make test-julia` 213 total); evidence-matrix family #4 filled; 04/05 ledger rows verified;
+exactly one Rawlings bibkey (`rawlings2017mpc`). claim-skeptic gaps fixed (Q≻0 hypothesis on
+Thm 15.1; stabilizability/detectability named; state-box half of constraint compatibility).

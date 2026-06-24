@@ -6,42 +6,49 @@ Mechanical metrics — the per-chapter table, rollups, companion counts — live
 deliberately **not** repeated here: if a number appears in STATUS.md, link it,
 don't copy it.
 
-**Last updated**: 2026-06-11
+**Last updated**: 2026-06-24
 
 ## Status
 
-Part I and the first four control weeks are authored and public: chapters W1-14
-(see the [STATUS.md](STATUS.md) rollup) deployed 2026-06-11 to
-`rl-and-control-guide.brandon-behring.dev` behind a pre-release banner. The
-active spine is the Part II tail (W15-18, MPC → adaptive → robust). Companion
-code is Python-complete for the authored weeks, with one JAX exemplar (week01,
-parity-locked to the NumPy reference) and one Julia exemplar (week11,
-ControlSystems.jl) anchoring the Track 2 backfill. The capstone is undecided
-until the W19 gate.
+Part I and the first five control weeks are authored and public: chapters W1-15
+(see the [STATUS.md](STATUS.md) rollup), deployed to
+`rl-and-control-guide.brandon-behring.dev` behind a pre-release banner. W15 (MPC
+fundamentals) is authored **Julia-first** — the first chapter whose companion
+lives in the Julia control lane (JuMP + OSQP), with the terminal-ingredient
+theorem as the rigorous DP bridge. The active spine is the Part II tail (W16-18,
+nonlinear/robust MPC → adaptive → robust). Companion code is Python-complete for
+the authored weeks, with one JAX exemplar (week01, parity-locked to the NumPy
+reference) and the **Julia control lane now spanning weeks 11-15**
+(ControlSystems.jl + JuMP/OSQP); the B1 backfill (Julia W12-13) is complete. The
+capstone is undecided until the W19 gate.
 
-## Verified Baseline (live, 2026-06-11)
+## Verified Baseline (live, 2026-06-24)
 
-Gates re-run this pass (what the auto-snapshot cannot capture):
+Gates re-run for the W15 pass (the Julia line refreshes here; the Python/JAX
+lines carry from 2026-06-11, unaffected by W15 — which added no Python tests,
+only a Julia companion and a non-test figure script):
 
-- `make check` — all gates passed (lint + status + full Astro build).
-- `make test` (full suite, python + jax, all tiers) — 101 passed, 7:22.
-- `make test-unit` (tier1) — 66 passed, 26 deselected, ~4 s.
-- `make test-integration` (tier1+2) — 88 passed, 4 deselected, ~93 s.
-- `experiments/jax/week01` — 9 passed (parity < 1e-9 vs NumPy, x64).
-- `make test-julia` — 14 passed (week11, same literal pins as the Python suite).
-- `make script-test` — 31 passed (after the F10 interpreter fix).
-- `.venv/bin/pre-commit run --all-files` — all hooks passed.
-- `make sync-to-kb-dry-run` — clean (no arXiv rows pending).
+- `make check` — all gates passed (lint + status + full Astro build, incl. ch15).
+- `make test-julia` — 213 passed (control lane weeks 11-15: week11 14 + week12 +
+  week13 + week15; same literal pins as the Python suites). Green in CI.
+- `make test-unit` / `make test-integration` — re-run green via the pre-commit /
+  pre-push hooks this pass.
+- ch15 reviewed by all five subagents (prose-pedagogy, chapter-auditor,
+  claim-skeptic, companion-verifier, citation-link-auditor); findings addressed.
+- `make test` (full suite, python + jax) — 101 passed (2026-06-11, unchanged).
+- `experiments/jax/week01` — 9 passed (parity < 1e-9 vs NumPy, x64; 2026-06-11).
+- `make script-test` — 31 passed (2026-06-11).
+- `make sync-to-kb-dry-run` — clean (no arXiv rows pending; 2026-06-11).
 
 Previous baselines are superseded in place; history lives in `audits/`.
 
 ## Tracks
 
-- **Track 1 — chapter spine**: next is ch15 (MPC fundamentals), authored
-  Julia-first per the Track 2 language table.
-- **Track 2 — companion backfill**: exemplars landed (JAX week01, Julia
-  week11). Next unit: B1 (Julia W12-13), paired with W15. B5 stays deferred
-  under the escape clause.
+- **Track 1 — chapter spine**: W1-15 authored; next is ch16 (nonlinear / robust
+  MPC), continuing Julia-first per the Track 2 language table.
+- **Track 2 — companion backfill**: B1 (Julia W12-13) **complete** (paired with
+  W15); the Julia control lane now spans weeks 11-15. Next unit: B2 (JAX W7+W9),
+  paired with W16-17. B5 stays deferred under the escape clause.
 - **Track 3 — capstone**: GATE NOT REACHED. Decision due end of W19; inputs
   and consequence in `roadmap.md` §Capstone Gate; dependency matrix in
   `notes/curriculum_design.md` §2.
