@@ -9,6 +9,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 # Add scripts/ to sys.path so the test file can import the modules.
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
@@ -405,3 +407,142 @@ class TestLoadOverrides:
         dpg = ov["source:arxiv:1406.2199"]
         assert dpg["arxiv_id"] is None
         assert dpg["title"] == "Deterministic Policy Gradient Algorithms"
+        # Issue #4: the override re-keys identity off the bogus arXiv id onto the uuid.
+        assert dpg["id"] == "source:uuid:aa2dfe22-94b1-45ac-99dc-201bf8219472"
+
+
+# ---------------------------------------------------------------------------
+# build_graph_export.apply_id_remaps  (Issue #4)
+# ---------------------------------------------------------------------------
+
+
+class TestApplyIdRemaps:
+    def test_renames_node_and_rewrites_both_edge_endpoints(self):
+        graph = {
+            "nodes": [
+                {"id": "source:arxiv:1406.2199", "data": {}},
+                {"id": "source:arxiv:1509.02971", "data": {"arxiv_id": "1509.02971"}},
+            ],
+            "edges": [
+                {
+                    "id": "e:1",
+                    "source": "source:arxiv:1509.02971",
+                    "target": "source:arxiv:1406.2199",
+                },
+                {
+                    "id": "e:2",
+                    "source": "source:arxiv:1406.2199",
+                    "target": "source:arxiv:1509.02971",
+                },
+            ],
+        }
+        renames = build_graph_export.apply_id_remaps(
+            graph, {"source:arxiv:1406.2199": {"id": "source:uuid:dpg"}}
+        )
+        assert renames == {"source:arxiv:1406.2199": "source:uuid:dpg"}
+        assert graph["nodes"][0]["id"] == "source:uuid:dpg"
+        assert graph["edges"][0]["target"] == "source:uuid:dpg"  # incoming remapped
+        assert graph["edges"][1]["source"] == "source:uuid:dpg"  # outgoing remapped
+        assert graph["edges"][0]["source"] == "source:arxiv:1509.02971"  # untouched
+
+    def test_override_without_id_field_is_noop(self):
+        graph = {"nodes": [{"id": "source:arxiv:1406.2199", "data": {}}], "edges": []}
+        renames = build_graph_export.apply_id_remaps(
+            graph, {"source:arxiv:1406.2199": {"arxiv_id": None}}
+        )
+        assert renames == {}
+        assert graph["nodes"][0]["id"] == "source:arxiv:1406.2199"
+
+    def test_remap_to_same_id_is_noop(self):
+        graph = {"nodes": [{"id": "n", "data": {}}], "edges": []}
+        assert build_graph_export.apply_id_remaps(graph, {"n": {"id": "n"}}) == {}
+
+    def test_collision_with_another_node_raises(self):
+        graph = {
+            "nodes": [
+                {"id": "source:arxiv:1406.2199", "data": {}},
+                {"id": "source:uuid:dpg", "data": {}},
+            ],
+            "edges": [],
+        }
+        with pytest.raises(ValueError, match="collision"):
+            build_graph_export.apply_id_remaps(
+                graph, {"source:arxiv:1406.2199": {"id": "source:uuid:dpg"}}
+            )
+
+
+# ---------------------------------------------------------------------------
+# build_graph_export.check_id_arxiv_consistency  (Issue #4 guard)
+# ---------------------------------------------------------------------------
+
+
+class TestCheckIdArxivConsistency:
+    def test_flags_arxiv_id_with_cleared_data(self):
+        graph = {"nodes": [{"id": "source:arxiv:1406.2199", "data": {}}]}
+        assert build_graph_export.check_id_arxiv_consistency(graph) == ["source:arxiv:1406.2199"]
+
+    def test_flags_arxiv_id_data_mismatch(self):
+        graph = {"nodes": [{"id": "source:arxiv:1406.2199", "data": {"arxiv_id": "1509.02971"}}]}
+        assert build_graph_export.check_id_arxiv_consistency(graph) == ["source:arxiv:1406.2199"]
+
+    def test_aligned_arxiv_id_passes(self):
+        graph = {"nodes": [{"id": "source:arxiv:1509.02971", "data": {"arxiv_id": "1509.02971"}}]}
+        assert build_graph_export.check_id_arxiv_consistency(graph) == []
+
+    def test_uuid_node_passes(self):
+        graph = {"nodes": [{"id": "source:uuid:dpg", "data": {}}]}
+        assert build_graph_export.check_id_arxiv_consistency(graph) == []
+
+
+# ---------------------------------------------------------------------------
+# Issue #4 end-to-end: DPG identity survives the full curation pipeline
+# ---------------------------------------------------------------------------
+
+
+class TestIssue4DpgIdentity:
+    def test_data_override_plus_id_remap_yield_clean_uuid_node(self):
+        # The node as research-kb emits it: wrong arxiv-keyed id + stale arxiv data.
+        graph = {
+            "nodes": [
+                {
+                    "id": "source:arxiv:1406.2199",
+                    "label": "wrong",
+                    "data": {
+                        "title": "Two-Stream Convolutional Networks",
+                        "arxiv_id": "1406.2199",
+                        "year": 2014,
+                    },
+                }
+            ],
+            "edges": [
+                {
+                    "id": "e:1",
+                    "source": "source:arxiv:1312.5602",
+                    "target": "source:arxiv:1406.2199",
+                }
+            ],
+        }
+        overrides = {
+            "source:arxiv:1406.2199": {
+                "id": "source:uuid:aa2dfe22-94b1-45ac-99dc-201bf8219472",
+                "title": "Deterministic Policy Gradient Algorithms",
+                "authors": ["David Silver", "Guy Lever", "Nicolas Heess"],
+                "year": 2014,
+                "arxiv_id": None,
+                "url": "https://proceedings.mlr.press/v32/silver14.html",
+            }
+        }
+        # Data pass first (keyed by old id), then identity remap.
+        applied, junk, unmatched = build_graph_export.apply_overrides_and_labels(graph, overrides)
+        renames = build_graph_export.apply_id_remaps(graph, overrides)
+        assert (applied, junk, unmatched) == (1, [], [])
+        assert renames == {
+            "source:arxiv:1406.2199": "source:uuid:aa2dfe22-94b1-45ac-99dc-201bf8219472"
+        }
+        node = graph["nodes"][0]
+        assert node["id"] == "source:uuid:aa2dfe22-94b1-45ac-99dc-201bf8219472"
+        assert "arxiv_id" not in node["data"]
+        assert node["label"] == "Silver et al. 2014"
+        assert graph["edges"][0]["target"] == "source:uuid:aa2dfe22-94b1-45ac-99dc-201bf8219472"
+        # The guard is clean — the #4 bug cannot silently reappear on re-export.
+        assert build_graph_export.check_id_arxiv_consistency(graph) == []

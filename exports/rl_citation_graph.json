@@ -43,7 +43,8 @@
       "E-D. Sim-to-Real (Elective Supplement)"
     ],
     "overrides_source": "references/graph_overrides.json",
-    "overrides_applied": 8
+    "overrides_applied": 8,
+    "id_remaps_applied": 1
   },
   "nodes": [
     {
@@ -74,7 +75,7 @@
       }
     },
     {
-      "id": "source:arxiv:1406.2199",
+      "id": "source:uuid:aa2dfe22-94b1-45ac-99dc-201bf8219472",
       "type": "source",
       "label": "Silver et al. 2014",
       "data": {

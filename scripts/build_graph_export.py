@@ -318,6 +318,67 @@ def apply_overrides_and_labels(
     return applied, still_junk, unmatched
 
 
+def apply_id_remaps(graph: dict, overrides: dict[str, dict]) -> dict[str, str]:
+    """Rewrite node ids per an override's ``id`` field; remap edge endpoints. In place.
+
+    A curation override may carry an ``id`` field to correct a node's *identity*
+    (not just its data) — e.g. re-keying the DPG node off the bogus
+    ``source:arxiv:1406.2199`` onto its ``source:uuid:<source_id>`` (research-kb
+    ingested it under a wrong arXiv id; see references/graph_overrides.json).
+
+    The data-field pass (:func:`apply_overrides_and_labels`) is keyed by the *old*
+    id, so it must run first; this runs after it. Every edge ``source``/``target``
+    referencing a renamed id is rewritten so the node does not orphan its citations.
+
+    Returns ``{old_id: new_id}``. Raises ``ValueError`` if a target id already
+    belongs to a different node (never silently merge two distinct nodes).
+    """
+    nodes = graph.get("nodes", [])
+    existing_ids = {node["id"] for node in nodes}
+    renames: dict[str, str] = {}
+    for node in nodes:
+        override = overrides.get(node["id"])
+        if not override:
+            continue
+        new_id = override.get("id")
+        if not new_id or new_id == node["id"]:
+            continue
+        if new_id in existing_ids:
+            raise ValueError(
+                f"id remap collision: {node['id']} → {new_id} already exists as another node"
+            )
+        renames[node["id"]] = new_id
+        existing_ids.discard(node["id"])
+        existing_ids.add(new_id)
+        node["id"] = new_id
+    if renames:
+        for edge in graph.get("edges", []):
+            if edge.get("source") in renames:
+                edge["source"] = renames[edge["source"]]
+            if edge.get("target") in renames:
+                edge["target"] = renames[edge["target"]]
+    return renames
+
+
+_ARXIV_NODE_ID_RE = re.compile(r"^source:arxiv:(\d{4}\.\d{4,5})$")
+
+
+def check_id_arxiv_consistency(graph: dict) -> list[str]:
+    """Return ids of nodes whose ``source:arxiv:<n>`` id disagrees with ``data.arxiv_id``.
+
+    Guards the Issue #4 bug class: a node id that asserts an arXiv number the node no
+    longer owns (e.g. an override cleared ``data.arxiv_id`` but the id string was never
+    re-keyed). A ``source:uuid:`` id, or a ``source:arxiv:<n>`` id whose data still
+    carries the matching ``<n>``, is consistent and not reported.
+    """
+    offending: list[str] = []
+    for node in graph.get("nodes", []):
+        match = _ARXIV_NODE_ID_RE.match(node["id"])
+        if match and node.get("data", {}).get("arxiv_id") != match.group(1):
+            offending.append(node["id"])
+    return offending
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Build merged RL citation graph JSON for brandon-behring.dev."
@@ -394,6 +455,19 @@ def main() -> None:
         print(
             f"  ⚠ {len(unmatched)} override key(s) matched no node (stale?): {unmatched}",
             file=sys.stderr,
+        )
+
+    renames = apply_id_remaps(merged, overrides)
+    merged["metadata"]["id_remaps_applied"] = len(renames)
+    if renames:
+        print(f"Identity: {len(renames)} node id(s) re-keyed: {renames}")
+
+    inconsistent = check_id_arxiv_consistency(merged)
+    if inconsistent:
+        sys.exit(
+            f"✗ {len(inconsistent)} node(s) carry a source:arxiv: id that no longer matches "
+            f"their data.arxiv_id — add an id-remap override (references/graph_overrides.json): "
+            f"{inconsistent}"
         )
 
     n_nodes = len(merged.get("nodes", []))

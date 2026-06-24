@@ -1,5 +1,5 @@
 {
-  "_comment": "Curation overrides for the RL citation-graph export, keyed by node id. Applied post-merge by build_graph_export.py (apply_overrides_and_labels). research-kb supplies real title/authors/year for ingested arXiv papers (research-kb#20); this overlay covers only what the KB pipeline cannot canonicalize: (a) non-arXiv classics whose KB titles are filename-derived junk, (b) textbook nodes with incomplete KB metadata (partial overrides allowed), and (c) the DPG correction — paper_index.md mis-assigned arXiv id 1406.2199 to DPG, but that id is actually 'Two-Stream Convolutional Networks…'; the DPG paper (Silver et al., ICML 2014) has no arXiv id, so arxiv_id is cleared (null) and the PMLR proceedings linked instead. Keys beginning with '_' are ignored. Ported verbatim from the now-deleted brandon-behring.dev/scripts/enrich-citation-graph.mjs (bb.dev#3 / rl_and_control#1).",
+  "_comment": "Curation overrides for the RL citation-graph export, keyed by node id. Applied post-merge by build_graph_export.py (apply_overrides_and_labels). research-kb supplies real title/authors/year for ingested arXiv papers (research-kb#20); this overlay covers only what the KB pipeline cannot canonicalize: (a) non-arXiv classics whose KB titles are filename-derived junk, (b) textbook nodes with incomplete KB metadata (partial overrides allowed), and (c) the DPG correction — paper_index.md mis-assigned arXiv id 1406.2199 to DPG, but that id is actually 'Two-Stream Convolutional Networks…'; the DPG paper (Silver et al., ICML 2014) has no arXiv id, so arxiv_id is cleared (null) and the PMLR proceedings linked instead. An optional 'id' field re-keys node identity (here off the bogus 'source:arxiv:1406.2199' onto 'source:uuid:<source_id>'): apply_id_remaps rewrites the node id plus any edge endpoints, and an export-time guard (check_id_arxiv_consistency) rejects any 'source:arxiv:<n>' node whose arXiv number no longer matches its data — so this correction survives every re-export. Keys beginning with '_' are ignored. Ported verbatim from the now-deleted brandon-behring.dev/scripts/enrich-citation-graph.mjs (bb.dev#3 / rl_and_control#1).",
 
   "source:uuid:9ff4349b-11de-47b4-a3b7-19adc04d0970": {
     "title": "A New Approach to Linear Filtering and Prediction Problems",
@@ -22,6 +22,7 @@
     "year": 2000
   },
   "source:arxiv:1406.2199": {
+    "id": "source:uuid:aa2dfe22-94b1-45ac-99dc-201bf8219472",
     "title": "Deterministic Policy Gradient Algorithms",
     "authors": ["David Silver", "Guy Lever", "Nicolas Heess", "Thomas Degris", "Daan Wierstra", "Martin Riedmiller"],
     "year": 2014,
