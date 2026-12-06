@@ -4,7 +4,7 @@ part: control
 title: 'Model Predictive Control: Receding-Horizon Optimization as Implicit Feedback'
 status: implemented
 description: 'Model predictive control as online approximate dynamic programming: the constrained finite-horizon optimal-control problem solved as a quadratic program at every state, the first move applied and the problem re-solved (receding horizon). With the LQR cost-to-go as terminal cost the finite horizon recovers LQR exactly; terminal ingredients (a terminal cost and an invariant terminal region) make the MPC value function a Lyapunov function, delivering closed-loop stability and recursive feasibility — Chapter 1''s Bellman equation run online over a horizon, with constraints as first-class citizens.'
-roadmap_lines: [383, 401]
+roadmap_lines: [468, 484]
 code_path: experiments/julia/week15/mpc.jl
 tests_path: experiments/julia/week15/runtests.jl
 provenance:
@@ -19,7 +19,7 @@ import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 import Figure from '@brandon_m_behring/book-scaffold-astro/components/Figure.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–15 are authored; Weeks 16–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used: preset base \statevec \statemat \inputmat \norm, the RL set \valuefn
     \optvaluefn \bellmanopt \discount \policy, the control set \lqrgain (K) \riccati (P)
@@ -232,7 +232,7 @@ The growth of $\xset_\horizon$ with $\horizon$ is the practical knob: a state to
 origin to be steered into the terminal region within a short horizon becomes reachable as the
 horizon lengthens. The companion demonstrates both directions — a tight terminal box with a far
 initial state is infeasible at a short horizon (the solver reports infeasibility and the code
-*raises*, never silently returning a bad move) and feasible once the horizon is long enough.<MarginNote variant="warning" label="Optimal is not robust">As in Chapter 13's Doyle warning <Cite key="doyle1978lqg" />, nominal optimality is not robustness: MPC's guarantees are for the *exact* model. A disturbance or model error can violate the constraints the nominal plan respects — the gap that robust and tube MPC (Week 16) exist to close.</MarginNote>
+*raises*, never silently returning a bad move) and feasible once the horizon is long enough.<MarginNote variant="warning" label="Optimal is not robust">As in Chapter 13's Doyle warning <Cite key="doyle1978lqg" />, nominal optimality is not robustness: MPC's guarantees are for the *exact* model. A disturbance or model error can violate the constraints the nominal plan respects — the gap that robust control (Week 18), tube MPC included, exists to close.</MarginNote>
 
 ## MPC as online approximate dynamic programming
 
@@ -256,12 +256,15 @@ online minimization. Three chapters, one equation, now solved with constraints.
 
 ## What's next
 
-- **Week 16 (nonlinear and robust MPC).** Drop linearity: the QP becomes a nonlinear program
+- **Week 16 (nonlinear and economic MPC).** Drop linearity: the QP becomes a nonlinear program
   (direct multiple shooting, SQP/interior-point), and the terminal-ingredient theorem generalizes
-  to the quasi-infinite-horizon scheme. Robust and tube MPC tighten constraints against
-  disturbances to recover the guarantees this chapter proved only for the nominal model — closing
-  the optimality-is-not-robustness gap. The recent-developments survey <Cite key="mayne2014model" />
-  maps the territory.
+  to the quasi-infinite-horizon scheme. Economic MPC then replaces the tracking cost with the
+  plant's true operating cost, and stability needs a dissipativity argument instead of a
+  positive-definite stage cost. The recent-developments survey <Cite key="mayne2014model" /> maps
+  the territory.
+- **Week 18 (robust control).** Robust and tube MPC tighten constraints against disturbances to
+  recover the guarantees this chapter proved only for the nominal model — closing the
+  optimality-is-not-robustness gap.
 
 ## Exercises
 
@@ -365,7 +368,7 @@ LQR suite, so the MPC results are parity-locked to the already-verified LQR/DARE
 # linear-MPC companion: QP build/solve, two-rail parity, stability, feasibility
 julia --project=experiments/julia experiments/julia/week15/runtests.jl
 
-# the whole Julia control lane (weeks 11–15) in one aggregator run
+# the whole Julia control lane (weeks 11–13 and 15) in one aggregator run
 make test-julia
 ```
 

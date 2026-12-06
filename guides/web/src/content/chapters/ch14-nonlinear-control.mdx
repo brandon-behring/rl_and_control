@@ -4,7 +4,7 @@ part: control
 title: 'Nonlinear Control: Lyapunov Design, Feedback Linearization, and Sliding Modes'
 status: implemented
 description: 'When the plant is nonlinear, eigenvalues and Riccati equations describe only a local picture. This chapter builds the tools that replace them: Lyapunov''s direct method and LaSalle''s invariance principle as global stability certificates, feedback linearization that cancels the nonlinearity by coordinate change, sliding-mode control that enforces a surface in finite time and is robust to matched uncertainty, and input-to-state stability and backstepping as the constructive bridge to robust and adaptive design — with the Lyapunov function read as the control-theoretic cousin of the reinforcement-learning value function.'
-roadmap_lines: [364, 382]
+roadmap_lines: [449, 466]
 code_path: experiments/python/week14/nonlinear.py
 tests_path: experiments/python/week14/test_nonlinear.py
 ---
@@ -15,7 +15,7 @@ import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used: preset base \statevec \statemat \inputmat \norm, the RL set \valuefn
     \optvaluefn \policy \discount \reward, and the control set: \lyap (V) \liederiv (ℒ)
@@ -243,8 +243,8 @@ policy and a scalar certificate of good behavior; they differ in what they assum
 
 The dividing line is whether the structure is *available and trustworthy*. When it is, control wins
 on guarantees and sample cost; when the structure is absent or too hard to obtain, sampling wins on
-reach. Part III is the synthesis: model predictive control (Week 15) turns a model into a policy by
-online optimization, and the convergence weeks graft learned value functions onto controllers with
+reach. The rest of the book is the synthesis: model predictive control (Weeks 15–16, closing Part II)
+turns a model into a policy by online optimization, and the convergence weeks of Part III graft learned value functions onto controllers with
 Lyapunov-style guarantees — RL's reach with control's certificates.
 
 ## What's next

@@ -12,7 +12,8 @@ GUIDE := guides/web
 
 .PHONY: help \
 	validate build-bib build-labels build dev \
-	status-snapshot status-check check-bibkeys check-xrefs lint check \
+	status-snapshot status-check check-bibkeys check-xrefs check-roadmap-lines \
+	fix-roadmap-lines lint check \
 	test test-unit test-integration test-validation test-watch test-julia \
 	script-test sync-to-kb sync-to-kb-dry-run graph-export clean
 
@@ -30,7 +31,9 @@ help:
 	@echo "    status-check    - exit 1 if docs/STATUS.md is >14 days stale"
 	@echo "    check-bibkeys   - bibkey format + <Cite> resolution"
 	@echo "    check-xrefs     - <Theorem id=> / <Figure id=> format + duplicates"
-	@echo "    lint            - check-bibkeys + check-xrefs"
+	@echo "    check-roadmap-lines - chapter roadmap_lines match their roadmap.md section"
+	@echo "    fix-roadmap-lines   - rewrite drifted roadmap_lines (spine chapters)"
+	@echo "    lint            - check-bibkeys + check-xrefs + check-roadmap-lines"
 	@echo "    check           - lint + status-check + build (the gate; build catches MDX/KaTeX)"
 	@echo ""
 	@echo "  Code + pipeline:"
@@ -76,7 +79,15 @@ check-bibkeys:
 check-xrefs:
 	node scripts/check-xref-labels.mjs
 
-lint: check-bibkeys check-xrefs
+# Every roadmap.md edit shifts the line numbers below it; this keeps each chapter's
+# roadmap_lines frontmatter honest (audit 2026-12-05 F11).
+check-roadmap-lines:
+	node scripts/check-roadmap-lines.mjs
+
+fix-roadmap-lines:
+	node scripts/check-roadmap-lines.mjs --fix
+
+lint: check-bibkeys check-xrefs check-roadmap-lines
 
 # The content gate. CI runs exactly this; pre-commit routes through the same
 # targets. Python tests are intentionally separate (heavier, env-dependent).

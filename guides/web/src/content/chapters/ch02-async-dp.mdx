@@ -4,7 +4,7 @@ part: foundations
 title: 'Asynchronous and Prioritized Dynamic Programming'
 status: implemented
 description: 'Keeping the gamma-contraction but varying the schedule: asynchronous and Gauss–Seidel value iteration, prioritized sweeping, and real-time DP. Why the order of backups is free — monotonicity plus a constant-shift identity — and how update order and residual size set the practical convergence rate.'
-roadmap_lines: [143, 160]
+roadmap_lines: [228, 245]
 code_path: experiments/python/week02/async_dp.py
 tests_path: experiments/python/week02/test_async_dp.py
 ---
@@ -15,7 +15,7 @@ import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
     \policy \valuefn \qfn \optvaluefn \optqfn \bellman \bellmanopt \discount

@@ -61,7 +61,8 @@ claim: readings, dossiers, experiment paths, and synthesis notes.
 Work proceeds on three concurrent tracks. **Full track**: 7-10 hours/week
 (~200-280 hours total) runs all three. **Fast track**: 5-6 hours/week
 (~140-170 hours) runs Track 1 Python-only and defers Track 2 entirely.
-Elapsed cadence: about 7 months at one week per week.
+Elapsed cadence: about 7 months at one week per week (the original plan from
+2026-03-31; the spine paused after W15, and cadence is under re-scope as of 2026-12-05).
 
 ### Track 1 — Chapter spine (W15 → W28)
 
@@ -119,10 +120,10 @@ The public surface is the Astro/MDX academic book at `guides/web/`
 (book-scaffold-astro, academic profile); the legacy LaTeX tree is archived at
 `guides/chapters-latex-archive/` (notation reference only). `make check` is the
 content gate; deploy to Cloudflare Workers was activated 2026-06-11
-(`.github/workflows/deploy.yml`, reusable `deploy-workflows@v1`), publishing to
+(`.github/workflows/deploy.yml`, reusable `deploy-workflows@v2.0.2`), publishing to
 `rl-and-control-guide.brandon-behring.dev` behind a site-wide pre-release
-banner. The 14 authored chapters (W1-14) are public drafts; W15+ publish as
-they land.
+banner. The authored chapters (W1-15 as of 2026-12-05) are public drafts; later
+weeks publish as they land.
 
 ## Repository Contract
 
@@ -138,8 +139,9 @@ they land.
 - `experiments/jax/`: Brax, vectorized RL, differentiable MPC, world models.
 - `experiments/julia/`: ControlSystems.jl, JuMP, MPC, Lyapunov, adaptive control.
 - `references/`: paper index, courses, repos, dossiers, and evidence matrix.
-- `notes/`: synthesis essays, learning-journal material, and
-  `curriculum_design.md` (design rationale + week-to-capstone matrix).
+- `notes/`: the synthesis essay `rl_mpc_synthesis.md`, `project_ideas.md` (capstone
+  options), `watchlist.md`, and `curriculum_design.md` (design rationale +
+  week-to-capstone matrix).
 
 ## Weekly Chapter Contract
 
@@ -192,7 +194,7 @@ The main dossier anchors are:
 | `references/dossiers/05_nonlinear_mpc/` | W15-W16 |
 | `references/dossiers/06_lqr_lqg/` | W13 |
 | `references/dossiers/07_model_based_rl/` | W21-W22 |
-| `references/dossiers/08_mpc_rl_hybrids/` | W20, W23, W25 |
+| `references/dossiers/08_mpc_rl_hybrids/` | W20, W23 (W25 adjacent: predictive safety filters) |
 | `references/dossiers/09_decision_aware/` | W22 |
 | `references/dossiers/10_adaptive_control/` | W17 |
 

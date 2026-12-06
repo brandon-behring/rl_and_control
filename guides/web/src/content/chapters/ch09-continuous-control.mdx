@@ -4,7 +4,7 @@ part: foundations
 title: 'Off-Policy Continuous Control: DDPG, TD3, and SAC'
 status: implemented
 description: 'Off-policy actor-critic for continuous actions: the deterministic policy gradient (DDPG), the twin-critic overestimation fix (TD3), and maximum-entropy RL (SAC). Why the soft-optimal policy is Boltzmann in the action-value, and how maximum-entropy RL is KL-regularized optimal control — the bridge from learning to Part II.'
-roadmap_lines: [268, 284]
+roadmap_lines: [353, 369]
 code_path: experiments/python/week09/td3.py
 tests_path: experiments/python/week09/test_td3.py
 ---
@@ -15,7 +15,7 @@ import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
     \policy \qfn \optqfn \discount \E \argmax — plus base macros. Deterministic policy

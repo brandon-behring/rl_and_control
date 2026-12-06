@@ -4,7 +4,7 @@ part: foundations
 title: 'Policy Gradient Foundations'
 status: implemented
 description: 'Optimizing a parameterized stochastic policy directly by gradient ascent on expected return: the policy gradient theorem via the log-derivative trick, REINFORCE, and baselines as variance-reducing control variates. Policy gradients as Monte Carlo sensitivity analysis — and the advantage that bridges to actor-critic.'
-roadmap_lines: [236, 249]
+roadmap_lines: [321, 334]
 code_path: experiments/python/week07/reinforce.py
 tests_path: experiments/python/week07/test_reinforce.py
 ---
@@ -15,7 +15,7 @@ import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
     \policy \valuefn \qfn \advantage \return \discount \transition \defeq — plus

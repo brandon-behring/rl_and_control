@@ -36,6 +36,16 @@ repos:
         files: ^guides/web/src/content/chapters/.*\.mdx$
         stages: [pre-commit]
 
+      # roadmap_lines gate — fires on roadmap.md or chapter edits, since a roadmap
+      # edit shifts every chapter's section below it (`make fix-roadmap-lines` repairs).
+      - id: check-roadmap-lines
+        name: make check-roadmap-lines (chapter roadmap_lines vs roadmap.md)
+        entry: make check-roadmap-lines
+        language: system
+        pass_filenames: false
+        files: ^(roadmap\.md|guides/web/src/content/chapters/.*\.mdx)$
+        stages: [pre-commit]
+
       # Content validation — book-scaffold schema check (fast). Fires on chapter
       # MDX or content/astro config changes.
       - id: validate

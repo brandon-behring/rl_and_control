@@ -4,7 +4,7 @@ part: foundations
 title: 'Function Approximation and the Deadly Triad'
 status: implemented
 description: 'Replacing the value table with a parametric approximator: linear value functions, semi-gradient TD, and the projected Bellman operator. Why on-policy semi-gradient TD converges to a bounded-error fixed point, and why function approximation, bootstrapping, and off-policy training together can diverge — the deadly triad, witnessed by Baird''s counterexample.'
-roadmap_lines: [198, 215]
+roadmap_lines: [283, 300]
 code_path: experiments/python/week05/fa.py
 tests_path: experiments/python/week05/test_fa.py
 ---
@@ -16,7 +16,7 @@ import Figure from '@brandon_m_behring/book-scaffold-astro/components/Figure.ast
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
     \policy \valuefn \optvaluefn \bellman \bellmanopt \discount \statespace

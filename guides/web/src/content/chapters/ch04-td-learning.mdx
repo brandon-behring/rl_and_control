@@ -4,7 +4,7 @@ part: foundations
 title: 'Temporal-Difference Learning: TD(0), SARSA, and Q-Learning'
 status: implemented
 description: 'Bootstrapping from sampled transitions: the TD(0) prediction update as a stochastic Euler step toward the Bellman fixed point, SARSA as on-policy control, and Q-learning as off-policy control. Where temporal-difference learning sits between Monte Carlo and dynamic programming, and what the SARSA/Q-learning split reveals on the cliff.'
-roadmap_lines: [180, 196]
+roadmap_lines: [265, 281]
 code_path: experiments/python/week04/td.py
 tests_path: experiments/python/week04/test_td.py
 ---
@@ -15,7 +15,7 @@ import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
     \policy \valuefn \qfn \optvaluefn \optqfn \bellman \bellmanopt \discount

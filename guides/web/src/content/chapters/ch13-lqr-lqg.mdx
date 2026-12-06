@@ -4,7 +4,7 @@ part: control
 title: 'Linear-Quadratic Regulation: The Exact Dynamic Program'
 status: implemented
 description: 'The linear-quadratic regulator as exact dynamic programming: a quadratic value function, the Riccati recursion as Chapter 1''s Bellman optimality equation in coordinates, the linear-feedback optimal policy, the infinite-horizon algebraic Riccati equation, and the LQG separation principle — with Doyle''s warning that optimal output feedback carries no guaranteed stability margins.'
-roadmap_lines: [345, 363]
+roadmap_lines: [430, 447]
 code_path: experiments/python/week13/lqr.py
 tests_path: experiments/python/week13/test_lqr.py
 ---
@@ -15,7 +15,7 @@ import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used: preset base \statevec \statemat \inputmat \outputmat \R \tr, the RL set
     \valuefn \optvaluefn \bellmanopt \discount \policy, and the control set wired this
@@ -298,9 +298,17 @@ The Week-13 companion lives at `experiments/python/week13/` (Python, on `scipy.l
   \riccati\statevec_0$; the closed loop is Schur/Hurwitz; and the LQR gain margin contains
   $[\tfrac12,\infty)$ while the LQG loop is destabilized near $\beta = 1$.
 
+A Julia twin at `experiments/julia/week13/` (`lqr.jl`, on `ControlSystems.jl`) pins the same
+literals: the ARE residuals, the finite-horizon convergence to the ARE gain, the simulated cost
+$\statevec_0^\top\riccati\statevec_0$, and the Doyle margin failure, cross-checked against the
+library's `lqr`/`are`. Its `dare_gain` is the tested base that the Week-15 MPC companion builds on.
+
 ```bash
 # LQR/LQG algorithms + correctness tests (scipy + python-control cross-check)
 PYTHONPATH=. pytest experiments/python/week13/test_lqr.py -q
+
+# Julia twin (same literals), or the whole Julia lane with `make test-julia`
+julia --project=experiments/julia experiments/julia/week13/runtests.jl
 
 # worked finite/infinite-horizon LQR + the Doyle LQG margin demonstration
 PYTHONPATH=. python experiments/python/week13/lqr.py --doyle

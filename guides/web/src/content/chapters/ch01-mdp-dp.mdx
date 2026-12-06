@@ -4,7 +4,7 @@ part: foundations
 title: 'Markov Decision Processes and Dynamic Programming'
 status: implemented
 description: 'The finite MDP, the Bellman expectation and optimality equations, and the gamma-contraction that makes value iteration and policy iteration converge — dynamic programming as the spine the rest of the curriculum returns to.'
-roadmap_lines: [123, 141]
+roadmap_lines: [208, 226]
 code_path: experiments/python/week01/dp.py
 tests_path: experiments/python/week01/test_dp.py
 ---
@@ -15,7 +15,7 @@ import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
     \policy \valuefn \qfn \optvaluefn \optqfn \bellman \bellmanopt \discount
@@ -99,7 +99,7 @@ $$
 The Markov property is the modelling commitment that earns us everything that
 follows: because the next state and reward depend only on $(S_t, A_t)$, a value
 function needs only one argument — the current state — and the recursion below
-closes on itself.<MarginNote variant="note" label="Why finite, why $\discount<1$">Finiteness makes $\R^{\statespace}$ finite-dimensional; $\discount<1$ makes the operators contractions. Relax either and the clean fixed-point theory weakens — see Ch. 2 and the average-cost aside in Ch. 18.</MarginNote> The canonical reference for the finite-MDP formalism and its
+closes on itself.<MarginNote variant="note" label="Why finite, why $\discount<1$">Finiteness makes $\R^{\statespace}$ finite-dimensional; $\discount<1$ makes the operators contractions. Relax either and the clean fixed-point theory weakens — see Ch. 2, and the $\discount = 1$ caveat after the contraction theorem below.</MarginNote> The canonical reference for the finite-MDP formalism and its
 solution methods is Puterman <Cite key="puterman1994mdp" />; the founding
 treatment of the underlying optimization principle is Bellman <Cite key="bellman1957dp" />.
 
@@ -545,9 +545,17 @@ adapter for the canonical FrozenLake showcase.
 - **`frozenlake.py`** — builds `(P, R, gamma)` from `gymnasium`'s `FrozenLake-v1`
   and runs VI and PI as a worked showcase.
 
+A JAX twin at `experiments/jax/week01/` (`dp_jax.py`, `test_dp_jax.py`) re-implements the
+Bellman operator and value iteration and is parity-locked to the NumPy reference: the analytic
+optimum, fixed-point identity and contraction hold to $10^{-12}$, and its fixed points and greedy
+policies match `dp.py` to $10^{-9}$ at float64, including on slippery FrozenLake.
+
 ```bash
 # core algorithms + correctness tests (no Gymnasium needed)
 PYTHONPATH=. pytest experiments/python/week01/test_dp.py -q
+
+# JAX twin: self-correctness + parity against the NumPy reference
+PYTHONPATH=. pytest experiments/jax/week01/test_dp_jax.py -q
 
 # canonical FrozenLake showcase (optional extra: pip install "gymnasium")
 PYTHONPATH=. python experiments/python/week01/frozenlake.py

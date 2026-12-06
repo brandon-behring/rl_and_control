@@ -4,7 +4,7 @@ part: control
 title: 'Stability, Controllability, and Observability'
 status: implemented
 description: 'The structural properties of a linear model knowable before any controller exists: internal stability via eigenvalues and the Lyapunov equation, controllability and observability as reachability and state-identifiability, and the duality that makes them one theory — and makes the LQR regulator and the Kalman estimator one computation.'
-roadmap_lines: [327, 344]
+roadmap_lines: [412, 428]
 code_path: experiments/python/week12/structural.py
 tests_path: experiments/python/week12/test_structural.py
 ---
@@ -15,7 +15,7 @@ import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used: preset base \statevec (x) \statemat (A) \inputmat (B) \outputmat (C)
     \spec (spectrum) \spectralradius (ρ) \rank \R, plus \defeq, and the two control
@@ -336,9 +336,18 @@ The Week-12 companion lives at `experiments/python/week12/` (Python, on `scipy` 
   and is positive definite iff controllable; and duality holds as
   $\obsvmat(\statemat,\outputmat) = \ctrbmat(\statemat^\top,\outputmat^\top)^\top$.
 
+A Julia twin at `experiments/julia/week12/` (`structural.jl`, on `ControlSystems.jl`) mirrors
+these tests on the same literal matrices. The one deviation is the duality check: the Python suite
+draws random matrices, and the Julia suite uses fixed literal ones because RNG streams do not
+match across languages. It also cross-checks `ctrb`/`obsv`/`gram` against the library to
+$10^{-9}$.
+
 ```bash
 # structural algorithms + correctness tests (scipy + python-control cross-check)
 PYTHONPATH=. pytest experiments/python/week12/test_structural.py -q
+
+# Julia twin (same literals), or the whole Julia lane with `make test-julia`
+julia --project=experiments/julia experiments/julia/week12/runtests.jl
 
 # worked summary table for several small systems + the rank-under-scaling demo
 PYTHONPATH=. python experiments/python/week12/structural.py --scaling-demo

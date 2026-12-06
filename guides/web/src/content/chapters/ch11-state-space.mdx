@@ -4,7 +4,7 @@ part: control
 title: 'State-Space Models and Transfer Functions'
 status: implemented
 description: 'The entry to control theory: the linear state-space model, the transfer function, and their equivalence. Two views of one dynamical system, the state-similarity invariance that makes the transfer function the coordinate-free object, and the discrete-time model that is exactly the MDP dynamics control assumes known.'
-roadmap_lines: [309, 326]
+roadmap_lines: [394, 410]
 code_path: experiments/python/week11/state_space.py
 tests_path: experiments/python/week11/test_state_space.py
 ---
@@ -15,7 +15,7 @@ import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used: preset base state-space macros \statevec (x) \statemat (A) \inputmat (B)
     \outputmat (C) \feedmat (D) \stepsize (Δ) \discA (A_d) \discB (B_d), plus \R \defeq.
@@ -241,7 +241,7 @@ The Week-11 companion lives at `experiments/python/week11/` and is the first **c
 companion (Python, on `scipy` + the `python-control` library).
 
 - **`state_space.py`** — builds the mass–spring–damper state-space model, converts
-  SS↔TF (`python-control`), simulates impulse/step/forced responses, and discretizes
+  SS↔TF (`python-control`), simulates the step response, and discretizes
   via exact ZOH (`scipy.linalg.expm`) and forward Euler.
 - **`test_state_space.py`** — mathematical-correctness tests: the SS→TF→SS round-trip
   preserves the transfer function; the mass–spring–damper TF equals $1/(ms^2+cs+k)$;
@@ -249,9 +249,17 @@ companion (Python, on `scipy` + the `python-control` library).
   while Euler is its first-order truncation; and the transfer function is invariant under
   a random state-similarity transform (Prop. 11.1).
 
+A Julia twin at `experiments/julia/week11/` (`state_space.jl`, on `ControlSystems.jl`) pins the
+same literal constants as the Python suite: the frequency response and DC gain to $10^{-9}$, the
+poles against the eigenvalues and exact ZOH against $e^{\statemat\stepsize}$ to $10^{-12}$, and
+Euler as the first-order truncation of ZOH.
+
 ```bash
 # core algorithms + correctness tests (scipy + python-control)
 PYTHONPATH=. pytest experiments/python/week11/test_state_space.py -q
+
+# Julia twin (same literals), or the whole Julia lane with `make test-julia`
+julia --project=experiments/julia experiments/julia/week11/runtests.jl
 
 # worked mass-spring-damper SS/TF + response plots (saved locally, not committed)
 PYTHONPATH=. python experiments/python/week11/state_space.py --plot

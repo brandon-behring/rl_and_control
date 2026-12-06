@@ -2,9 +2,9 @@
 week: 10
 part: foundations
 title: 'Reinforcement Learning in the Real World: A Robotics Survey'
-status: chapter_only
+status: prose_only
 description: 'Where reinforcement learning has actually worked on real hardware — dexterous manipulation, legged locomotion, champion drone racing, and tokamak plasma control — and the recipe behind those successes: abundant simulation, domain randomization, and RL reserved for where models are hard or adaptation is required. The empirical case for RL, and why it sets up Part II.'
-roadmap_lines: [286, 303]
+roadmap_lines: [371, 390]
 ---
 
 import PreReleaseBanner from '@brandon_m_behring/book-scaffold-astro/components/PreReleaseBanner.astro';
@@ -12,9 +12,9 @@ import NoteBox from '@brandon_m_behring/book-scaffold-astro/components/NoteBox.a
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
 
-<PreReleaseBanner state="alpha" message="Pre-release draft: Weeks 1–14 are authored; Weeks 15–28 are forthcoming. Numeric claims are pinned by companion tests under experiments/." />
+<PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. This survey chapter has no companion code; its claims rest on the cited sources." />
 
-{/* Survey chapter (status: chapter_only) — prose + an evidence table, no companion and
+{/* Survey chapter (status: prose_only) — prose + an evidence table, no companion and
     no new KaTeX macros. See STYLE.md §1 (status taxonomy) and §7. */}
 
 # Reinforcement Learning in the Real World: A Robotics Survey
@@ -74,8 +74,10 @@ many simultaneous constraints — a problem where accurate first-principles cont
 genuinely hard and the payoff of learned control is large.
 
 Human-in-the-loop methods (collecting corrective feedback during training) are an
-active frontier for precise manipulation, pushing RL toward sub-millimeter industrial
-tasks; the cross-cutting survey of deployed systems by Tang et&nbsp;al.
+active frontier for precise manipulation: HIL-SERL <Cite key="luo2025precise" /> folds
+demonstrations and online human corrections into real-robot RL and reaches near-perfect
+success on precision-assembly and dual-arm tasks within 1 to 2.5 hours of training; the
+cross-cutting survey of deployed systems by Tang et&nbsp;al.
 <Cite key="tang2025survey" /> catalogues these and the recurring sim-to-real patterns.
 
 ## An evidence table
