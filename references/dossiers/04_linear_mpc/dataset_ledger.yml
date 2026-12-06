@@ -18,7 +18,7 @@ entries:
   task_family: other
   license: 'unknown (academic redistribution; per repository terms)'
   size: '~120 convex QP problems of varying dimension and sparsity'
-  access_method: 'direct download from CUTEr site or via OSQP benchmark scripts. NOTE: CUTEr URL has intermittent availability (timed out 2026-05-17 audit); recommended fallback is the OSQP-maintained mirror at https://github.com/osqp/maros_meszaros_data'
+  access_method: 'direct download from CUTEr site or via OSQP benchmark scripts. NOTE: CUTEr URL has intermittent availability (timed out 2026-05-17 audit); recommended fallback is the qpsolvers benchmark at https://github.com/qpsolvers/maros_meszaros_qpbenchmark (the earlier OSQP mirror github.com/osqp/maros_meszaros_data is 404, and the CUTEr URL still times out, both checked 2026-12-05)'
   auth_required: false
   citation: 'Maros & Meszaros (1999), Optimization Methods and Software 11(1-4):671-681'
 

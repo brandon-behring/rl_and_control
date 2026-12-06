@@ -17,7 +17,7 @@ the ensemble-probabilistic PETS reference.
 
 - **MB-MF / NN-Dynamics-MPC** — Nagabandi, Kahn, Fearing & Levine (ICRA 2018).
   - **Source:** https://arxiv.org/abs/1708.02596
-  - **Code:** https://github.com/nagaban2/nn_dynamics
+  - **Code:** https://github.com/anagabandi/nn_dynamics
   - **Mechanism:** Trains a deterministic feed-forward NN to predict state deltas s_{t+1} − s_t given (s_t, a_t); plans using random-shooting MPC over short horizons; optionally distils the MPC controller into a model-free PPO/TRPO learner for fine-tuning.
   - **Result:** Reports 3-5× sample-efficiency gains over PPO on MuJoCo swimmer/cheetah/hopper/ant locomotion using a small deterministic NN dynamics model + trajectory shooting; serves as the simplest reference baseline for deep-MBRL with NN dynamics.
   - **Status:** Unverified.

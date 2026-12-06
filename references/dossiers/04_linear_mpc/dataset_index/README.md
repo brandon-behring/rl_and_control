@@ -41,7 +41,7 @@ For paper synthesis, see [`../agent_index/`](../agent_index/) and
 - Citations resolved as of 2026-05-17. Both entries `unverified`.
 - CUTEr's hosting has changed several times; the URL may need refreshing on next audit.
 
-**Independent audit, round 3 (2026-05-17) — dataset side:** License + access-stability pass. Findings on Topic 04: 0 dropped, 0 corrected, 1 flagged, 1 passed. Maros-Meszaros QP test set URL `www.cuter.rl.ac.uk/Problems/marmes.shtml` timed out during HEAD — the CUTEr URL is known to have intermittent availability; recommend adding OSQP's mirrored copy `github.com/osqp/maros_meszaros_data` as fallback. Controlgym MIT license verified clean. Recommendation: re-run after Maros-Meszaros fallback URL added.
+**Independent audit, round 3 (2026-05-17) — dataset side:** License + access-stability pass. Findings on Topic 04: 0 dropped, 0 corrected, 1 flagged, 1 passed. Maros-Meszaros QP test set URL `www.cuter.rl.ac.uk/Problems/marmes.shtml` timed out during HEAD — the CUTEr URL is known to have intermittent availability; recommend adding OSQP's mirrored copy `github.com/osqp/maros_meszaros_data` (404 by 2026-12-05; use `github.com/qpsolvers/maros_meszaros_qpbenchmark`) as fallback. Controlgym MIT license verified clean. Recommendation: re-run after Maros-Meszaros fallback URL added.
 
 ## Attribution
 

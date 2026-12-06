@@ -1,7 +1,7 @@
 # Mapping — Method-Family Dossiers ↔ Existing Organization
 
 Crosswalk between the 10 method-family dossiers in this directory and the
-three pre-existing organizational schemes in `~/rl_and_control/`:
+three pre-existing organizational schemes in this repo (`~/Claude/rl_and_control/`):
 
 1. `paper_index.md` thematic sections (curated paper index by method-family)
 2. `roadmap.md` 28-week curriculum (temporal organization)
@@ -57,7 +57,7 @@ out-of-scope topics for the method-family enrichment effort.
 | W11 | State-Space & Transfer Functions | Control theory prerequisite. |
 | W12 | Stability / Controllability / Observability | Control theory prerequisite. |
 | W14 | Nonlinear Control | Adjacent to `05_nonlinear_mpc/`. |
-| W18 | Robust Control | Adjacent to `10_adaptive_control/`. |
+| W18 | Robust Control | Adjacent to `10_adaptive_control/`; robust and tube MPC in `04_linear_mpc/agent_index/04_robust_and_tube_mpc.md`. |
 | W19 | DP Unification (Bertsekas) | Synthesis week; overlap with `01_tabular_dp/` (Bertsekas DP&OC entry) and `07_model_based_rl/`. |
 | W24 | SSM World Models | Bridge to `post_transformers/` companion repo. |
 | W25 | Offline + Safe RL | Adjacent; covered in `07_model_based_rl/dataset_index/` (D4RL, RL Unplugged) and via cross-refs. |

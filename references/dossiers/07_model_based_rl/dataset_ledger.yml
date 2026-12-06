@@ -93,12 +93,12 @@ entries:
   citation: 'Fu, Kumar, Nachum, Tucker & Levine (2020), arXiv:2004.07219'
 
 - bibkey: minihack2021samvelyan
-  primary_url: https://github.com/samvelyan/minihack
+  primary_url: https://github.com/NetHack-LE/minihack
   name: 'MiniHack the Planet: A Sandbox for Open-Ended Reinforcement Learning Research'
   source: github
   status: unverified
   task_family: other
-  license: 'Apache-2.0 (per LICENSE file; original facebookresearch repo archived 2026-02, canonical fork at samvelyan/minihack)'
+  license: 'Apache-2.0 (per LICENSE file; original facebookresearch repo archived 2026-02, canonical fork at NetHack-LE/minihack)'
   size: 'NetHack-based procedural-generation environment suite'
   access_method: 'direct (pip install minihack)'
   auth_required: false

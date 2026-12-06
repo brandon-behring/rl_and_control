@@ -296,7 +296,7 @@ optimality does not imply robustness, the gap robust control exists to close. LQ
 guarantees ($[\tfrac12,\infty)$ gain, $60^\circ$ phase margin) are *full-state* and
 evaporate under output feedback. The linear-quadratic assumptions are restrictive — real
 systems are nonlinear (Week 14), constrained (MPC, Week 15), and uncertain (adaptive
-control, Week 18); LQR is the local, unconstrained special case. And even this "easy"
+control, Week 17); LQR is the local, unconstrained special case. And even this "easy"
 target can be hard to *learn*: `tsiamis2022learning` exhibits linear systems whose control
 has large sample complexity.
 

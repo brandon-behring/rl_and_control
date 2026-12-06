@@ -35,7 +35,7 @@ Canonical implementations, tools, and learning resources.
 | [luchris429/purejaxrl](https://github.com/luchris429/purejaxrl) | github.com/luchris429/purejaxrl | JAX | Community | End-to-end JAX RL: environment, agent, and training loop all JIT-compiled. 1000x faster than PyTorch baselines on simple envs. Key reference for JAX RL patterns. |
 | [keraJLi/rejax](https://github.com/keraJLi/rejax) | github.com/keraJLi/rejax | JAX | Community | Hardware-accelerated RL in pure JAX. Clean API, multiple algorithms. Good complement to PureJaxRL. |
 | [ikostrikov/jaxrl](https://github.com/ikostrikov/jaxrl) | github.com/ikostrikov/jaxrl | JAX/Flax | Community | Deep RL for continuous control in JAX. SAC, DrQ, DrQ-v2. Clean Flax-based implementations. W9 [JAX] reference. |
-| [FLAIROx/JaxMARL](https://github.com/FLAIROx/JaxMARL) | github.com/FLAIROx/JaxMARL | JAX | Community | Multi-agent RL in JAX (ICLR 2025). Hardware-accelerated MARL environments and training. |
+| [bold-lab-ai/JaxMARL](https://github.com/bold-lab-ai/JaxMARL) | github.com/bold-lab-ai/JaxMARL | JAX | Community | Multi-agent RL in JAX (ICLR 2025). Hardware-accelerated MARL environments and training. |
 | [google/brax](https://github.com/google/brax) | github.com/google/brax | JAX | Official | GPU-accelerated physics engine with built-in RL training. Differentiable simulation. PPO, SAC, ARS. Interactive Colab notebooks. |
 
 ---

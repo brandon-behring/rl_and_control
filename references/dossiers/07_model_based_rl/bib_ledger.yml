@@ -23,7 +23,7 @@ entries:
   claim_family: algorithm
   authors: Nagabandi, Kahn, Fearing & Levine (2018)
   venue: ICRA 2018
-  code_url: https://github.com/nagaban2/nn_dynamics
+  code_url: https://github.com/anagabandi/nn_dynamics
 
 # --- A2. Ensemble dynamics & uncertainty (PETS, PILCO) ---
 
@@ -171,4 +171,4 @@ entries:
   claim_family: benchmark
   authors: Tassa, Doron, Muldal, Erez, Li, de Las Casas, Budden, Abdolmaleki, Merel, Lefrancq, Lillicrap & Riedmiller (2018)
   venue: arXiv preprint / DeepMind technical report
-  code_url: https://github.com/deepmind/dm_control
+  code_url: https://github.com/google-deepmind/dm_control

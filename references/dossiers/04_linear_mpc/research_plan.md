@@ -93,7 +93,8 @@ Weeks of the curriculum.
 - `frison2020hpipm` — Frison & Diehl "HPIPM: a high-performance quadratic
   programming framework for model predictive control" (IFAC 2020). The
   structure-exploiting interior-point QP solver for MPC.
-- `rawlings2017model` — Rawlings, Mayne & Diehl "Model Predictive Control:
+- `rawlings2017model` (canonicalized 2026-06-24 to `rawlings2017mpc`, the single Rawlings key in
+  `bibliography.bib`) — Rawlings, Mayne & Diehl "Model Predictive Control:
   Theory, Computation, and Design" 2nd ed. (Nob Hill 2017). The canonical
   modern textbook collating MPC stability and computation.
 - `kouvaritakis2016model` — Kouvaritakis & Cannon "Model Predictive Control:

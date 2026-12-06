@@ -11,13 +11,13 @@ Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elect
 
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
-| Bellman 1957 | Dynamic Programming (Princeton UP) | Foundational work on optimal substructure and the principle of optimality | 1957 | `[needed]` |
-| Pontryagin et al. 1962 | Mathematical Theory of Optimal Processes | Maximum principle for continuous-time optimal control; adjoint/costate equations | 1962 | `[needed]` |
-| Mayne et al. 2000 | Constrained MPC: Stability and Optimality (Automatica 36(6):789-814) | Unified stability framework for constrained MPC via terminal cost and constraint sets | 2000 | `[needed]` |
+| Bellman 1957 | Dynamic Programming (Princeton UP) | Foundational work on optimal substructure and the principle of optimality | 1957 | `[in-kb]` |
+| Pontryagin et al. 1962 | Mathematical Theory of Optimal Processes | Maximum principle for continuous-time optimal control; adjoint/costate equations | 1962 | `[in-kb]` |
+| Mayne et al. 2000 | Constrained MPC: Stability and Optimality (Automatica 36(6):789-814) | Unified stability framework for constrained MPC via terminal cost and constraint sets | 2000 | `[in-kb]` |
 | [1811.00168](https://arxiv.org/abs/1811.00168) | Generalized LQR (Stanford) | Extends LQR beyond quadratic costs; convex formulation with constraints | 2022 | `[in-kb]` |
-| Gruene 2013 | Economic Receding Horizon Control without Terminal Constraints (Automatica 49:725-734) | Proves asymptotic performance without terminal cost/constraints under dissipativity | 2013 | `[needed]` |
-| Mayne 2014 | MPC: Review of Its Promise and Future (Springer) | Retrospective on 20 years of MPC theory; identifies open problems | 2014 | `[needed]` |
-| Gruene 2019 | Dynamic Programming, Optimal Control and MPC (Handbook of MPC, Birkhauser) | Textbook chapter connecting DP, HJB, and MPC under one theoretical umbrella | 2019 | `[needed]` |
+| Gruene 2013 | Economic Receding Horizon Control without Terminal Constraints (Automatica 49:725-734) | Proves asymptotic performance without terminal cost/constraints under dissipativity | 2013 | `[in-kb]` |
+| Mayne 2014 | Model Predictive Control: Recent Developments and Future Promise (Automatica) | Retrospective on 20 years of MPC theory; identifies open problems | 2014 | `[in-kb]` |
+| Gruene 2019 | Dynamic Programming, Optimal Control and MPC (Handbook of MPC, Birkhauser) | Textbook chapter connecting DP, HJB, and MPC under one theoretical umbrella | 2019 | `[in-kb]` |
 | Katayama & Ohtsuka 2023 | Whole-Body Humanoid MPC (Advanced Robotics) | Real-time whole-body MPC for humanoid locomotion with contact scheduling | 2023 | `[needed]` |
 | [2406.00592](https://arxiv.org/abs/2406.00592) | MPC and RL: Unified Framework Based on DP (IFAC-PapersOnLine Vol 58 No 18) | Formal unification of MPC and RL through abstract DP; rollout as common thread | 2024 | `[in-kb]` |
 | [2502.02133](https://arxiv.org/abs/2502.02133) | Synthesis of MPC and RL (Reiter et al.) | Survey of MPC-RL integration; taxonomy of combination strategies | 2025 | `[in-kb]` |
@@ -26,8 +26,8 @@ Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elect
 
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
-| Baird 1995 | Residual Algorithms: RL with Function Approximation (ICML) | Identifies divergence of off-policy TD with function approximation; residual gradient fix | 1995 | `[needed]` |
-| Tsitsiklis & Van Roy 1997 | Analysis of Temporal-Difference Learning with Function Approximation (IEEE TAC) | Proves convergence of linear TD(lambda); characterizes approximation error bounds | 1997 | `[needed]` |
+| Baird 1995 | Residual Algorithms: RL with Function Approximation (ICML) | Identifies divergence of off-policy TD with function approximation; residual gradient fix | 1995 | `[in-kb]` |
+| Tsitsiklis & Van Roy 1997 | Analysis of Temporal-Difference Learning with Function Approximation (IEEE TAC) | Proves convergence of linear TD(lambda); characterizes approximation error bounds | 1997 | `[in-kb]` |
 | Watkins & Dayan 1992 | Q-Learning (Machine Learning 8:279-292) | Convergence proof for tabular Q-learning to optimal action-value function | 1992 | `[downloaded]` |
 | Williams 1992 | Simple Statistical Gradient-Following Algorithms for Connectionist RL (Machine Learning 8:229-256) | REINFORCE algorithm; Monte Carlo policy gradient via likelihood ratio trick | 1992 | `[downloaded]` |
 | Sutton et al. 2000 | Policy Gradient Methods for RL with Function Approximation (NIPS 1999) | Policy gradient theorem; compatible function approximation for unbiased gradients | 2000 | `[downloaded]` |
@@ -58,7 +58,7 @@ Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elect
 
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
-| Sutton 1991 | Dyna, an Integrated Architecture for Learning, Planning, and Reacting (Machine Learning) | Dyna: interleave real experience with model-generated rollouts for sample efficiency | 1991 | `[needed]` |
+| Sutton 1991 | Dyna, an Integrated Architecture for Learning, Planning, and Reacting (Machine Learning) | Dyna: interleave real experience with model-generated rollouts for sample efficiency | 1991 | `[in-kb]` |
 | [1805.12114](https://arxiv.org/abs/1805.12114) | Deep RL in a Handful of Trials Using Probabilistic Dynamics Models (Chua et al.) | PETS: ensemble of probabilistic NNs for planning; competitive with model-free in 100x fewer samples | 2018 | `[in-kb]` |
 | [1906.08253](https://arxiv.org/abs/1906.08253) | When to Trust Your Model: Model-Based Policy Optimization (Janner et al.) | MBPO: short model rollouts branching from real data; monotonic improvement guarantee | 2019 | `[in-kb]` |
 | [1811.04551](https://arxiv.org/abs/1811.04551) | Learning Latent Dynamics for Planning from Pixels (Hafner et al.) | PlaNet: latent dynamics model with RSSM; planning in latent space from image observations | 2019 | `[in-kb]` |
@@ -79,7 +79,7 @@ Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elect
 | [2303.03381](https://arxiv.org/abs/2303.03381) | Real-World Humanoid Locomotion with RL (Science Robotics) | Zero-shot sim-to-real transfer for full-size humanoid walking in outdoor environments | 2024 | `[in-kb]` |
 | Kaufmann et al. 2023 | Champion-Level Drone Racing Using Deep RL (Nature 620:982-987) | RL-trained drone beats human world champions in physical FPV racing | 2023 | `[downloaded]` |
 | Degrave et al. 2022 | Magnetic Control of Tokamak Plasmas Through Deep RL (Nature 602:414-419) | RL controls plasma shape in real tokamak; handles multiple simultaneous constraints | 2022 | `[downloaded]` |
-| [2410.21845](https://arxiv.org/abs/2410.21845) | Precise and Dexterous Robotic Manipulation via Human-in-the-Loop RL (Science Robotics) | HIL-SERL: human corrections during RL training enable sub-millimeter precision manipulation | 2025 | `[in-kb]` |
+| [2410.21845](https://arxiv.org/abs/2410.21845) | Precise and Dexterous Robotic Manipulation via Human-in-the-Loop RL (Science Robotics) | HIL-SERL: demonstrations plus online human corrections during real-robot RL reach near-perfect success on precision-assembly and dual-arm tasks in 1-2.5 h of training | 2025 | `[in-kb]` |
 | [1912.06680](https://arxiv.org/abs/1912.06680) | Dota 2 with Large Scale Deep RL (Berner et al.) | OpenAI Five: multi-agent RL at scale; beats world champion team in Dota 2 | 2019 | `[in-kb]` |
 | Vinyals et al. 2019 | Grandmaster Level in StarCraft II Using Multi-Agent RL (Nature 575:350-354) | AlphaStar: league training + population-based self-play reaches Grandmaster in StarCraft II | 2019 | `[downloaded]` |
 | [2408.03539](https://arxiv.org/abs/2408.03539) | Deep RL for Robotics: A Survey of Real-World Successes (Tang et al.) | Comprehensive survey of deployed RL systems; identifies common sim-to-real patterns | 2025 | `[in-kb]` |
@@ -134,11 +134,11 @@ Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elect
 |--------------|-------|-------------|------|--------|
 | Kalman 1960a | Contributions to the Theory of Optimal Control | LQR foundations: optimal linear state feedback for quadratic cost; Riccati equation solution | 1960 | `[downloaded]` |
 | Kalman 1960b | A New Approach to Linear Filtering and Prediction Problems | Kalman filter: recursive optimal state estimation for linear Gaussian systems | 1960 | `[downloaded]` |
-| Feldbaum 1960-61 | Dual Control Theory (Avtomatika i Telemekhanika) | Dual effect: optimal control must balance exploitation (control) and exploration (identification) | 1961 | `[needed]` |
-| Bar-Shalom & Tse 1974 | Dual Effect, Certainty Equivalence, and Separation in Stochastic Control (IEEE TAC 19(5):494-500) | Formalizes when certainty equivalence fails; conditions for separation principle breakdown | 1974 | `[needed]` |
+| Feldbaum 1960-61 | Dual Control Theory (Avtomatika i Telemekhanika) | Dual effect: optimal control must balance exploitation (control) and exploration (identification) | 1961 | `[in-kb]` |
+| Bar-Shalom & Tse 1974 | Dual Effect, Certainty Equivalence, and Separation in Stochastic Control (IEEE TAC 19(5):494-500) | Formalizes when certainty equivalence fails; conditions for separation principle breakdown | 1974 | `[in-kb]` |
 | [1806.09460](https://arxiv.org/abs/1806.09460) | A Tour of RL: The View from Continuous Control (Recht) | Bridges control theory and RL; shows classical results imply strong baselines for RL benchmarks | 2019 | `[in-kb]` |
-| Heirung et al. 2017 | Dual Adaptive Model Predictive Control (Automatica 80:340-348) | Dual MPC that explicitly plans for information gain alongside regulation objective | 2017 | `[needed]` |
-| Annaswamy 2023 | Adaptive Control and Intersections with RL (Annual Review of Control, Robotics, and Autonomous Systems 6:65-93) | Survey connecting classical adaptive control (MRAC, L1) to modern RL; identifies synergies and gaps | 2023 | `[needed]` |
+| Heirung et al. 2017 | Dual Adaptive Model Predictive Control (Automatica 80:340-348) | Dual MPC that explicitly plans for information gain alongside regulation objective | 2017 | `[in-kb]` |
+| Annaswamy 2023 | Adaptive Control and Intersections with RL (Annual Review of Control, Robotics, and Autonomous Systems 6:65-93) | Survey connecting classical adaptive control (MRAC, L1) to modern RL; identifies synergies and gaps | 2023 | `[in-kb]` |
 | [2211.16300](https://arxiv.org/abs/2211.16300) | Dual Adaptive MPC Using Exact Set-Membership Reformulation (IFAC) | Set-membership uncertainty quantification for dual adaptive MPC; tractable reformulation | 2023 | `[in-kb]` |
 | [1703.03400](https://arxiv.org/abs/1703.03400) | Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (Finn et al.) | MAML: gradient-based meta-learning; few-shot adaptation connects to adaptive control | 2017 | `[in-kb]` |
 
@@ -172,7 +172,7 @@ Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elect
 | [2301.08243](https://arxiv.org/abs/2301.08243) | Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (CVPR) | I-JEPA: predicts latent representations rather than pixels; avoids representation collapse | 2023 | `[in-kb]` |
 | [2404.08471](https://arxiv.org/abs/2404.08471) | V-JEPA: Video Joint Embedding Predictive Architecture (Bardes et al.) | V-JEPA: self-supervised video representation via latent prediction; strong downstream transfer | 2024 | `[in-kb]` |
 | [2506.09985](https://arxiv.org/abs/2506.09985) | V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction, and Planning (Assran et al.) | V-JEPA 2: unified video model for perception, prediction, and action; enables planning from video | 2025 | `[in-kb]` |
-| LeCun 2022 | A Path Towards Autonomous Machine Intelligence (position paper) | JEPA architecture as foundation for world models; energy-based self-supervised learning paradigm | 2022 | `[needed]` |
+| LeCun 2022 | A Path Towards Autonomous Machine Intelligence (position paper) | JEPA architecture as foundation for world models; energy-based self-supervised learning paradigm | 2022 | `[in-kb]` |
 | [1504.00702](https://arxiv.org/abs/1504.00702) | End-to-End Training of Deep Visuomotor Policies (Levine et al.) | GPS + CNN policy for real robotic manipulation from raw pixels; foundational visuomotor RL | 2016 | `[in-kb]` |
 
 ## 13. Safe RL + Control Theory
@@ -180,13 +180,13 @@ Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elect
 | ID/Reference | Paper | Key Finding | Year | Status |
 |--------------|-------|-------------|------|--------|
 | Doyle 1978 | Guaranteed Margins for LQG Regulators (IEEE TAC 23(4):756-757) | LQG has no guaranteed stability margins; motivates robust control (H-infinity) | 1978 | `[downloaded]` |
-| Zames 1981 | Feedback and Optimal Sensitivity (IEEE TAC) | Original H-infinity formulation; sensitivity minimization as robust control criterion | 1981 | `[needed]` |
-| Doyle, Glover, Khargonekar & Francis 1989 | State-Space Solutions to Standard H2 and H-infinity Control Problems (IEEE TAC) | DGKF: state-space solution to H-infinity control via two Riccati equations | 1989 | `[needed]` |
+| Zames 1981 | Feedback and Optimal Sensitivity (IEEE TAC) | Original H-infinity formulation; sensitivity minimization as robust control criterion | 1981 | `[in-kb]` |
+| Doyle, Glover, Khargonekar & Francis 1989 | State-Space Solutions to Standard H2 and H-infinity Control Problems (IEEE TAC) | DGKF: state-space solution to H-infinity control via two Riccati equations | 1989 | `[in-kb]` |
 | [2004.07584](https://arxiv.org/abs/2004.07584) | RL for Safety-Critical Control Under Model Uncertainty Using CLF and CBF (Choi et al.) | Combines control Lyapunov functions and control barrier functions with model-free RL | 2020 | `[in-kb]` |
 | [2205.10330](https://arxiv.org/abs/2205.10330) | A Review of Safe RL: Methods, Theory and Applications (Gu et al.) | Comprehensive taxonomy of safe RL: constrained MDPs, Lyapunov methods, barrier functions, shielding | 2024 | `[in-kb]` |
 | [2508.09128](https://arxiv.org/abs/2508.09128) | Safe RL Survey 2025: Lyapunov and Barrier Functions | Survey of Lyapunov and barrier function methods for safety guarantees in RL | 2025 | `[in-kb]` |
 | [2505.17342](https://arxiv.org/abs/2505.17342) | Safe RL + Constrained MDPs | Constrained MDP formulation for safe RL; Lagrangian and primal-dual approaches | 2025 | `[in-kb]` |
-| Wang 2024 | Physics-Informed RL for Optimal Control of Nonlinear Systems (AIChE Journal) | Physics-informed neural network structure in RL for chemical process control | 2024 | `[needed]` |
+| Wang 2024 | Physics-Informed RL for Optimal Control of Nonlinear Systems (AIChE Journal) | Physics-informed neural network structure in RL for chemical process control | 2024 | `[in-kb]` |
 
 ## 14. Max-Entropy / KL-Regularized Control
 
@@ -204,7 +204,7 @@ Organized by thematic section. ~135 papers across 18 sections (15 core + 3 elect
 | [2005.12729](https://arxiv.org/abs/2005.12729) | Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO (ICLR) | Code-level choices (clipping, normalization) matter more than algorithm choice for PPO/TRPO | 2020 | `[in-kb]` |
 | [1709.06560](https://arxiv.org/abs/1709.06560) | Deep RL That Matters (AAAI) | Hyperparameters, seeds, and codebases cause more variance than algorithm differences | 2018 | `[in-kb]` |
 | Raffin et al. 2021 | Stable-Baselines3: Reliable RL Implementations (JMLR) | Reference implementation of PPO, SAC, TD3, DQN; reproducible baselines for benchmarking | 2021 | `[downloaded]` |
-| Ernst et al. 2009 | RL vs MPC on Power Oscillation Damping (IEEE Trans SMC-B 39(2):517-529) | Direct comparison: RL competitive with MPC for power system stabilization; model-free advantage | 2009 | `[needed]` |
+| Ernst et al. 2009 | RL vs MPC on Power Oscillation Damping (IEEE Trans SMC-B 39(2):517-529) | Direct comparison: RL competitive with MPC for power system stabilization; model-free advantage | 2009 | `[in-kb]` |
 | [1910.12047](https://arxiv.org/abs/1910.12047) | DDPG vs MPC for Adaptive Cruise Control (Lin et al.) | Head-to-head comparison; MPC better with accurate model, DDPG better under model mismatch | 2019 | `[in-kb]` |
 
 ## E-A. Multi-Agent RL (Elective)

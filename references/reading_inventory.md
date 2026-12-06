@@ -12,16 +12,17 @@ machine**, so the acquisition list reflects reality rather than a stale curation
 ## Bottom line
 
 - **The control/RL curriculum is essentially fully provisioned from owned material.**
-- **The only genuine *book* gap is Week 14 (nonlinear control):** Khalil / Sastry /
-  Kellett-Braun are absent. Even there, owned **Slotine** + **Sontag** + **Åström-Murray**
-  nonlinear sections + the free **ETH-Zürich notes** cover most of it; the chosen clean
-  modern primary to acquire is **Kellett & Braun (Princeton 2023, ~$45)**, with **Sastry**
-  (Springer) as a peer.
+- **The one *book* gap, Week 14 (nonlinear control), is closed:** **Kellett & Braun**
+  (Princeton 2023, clean primary) and **Sastry** (Springer, a scan) were acquired
+  2026-06-02; Kellett-Braun and Slotine are MinerU-ingested (see Notes).
 - **Week 17 (adaptive)** lists Åström-Wittenmark (absent) but is fully covered by owned
   **Ioannou-Sun** (×2) + Liu/Jiang ADP.
-- **Per-week papers** are fetched just-in-time; W1–13's are already on disk under
-  `rl_and_control/*.pdf`; W20–26's (Gros-Zanon, Dyna/PETS/MBPO, PlaNet/Dreamer, TD-MPC,
-  Drama/R2I/S4WM, IQL/CQL, CLF/CBF, JEPA) are arXiv-fetchable when reached.
+- **Per-week papers** are fetched just-in-time. W1–13's are in research-kb under
+  `papers/other/` (the byte-identical repo-root copies were removed 2026-12-05). The key
+  W20–25 arXiv readings (Gros-Zanon, PETS/MBPO, PlaNet/Dreamer, TD-MPC, Drama/R2I/S4WM,
+  IQL/CQL, Reiter) are already `[in-kb]` in `paper_index.md`; W26's JEPA paper is
+  `papers/other/lecun_jepa_2022.pdf`. The non-arXiv W16-21 papers (Grüne 2013/2019, the
+  dual-control set, Zames, DGKF, Dyna) are also in research-kb (checked 2026-12-05).
 
 Paths below are relative to `~/Claude/research-kb/fixtures/` unless noted. `[KB]` = also
 indexed/searchable in research-kb. Page counts from `pdfinfo`.
@@ -33,12 +34,12 @@ indexed/searchable in research-kb. Page counts from `pdfinfo`.
 | 1 | MDPs & DP | Sutton/Barto Ch 3–4; Bertsekas *Course in RL* Ch 1 | ✅ `library_books/reinforcement_learning/sutton_barto_rl_intro_2e_2018.pdf` (548p) [KB]; `…/bertsekas_course_in_rl_2e_2025.pdf` (521p) [KB] |
 | 2 | VI/PI/async DP | Sutton/Barto Ch 4; Bertsekas Ch 1.3 | ✅ same |
 | 3 | Monte Carlo | Sutton/Barto Ch 5; Bertsekas Ch 2.1 | ✅ same |
-| 4 | TD / SARSA / Q | Sutton/Barto Ch 6–7; Watkins 1992 | ✅ books; paper `rl_and_control/watkins_qlearning_1992.pdf` |
+| 4 | TD / SARSA / Q | Sutton/Barto Ch 6–7; Watkins 1992 | ✅ books; paper `papers/other/watkins_qlearning_1992.pdf` |
 | 5 | Function approx / deadly triad | Sutton/Barto Ch 9, 11; Baird 1995 | ✅ books; Baird cited (verified URL) |
 | 6 | DQN family | Mnih 2015; Double/Dueling/PER/Rainbow | papers — JIT (cited, verified) |
-| 7 | Policy gradient | Williams 1992; Sutton 2000; S/B Ch 13 | ✅ book; papers `sutton_pg_1999.pdf`, `kakade_npg_2001.pdf` |
-| 8 | AC / GAE / PPO / TRPO | Konda-Tsitsiklis 2000; TRPO; GAE; PPO | paper `konda_actorcritic_2000.pdf`; rest cited/verified |
-| 9 | Off-policy continuous | DDPG; TD3; SAC; DPG | papers — JIT (cited, verified) |
+| 7 | Policy gradient | Williams 1992; Sutton 2000; S/B Ch 13 | ✅ book; papers `papers/other/sutton_pg_1999.pdf`, `papers/other/kakade_npg_2001.pdf` |
+| 8 | AC / GAE / PPO / TRPO | Konda-Tsitsiklis 2000; TRPO; GAE; PPO | paper `papers/other/konda_actorcritic_2000.pdf`; rest cited/verified |
+| 9 | Off-policy continuous | DDPG; TD3; SAC; DPG; Todorov 2007 | papers — JIT (cited, verified); Todorov: valid 8-page PDF at `papers/other/todorov_linearly_solvable_2006.pdf`, not yet ingested (`paper_index` `[downloaded]`); the former repo-root copy of that name was an HTML homepage, removed 2026-12-05 |
 | 10 | RL robotics survey | Lee/Miki/Radosavovic/Kaufmann/Degrave | acquired (CLAUDE.md); arXiv/Nature OA |
 
 ## Part II — Control theory (W11–18)
@@ -47,8 +48,8 @@ indexed/searchable in research-kb. Page counts from `pdfinfo`.
 |----|-------|-------------------|----------|
 | 11 | State-space / TFs | Åström/Murray Ch 2–3, 8; Hespanha notes; python-control docs | ✅ `textbooks/feedback_systems_astrom_murray_2020.pdf` (573p) [KB]; Hespanha notes + python-control docs free online |
 | 12 | Stability / ctrb / obsv | Åström/Murray Ch 4–5; Sontag Ch 3–4; Chen Ch 5–6 | ✅ Åström-Murray; `textbooks/sontag_mathematical_control_theory_1998.pdf` (544p) [KB]; `library_books/…Chen - Linear System Theory and Design…(1999).pdf` (350p) |
-| 13 | LQR / LQG | Lewis/Vrabie/Syrmos Ch 3–4; Hespanha notes; Kalman 1960; Doyle 1978 | ✅ `library_books/lewis_vrabie_syrmos_optimal_control_3e.pdf` (553p); papers `kalman_optimal_control_1960.pdf`, `kalman_filtering_1960.pdf`, `doyle_lqg_margins_1978.pdf` |
-| **14** | **Nonlinear control** | **Khalil; Slotine/Li; Åström/Murray nonlinear** | ⚠️ **Khalil ABSENT** (scan-only). Owned: Slotine `~/Downloads/Applied Nonlinear Control…Slotine…(1991).pdf` (476p, *to ingest*); Sontag; Åström-Murray. **Acquire: Kellett & Braun (Princeton 2023, ~$45) primary; Sastry (Springer 1999) peer.** Free: ETH-Zürich NLSC notes |
+| 13 | LQR / LQG | Lewis/Vrabie/Syrmos Ch 3–4; Hespanha notes; Kalman 1960; Doyle 1978 | ✅ `library_books/lewis_vrabie_syrmos_optimal_control_3e.pdf` (553p); papers `papers/other/kalman_optimal_control_1960.pdf`, `papers/other/kalman_filtering_1960.pdf`, `doyle_lqg_margins_1978.pdf` |
+| **14** | **Nonlinear control** | **Khalil; Slotine/Li; Åström/Murray nonlinear** | ✅ **Kellett & Braun** (primary; acquired 2026-06-02, MinerU-ingested) + Slotine (MinerU re-extracted 2026-06-03) + Sontag + Åström-Murray; Sastry acquired as a scan (human-read only); Khalil scan-only (optional). Free: ETH-Zürich NLSC notes |
 | 15 | MPC fundamentals | Rawlings/Mayne/Diehl; Mayne 2000; OSQP/CasADi | ✅ `library_books/rawlings_mayne_diehl_mpc_2e.pdf` (821p); solver docs free |
 | 16 | Nonlinear / economic MPC | CasADi; acados; economic MPC; Grüne | ✅ Rawlings; Liberzon `library_books/optimization/…Calculus of Variations and Optimal Control…(2012).pdf` (254p); solver docs free |
 | 17 | Adaptive control | Åström/Wittenmark; Ioannou/Sun; Annaswamy 2023 | ⚠️ Åström-Wittenmark absent **but covered** by ✅ `library_books/ioannou_sun_robust_adaptive_control.pdf` (834p) + `ioannou_sun_adaptive_control.pdf` (196p) + Liu/Yu-Jiang ADP |
@@ -58,14 +59,14 @@ indexed/searchable in research-kb. Page counts from `pdfinfo`.
 
 | Wk | Topic | Key book readings | On disk? |
 |----|-------|-------------------|----------|
-| 19 | DP unification | Bertsekas RL+OC; IFAC 2024; Grüne 2019 | ✅ `library_books/reinforcement_learning/bertsekas_rl_optimal_control_2019.pdf` (268p, draft) + `bertsekas_course_in_rl_2e_2025.pdf` (521p); `rl_and_control/bertsekas_mpc_rl_ifac_2024.pdf` [KB] |
-| 20 | RL-tuned MPC (Gros-Zanon) | Gros-Zanon 2020; Kordabad 2024; Reiter survey | papers — JIT (arXiv) |
-| 21 | Model-based RL | Dyna; PETS; MBPO; MBRL survey | papers — JIT (arXiv) |
-| 22 | World models / decision-aware | PlaNet; DreamerV2/V3; value-aware (VAML) | papers — JIT; ✅ `textbooks/farahmand_vaml_2017.pdf`, `farahmand_itervaml_2018.pdf` |
-| 23 | TD-MPC / differentiable MPC | TD-MPC(2); diff-MPC; AC-MPC; BP-MPC | papers — JIT (arXiv) |
-| 24 | SSM world models | Drama; R2I; S4WM; Dreamer; post_transformers | papers — JIT; bridges to `post_transformers` repo |
-| 25 | Offline / safe RL | Offline survey; IQL/CQL; CLF/CBF; predictive safety | papers — JIT (arXiv) |
-| 26 | Representation / arithmetic | JEPA; representation-learning; robotics deploy | papers — JIT; `rl_and_control/lecun_path_ami_2022.pdf` |
+| 19 | DP unification | Bertsekas RL+OC; IFAC 2024; Grüne 2019 | ✅ `library_books/reinforcement_learning/bertsekas_rl_optimal_control_2019.pdf` (268p, draft) + `bertsekas_course_in_rl_2e_2025.pdf` (521p); `papers/other/bertsekas_mpc_rl_ifac_2024.pdf` [KB] |
+| 20 | RL-tuned MPC (Gros-Zanon) | Gros-Zanon 2020; Kordabad 2024; Reiter survey | papers `[in-kb]` (Gros-Zanon, Reiter) |
+| 21 | Model-based RL | Dyna; PETS; MBPO; MBRL survey | PETS, MBPO, Dyna (Sutton 1991) `[in-kb]` |
+| 22 | World models / decision-aware | PlaNet; DreamerV2/V3; value-aware (VAML) | PlaNet, Dreamer `[in-kb]`; ✅ `papers/other/farahmand_vaml_2017.pdf`, `papers/other/farahmand_itervaml_2018.pdf` |
+| 23 | TD-MPC / differentiable MPC | TD-MPC(2); diff-MPC; AC-MPC; BP-MPC | papers `[in-kb]` |
+| 24 | SSM world models | Drama; R2I; S4WM; Dreamer; post_transformers | papers `[in-kb]`; bridges to `post_transformers` repo |
+| 25 | Offline / safe RL | Offline survey; IQL/CQL; CLF/CBF; predictive safety | IQL, CQL `[in-kb]`; rest JIT |
+| 26 | Representation / arithmetic | JEPA; representation-learning; robotics deploy | `papers/other/lecun_jepa_2022.pdf` (the former repo-root `lecun_path_ami_2022.pdf` was a 146-byte HTML 403 page, removed 2026-12-05) |
 | 27 | Capstone | `notes/project_ideas.md` + selected dossier | internal |
 | 28 | Research directions | `notes/rl_mpc_synthesis.md` + capstone report | internal |
 
@@ -73,7 +74,7 @@ indexed/searchable in research-kb. Page counts from `pdfinfo`.
 
 | Title | Week | Status | Action |
 |-------|------|--------|--------|
-| Kellett & Braun, *Introduction to Nonlinear Control* (Princeton 2023, ISBN 9780691240480) | 14 | **ACQUIRED 2026-06-02** | ✅ clean born-digital (verified); ch14 cites it. KB-ingest backlogged (#3, MinerU) |
+| Kellett & Braun, *Introduction to Nonlinear Control* (Princeton 2023, ISBN 9780691240480) | 14 | **ACQUIRED 2026-06-02** | ✅ clean born-digital (verified); ch14 cites it. MinerU-ingested 2026-06-03 (source `722218f5`; #3 closed) |
 | Sastry, *Nonlinear Systems* (Springer 1999, ISBN 978-0-387-98513-8) | 14 | **ACQUIRED 2026-06-02** | ⚠️ but a SCAN (no text layer); human-read backup; fetch born-digital SpringerLink PDF for search |
 | Khalil, *Nonlinear Systems* 3e (2002) | 14 | scan-only | Optional classic; superseded as primary by Kellett-Braun |
 | Isidori / Vidyasagar (nonlinear control) | 14 | absent | Optional enrichment (Kellett-Braun + Sastry + Slotine suffice) |

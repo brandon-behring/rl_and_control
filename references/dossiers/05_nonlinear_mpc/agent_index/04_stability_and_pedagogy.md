@@ -40,7 +40,7 @@ canonical textbooks (Rawlings-Mayne-Diehl, Grüne-Pannek).
 
 - **Model Predictive Control (textbook, 2nd Edition)** — Rawlings, Mayne & Diehl (Nob Hill Publishing 2017).
   - **Source:** http://www.nobhillpublishing.com/mpc-paperback/index-mpc.html
-  - **Code:** https://github.com/JBRawlings/MPC-Tools (MPCTools — companion code release on CasADi)
+  - **Code:** https://bitbucket.org/rawlings-group/mpc-tools-casadi (MPCTools — companion code release on CasADi; the old `github.com/JBRawlings/MPC-Tools` URL is 404, checked 2026-12-05)
   - **Mechanism:** Graduate textbook covering linear and nonlinear MPC. The 2nd edition adds Diehl as coauthor and a new Chapter 8 "Numerical Optimal Control" with direct multiple shooting, direct collocation, RTI, and IPOPT/HPIPM-style QP solvers.
   - **Result:** Canonical theoretical reference for both linear and nonlinear MPC. Unifies the stability theorems (Mayne et al. 2000) with the algorithmic treatment (Diehl) in one volume; widely adopted for graduate MPC courses.
   - **Status:** Unverified.
