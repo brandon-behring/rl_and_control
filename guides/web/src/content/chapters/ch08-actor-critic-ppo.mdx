@@ -22,8 +22,6 @@ import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/Margin
     \E \argmax. Critic params phi, actor params theta, TD residual delta, ratio rho,
     clip eps, GAE lambda use stock symbols. See STYLE.md §2. No new macros. */}
 
-# Actor-Critic, GAE, PPO, and TRPO
-
 **Where we are.** REINFORCE (Chapter 7) was unbiased but high-variance and strictly
 on-policy: one noisy gradient step per batch of fresh trajectories, then throw the
 data away. This chapter turns it into the workhorse of modern on-policy RL by adding

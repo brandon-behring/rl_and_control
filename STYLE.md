@@ -81,6 +81,10 @@ and a **Key insight / DP-bridge hook** (one paragraph naming what the chapter
 contributes to the dynamic-programming spine — e.g. the LQR/Bellman/Riccati
 identity, MPC as online approximate DP).
 
+**No `# Title` line.** The chapter layout renders the frontmatter `title` as the page's
+only `<h1>`; a Markdown H1 in the body duplicates it (audit 2026-12-05 F32). Content
+starts at `##`.
+
 **Section structure.** Positional, not numeric: content sections → "What's
 next" → Exercises → Companion code, in that order. Solutions are not a section:
 each sits inline under its exercise (§7), which also fixes the exercise count.
