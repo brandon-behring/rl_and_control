@@ -6,6 +6,8 @@ name: Tests
 # explicitly. tier3/tier4 run on the nightly/weekly crons (nightly.yml), never
 # per-push. GPU-marked tests auto-skip on CUDA-less runners
 # (experiments/conftest.py). Guide content has its own gate (validate.yml).
+# Every Python job installs from uv.lock with the CPU torch wheel
+# (scripts/ci-install-python.sh) and fails if the result differs from the lock.
 
 on:
   push:
@@ -15,6 +17,8 @@ on:
       - 'tests/**'
       - 'pyproject.toml'
       - 'uv.lock'
+      - 'scripts/ci-install-python.sh'
+      - 'scripts/check_env_lock.py'
       - '.github/workflows/tests.yml'
   pull_request:
     branches: [main]
@@ -23,6 +27,8 @@ on:
       - 'tests/**'
       - 'pyproject.toml'
       - 'uv.lock'
+      - 'scripts/ci-install-python.sh'
+      - 'scripts/check_env_lock.py'
       - '.github/workflows/tests.yml'
   workflow_dispatch:
 
@@ -35,14 +41,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.13'
-          cache: 'pip'
-      - name: Install (CPU torch + CPU jax)
-        run: |
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -e ".[dev,jax]"
+          activate-environment: true
+          enable-cache: true
+      - name: Install from uv.lock (CPU torch + CPU jax)
+        run: bash scripts/ci-install-python.sh
       - name: Ruff
         run: python -m ruff check experiments tests scripts
       - name: Black
@@ -57,14 +62,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.13'
-          cache: 'pip'
-      - name: Install (CPU torch + CPU jax)
-        run: |
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -e ".[dev,jax]"
+          activate-environment: true
+          enable-cache: true
+      - name: Install from uv.lock (CPU torch + CPU jax)
+        run: bash scripts/ci-install-python.sh
       - name: Tier1 (keep in sync with Makefile TIER1_EXPR)
         run: python -m pytest experiments -m "tier1 and not (tier2 or tier3 or tier4)" -q
 
@@ -74,14 +78,13 @@ jobs:
     needs: tier1
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.13'
-          cache: 'pip'
-      - name: Install (CPU torch + CPU jax)
-        run: |
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -e ".[dev,jax]"
+          activate-environment: true
+          enable-cache: true
+      - name: Install from uv.lock (CPU torch + CPU jax)
+        run: bash scripts/ci-install-python.sh
       - name: Tier1+Tier2 (keep in sync with Makefile TIER12_EXPR)
         run: python -m pytest experiments -m "(tier1 or tier2) and not (tier3 or tier4)" -q
 

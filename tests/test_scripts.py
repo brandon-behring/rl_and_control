@@ -1,4 +1,4 @@
-"""Tests for the rl_and_control scripts (sync_to_kb, build_graph_export).
+"""Tests for the rl_and_control scripts (sync_to_kb, build_graph_export, check_env_lock).
 
 Focuses on the defensive markdown-table parsers and the status-rewriting
 logic — the bug-prone parts of the rl_and_control → research-kb pipeline.
@@ -16,6 +16,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 import build_graph_export  # noqa: E402
+import check_env_lock  # noqa: E402
 import sync_to_kb  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -546,3 +547,84 @@ class TestIssue4DpgIdentity:
         assert graph["edges"][0]["target"] == "source:uuid:aa2dfe22-94b1-45ac-99dc-201bf8219472"
         # The guard is clean — the #4 bug cannot silently reappear on re-export.
         assert build_graph_export.check_id_arxiv_consistency(graph) == []
+
+
+# ---------------------------------------------------------------------------
+# check_env_lock — CI's proof that the CPU-torch install still equals uv.lock
+# ---------------------------------------------------------------------------
+
+# The shapes `uv export --no-hashes --no-header --no-annotate` emits, plus the lines
+# the parser must skip.
+EXPORT_SAMPLE = """\
+-e .
+# a comment
+Gymnasium==1.2.2
+nvidia-cublas==13.1.1.3 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+stable_baselines3==2.8.0
+torch==2.12.0
+    # via stable-baselines3
+"""
+
+
+class TestCheckEnvLock:
+    def test_parse_pins_reads_pins_and_skips_the_rest(self) -> None:
+        assert check_env_lock.parse_pins(EXPORT_SAMPLE) == {
+            "gymnasium": "1.2.2",
+            "nvidia-cublas": "13.1.1.3",
+            "stable-baselines3": "2.8.0",
+            "torch": "2.12.0",
+        }
+
+    def test_local_version_label_matches_its_base_pin(self) -> None:
+        assert check_env_lock.compare({"torch": "2.12.0+cpu"}, {"torch": "2.12.0"}) == []
+
+    def test_version_mismatch_is_reported(self) -> None:
+        assert check_env_lock.compare({"torch": "2.15.0+cpu"}, {"torch": "2.12.0"}) == [
+            "torch: installed 2.15.0+cpu, locked 2.12.0"
+        ]
+
+    def test_unlocked_distribution_is_reported(self) -> None:
+        assert check_env_lock.compare({"rich": "14.0"}, {}) == [
+            "rich==14.0 is installed but not in the lock"
+        ]
+
+    def test_cuda_package_fails_even_when_the_lock_pins_it(self) -> None:
+        # The full export pins torch's CUDA dependencies; installing one means the CPU
+        # route failed, so the pin must not excuse it.
+        pins = check_env_lock.parse_pins(EXPORT_SAMPLE)
+        problems = check_env_lock.compare({"nvidia-cublas": "13.1.1.3"}, pins)
+        assert len(problems) == 1 and "CUDA package" in problems[0]
+
+    @pytest.fixture
+    def cpu_view(self, monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
+        """This interpreter's real distributions minus CUDA ones (the local .venv may
+        hold the GPU torch build; CI's will not)."""
+        real = check_env_lock.installed_distributions()
+        view = {n: v for n, v in real.items() if not n.startswith(check_env_lock.CUDA_PREFIXES)}
+        monkeypatch.setattr(check_env_lock, "installed_distributions", lambda: dict(view))
+        return view
+
+    def test_main_passes_when_every_distribution_matches(
+        self, cpu_view: dict[str, str], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        pins = tmp_path / "constraints.txt"
+        pins.write_text("".join(f"{n}=={v.split('+')[0]}\n" for n, v in cpu_view.items()))
+        assert check_env_lock.main(["check_env_lock.py", str(pins)]) == 0
+        assert f"ok ({len(cpu_view)} distributions match uv.lock)" in capsys.readouterr().out
+
+    def test_main_fails_on_a_drifted_pin(
+        self, cpu_view: dict[str, str], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        name = sorted(cpu_view)[0]
+        lines = [f"{n}=={v.split('+')[0]}" for n, v in cpu_view.items() if n != name]
+        pins = tmp_path / "constraints.txt"
+        pins.write_text("\n".join(lines + [f"{name}==0.0.0.dev0"]) + "\n")
+        assert check_env_lock.main(["check_env_lock.py", str(pins)]) == 1
+        err = capsys.readouterr().err
+        assert "1 difference(s)" in err and f"{name}: installed" in err
+
+    def test_main_rejects_bad_invocation_and_empty_pin_file(self, tmp_path: Path) -> None:
+        assert check_env_lock.main(["check_env_lock.py"]) == 2
+        empty = tmp_path / "empty.txt"
+        empty.write_text("# nothing pinned\n")
+        assert check_env_lock.main(["check_env_lock.py", str(empty)]) == 1
