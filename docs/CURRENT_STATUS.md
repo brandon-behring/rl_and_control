@@ -29,18 +29,20 @@ placement is a re-scope decision. The capstone is undecided until the W19 gate.
 ## Verified Baseline (live, 2026-12-05)
 
 Every gate re-run on a restored environment (`uv sync --frozen --extra dev --extra jax`,
-`npm ci`); the audit's gate table has the commands and raw output.
+`npm ci`), after the infrastructure phase (scaffold 5.2, lockfile CI, pinned threads, figures);
+the audit's gate table has the commands and raw output.
 
-- `make check` — all gates passed (lint, now including `check-roadmap-lines`; status
-  freshness; full Astro build).
-- `make test` (full Python + JAX suite, all tiers, run alone) — 101 passed in 448 s, including
-  `experiments/jax/week01` (parity < 1e-9 vs NumPy, x64).
-- `make test-julia` — 213 passed (weeks 11-13 and 15).
-- `make script-test` — 40 passed.
+- `make check` — all gates passed (lint, including `check-roadmap-lines` and the figure
+  ids; status freshness; full Astro build on book-scaffold-astro 5.2).
+- `make test` (full Python + JAX suite, all tiers) — 103 passed, wall 368 s and 367 CPU-s,
+  including `experiments/jax/week01` (parity < 1e-9 vs NumPy, x64).
+- `make test-julia` — 219 passed (weeks 11-13 and 15, including the ch15 figure run); the
+  environment instantiates and precompiles with no warning.
+- `make script-test` — 48 passed (including the CI lock check, `scripts/check_env_lock.py`).
 - `make sync-to-kb-dry-run` — clean (no arXiv rows pending).
-- Caution: run tier3 alone. With default torch threads, concurrent suites oversubscribe the
-  64-core host and the DQN test passes its 300 s timeout (audit F29, fixed in the
-  infrastructure phase).
+- Companion tests run single-threaded by default (`experiments/conftest.py`; export
+  `OMP_NUM_THREADS` to override). Default torch threading had oversubscribed the 64-core host
+  and timed out the DQN test under load (audit F29).
 
 Previous baselines are superseded in place; history lives in `audits/`.
 

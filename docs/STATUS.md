@@ -10,27 +10,27 @@ The canonical 28-week syllabus is `roadmap.md`; this snapshot reports only what 
 
 | Ch | Wk | Part | Status | Lines | Theorems | Exercises | Solutions | Figures | Cites | Python | JAX | Julia |
 |----|----|------|--------|-------|----------|-----------|-----------|---------|-------|--------|-----|-------|
-| ch01 | 1 | foundations | `implemented` | 563 | 15 | 6 | 6 | 0 | 5 | 3 | 2 | 0 |
-| ch02 | 2 | foundations | `implemented` | 422 | 7 | 5 | 5 | 0 | 8 | 3 | 0 | 0 |
-| ch03 | 3 | foundations | `implemented` | 318 | 6 | 5 | 5 | 0 | 1 | 4 | 0 | 0 |
-| ch04 | 4 | foundations | `implemented` | 300 | 4 | 5 | 5 | 0 | 3 | 3 | 0 | 0 |
-| ch05 | 5 | foundations | `implemented` | 334 | 5 | 5 | 5 | 1 | 3 | 3 | 0 | 0 |
-| ch06 | 6 | foundations | `implemented` | 255 | 2 | 5 | 5 | 0 | 8 | 2 | 0 | 0 |
-| ch07 | 7 | foundations | `implemented` | 265 | 4 | 5 | 5 | 0 | 2 | 2 | 0 | 0 |
-| ch08 | 8 | foundations | `implemented` | 242 | 2 | 5 | 5 | 0 | 6 | 2 | 0 | 0 |
-| ch09 | 9 | foundations | `implemented` | 245 | 3 | 5 | 5 | 0 | 5 | 2 | 0 | 0 |
-| ch10 | 10 | foundations | `prose_only` | 191 | 0 | 4 | 4 | 0 | 8 | 0 | 0 | 0 |
-| ch11 | 11 | control | `implemented` | 267 | 4 | 5 | 5 | 0 | 1 | 2 | 0 | 2 |
-| ch12 | 12 | control | `implemented` | 355 | 10 | 6 | 6 | 0 | 1 | 2 | 0 | 2 |
-| ch13 | 13 | control | `implemented` | 316 | 5 | 6 | 6 | 0 | 5 | 2 | 0 | 2 |
-| ch14 | 14 | control | `implemented` | 357 | 8 | 6 | 6 | 0 | 5 | 2 | 0 | 0 |
-| ch15 | 15 | control | `implemented` | 381 | 10 | 6 | 6 | 1 | 6 | 1 | 0 | 3 |
+| ch01 | 1 | foundations | `implemented` | 574 | 15 | 6 | 6 | 1 | 5 | 3 | 2 | 0 |
+| ch02 | 2 | foundations | `implemented` | 420 | 7 | 5 | 5 | 0 | 8 | 3 | 0 | 0 |
+| ch03 | 3 | foundations | `implemented` | 316 | 6 | 5 | 5 | 0 | 1 | 4 | 0 | 0 |
+| ch04 | 4 | foundations | `implemented` | 298 | 4 | 5 | 5 | 0 | 3 | 3 | 0 | 0 |
+| ch05 | 5 | foundations | `implemented` | 332 | 5 | 5 | 5 | 1 | 3 | 3 | 0 | 0 |
+| ch06 | 6 | foundations | `implemented` | 253 | 2 | 5 | 5 | 0 | 8 | 2 | 0 | 0 |
+| ch07 | 7 | foundations | `implemented` | 263 | 4 | 5 | 5 | 0 | 2 | 2 | 0 | 0 |
+| ch08 | 8 | foundations | `implemented` | 240 | 2 | 5 | 5 | 0 | 6 | 2 | 0 | 0 |
+| ch09 | 9 | foundations | `implemented` | 243 | 3 | 5 | 5 | 0 | 5 | 2 | 0 | 0 |
+| ch10 | 10 | foundations | `prose_only` | 189 | 0 | 4 | 4 | 0 | 8 | 0 | 0 | 0 |
+| ch11 | 11 | control | `implemented` | 278 | 4 | 5 | 5 | 1 | 1 | 2 | 0 | 2 |
+| ch12 | 12 | control | `implemented` | 353 | 10 | 6 | 6 | 0 | 1 | 2 | 0 | 2 |
+| ch13 | 13 | control | `implemented` | 314 | 5 | 6 | 6 | 0 | 5 | 2 | 0 | 2 |
+| ch14 | 14 | control | `implemented` | 355 | 8 | 6 | 6 | 0 | 5 | 2 | 0 | 0 |
+| ch15 | 15 | control | `implemented` | 379 | 10 | 6 | 6 | 1 | 6 | 1 | 0 | 3 |
 
 ## Rollup
 
 - **Chapters authored:** 15 (of 28 planned in roadmap.md); 14 `implemented`.
 - **Status breakdown:** `implemented`: 14, `prose_only`: 1.
-- **Content totals (sum across chapters):** 85 theorems, 79 exercises (79 full solutions), 2 figures, 67 citation slots (per-chapter distinct; overall distinct may be smaller).
+- **Content totals (sum across chapters):** 85 theorems, 79 exercises (79 full solutions), 4 figures, 67 citation slots (per-chapter distinct; overall distinct may be smaller).
 - **Companion files (.py + .jl, excluding __pycache__):** 44 across experiments/{python,jax,julia}/weekNN/.
 
 ## Notes
