@@ -47,7 +47,8 @@ that quotes it.
 5. A solver that does not reach optimality raises; nothing returns a silent fallback.
 6. A figure is produced by a companion script (`--plot`) into
    `guides/web/public/figures/chNN/<slug>.png`, and its caption names the test that pins its
-   numbers.
+   numbers for that exact run (same parameters as the plot). Add the command to the
+   `figures` target in the `Makefile`, so `make figures` regenerates every committed figure.
 
 ## 3. Write the chapter
 

@@ -199,7 +199,7 @@ and once the trajectory enters $\termset$ it never leaves.
 <Figure
   src="/figures/ch15/mpc-trajectory.png"
   alt="Left: a phase-plane trajectory curving inward from the start state to the origin, entering an ellipse that marks the terminal region. Right: two monotonically decreasing curves on a log scale, the MPC value and the terminal-cost quadratic, versus step."
-  caption="Constrained MPC on the discrete double integrator (terminal cost = DARE solution P, input bound |u| ≤ 1). Left: the closed-loop trajectory converges to the origin and enters the terminal region Ω = {x : xᵀP x ≤ c} (ellipse), which the realized closed loop never leaves — illustrating the invariance of Definition 15.2(ii). Right: the MPC value V_N and the terminal-cost Lyapunov function xᵀP x both decrease monotonically along the closed loop (Lemma 15.1, Theorem 15.1). Produced by experiments/python/week15/make_fig.py from the Julia companion's exported trajectory."
+  caption="Constrained MPC on the discrete double integrator (terminal cost = DARE solution P, input bound |u| ≤ 1). Left: the closed-loop trajectory converges to the origin and enters the terminal region Ω = {x : xᵀP x ≤ c} (ellipse), which the realized closed loop never leaves — illustrating the invariance of Definition 15.2(ii). Right: the MPC value V_N and the terminal-cost Lyapunov function xᵀP x both decrease monotonically along the closed loop (Lemma 15.1, Theorem 15.1). Every property stated here is pinned for this exact run (x0 = (-4, 2), N = 20, 40 steps) by the testset “ch15 figure run” in experiments/julia/week15/runtests.jl. Produced by experiments/python/week15/make_fig.py from the Julia companion's exported trajectory."
   id="ch15:fig:trajectory"
   width="100%"
 />

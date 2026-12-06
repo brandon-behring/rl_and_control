@@ -15,7 +15,7 @@ GUIDE := guides/web
 	status-snapshot status-check check-bibkeys check-xrefs check-roadmap-lines \
 	fix-roadmap-lines lint check \
 	test test-unit test-integration test-validation test-watch test-julia \
-	script-test sync-to-kb sync-to-kb-dry-run graph-export clean
+	script-test figures sync-to-kb sync-to-kb-dry-run graph-export clean
 
 # Default — print available targets.
 help:
@@ -43,6 +43,7 @@ help:
 	@echo "    test-validation - tier1+tier2+tier3 (~10min; nightly)"
 	@echo "    test-watch      - auto-rerun tier1 on save (pytest-watcher)"
 	@echo "    test-julia      - Julia companion suites (experiments/julia)"
+	@echo "    figures         - regenerate every committed guide figure (ch15 needs Julia)"
 	@echo "    script-test     - unit tests for scripts/ parsers"
 	@echo "    sync-to-kb      - sync paper_index.md ingestion state with research-kb"
 	@echo "    graph-export    - build citation graph JSON for brandon-behring.dev"
@@ -130,6 +131,14 @@ test-watch:
 # Julia companion suites (shared env at experiments/julia/Project.toml).
 test-julia:
 	julia --project=experiments/julia experiments/julia/runtests.jl
+
+# Regenerate every committed guide figure from its companion script. Each caption
+# names the test that pins its numbers (STYLE.md §6, §8); ch15 needs Julia.
+figures:
+	PYTHONPATH=. .venv/bin/python experiments/python/week01/frozenlake.py --plot
+	PYTHONPATH=. .venv/bin/python experiments/python/week05/baird.py --plot
+	PYTHONPATH=. .venv/bin/python experiments/python/week11/state_space.py --plot
+	.venv/bin/python experiments/python/week15/make_fig.py
 
 # Unit tests for scripts/ (sync_to_kb, build_graph_export parser logic).
 script-test:

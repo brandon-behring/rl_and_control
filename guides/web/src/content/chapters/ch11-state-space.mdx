@@ -14,6 +14,7 @@ import NoteBox from '@brandon_m_behring/book-scaffold-astro/components/NoteBox.a
 import Theorem from '@brandon_m_behring/book-scaffold-astro/components/Theorem.astro';
 import Cite from '@brandon_m_behring/book-scaffold-astro/components/Cite.astro';
 import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/MarginNote.astro';
+import Figure from '@brandon_m_behring/book-scaffold-astro/components/Figure.astro';
 
 <PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
@@ -95,6 +96,18 @@ polynomial, i.e. the eigenvalues of $\statemat$, exactly the natural frequencies
 the oscillator. Åström and Murray <Cite key="astrom2021feedback" /> develop both views
 and their interplay; the state-space form carries the internal dynamics, the transfer
 function the external behaviour.
+
+Both views predict the same unit-step response. For $m = 1$, $c = 0.4$, $k = 2$ the damping
+ratio is $\zeta = c / (2\sqrt{mk}) \approx 0.14$, so the response overshoots and rings, and
+it settles where the final-value theorem puts it, at the DC gain $H(0) = 1/k = 0.5$.
+
+<Figure
+  src="/figures/ch11/msd-step.png"
+  alt="Position versus time for a unit step input: a lightly damped oscillation that peaks near 0.8, rings with shrinking amplitude, and settles onto a dashed horizontal line at 0.5."
+  caption="Unit-step response of the mass-spring-damper (m = 1, c = 0.4, k = 2; damping ratio about 0.14, so underdamped). It settles to the DC gain H(0) = 1/k = 0.5 (dashed): the gain is pinned to 1e-9 and the settled response to 1e-2 by test_step_final_value_is_dc_gain in experiments/python/week11/test_state_space.py. Produced by experiments/python/week11/state_space.py."
+  id="ch11:fig:msd-step"
+  width="70%"
+/>
 
 ## Two views, one system
 
@@ -259,6 +272,6 @@ PYTHONPATH=. pytest experiments/python/week11/test_state_space.py -q
 # Julia twin (same literals), or the whole Julia lane with `make test-julia`
 julia --project=experiments/julia experiments/julia/week11/runtests.jl
 
-# worked mass-spring-damper SS/TF + response plots (saved locally, not committed)
+# worked mass-spring-damper SS/TF; --plot regenerates the step-response figure
 PYTHONPATH=. python experiments/python/week11/state_space.py --plot
 ```

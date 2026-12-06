@@ -105,6 +105,22 @@ let
             @test all(lyap[entered:end] .<= c + 1e-9)              # Ω invariant
         end
 
+        @testset "ch15 figure run, as figure_data.jl: x0 = (-4, 2), |u| ≤ 1" begin
+            # Pins every claim in the ch15 trajectory caption for the plotted run itself.
+            u_max = 1.0
+            c = Week15.terminal_region(P, K, u_max)
+            sim = Week15.receding_horizon(A_D, B_D, Q_D, R_D, P, [-4.0, 2.0], 40, 20;
+                                          u_max=u_max)
+            @test all(abs.(sim.U) .<= u_max + 1e-6)                # input bound honored
+            @test norm(sim.X[:, end]) < 1e-3                       # converges to the origin
+            @test all(diff(sim.V) .<= 1e-6)                        # V_N non-increasing
+            lyap = [dot(sim.X[:, t], P * sim.X[:, t]) for t in 1:41]
+            @test all(diff(lyap) .<= 1e-9)                         # x'P x decreases
+            entered = findfirst(<=(c), lyap)
+            @test entered !== nothing                              # enters Ω
+            @test all(lyap[entered:end] .<= c + 1e-9)              # and never leaves
+        end
+
         @testset "recursive feasibility: short N infeasible, long N feasible (Thm 15.z)" begin
             x0, u_max, xN = [10.0, 0.0], 1.0, 0.5
             @test_throws ErrorException Week15.solve_mpc(Week15.build_mpc_qp(A_D, B_D, Q_D,

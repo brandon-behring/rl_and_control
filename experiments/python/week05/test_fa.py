@@ -85,9 +85,14 @@ def test_semigrad_td_matches_lstd_with_reduced_features() -> None:
 def test_baird_offpolicy_diverges() -> None:
     # The deadly triad: off-policy semi-gradient TD on Baird's counterexample blows up,
     # though the exact solution theta = 0 has zero error.
-    _thetas, norms, _A = run_baird(gamma=0.99, alpha=0.01, n_iter=1000)
+    thetas, norms, _A = run_baird(gamma=0.99, alpha=0.01, n_iter=1000)
     assert norms[-1] > 100.0 * norms[0]  # grows by orders of magnitude
     assert np.all(np.diff(norms) > 0)  # monotone divergence
+    # The ch05 figure's caption (same parameters as baird.py --plot): every weight
+    # component diverges, and so does the value error ||Phi theta|| (theta* = 0).
+    assert np.all(np.abs(thetas[-1]) > 1e3 * np.abs(thetas[0]))
+    phi = baird_features()
+    assert np.linalg.norm(phi @ thetas[-1]) > 1e3 * np.linalg.norm(phi @ thetas[0])
 
 
 def test_baird_update_matrix_has_unstable_eigenvalue() -> None:
