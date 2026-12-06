@@ -21,6 +21,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import control  # noqa: E402  # cross-check library (core dependency)
 from lqr import (  # noqa: E402
     care_gain,
     closed_loop_cost,
@@ -32,13 +33,6 @@ from lqr import (  # noqa: E402
     spectral_abscissa,
     spectral_radius,
 )
-
-try:
-    import control  # noqa: E402  # optional cross-check library
-
-    _HAVE_CONTROL = True
-except ImportError:  # pragma: no cover
-    _HAVE_CONTROL = False
 
 pytestmark = pytest.mark.tier1
 
@@ -118,7 +112,6 @@ def test_lqg_loses_gain_margin() -> None:
     assert spectral_abscissa(lqg_closed_loop(1.1, K, L)) > 0.0  # +10%: unstable
 
 
-@pytest.mark.skipif(not _HAVE_CONTROL, reason="python-control not installed")
 def test_gains_match_python_control() -> None:
     _, K_d = dare_gain(A_D, B_D, Q_D, R_D)
     assert np.allclose(K_d, control.dlqr(A_D, B_D, Q_D, R_D)[0], atol=1e-7)

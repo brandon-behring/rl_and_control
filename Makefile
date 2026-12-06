@@ -105,7 +105,7 @@ check: lint status-check build
 # Python/JAX tests. Tier taxonomy (tier1..tier4) is enforced in
 # experiments/conftest.py — every companion test must carry a tier marker.
 test:
-	.venv/bin/python -m pytest experiments/python/ experiments/jax/ -v
+	.venv/bin/python -m pytest experiments -v
 
 # Tier markers COMPOSE (a module-level tier1 plus a per-test tier3 leaves both on
 # the item), so gate selections must exclude the higher tiers explicitly. Keep

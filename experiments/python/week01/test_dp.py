@@ -137,8 +137,7 @@ def test_invalid_mdp_fails_fast() -> None:
 
 @pytest.mark.tier2
 def test_frozenlake_value_and_policy_iteration_agree() -> None:
-    # Canonical-environment check; runs only when the optional extra is installed.
-    pytest.importorskip("gymnasium")
+    # Canonical-environment check against Gymnasium's FrozenLake (a core dependency).
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from frozenlake import frozenlake_mdp
 

@@ -45,14 +45,13 @@ def frozenlake_mdp(
     Raises
     ------
     ImportError
-        If Gymnasium is not installed (install the optional extra: ``pip install
-        "gymnasium"``).
+        If Gymnasium, a core dependency, is not installed.
     """
     try:
         import gymnasium as gym
-    except ImportError as exc:  # pragma: no cover - exercised only without the extra
+    except ImportError as exc:  # pragma: no cover - broken install only
         raise ImportError(
-            "frozenlake_mdp requires Gymnasium (optional extra): pip install 'gymnasium'"
+            "frozenlake_mdp requires Gymnasium, a core dependency: run `uv sync --extra dev`"
         ) from exc
 
     env = gym.make("FrozenLake-v1", map_name=map_name, is_slippery=is_slippery)

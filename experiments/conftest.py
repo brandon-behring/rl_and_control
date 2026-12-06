@@ -1,6 +1,6 @@
 """Tier taxonomy for companion tests (adapted from double_ml_time_series).
 
-Every test under ``experiments/`` must carry exactly one tier marker; collection
+Every test under ``experiments/`` must carry at least one tier marker; collection
 fails loudly otherwise (never fail silently). Markers compose with module-level
 ``pytestmark``: a per-function marker may *raise* the module tier, and the highest
 tier wins for the timeout budget.
@@ -28,10 +28,24 @@ the expressions in one place::
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
+
+# One BLAS/OpenMP thread per test process, set before any test module imports torch
+# or numpy. torch defaults to one thread per core, which on the 64-core host
+# oversubscribes the CPU as soon as two suites run side by side, and is slower even
+# alone for these small networks: the week06 DQN test took 44.7 s wall / 2,749 CPU-s
+# at the default and 29.2 s / 30 CPU-s at one thread (audit 2026-12-05 F29).
+# OMP_NUM_THREADS is the one knob (e.g. OMP_NUM_THREADS=8 make test); the MKL and
+# OpenBLAS variables follow it unless set explicitly, because torch takes
+# MKL_NUM_THREADS over OMP_NUM_THREADS when both are set.
+COMPANION_THREAD_VARS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")
+_threads = os.environ.setdefault("OMP_NUM_THREADS", "1")
+for _var in COMPANION_THREAD_VARS[1:]:
+    os.environ.setdefault(_var, _threads)
 
 EXPERIMENTS_DIR = Path(__file__).resolve().parent
 

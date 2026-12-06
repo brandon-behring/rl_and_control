@@ -102,7 +102,6 @@ def test_ppo_clip_gradient_zero_when_clipped() -> None:
 def test_ppo_learns_cartpole_above_random() -> None:
     # Seeded PPO run: the mean return over the last 20 episodes clears the ~22 random
     # baseline by a wide margin.
-    pytest.importorskip("gymnasium")
     from ppo import train
 
     _net, returns = train(total_updates=40, seed=0, algo="ppo")

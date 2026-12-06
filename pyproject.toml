@@ -61,7 +61,7 @@ py-modules = []
 python_files = ["test_*.py"]
 addopts = "--import-mode=importlib --strict-markers"
 # Tier taxonomy (enforced for experiments/ in experiments/conftest.py — every test
-# there must carry exactly one tierN marker; highest tier wins on overlap):
+# there must carry at least one tierN marker; markers compose and the highest wins):
 markers = [
     "tier1: pure logic/shapes/analytic identities; no rollouts, no training (<100ms)",
     "tier2: deterministic small-env convergence or seeded sampling (<60s)",

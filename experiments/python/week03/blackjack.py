@@ -41,13 +41,13 @@ def mc_control(
     Raises
     ------
     ImportError
-        If Gymnasium is not installed (optional extra: ``pip install 'gymnasium'``).
+        If Gymnasium, a core dependency, is not installed.
     """
     try:
         import gymnasium as gym
-    except ImportError as exc:  # pragma: no cover - exercised only without the extra
+    except ImportError as exc:  # pragma: no cover - broken install only
         raise ImportError(
-            "blackjack.mc_control requires Gymnasium (optional extra): pip install 'gymnasium'"
+            "blackjack.mc_control requires Gymnasium, a core dependency: run `uv sync --extra dev`"
         ) from exc
 
     env = gym.make("Blackjack-v1", natural=False, sab=False)

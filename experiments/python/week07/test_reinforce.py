@@ -67,7 +67,6 @@ def test_baseline_reduces_gradient_variance() -> None:
 def test_reinforce_learns_cartpole_above_random() -> None:
     # Seeded CartPole run with the value baseline: mean return over the last 50 episodes
     # must clear the ~22 random baseline by a wide margin (genuine learning).
-    pytest.importorskip("gymnasium")
     from reinforce import train
 
     _policy, returns = train(total_episodes=600, seed=0, baseline=True)

@@ -119,7 +119,6 @@ def test_dueling_output_shape() -> None:
 def test_dqn_learns_cartpole_above_random() -> None:
     # Seeded CartPole run: the mean return over the last 20 episodes must clear the
     # ~22 random-policy baseline by a wide margin (genuine learning, not "it runs").
-    pytest.importorskip("gymnasium")
     from dqn import train
 
     _net, returns = train(total_steps=30_000, seed=0, double=True)

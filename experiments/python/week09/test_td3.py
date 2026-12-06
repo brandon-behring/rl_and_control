@@ -73,7 +73,6 @@ def test_soft_update_polyak() -> None:
 def test_td3_learns_pendulum_above_random() -> None:
     # Seeded TD3 run: the mean return over the last 10 episodes clears the ~-1200 random
     # baseline by a wide margin (Pendulum is solved around -150).
-    pytest.importorskip("gymnasium")
     from td3 import train
 
     _actor, returns = train(total_steps=25_000, seed=0)

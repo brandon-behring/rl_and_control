@@ -21,6 +21,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import control  # noqa: E402  # cross-check library (core dependency)
 from structural import (  # noqa: E402
     controllability_gramian,
     controllability_matrix,
@@ -36,13 +37,6 @@ from structural import (  # noqa: E402
     unobservable_pair,
     unstable_system,
 )
-
-try:
-    import control  # noqa: E402  # optional cross-check library
-
-    _HAVE_CONTROL = True
-except ImportError:  # pragma: no cover
-    _HAVE_CONTROL = False
 
 pytestmark = pytest.mark.tier1
 
@@ -130,7 +124,6 @@ def test_numerical_rank_depends_on_tolerance_convention() -> None:
     assert np.linalg.matrix_rank(tiny, tol=1e-9) < 2  # absolute threshold flips
 
 
-@pytest.mark.skipif(not _HAVE_CONTROL, reason="python-control not installed")
 def test_cross_check_against_python_control() -> None:
     A, B, C = damped_oscillator()
     assert np.allclose(controllability_matrix(A, B), control.ctrb(A, B))

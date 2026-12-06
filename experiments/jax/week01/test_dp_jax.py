@@ -137,7 +137,6 @@ def test_operator_parity_on_random_values() -> None:
 def test_value_iteration_parity_frozenlake() -> None:
     # Canonical-environment parity: the slippery FrozenLake fixed point and the
     # induced greedy values agree across frameworks < 1e-9.
-    pytest.importorskip("gymnasium")
     from frozenlake import frozenlake_mdp
 
     P, R = frozenlake_mdp(is_slippery=True)

@@ -118,7 +118,6 @@ def test_blackjack_mc_control_values_are_bounded() -> None:
     # Showcase sanity (runs only with Gymnasium): MC control on Blackjack-v1 with
     # natural=False has returns in {-1, 0, +1} at gamma=1, so every learned
     # action-value must lie in [-1, 1]. A real bound, not just "it runs".
-    pytest.importorskip("gymnasium")
     from blackjack import mc_control
 
     Q, policy = mc_control(n_episodes=20_000, epsilon=0.1, seed=0)
