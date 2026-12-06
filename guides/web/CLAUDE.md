@@ -5,9 +5,12 @@ pinned in `package.json`).
 
 **Where things live:**
 
-- Chapters: `src/content/chapters/ch##-<slug>.mdx`. The schema is re-declared in
-  `src/content.config.ts` (academic schema plus the `control`/`convergence` parts and the 7-state
-  status).
+- Chapters: `src/content/chapters/ch##-<slug>.mdx`. The schema in `src/content.config.ts` is the
+  package's exported `academicChapterSchema` (7-state status, provenance) extended with the
+  `control`/`convergence` parts; the preset is passed explicitly (`{ preset: 'academic' }`).
+- Theorem numbers: an `id`'d `<Theorem>` is numbered from `labels.json` with per-kind counters
+  (`numberStyle: 'per-kind'` in `astro.config.mjs`); a literal `n=` must agree or `validate` fails.
+- `<CodeRef>` links resolve against `githubRepo` in `astro.config.mjs`.
 - Components, layouts and default routes, including the `/` landing page (fed by `title` and
   `description` in `astro.config.mjs`): `@brandon_m_behring/book-scaffold-astro/...`. There is no
   `src/pages/`; do not add a local `index.astro`, which would override that landing page.

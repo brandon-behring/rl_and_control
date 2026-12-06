@@ -146,7 +146,7 @@ import Figure from '@brandon_m_behring/book-scaffold-astro/components/Figure.ast
 | Component | Use |
 |---|---|
 | `NoteBox` | Chapter-opening "at a glance" box. |
-| `Theorem` | Definitions, theorems, propositions, lemmas, corollaries, examples, remarks, proofs. The prop is **`kind=`** (not `type=`) ∈ {theorem, proposition, lemma, corollary, definition, example, exercise, remark, proof}. Auto-numbering is deferred upstream — pass `n="<week>.<k>"` (e.g. `1.1`) manually. |
+| `Theorem` | Definitions, theorems, propositions, lemmas, corollaries, examples, remarks, proofs. The prop is **`kind=`** (not `type=`) ∈ {theorem, proposition, lemma, corollary, definition, example, exercise, remark, proof}. A theorem with an `id` is auto-numbered from `labels.json` (per-kind counters, `numberStyle: 'per-kind'` in `astro.config.mjs`); a literal `n=` is optional there and must agree, or `validate` fails. An un-id'd theorem needs `n="<week>.<k>"`. |
 | `Cite` | Inline citations to `bibliography.bib`. |
 | `MarginNote` | Side commentary, asides, DP-bridge connections. |
 | `Figure` | Images produced by companion code. |
@@ -325,13 +325,17 @@ See the drift rule at the top. New deliberate deviations get an entry in §13.
 
 - **`part` enum divergence — RESOLVED (audit F6, 2026-06-11).** The academic
   schema's SSM-flavoured `part` enum is overridden in
-  `guides/web/src/content.config.ts` (spread + re-declare pattern) to accept
-  `control` and `convergence`; ch11-ch14 ship with `part: control` CI-green.
-  Kept here as the record of a deliberate schema deviation from upstream.
-- **Theorem numbering.** Auto-numbering is deferred upstream, so `n=` is passed
-  manually as `"<week>.<k>"` (e.g. `1.1`, `1.2`) — a per-kind counter within the
-  chapter. Corollaries and proofs take the slug-only id form (no prefix in the
-  linter's allowed set).
+  `guides/web/src/content.config.ts` to accept `control` and `convergence`; ch11-ch15
+  ship with `part: control` CI-green. Since scaffold 5.x this is one
+  `academicChapterSchema.extend({ part })` over the package's exported schema (the
+  earlier hand-copied mirror drifted). Kept here as the record of a deliberate schema
+  deviation from upstream.
+- **Theorem numbering.** Per-kind counters within each chapter (`1.1`, `1.2`, … per
+  kind), set by `numberStyle: 'per-kind'` in `astro.config.mjs`. The scaffold's
+  default since 4.18 is one shared counter, which would renumber every chapter; the
+  manual `n=` values written before auto-numbering already equal the per-kind
+  numbers (all 117 rendered labels unchanged across the 5.x upgrade). Corollaries and
+  proofs take the slug-only id form (no prefix in the linter's allowed set).
 - **Survey / `prose_only` exercises.** §7's "at least one (Prove) and one
   (Implement)" presupposes a companion. A reading-and-synthesis chapter with no
   companion (e.g. Week 10's robotics survey, `ch10`) may use analysis/extension tags

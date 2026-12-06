@@ -25,9 +25,22 @@ export default await defineBookConfig({
   // suffix (post_transformers precedent).
   site: 'https://rl-and-control-guide.brandon-behring.dev',
   title: 'rl-and-control',
+  // The sidebar brand's second line; without it the scaffold prints its
+  // placeholder "A scaffold-astro book" (audit 2026-12-05 F4).
+  subtitle: 'Reinforcement learning and control, unified by dynamic programming',
   description:
     '28-week guide to reinforcement learning and control theory — from tabular dynamic programming through LQR, MPC, model-based RL, and modern MPC/RL hybrids, organized around dynamic programming as the unifying spine.',
   styles: [academicStyle],
+  // Per-kind theorem counters (Theorem 1.1, Definition 1.1, … each its own
+  // sequence within a chapter), the numbering STYLE.md §13 fixed while n= was
+  // manual. Scaffold ≥4.18 auto-numbers id'd theorems from labels.json and
+  // defaults to one shared counter, which renumbers every chapter.
+  numberStyle: 'per-kind',
+  // <CodeRef>/<CodeBlock> link here. Scaffold 4.11 fell back to a hardcoded
+  // post_transformers repo, so every code link on the site pointed at the wrong
+  // repository (audit 2026-12-05 F30); 5.x fails the build instead of guessing.
+  githubRepo: 'brandon-behring/rl_and_control',
+  githubBranch: 'main',
   // RL macros (Week 1+). Semantic names, shallow-merged over the academic
   // preset's base library — which already ships \E \R \argmax \norm \tr … so we
   // do NOT redefine those. KaTeX runs strict:'error': every macro a chapter
