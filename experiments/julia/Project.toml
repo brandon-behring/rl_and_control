@@ -1,7 +1,7 @@
-name = "RLAndControlCompanions"
-uuid = "f3a1c9d0-2b7e-4c1a-9e8d-5a6b7c8d9e0f"
-authors = ["Brandon Behring"]
-version = "0.1.0"
+# The shared environment for the Julia companions: an environment, not a package.
+# It has no src/, so a name/uuid made Pkg try (and fail) to precompile a package
+# that does not exist (audit 2026-12-05 F25). Each week's runtests.jl `include`s
+# its own sources.
 
 [deps]
 ControlSystems = "a6e380b2-a6ca-5380-bf3e-84a91bcd477e"
