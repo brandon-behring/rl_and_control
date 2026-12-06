@@ -35,7 +35,7 @@ Current state: `docs/CURRENT_STATUS.md`.
 - **Current status**: `docs/CURRENT_STATUS.md` (canonical narrative status — read second)
 - **Design rationale**: `notes/curriculum_design.md` (why this ordering; week→capstone matrix)
 - **Deferred scope**: `docs/plans/active/DEFERRED_IDEAS.md` (what's deliberately not happening, and why)
-- **Audits**: `audits/` (current canonical: `2026-06-11_roadmap_reality_audit.md`)
+- **Audits**: `audits/` (current canonical: `2026-12-05_stall_reality_audit.md`)
 - **Paper index**: `references/paper_index.md` (~125 papers, 15 thematic sections)
 - **Books**: `references/books_to_acquire.md` (14 free + 11 to buy, with ISBNs and URLs)
 - **Courses**: `references/courses.md` (free online courses with links)
@@ -148,4 +148,4 @@ under `guides/chapters-latex-archive/` (notation reference only).
 | Embed daemon not deployed | research-kb search uses FTS5-only fallback |
 | Guide migrated to Astro/MDX | `guides/web/` is the active surface (academic preset); LaTeX archived under `guides/chapters-latex-archive/`. Chapter progress auto-tracked in `docs/STATUS.md`. |
 | GPU VRAM limit (8GB) | State-based variants first; pixel-based deferred until 3090 |
-| Resolved acquisition issues (W10 robotics papers incl. HIL-SERL `[in-kb]`, W14 texts + MinerU venv, W19 Bertsekas holdings) | Full ledger preserved verbatim in `audits/2026-06-11_roadmap_reality_audit.md` §Resolved Known-Issues; do not re-litigate here. |
+| Resolved acquisition issues (W10 robotics papers incl. HIL-SERL `[in-kb]`, W14 texts + MinerU venv, W19 Bertsekas holdings) | Full ledger preserved verbatim in `audits/archive/2026-06-11_roadmap_reality_audit.md` §Resolved Known-Issues; do not re-litigate here. |

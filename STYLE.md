@@ -53,7 +53,7 @@ forward, no backfill)* — an audit trail appended after the five required field
 provenance:
   ai_tools: [Claude Code]
   audit_history:
-    - { date: 2026-06-11, type: roadmap-reality, file: audits/2026-06-11_roadmap_reality_audit.md }
+    - { date: 2026-06-11, type: roadmap-reality, file: audits/archive/2026-06-11_roadmap_reality_audit.md }
   citation_backstop: research-kb
 ```
 

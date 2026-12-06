@@ -6,8 +6,9 @@ Patterned on `post_transformers/audits/`.
 
 ## Current canonical audit
 
-**[`2026-06-11_roadmap_reality_audit.md`](2026-06-11_roadmap_reality_audit.md)** —
-roadmap/CLAUDE/STYLE/paper-index claims vs artifacts; F1–F10.
+**[`2026-12-05_stall_reality_audit.md`](2026-12-05_stall_reality_audit.md)** —
+the whole repo after the W15 stall (164 days idle): gates, ch01-15, companions,
+CI, the live site, docs/references drift, and the ch29 elective; F1–F29.
 
 This audit is the current truth source: older claims in `roadmap.md`, `CLAUDE.md`,
 or `notes/` are not current status unless this audit or `docs/CURRENT_STATUS.md`

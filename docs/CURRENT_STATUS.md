@@ -61,7 +61,7 @@ Status: **undecided** (by design until W19). The four candidate options live in
 
 ## Canonical References
 
-- Current audit: [`audits/2026-06-11_roadmap_reality_audit.md`](../audits/2026-06-11_roadmap_reality_audit.md)
+- Current audit: [`audits/2026-12-05_stall_reality_audit.md`](../audits/2026-12-05_stall_reality_audit.md)
 - Audit index + rotation protocol: [`audits/README.md`](../audits/README.md)
 - Plan: [`roadmap.md`](../roadmap.md) · Design rationale: [`notes/curriculum_design.md`](../notes/curriculum_design.md)
 - Deferred scope: [`docs/plans/active/DEFERRED_IDEAS.md`](plans/active/DEFERRED_IDEAS.md)
