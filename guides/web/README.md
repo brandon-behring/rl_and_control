@@ -1,26 +1,26 @@
-# rlc-scaffold
+# rl-and-control guide (Astro/MDX)
 
-Built with [`@brandon_m_behring/book-scaffold-astro`](https://github.com/brandon-behring/book-scaffold-astro) (academic profile, v4.11.0).
+The public book for this repo, built on
+[`@brandon_m_behring/book-scaffold-astro`](https://github.com/brandon-behring/book-scaffold-astro)
+(academic profile; the version is pinned in `package.json`). Live, pre-release, at
+<https://rl-and-control-guide.brandon-behring.dev>.
 
 ## Getting started
 
 ```bash
-npm install
+npm ci
 npm run dev    # http://localhost:4321
 ```
 
 ## Authoring
 
-Chapters live under `src/content/chapters/*.mdx`. The starter `week01-hello-world.mdx` shows the frontmatter shape and basic component usage.
+Chapters live in `src/content/chapters/ch##-<slug>.mdx`; `ch01-mdp-dp.mdx` is the template.
+The authoring contract is the top-level [`STYLE.md`](../../STYLE.md); the per-week workflow is
+[`docs/AUTHORING_PLAYBOOK.md`](../../docs/AUTHORING_PLAYBOOK.md).
 
-Available components are documented in the toolkit's [PACKAGE_DESIGN.md §10](https://github.com/brandon-behring/book-scaffold-astro/blob/v3.0/PACKAGE_DESIGN.md#10-mdx-import-patterns).
+## Gates and deploy
 
-## Build + deploy
-
-```bash
-npm run validate    # pre-flight content checks
-npm run build       # → dist/
-npx wrangler deploy
-```
-
-See `wrangler.toml` for deploy config (this scaffold uses the Cloudflare **Workers** + Static Assets shape — default for the academic preset).
+Run the gates from the repo root: `make check` (lint, status freshness, full build) is what CI's
+Validate workflow runs. Deploys are automatic: a push to `main` that touches the guide runs
+`.github/workflows/deploy.yml` (Cloudflare Workers + Static Assets; config in `wrangler.toml`).
+Do not deploy by hand.

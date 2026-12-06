@@ -38,10 +38,8 @@ wandb/
 runs/
 tensorboard_logs/
 
-# PDFs — ignore by default, allow guide deliverables
+# PDFs — never tracked: papers and books live in research-kb (see CLAUDE.md Guardrails)
 *.pdf
-!guides/output/main.pdf
-!guides/figures/
 
 # Notebooks
 .ipynb_checkpoints/

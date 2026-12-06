@@ -36,8 +36,8 @@ Read-only: you produce a review, not edits.
 - **References**: forward references explicit ("§13's LQR result"); backward
   references mandatory when building on prior chapters.
 
-Note: STYLE.md §10 is a lean starter (deferred), so calibrate to the *intent*
-above plus lived practice in already-authored chapters.
+STYLE.md §10 (voice and pedagogy) is codified from Ch. 1; judge against it, and use lived
+practice in the most recent authored chapter where §10 is silent.
 
 ## What you review
 

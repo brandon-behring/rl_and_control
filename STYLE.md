@@ -1,11 +1,11 @@
 # STYLE.md — authoring conventions for the rl_and_control guide
 
 This file codifies the **stable, mechanically-enforced** authoring conventions
-for the Astro/MDX academic book under `guides/web/`. It is intentionally a
-**lean starter**: the cross-repo-stable rules (frontmatter, citations,
-cross-references, components, macros, the validate gate) are fixed here now;
-the *lived-practice* conventions (exercise counts, section structure, voice)
-are deferred and will be codified from Week 1 as real chapters establish them.
+for the Astro/MDX academic book under `guides/web/`. It began as a **lean
+starter** holding only the cross-repo-stable rules (frontmatter, citations,
+cross-references, components, macros, the validate gate); the lived-practice
+conventions were then codified from Ch. 1 — exercises in §7, voice and pedagogy
+in §10 — and every section here now binds.
 
 **Drift rule (§12).** When a chapter introduces a convention this document
 doesn't cover, update STYLE.md in the same commit. If this document and the most
@@ -46,23 +46,34 @@ All three `part` values validate: `guides/web/src/content.config.ts` extends
 the academic schema's enum with `control`/`convergence` (resolved 2026-06-11;
 ch11-ch14 ship with `part: control` CI-green — see §13).
 
-**Optional `provenance:` block** *(ssm-foundations import; adopt from ch15
-forward, no backfill)* — an audit trail appended after the five required fields:
+**`provenance:` block** *(ssm-foundations import; from ch15 forward, no backfill)* —
+appended after the five required fields. The template for every new chapter is the
+**minimal form** (W15 decision R3; ch15 uses it):
 
 ```yaml
 provenance:
   ai_tools: [Claude Code]
-  audit_history:
-    - { date: 2026-06-11, type: roadmap-reality, file: audits/archive/2026-06-11_roadmap_reality_audit.md }
-  citation_backstop: research-kb
+  citation_backstop: research-kb   # or `manual` when sources were checked by hand
 ```
 
-Every `file:` referenced must exist in this repo.
+`audit_history` is optional and added only when a dated audit file reviews the chapter:
+
+```yaml
+  audit_history:
+    - { date: 2026-12-05, type: stall-reality, file: audits/2026-12-05_stall_reality_audit.md }
+```
+
+Every `file:` referenced must exist in this repo; when an audit is archived, repoint
+the entry to `audits/archive/`.
 
 **Pre-release banner.** While the site is pre-release, every chapter carries
-`<PreReleaseBanner state="alpha" … />` immediately after its import block
-(stamped across ch01-ch14 on 2026-06-11; new chapters copy the line from any
-existing chapter). Remove repo-wide at the 1.0 release.
+`<PreReleaseBanner state="alpha" … />` immediately after its import block; new
+chapters copy the line from any existing chapter. The message names **no week
+count** ("chapters are published as they are authored, and the chapter list shows
+which exist"), because a count goes stale in every other chapter each time one
+lands (audit 2026-12-05 F11). A chapter without companion code says so in its
+banner instead of claiming pinned numbers (ch10). Remove repo-wide at the 1.0
+release.
 
 **Opening NoteBox.** Every chapter opens with a single `<NoteBox>` titled
 "Chapter X — at a glance" containing **Goal** (1–2 sentences), **Reading time**,
@@ -71,8 +82,8 @@ contributes to the dynamic-programming spine — e.g. the LQR/Bellman/Riccati
 identity, MPC as online approximate DP).
 
 **Section structure.** Positional, not numeric: content sections → "What's
-next" → Exercises → Solutions → Companion code, in that order. *Exact exercise
-counts and section depth are deferred to Week 1 (§7).*
+next" → Exercises → Companion code, in that order. Solutions are not a section:
+each sits inline under its exercise (§7), which also fixes the exercise count.
 
 ---
 
@@ -308,8 +319,7 @@ Before advancing a chapter's `status:`, verify:
 
 ## 12. Drift and updates
 
-See the drift rule at the top. Deferred sections (§7, §10) are filled from Week 1
-onward. New deliberate deviations get an entry in §13.
+See the drift rule at the top. New deliberate deviations get an entry in §13.
 
 ## 13. Known exceptions
 
@@ -322,7 +332,7 @@ onward. New deliberate deviations get an entry in §13.
   manually as `"<week>.<k>"` (e.g. `1.1`, `1.2`) — a per-kind counter within the
   chapter. Corollaries and proofs take the slug-only id form (no prefix in the
   linter's allowed set).
-- **Survey / `chapter_only` exercises.** §7's "at least one (Prove) and one
+- **Survey / `prose_only` exercises.** §7's "at least one (Prove) and one
   (Implement)" presupposes a companion. A reading-and-synthesis chapter with no
   companion (e.g. Week 10's robotics survey, `ch10`) may use analysis/extension tags
   — (Compute) / (Derive) / (Extend) — instead; the absence of (Prove)/(Implement)

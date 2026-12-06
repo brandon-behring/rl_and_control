@@ -10,6 +10,9 @@ JSON consumed at `brandon-behring.dev/lab/research-graph/`.
 |---|---|
 | `sync_to_kb.py` | Parse `references/paper_index.md`, subprocess research-kb's `ingest_rl_subset.py` for `[downloaded]` arxiv papers, update statuses in paper_index.md to `[in-kb]` (in-place). |
 | `build_graph_export.py` | Parse `references/paper_index.md`, subprocess `research-kb graph export`, merge overlay metadata (section, key_finding), apply node-id curation overrides from `references/graph_overrides.json` + recompute short display labels, write `exports/rl_citation_graph.json`. |
+| `backfill_anchor_aliases.py` | One-shot, idempotent research-kb maintenance (2026-05-25): adds canonical-title `metadata.aliases` and year fixes to the anchor sources (Sutton-Barto, Sutton PG, Bertsekas RL&OC, DP&OC Vol. 1) so `research-kb graph export --role anchor.rl_optimal_control` resolves their citations. Run from research-kb: `cd ~/Claude/research-kb && uv run python ~/Claude/rl_and_control/scripts/backfill_anchor_aliases.py`. No make target; re-run only if the anchors are re-ingested. |
+| `check-bibkeys.mjs` · `check-xref-labels.mjs` · `check-roadmap-lines.mjs` | Guide content linters behind `make lint` (bibkey format and `<Cite>` resolution; Theorem/Figure id format; chapter `roadmap_lines` vs `roadmap.md`). |
+| `generate-status.mjs` | Regenerates `docs/STATUS.md` (`make status-snapshot`) and enforces its 14-day freshness gate (`make status-check`). |
 
 ## Makefile targets
 
@@ -79,6 +82,5 @@ verbatim (no post-export step).
 - **brandon-behring.dev is a pure consumer** — reads the committed JSON
   and renders with Cytoscape.js.
 
-This split is documented in
-`~/.claude/plans/i-want-to-think-wobbly-stroustrup.md` and in
-`~/.claude/projects/-home-brandon-behring-Claude-brandon-behring-dev/memory/research-kb-pipeline-pattern.md`.
+This README is the record of that split (the original design notes were session
+plan files outside the repo and are not kept).

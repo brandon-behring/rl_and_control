@@ -25,7 +25,7 @@ Status vocabulary: `DEFERRED` (re-entry condition named) ·
   - **Future**: none planned.
   - **Status**: OUT_OF_SCOPE.
 
-## Hardware-blocked (24 GB GPU; RTX 3090 upgrade planned Q2-Q3 2026)
+## Hardware-blocked (24 GB GPU; none acquired, no date set — the Q2-Q3 2026 plan lapsed)
 
 - **Pixel-based world models** (DreamerV3 on Atari, pixel S4WM, capstone O2's
   pixel variant) — state-based variants proceed on the 2070S.
@@ -42,10 +42,12 @@ Status vocabulary: `DEFERRED` (re-entry condition named) ·
 
 ## Infrastructure
 
-- **research-kb domains `reinforcement_learning` + `control_theory`**
-  - **Why deferred**: FTS5-fallback search suffices for current authoring.
-  - **Status**: DEFERRED.
-- **Embed daemon deployment** — same rationale. **Status**: DEFERRED.
+- **research-kb domain `control_theory`**
+  - **Why deferred**: the `reinforcement_learning` domain already holds this curriculum's
+    control texts and papers (49 sources on 2026-12-05), and hybrid FTS + vector search is
+    live; a separate domain would split one reading list in two.
+  - **Status**: DEFERRED. (The former "embed daemon" deferral is closed: vector scores
+    are returned as of 2026-12-05.)
 - **`provenance:` frontmatter backfill for ch01-ch14**
   - **Why deferred**: optional field; new chapters adopt it from ch15 forward
     (STYLE.md §1); backfilling 14 chapters adds churn without reader value.

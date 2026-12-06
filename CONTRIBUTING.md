@@ -70,7 +70,7 @@ documented in [`CLAUDE.md`](CLAUDE.md); the live per-chapter snapshot is
 
 - [`roadmap.md`](roadmap.md) — the canonical 28-week syllabus (the plan)
 - [`guides/web/src/content/chapters/`](guides/web/src/content/chapters/) —
-  chapter MDX files (14 of 28 authored as of the latest
+  chapter MDX files (the authored count is in
   [STATUS.md](docs/STATUS.md))
 - [`experiments/`](experiments/) — Python / JAX / Julia companion code
 - [`audits/`](audits/) — dated claim-vs-artifact audits

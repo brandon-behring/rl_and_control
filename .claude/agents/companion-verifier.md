@@ -41,7 +41,7 @@ is NOT a failure.
    the suites pin the same numbers to a stated tolerance. Read the test files; if
    parity isn't asserted anywhere it could be, flag it as a GAP.
 5. **Figure <-> prose consistency** — for every `<Figure>` the chapter references:
-   (a) the file exists under `guides/web/public/figures/<slug>/`; (b) the caption
+   (a) the file exists under `guides/web/public/figures/ch##/` (STYLE.md §6); (b) the caption
    credits a real producer script under `experiments/`; (c) quantitative caption
    claims (magnitudes, convergence rates) are consistent with what the tests
    assert. Caption-vs-actual mismatch is a truthfulness debt.
@@ -50,9 +50,12 @@ is NOT a failure.
 
 - Tests must validate **mathematical correctness** (convergence to known optima,
   Bellman residual → 0, etc.), not just "runs" — per CLAUDE.md testing standards.
-- The `make companion-*-tests` Makefile targets land in Phase 1.2; until then, run
-  the pytest/julia commands directly. If `.venv/bin/pytest` is missing, report the
-  setup command rather than guessing — **do not silently skip**.
+- There are no per-week make targets. Run one week directly —
+  `PYTHONPATH=. .venv/bin/python -m pytest experiments/python/weekNN -q` (and `experiments/jax/weekNN`),
+  `julia --project=experiments/julia experiments/julia/weekNN/runtests.jl` — or a whole lane
+  through the tier gates `make test-unit` / `make test-integration` / `make test-validation` and
+  `make test-julia`. If `.venv/bin/python` is missing, report the setup command
+  (`uv sync --frozen --extra dev --extra jax`) rather than guessing — **do not silently skip**.
 
 ## Output format
 

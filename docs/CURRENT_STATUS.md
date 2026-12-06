@@ -6,52 +6,53 @@ Mechanical metrics — the per-chapter table, rollups, companion counts — live
 deliberately **not** repeated here: if a number appears in STATUS.md, link it,
 don't copy it.
 
-**Last updated**: 2026-06-24
+**Last updated**: 2026-12-05
 
 ## Status
 
-Part I and the first five control weeks are authored and public: chapters W1-15
-(see the [STATUS.md](STATUS.md) rollup), deployed to
-`rl-and-control-guide.brandon-behring.dev` behind a pre-release banner. W15 (MPC
-fundamentals) is authored **Julia-first** — the first chapter whose companion
-lives in the Julia control lane (JuMP + OSQP), with the terminal-ingredient
-theorem as the rigorous DP bridge. The active spine is the Part II tail (W16-18,
-nonlinear/robust MPC → adaptive → robust). Companion code is Python-complete for
-the authored weeks, with one JAX exemplar (week01, parity-locked to the NumPy
-reference) and the **Julia control lane now spanning weeks 11-15**
-(ControlSystems.jl + JuMP/OSQP); the B1 backfill (Julia W12-13) is complete. The
-capstone is undecided until the W19 gate.
+**Paused at W15; re-scope in progress.** Chapters W1-15 are authored and public (see the
+[STATUS.md](STATUS.md) rollup), deployed to `rl-and-control-guide.brandon-behring.dev` behind
+a pre-release banner. The spine stopped after W15 (MPC fundamentals, Julia-first) on
+2026-06-24; nothing moved for 164 days, while CI and the local environment decayed. The
+2026-12-05 stall audit ([`audits/2026-12-05_stall_reality_audit.md`](../audits/2026-12-05_stall_reality_audit.md))
+re-ran every gate, fixed the quick findings, and feeds a re-scope proposal that is walked with
+the owner before `roadmap.md` changes. Until then the roadmap's next spine week is W16
+(nonlinear and economic MPC).
 
-## Verified Baseline (live, 2026-06-24)
+Ch. 10 (robotics survey) is `prose_only`: the roadmap asks for no code that week. Companion
+code is Python-complete for the other authored weeks, with one JAX exemplar (week01,
+parity-locked to the NumPy reference) and the Julia control lane at weeks 11-13 and 15
+(ControlSystems.jl + JuMP/OSQP). An elective, ch29 (Zermelo time-optimal navigation), is
+authored on the local branch `feat/ch29-zermelo`, graded in the audit, and not merged; its
+placement is a re-scope decision. The capstone is undecided until the W19 gate.
 
-Gates re-run for the W15 pass (the Julia line refreshes here; the Python/JAX
-lines carry from 2026-06-11, unaffected by W15 — which added no Python tests,
-only a Julia companion and a non-test figure script):
+## Verified Baseline (live, 2026-12-05)
 
-- `make check` — all gates passed (lint + status + full Astro build, incl. ch15).
-- `make test-julia` — 213 passed (control lane weeks 11-15: week11 14 + week12 +
-  week13 + week15; same literal pins as the Python suites). Green in CI.
-- `make test-unit` / `make test-integration` — re-run green via the pre-commit /
-  pre-push hooks this pass.
-- ch15 reviewed by all five subagents (prose-pedagogy, chapter-auditor,
-  claim-skeptic, companion-verifier, citation-link-auditor); findings addressed.
-- `make test` (full suite, python + jax) — 101 passed (2026-06-11, unchanged).
-- `experiments/jax/week01` — 9 passed (parity < 1e-9 vs NumPy, x64; 2026-06-11).
-- `make script-test` — 31 passed (2026-06-11).
-- `make sync-to-kb-dry-run` — clean (no arXiv rows pending; 2026-06-11).
+Every gate re-run on a restored environment (`uv sync --frozen --extra dev --extra jax`,
+`npm ci`); the audit's gate table has the commands and raw output.
+
+- `make check` — all gates passed (lint, now including `check-roadmap-lines`; status
+  freshness; full Astro build).
+- `make test` (full Python + JAX suite, all tiers, run alone) — 101 passed in 448 s, including
+  `experiments/jax/week01` (parity < 1e-9 vs NumPy, x64).
+- `make test-julia` — 213 passed (weeks 11-13 and 15).
+- `make script-test` — 40 passed.
+- `make sync-to-kb-dry-run` — clean (no arXiv rows pending).
+- Caution: run tier3 alone. With default torch threads, concurrent suites oversubscribe the
+  64-core host and the DQN test passes its 300 s timeout (audit F29, fixed in the
+  infrastructure phase).
 
 Previous baselines are superseded in place; history lives in `audits/`.
 
 ## Tracks
 
-- **Track 1 — chapter spine**: W1-15 authored; next is ch16 (nonlinear / robust
-  MPC), continuing Julia-first per the Track 2 language table.
-- **Track 2 — companion backfill**: B1 (Julia W12-13) **complete** (paired with
-  W15); the Julia control lane now spans weeks 11-15. Next unit: B2 (JAX W7+W9),
-  paired with W16-17. B5 stays deferred under the escape clause.
-- **Track 3 — capstone**: GATE NOT REACHED. Decision due end of W19; inputs
-  and consequence in `roadmap.md` §Capstone Gate; dependency matrix in
-  `notes/curriculum_design.md` §2.
+- **Track 1 — chapter spine**: W1-15 authored; the roadmap's next week is ch16 (nonlinear and
+  economic MPC). Cadence and the shape of the remaining weeks are re-scope decisions.
+- **Track 2 — companion backfill**: B1 (Julia W12-13) **complete** (paired with W15). B2 (JAX
+  W7+W9) and B3-B4 have not started; whether they stay, fold into chapters, or go is a
+  re-scope decision. B5 stays deferred under the escape clause.
+- **Track 3 — capstone**: GATE NOT REACHED. Decision due end of W19; inputs and consequence in
+  `roadmap.md` §Capstone Gate; dependency matrix in `notes/curriculum_design.md` §2.
 
 ## Capstone Gate
 
@@ -65,7 +66,7 @@ Status: **undecided** (by design until W19). The four candidate options live in
 - Audit index + rotation protocol: [`audits/README.md`](../audits/README.md)
 - Plan: [`roadmap.md`](../roadmap.md) · Design rationale: [`notes/curriculum_design.md`](../notes/curriculum_design.md)
 - Deferred scope: [`docs/plans/active/DEFERRED_IDEAS.md`](plans/active/DEFERRED_IDEAS.md)
-- Authoring contract: [`STYLE.md`](../STYLE.md) · Mechanical snapshot: [`STATUS.md`](STATUS.md)
+- Authoring contract: [`STYLE.md`](../STYLE.md) · Per-week workflow: [`AUTHORING_PLAYBOOK.md`](AUTHORING_PLAYBOOK.md) · Mechanical snapshot: [`STATUS.md`](STATUS.md)
 
 ## Working Rules
 

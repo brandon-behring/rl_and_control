@@ -29,4 +29,4 @@ Concrete project ideas with hardware requirements and curriculum prerequisites.
 ---
 
 *Hardware note: RTX 2070S (8GB) handles all state-based RL and MPC work.
-Pixel-based world models and large-scale sim-to-real need RTX 3090 upgrade.*
+Pixel-based world models and large-scale sim-to-real need a 24 GB GPU (RTX 3090-class), not acquired as of 2026-12-05.*

@@ -5,11 +5,13 @@ fundamentals to convergence, built around one spine: **dynamic programming as
 the bridge** from tabular RL to LQR, MPC, model-based RL, and modern MPC/RL
 hybrids.
 
-> **Status — alpha (updated 2026-06-24)**: 14 of 28 chapters authored (13
-> `implemented`, ch10 `chapter_only`). The arc spans RL foundations (W1–10),
-> control theory (W11–18), and convergence (W19–28). Python companions cover
-> W1–14, with JAX (`week01`) and Julia (`week11–13`) parity exemplars. The
-> Astro/MDX guide is live (pre-release) at
+> **Status — alpha (updated 2026-12-05)**: 15 of 28 chapters authored (14
+> `implemented`, ch10 `prose_only`). The arc spans RL foundations (W1–10),
+> control theory (W11–18), and convergence (W19–28). Authoring paused after W15
+> (2026-06-24); the remaining scope is being re-planned — see the
+> [2026-12-05 audit](audits/2026-12-05_stall_reality_audit.md). Python companions
+> cover W1–14; W15 is Julia-first; JAX (`week01`) and Julia (`week11–13`, `week15`)
+> carry parity-locked suites. The Astro/MDX guide is live (pre-release) at
 > **[rl-and-control-guide.brandon-behring.dev](https://rl-and-control-guide.brandon-behring.dev)**.
 > Expect breaking changes to chapter structure and prose; substantive feedback
 > welcome via issues.
@@ -63,12 +65,12 @@ exercises, companions) lives in [`docs/STATUS.md`](docs/STATUS.md).
 | 7 | `implemented` | foundations | Policy gradient foundations |
 | 8 | `implemented` | foundations | Actor-critic, GAE, PPO, TRPO |
 | 9 | `implemented` | foundations | Off-policy continuous control |
-| 10 | `chapter_only` | foundations | RL robotics survey |
+| 10 | `prose_only` | foundations | RL robotics survey |
 | 11 | `implemented` | control | State-space models and transfer functions |
 | 12 | `implemented` | control | Stability, controllability, observability |
 | 13 | `implemented` | control | LQR/LQG — the exact DP-control meeting point |
 | 14 | `implemented` | control | Nonlinear control |
-| 15 | `planned` | control | MPC fundamentals |
+| 15 | `implemented` | control | MPC fundamentals |
 | 16 | `planned` | control | Nonlinear and economic MPC |
 | 17 | `planned` | control | Adaptive control |
 | 18 | `planned` | control | Robust control essentials |
@@ -92,9 +94,9 @@ docs/STATUS.md         Auto-generated metrics snapshot (never hand-edit)
 docs/plans/            Active plan documents + DEFERRED_IDEAS.md
 audits/                Dated claim-vs-artifact audits (one canonical at a time)
 experiments/
-  python/              PyTorch/Gymnasium/SB3 RL implementations (W1-14)
+  python/              PyTorch/Gymnasium RL + scipy/python-control (W1-14)
   jax/                 Brax, differentiable MPC, vectorized RL (exemplar: week01)
-  julia/               ControlSystems.jl, JuMP MPC, Lyapunov (exemplars: week11-13)
+  julia/               ControlSystems.jl, JuMP/OSQP MPC (week11-13, week15)
   refs/                Cloned reference repos, gitignored
 guides/
   web/                 Astro/MDX academic book (book-scaffold-astro) — primary surface

@@ -81,4 +81,11 @@ curriculum should be informed by what the capstone actually needs.
 | 2026-06-11 | Three-track execution model adopted (spine / backfill / gated capstone) | single-track linear plan; full-parallel three-language authoring | `roadmap.md` §Execution Model |
 | 2026-06-11 | Exemplar-first backfill: JAX week01 + Julia week11 set the pattern; B1-B5 scheduled | backfilling all of W1-14 before resuming the spine | `roadmap.md` Track 2; `experiments/{jax,julia}/` |
 | 2026-06-11 | Capstone selection deferred to a hard W19 gate | committing to a capstone today | `roadmap.md` §Capstone Gate |
+| 2026-06-11 | W15 D1: Julia backfill B1 (W12-13) first, then ch15, so the MPC companion imports a tested Julia `dare_gain` | ch15 first (duplicated Riccati code); one interleaved pass | `docs/plans/archive/2026-06-11_w15_mpc_fundamentals.md` |
+| 2026-06-11 | W15 D2: full terminal-ingredient stability theorem (MPC value function as Lyapunov function — the DP bridge made rigorous) | statement plus sketch | ch15 Theorems 15.1-15.2 |
+| 2026-06-11 | W15 D3/D4: Julia-only companion (JuMP + OSQP) on the discrete double integrator, parity via the week13 literals | a thin Python QP mirror; a cart-pole linearization | `experiments/julia/week15/` |
+| 2026-06-11 | W15 D5: two-rail parity bar — analytic KKT solve < 1e-9, OSQP ~1e-6 with polish; never claim 1e-9 from ADMM | one 1e-9 bar for both rails | `experiments/julia/week15/runtests.jl`; STYLE §8 |
+| 2026-06-11 | W15 R3: minimal `provenance:` (`ai_tools` + `citation_backstop`) is the template for ch16 on | carrying `audit_history` in every chapter | STYLE §1 (written in 2026-12-05) |
+| 2026-12-05 | E-E Zermelo elective (ch29) taken out of deferral; authored on the local branch `feat/ch29-zermelo`, graded but not merged; its placement is re-scope decision D5 | leaving it deferred | `audits/2026-12-05_stall_reality_audit.md` §Chapter grades |
+| 2026-12-05 | Stall audit scope (owner Q&A): fold ch29 into the audit; fix quick items, then infrastructure; re-plan the remaining scope option by option before `roadmap.md` changes | audit only; re-scope by fiat | `docs/plans/active/2026-12-05_reality_audit_and_rescope.md` |
 | (W19) | Capstone = O_ | … | here, `docs/CURRENT_STATUS.md`, DEFERRED_IDEAS |

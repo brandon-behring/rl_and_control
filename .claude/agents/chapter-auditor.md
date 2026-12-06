@@ -54,15 +54,15 @@ so and stop.
    new bibkeys match `<firstauthor><year><firstword>`. (STYLE.md §5)
 8. **Figures** — `src` under `/figures/ch##/`; alt + caption describe the ACTUAL
    figure content (not wished-for); caption credits the producer companion. (STYLE.md §6)
-9. **Exercises** — STYLE.md §7 is deferred (the count/split convention is
-   established from Week 1). Until §7 is fixed, check that exercises reinforce the
-   chapter's load-bearing ideas and that short solutions are inline / long
-   solutions in a dedicated late section; do NOT enforce a hardcoded count.
+9. **Exercises** — STYLE.md §7: 4–6 exercises, each tagged by mode (Prove / Derive /
+   Compute / Implement / Extend), with at least one Prove and one Implement unless a §13
+   exception applies; every solution inline in a collapsed `<details>` block directly
+   below its exercise (no separate solutions section); exercises reuse the chapter's
+   running objects.
 10. **Margin notes** — topically tied, additive, not load-bearing. (STYLE.md §9)
 11. **No emojis** anywhere in prose/frontmatter. (STYLE.md §11)
 
-Honor `STYLE.md` §13 "Known exceptions" (currently empty) — do not flag
-documented deviations once they exist.
+Honor `STYLE.md` §13 "Known exceptions" — do not flag the deviations it documents.
 
 ## Commands you run (read-only gates, from repo root)
 

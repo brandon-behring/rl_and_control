@@ -12,6 +12,12 @@ the changelog and re-scan the sources below.
 ## Changelog
 
 - 2026-06-01 — created (Phase 0). Baseline.
+- 2026-12-05 — partial refresh during the stall audit (two quarterly cycles missed). Checked
+  live: GitHub releases only — SB3 v2.9.2 (2026-10-26; `uv.lock` holds 2.8.0, and nothing
+  imports SB3 yet, audit F7), Brax v0.14.2 (2026-03-15; only in the `jax-cuda` extra, not in
+  the `dev`+`jax` env the gates use), acados v0.6.1 (2026-11-19), CasADi 3.8.2 (2026-10-27), TD-MPC2 no tagged
+  release (last push 2026-10-20), CleanRL unchanged since v1.0.0 (2022). Not re-scanned:
+  arXiv, venues, authors — deferred to the first Part III week, when they matter again.
 
 ## Sources & cadence
 

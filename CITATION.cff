@@ -13,7 +13,10 @@ authors:
     email: brandon.m.behring@gmail.com
 repository-code: "https://github.com/brandon-behring/rl_and_control"
 url: "https://rl-and-control-guide.brandon-behring.dev"
-license: MIT
+# Code under MIT (LICENSE); prose and figures under CC-BY-4.0 (LICENSE-CONTENT).
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - reinforcement-learning
   - control-theory
