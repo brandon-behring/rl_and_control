@@ -135,8 +135,8 @@ under `guides/chapters-latex-archive/` (notation reference only).
 
 ## Guardrails
 
-- This is a learning repo — `/prototype` mode is appropriate
-- Experiments producing publishable results should be `/refactor`ed
+- This is a learning repo — the `/rapid-prototyping` skill's mode is appropriate
+- Experiments producing publishable results should go through the `/refactoring-code` skill
 - Never commit large model checkpoints, datasets, or D4RL data
 - Papers and books live in research-kb, not here
 - PDFs are gitignored; paths recorded in `books_to_acquire.md`
