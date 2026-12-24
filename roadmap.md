@@ -105,7 +105,7 @@ the dependency matrix in `notes/curriculum_design.md` §2.
 
 ## Hardware
 
-- CPU: 64-core AMD Threadripper 3990X, 256 GB RAM.
+- CPU: 64-core AMD Threadripper 3990X, 128 GB RAM.
 - GPU: RTX 2070S 8 GB.
 - Weeks 1-5: no GPU required.
 - Weeks 6-10: GPU helpful for DQN/Atari and continuous-control baselines.
@@ -545,7 +545,7 @@ are available.
 **Core question**: How far can Bertsekas's claim that MPC and RL are unified by
 dynamic programming be pushed before it becomes only conceptual?
 
-**Read**: Bertsekas RL+OC Vol I; IFAC 2024 MPC/RL paper; Grune 2019; synthesis
+**Read**: Bertsekas RL+OC (2019); IFAC 2024 MPC/RL paper; Grune 2019; synthesis
 survey.
 
 **Code**: Implement one-step rollout with approximate value functions on a small

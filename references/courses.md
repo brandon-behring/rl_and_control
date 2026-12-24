@@ -2,7 +2,7 @@
 
 Free and owned course resources for the RL + Control Theory curriculum.
 
-**Last updated**: 2026-03-31
+**Last updated**: 2026-12-24
 
 ---
 
@@ -35,7 +35,7 @@ Free and owned course resources for the RL + Control Theory curriculum.
 | **Instructor** | Emma Brunskill |
 | **Institution** | Stanford University |
 | **URL** | https://web.stanford.edu/class/cs234/ |
-| **Format** | Full semester, YouTube (Winter 2019) + assignments |
+| **Format** | Full semester, latest edition Winter 2026; assignments with starter code |
 | **Notes** | Rigorous treatment with emphasis on exploration-exploitation, batch RL, and safety. Assignments available with starter code. Good complement to Levine (more theoretical). |
 
 ### DeepMind x UCL Lecture Series
@@ -66,7 +66,7 @@ Free and owned course resources for the RL + Control Theory curriculum.
 
 | Field | Value |
 |-------|-------|
-| **Instructor** | Zachary Manchester |
+| **Instructor** | Zachary Manchester (Spring 2025); Christopher Atkeson (Spring 2026, https://www.cs.cmu.edu/~cga/dynopt/) |
 | **Institution** | Carnegie Mellon University |
 | **URL** | https://optimalcontrol.ri.cmu.edu/ |
 | **Format** | Full semester, lecture notes + assignments |
@@ -109,6 +109,21 @@ Free and owned course resources for the RL + Control Theory curriculum.
 | **URL** | https://aleksandarhaber.com/ |
 | **Format** | 250+ free tutorials (blog + video) |
 | **Notes** | Step-by-step MPC tutorials with Python/MATLAB code. Covers linear MPC, nonlinear MPC, Kalman filtering, and system identification. Practical complement to Rawlings textbook. |
+
+### More open courses and textbooks
+
+| Source | Latest edition | Use here |
+|---|---|---|
+| [CS 224R: Deep RL](https://cs224r.stanford.edu/) (Finn, Stanford) | Spring 2026 | Offline RL, goal-conditioned and multi-task RL |
+| [AA 203: Optimal and Learning-Based Control](https://stanfordasl.github.io/aa203/sp2526/) (Pavone & Gammelli, Stanford) | Spring 2026 | Second bridge course beside 16-745 |
+| [Dynamic Programming and Optimal Control](https://idsc.ethz.ch/education/lectures/optimal-control.html) (D'Andrea, ETH) | Autumn 2026 | DP from the control side, with Bertsekas's notation |
+| [Optimal Control and Estimation](https://hankyang.seas.harvard.edu/OptimalControlEstimation/) and [Optimal Control and RL](https://hankyang.seas.harvard.edu/OptimalControlReinforcementLearning/) (Yang, Harvard) | 2023, 2025 | Two online books that cover both halves of this curriculum |
+| [RL theory lecture notes](https://rltheory.github.io/) (Szepesvári) | current site | Approximate DP, planning and lower bounds |
+| [Reinforcement Learning: Theory and Algorithms](https://rltheorybook.github.io/rltheorybook_ABJKS.pdf) (Agarwal, Brantley, Jiang, Kakade & Sun) | draft of 2026-06-27 | Sample complexity, policy-gradient theory |
+| [Foundations of RL and Interactive Decision Making](https://arxiv.org/abs/2312.16730) (Foster & Rakhlin) | v3, 2026-12-04 | Exploration and decision-estimation theory |
+| [Reinforcement Learning: An Overview](https://arxiv.org/abs/2412.05265) (Murphy) | v5, 2025-12-01 | Broad, current survey |
+| [Control Systems and Reinforcement Learning](https://meyn.ece.ufl.edu/control-systems-and-reinforcement-learning/) (Meyn) | free draft, 2022 | Stochastic approximation and the ODE method |
+| [Mathematical Foundations of RL](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning) (Zhao) | 2025 | Slow, fully derived introduction |
 
 ---
 
@@ -180,7 +195,7 @@ Free and owned course resources for the RL + Control Theory curriculum.
 |-------|-------|
 | **URL** | https://github.com/google/brax |
 | **Format** | Interactive Colab notebooks |
-| **Notes** | JAX-based physics engine with built-in RL training. Interactive notebooks for PPO, SAC, ARS on simulated robotics tasks. Hardware-accelerated environments. |
+| **Notes** | JAX-based physics engine with built-in RL training. **Unmaintained since 2026-12-05**; the notebooks fail with JAX 0.10 or later. The MuJoCo MJX tutorial (https://github.com/google-deepmind/mujoco, `mjx/tutorial.ipynb`) replaces them for simulation only: its training sections call Brax PPO and fail in the same way, so run them with `jax<0.10`. |
 
 ### do-mpc Theory + Tutorials
 

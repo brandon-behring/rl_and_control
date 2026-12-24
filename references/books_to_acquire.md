@@ -3,7 +3,7 @@
 Complete book reference for the RL and Control Theory curriculum.
 Organized by availability and priority.
 
-**Last updated**: 2026-06-02
+**Last updated**: 2026-12-24
 
 > **On-disk audit (2026-06-02).** A full machine inventory (research-kb toolkit + filesystem,
 > page-count-verified) shows the control/RL curriculum is **essentially fully owned** — see the
@@ -164,13 +164,13 @@ Organized by availability and priority.
 
 | Field | Value |
 |-------|-------|
-| **Authors** | Petros A. Ioannou, Jing Sun |
+| **Authors** | Shankar Sastry, Marc Bodson |
 | **Publisher** | Originally Prentice Hall |
-| **Year** | 1996 |
+| **Year** | 1989 |
 | **Priority** | **P2** |
 | **Status** | `[free]` |
 | **Free PDF** | https://my.ece.utah.edu/~bodson/acscr/acscr.pdf |
-| **Why needed** | Systematic treatment of MRAC, self-tuning regulators, Lyapunov-based adaptive laws. The adaptive control chapter depends on this. |
+| **Why needed** | Systematic treatment of MRAC, self-tuning regulators, Lyapunov-based adaptive laws. |
 | **Relevant weeks** | 17 |
 
 ### Robust Adaptive Control
@@ -182,7 +182,7 @@ Organized by availability and priority.
 | **Priority** | **P3** |
 | **Status** | `[free]` |
 | **Free PDF** | https://flyingv.ucsd.edu/krstic/teaching/282/ioannousun.pdf |
-| **Why needed** | Extended treatment focusing on robustness modifications: dead-zone, sigma-modification, projection. Supplements the main Ioannou/Sun text. |
+| **Why needed** | Extended treatment focusing on robustness modifications: dead-zone, sigma-modification, projection. The searchable main text of Week 17; Sastry and Bodson (a scan without a text layer) supplements it. |
 | **Relevant weeks** | 17 (supplement) |
 
 ### Algorithms for Reinforcement Learning
@@ -244,7 +244,8 @@ Verified on disk 2026-06-02 (page counts via `pdfinfo`). Paths relative to
 | Linear System Theory and Design (1999, 350p) | Chen | `library_books/…Chen - Linear System Theory and Design…(1999).pdf` |
 | Optimal Control 3e (553p) | Lewis, Vrabie, Syrmos | `library_books/lewis_vrabie_syrmos_optimal_control_3e.pdf` |
 | Model Predictive Control 2e (821p) | Rawlings, Mayne, Diehl | `library_books/rawlings_mayne_diehl_mpc_2e.pdf` |
-| Robust Adaptive Control (834p) + Adaptive Control (196p) | Ioannou, Sun | `library_books/ioannou_sun_{robust_adaptive_control,adaptive_control}.pdf` |
+| Robust Adaptive Control (834p) | Ioannou, Sun | `library_books/ioannou_sun_robust_adaptive_control.pdf` |
+| Adaptive Control: Stability, Convergence, and Robustness (196p) | Sastry, Bodson | `library_books/ioannou_sun_adaptive_control.pdf` (the file name carries the wrong authors) |
 | Feedback Control Theory (219p) | Doyle, Francis, Tannenbaum | `library_books/doyle_francis_tannenbaum_feedback_control.pdf` |
 | Calculus of Variations and Optimal Control (254p) | Liberzon | `library_books/optimization/…Liberzon…(2012).pdf` |
 | Applied Nonlinear Control (1991, 476p) | Slotine, Li | `library_books/reinforcement_learning/slotine_li_applied_nonlinear_control_1991.pdf` *(re-extracted with MinerU 2026-06-03 — gaps 450→0, 820 eq-chunks; issue #3 CLOSED)* |
@@ -301,7 +302,7 @@ only if you specifically want that treatment.
 |-------|-----------|---------|----|------------------|
 | Nonlinear Systems 3e (2002) — *scan-only* | Khalil | 978-0-13-067389-3 | 14 | Superseded as primary by Kellett-Braun (clean); owned Slotine + Sontag |
 | Applied Nonlinear Control (1991) | Slotine, Li | 978-0-13-040890-7 | 14 | **Owned + ingested** (research-kb 2026-06-02, Docling) |
-| Adaptive Control (Dover 2008) | Åström, Wittenmark | 978-0-486-46278-3 | 17 | Owned Ioannou-Sun (×2) + Liu / Yu-Jiang ADP |
+| Adaptive Control (Dover 2008) | Åström, Wittenmark | 978-0-486-46278-3 | 17 | Owned Ioannou-Sun, Sastry-Bodson (scan) + Liu / Yu-Jiang ADP |
 | Optimal Control Theory (Dover 2004) | Kirk | 978-0-486-43484-1 | 13/16 | Owned Liberzon + Macki-Strauss + Troutman + Francis Clarke |
 | Optimal Control and Estimation (Dover 1994) | Stengel | 978-0-486-68200-6 | 13 | Owned Lewis + Åström-Murray (LQG / Kalman) |
 | Markov Decision Processes (Wiley 2005) | Puterman | 978-0-471-72782-8 | 1–2 | Owned Bertsekas *Course in RL* + DP&OC Vol I |

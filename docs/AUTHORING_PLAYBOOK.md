@@ -20,11 +20,14 @@ the last week run end to end), the authoring memory, and `STYLE.md`. Keep it in 
 3. Check `docs/plans/active/DEFERRED_IDEAS.md` before adding anything the roadmap does not ask for,
    and record there anything the week drops (a missed Implement item is a recorded deferral, never
    a silent one — audit F7).
-4. Find the week's dossier in `references/dossiers/mapping.md` (bib ledger, dataset ledger,
+4. For Weeks 16 to 28 open the week's brief first (`references/briefs/README.md`): the claim, the
+   core that fits the slot, the numbers the companion must reproduce, and the statements to avoid.
+   Then find the week's dossier in `references/dossiers/mapping.md` (bib ledger, dataset ledger,
    evidence-matrix family). Some weeks have none (W14 is "adjacent"); their citations are direct
    adds.
 5. Check readings against `references/reading_inventory.md` and research-kb
-   (`domain=reinforcement_learning`; judge hits by title — query expansion can drift off-domain).
+   (no domain filter: most of the arXiv papers are filed under another domain; judge hits by
+   title or arXiv id, and check that the source has text).
 6. A week that spans sessions or needs owner choices gets a plan file:
    `docs/plans/active/YYYY-MM-DD_wNN_<slug>.md`, committed as `plan:`. Architectural choices
    (language, theorem depth, companion system) go to the owner option by option before work starts.
@@ -34,8 +37,11 @@ the last week run end to end), the authoring memory, and `STYLE.md`. Keep it in 
 The companion pins every number the chapter states, so it is written and green before the prose
 that quotes it.
 
+0. For Weeks 16 to 28 the numbers to reproduce are in the brief, and the script beside it
+   (`references/briefs/oracles/`) computes them. It is an independent check, not the companion:
+   write the companion without copying it.
 1. Location: `experiments/<python|jax|julia>/weekNN/`. The language follows CLAUDE.md's
-   three-language convention and the week's plan (W15 was Julia-only).
+   three-language convention and the week's plan (W15 is Julia-first; Python only draws its figure).
 2. Reuse tested code from earlier weeks by import, not by copy (W15 imported week13's `dare_gain`).
 3. Tests validate mathematics, not execution: analytic identities, known optima, residuals,
    convergence on small environments to a stated bar. Every Python test carries a tier marker
