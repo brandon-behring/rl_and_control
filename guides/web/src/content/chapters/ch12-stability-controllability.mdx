@@ -3,7 +3,7 @@ week: 12
 part: control
 title: 'Stability, Controllability, and Observability'
 status: implemented
-description: 'The structural properties of a linear model knowable before any controller exists: internal stability via eigenvalues and the Lyapunov equation, controllability and observability as reachability and state-identifiability, and the duality that makes them one theory — and makes the LQR regulator and the Kalman estimator one computation.'
+description: 'The structural properties of a linear model knowable before any controller exists: internal stability via eigenvalues and the Lyapunov equation, controllability and observability as reachability and state reconstruction, and the duality that makes them one theory — and makes the LQR regulator and the Kalman estimator one computation.'
 roadmap_lines: [412, 428]
 code_path: experiments/python/week12/structural.py
 tests_path: experiments/python/week12/test_structural.py
@@ -18,18 +18,19 @@ import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/Margin
 <PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used: preset base \statevec (x) \statemat (A) \inputmat (B) \outputmat (C)
-    \spec (spectrum) \spectralradius (ρ) \rank \R, plus \defeq, and the two control
-    macros wired this chapter: \ctrbmat (𝒞, controllability matrix) and \obsvmat (𝒪,
-    observability matrix). See STYLE.md §2. */}
+    \spec (spectrum) \spectralradius (ρ) \rank \diag \stepsize (Δ) \discA \discB \R, plus
+    \defeq, \lqrgain (K), and the two control macros wired this chapter: \ctrbmat (𝒞,
+    controllability matrix) and \obsvmat (𝒪, observability matrix). See STYLE.md §2. */}
 
 **Where we are.** Week 11 built the linear state-space model and showed the transfer
 function is its coordinate-free invariant. Before designing *any* controller, three
 **structural** questions decide what is achievable on that model: is it internally
 **stable**; can the input **steer** the whole state (controllability); can the output
-**reconstruct** the whole state (observability)? These are the linear-systems analogues
-of reachability and identifiability in reinforcement learning — they bound what any
-policy or estimator can do, before optimality is even on the table. LQR and the Kalman
-filter (Week 13) will need exactly the mild weakenings of these properties.
+**reconstruct** the whole state (observability)? The last two are the linear-systems
+analogues of two questions in reinforcement learning: which states can a policy reach, and
+what does a history of observations reveal? They bound what any policy or estimator can do,
+before optimality is even on the table. LQR and the Kalman filter (Week 13) will need only
+mild weakenings of these properties.
 
 <NoteBox title="Chapter 12 — at a glance">
 **Goal.** Characterize internal stability by eigenvalue location and by the Lyapunov
@@ -39,13 +40,18 @@ the duality that makes them one theory.
 **Reading time.** ~40 minutes; ~70 with the proofs and exercises.
 
 **Key insight — the DP bridge.** Controllability is **reachability** — which states an
-input sequence can attain, the support of the reachable set under known dynamics.
-Observability is **state identifiability** from outputs — the linear shadow of the
-MDP-versus-POMDP distinction. LQR/LQG (Week 13) need only the weaker **stabilizability**
-and **detectability** (any uncontrollable / unobservable mode is already stable), which
-are precisely the conditions under which the dynamic-programming value function — the
-Riccati solution — exists and stabilizes. Stability itself is the spectral test that the
-closed-loop Bellman map is a contraction.
+input sequence can attain under known dynamics. Observability says that the **history** of
+outputs determines the state, so a filter can resolve what one output leaves open. LQR
+(Week 13) needs only weaker properties: **stabilizability** of $(\statemat,\inputmat)$
+and **detectability** of $(\statemat,Q^{1/2})$, where $Q$ is the state cost. Every mode that
+does not decay by itself must be reachable by the input and visible in the cost. If the
+input cost is positive definite, those are exactly the conditions under which the
+dynamic-programming value function — the Riccati solution — exists and its policy
+stabilizes. In discrete time, stability is also the spectral test that policy evaluation
+for a fixed gain, acting on quadratic value functions $\statevec^\top P\statevec$, contracts
+in *some* norm: its linear part has spectral radius
+$\spectralradius(\statemat-\inputmat\lqrgain)^2$. That is not the sup-norm contraction of
+Chapter 1, because there is no discount.
 </NoteBox>
 
 ## Internal stability
@@ -70,12 +76,18 @@ inside the unit disk — $\statemat$ is **Schur**, the spectral radius $\spectra
 
 The reason is the modal decomposition: solutions of $\dot{\statevec} = \statemat\statevec$
 are combinations of $e^{\lambda t}$ over the eigenvalues $\lambda$ (with polynomial
-factors at repeated eigenvalues), and $e^{\lambda t} \to 0$ iff $\operatorname{Re}\lambda < 0$;
-in discrete time the modes are $\lambda^k$, which vanish iff $|\lambda| < 1$.<MarginNote variant="note" label="Why the boundary is excluded">Eigenvalues *on* the imaginary axis (or unit circle) give marginal stability — bounded but non-decaying modes, like an undamped oscillator. Asymptotic stability is the strict, open condition.</MarginNote>
+factors when an eigenvalue is *defective*, that is, has fewer independent eigenvectors
+than its multiplicity), and $e^{\lambda t} \to 0$ iff $\operatorname{Re}\lambda < 0$;
+in discrete time the modes are $\lambda^k$, which vanish iff $|\lambda| < 1$.<MarginNote variant="note" label="Why the boundary is excluded">Eigenvalues *on* the imaginary axis (or unit circle) never give decay. Asymptotic stability is the strict, open condition.</MarginNote>
 
-Eigenvalues answer the question but require an eigendecomposition. The **Lyapunov
-equation** gives an equivalent algebraic certificate — and it is the template for the
-Riccati equation of Week 13.
+On the boundary the eigenvalue alone does not decide what happens. If it is not defective,
+its mode is bounded without decaying, like an undamped oscillator. If it is defective, the
+state can grow: the double integrator of Weeks 13 and 15, with
+$\statemat = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, has the eigenvalue 1 twice but
+only one eigenvector, and $\lVert \statemat^k \rVert$ grows like $k$.
+
+Eigenvalues answer the question. The **Lyapunov equation** gives an equivalent algebraic
+certificate — and it is the template for the Riccati equation of Week 13.
 
 <Theorem kind="theorem" n="12.2" name="Lyapunov stability theorem" id="ch12:thm:lyapunov">
 $\statemat$ is Hurwitz **iff** for every symmetric $Q \succ 0$ the **Lyapunov equation**
@@ -88,7 +100,7 @@ $\dot V = -\statevec^\top Q \statevec < 0$ along every nonzero trajectory.
 </Theorem>
 
 <Theorem kind="proof">
-($\Leftarrow$, the construction.) Suppose $\statemat$ is Hurwitz and fix $Q \succ 0$.
+($\Rightarrow$, the construction.) Suppose $\statemat$ is Hurwitz and fix $Q \succ 0$.
 Define
 $$
 P \defeq \int_0^\infty e^{\statemat^\top t}\, Q\, e^{\statemat t}\,dt .
@@ -109,16 +121,28 @@ $$
   && \text{(Hurwitz: upper limit vanishes)}
 \end{aligned}
 $$
+It is the only solution. If $P_1$ and $P_2$ both solve the equation, then $X = P_1 - P_2$
+satisfies $\statemat^\top X + X\statemat = 0$, so $e^{\statemat^\top t} X e^{\statemat t}$ has
+zero derivative. It equals $X$ at $t = 0$ and tends to $0$ as $t \to \infty$, so $X = 0$.
+
+($\Leftarrow$.) Let $P \succ 0$ solve the equation for some $Q \succ 0$, and let
+$\statemat v = \lambda v$ with $v \neq 0$, possibly complex. Multiplying the equation by
+$v^*$ and $v$ gives $-v^* Q v = 2\operatorname{Re}(\lambda)\, v^* P v$. Both $v^* Q v$ and
+$v^* P v$ are positive, so $\operatorname{Re}\lambda < 0$.
+
 The Lyapunov-function claim follows by differentiating $V(\statevec) = \statevec^\top P \statevec$
-along $\dot{\statevec} = \statemat\statevec$: $\dot V = \statevec^\top(\statemat^\top P + P\statemat)\statevec = -\statevec^\top Q \statevec < 0$.
-The converse — a positive-definite $P$ forcing the spectrum into the open left
-half-plane — is the standard direction in <Cite key="sontag1998mathematical" />. $\qquad\blacksquare$
+along $\dot{\statevec} = \statemat\statevec$: $\dot V = \statevec^\top(\statemat^\top P + P\statemat)\statevec = -\statevec^\top Q \statevec < 0$. $\qquad\blacksquare$
 </Theorem>
+
+In discrete time a sum replaces the integral. By the same argument, $\statemat$ is Schur
+**iff** for every symmetric $Q \succ 0$ the equation $\statemat^\top P\statemat - P = -Q$
+has a unique solution $P$, and that $P$ is symmetric positive definite. The solution is
+$P = \sum_{k \ge 0} (\statemat^\top)^k Q\,\statemat^k$. Weeks 13 and 15 use this form.
 
 So stability has two faces: a spectral test (eigenvalues) and an algebraic certificate
 (a quadratic energy $V$ that strictly decreases). The Lyapunov view generalizes to
-nonlinear systems (Week 14) and, with a control term added, becomes the Riccati equation
-that solves LQR (Week 13).
+nonlinear systems (Week 14) and, with a control term subtracted, becomes the Riccati
+equation that solves LQR (Week 13).
 
 ## Controllability
 
@@ -140,7 +164,9 @@ has full row rank, $\rank\,\ctrbmat = n$.
 
 Only powers up to $\statemat^{n-1}$ appear: by the Cayley–Hamilton theorem $\statemat^n$
 is a linear combination of $I, \statemat, \dots, \statemat^{n-1}$, so higher powers add
-no new directions.<MarginNote variant="note" label="Reachable subspace">The column space of $\ctrbmat$ is exactly the **reachable subspace** — the states an input can attain from the origin. Full rank means it is all of $\R^n$; a rank deficit names a direction no input can excite.</MarginNote> An equivalent test uses the **controllability Gramian**
+no new directions.<MarginNote variant="note" label="Reachable subspace">The column space of $\ctrbmat$ is exactly the **reachable subspace** — the states an input can attain from the origin. Full rank means it is all of $\R^n$; a rank deficit names a direction no input can excite.</MarginNote>
+
+An equivalent test uses the **controllability Gramian**
 $W_c = \int_0^T e^{\statemat\tau}\inputmat\inputmat^\top e^{\statemat^\top\tau}\,d\tau$,
 which is positive definite iff $(\statemat,\inputmat)$ is controllable; for Hurwitz
 $\statemat$ the infinite-horizon Gramian solves a Lyapunov equation
@@ -154,9 +180,12 @@ the state?
 
 <Theorem kind="definition" n="12.3" name="Observability" id="ch12:def:observability">
 The pair $(\statemat,\outputmat)$ is **observable** if the initial state $\statevec_0$
-can be uniquely determined from the output $y(\cdot)$ over any finite interval (the input
+can be uniquely determined from the output $y(\cdot)$ over some finite interval (the input
 being known).
 </Theorem>
+
+In continuous time any interval of positive length will then do; in discrete time $n$
+samples suffice.
 
 <Theorem kind="theorem" n="12.4" name="Observability rank condition" id="ch12:thm:obsv-rank">
 $(\statemat,\outputmat)$ with $\statemat \in \R^{n\times n}$, $\outputmat \in \R^{p\times n}$
@@ -166,6 +195,21 @@ $$
 $$
 has full column rank, $\rank\,\obsvmat = n$.
 </Theorem>
+
+Together the two properties decide **minimality**, left open in Week 11: a realization of
+$H(s)$ has the smallest possible state dimension iff it is controllable and observable
+<Cite key="sontag1998mathematical" />. The hidden growing mode of that chapter's two-state
+example is uncontrollable.
+
+Sampling can destroy both properties. The oscillator of Week 11, sampled every half period
+($\stepsize = \pi/1.4 \approx 2.244$), has $\discA \approx -0.638\,I$. With one input and one
+output, a multiple of the $2\times2$ identity is neither controllable nor observable. So
+before designing in discrete time, test the sampled matrices $\discA$ and $\discB$ too, and
+look at the ratio of the smallest to the largest singular value of $\ctrbmat$ and $\obsvmat$,
+not only at the rank. Here rounding leaves a ratio near $10^{-15}$ instead of 0, and numpy's
+default tolerance can still report rank 2. At the rounded step $2.244$ the rank really is 2,
+but the ratio is only a few millionths. Exercise 6 shows the opposite error, a controllable
+pair that is reported as rank-deficient.
 
 The two rank conditions are visibly mirror images — $\ctrbmat$ stacks $\statemat^k\inputmat$
 horizontally, $\obsvmat$ stacks $\outputmat\statemat^k$ vertically. That mirror is not a
@@ -200,7 +244,7 @@ and the rank conditions of Theorems 12.3–12.4 give the equivalence. $\qquad\bl
 Duality halves the theory: every controllability result has a free observability twin. It
 is also why LQR (state feedback) and the Kalman filter (state estimation) are the *same*
 Riccati computation run on dual systems — the deepest structural fact Week 13 will
-exploit.<MarginNote variant="tip" label="One computation, two uses">The optimal LQR gain for $(\statemat,\inputmat)$ and the optimal Kalman gain for $(\statemat^\top,\outputmat^\top)$ solve identical algebraic Riccati equations. Build one solver, get both.</MarginNote>
+exploit.<MarginNote variant="tip" label="One computation, two uses">The Kalman filter for $(\statemat,\outputmat)$ solves the LQR Riccati equation with $(\statemat^\top,\outputmat^\top)$ and the noise covariances as costs. Its gain is the transpose of that LQR gain (in discrete time, the one-step predictor gain). Build one solver, get both.</MarginNote>
 
 ## The structural bridge to learning
 
@@ -211,25 +255,36 @@ reinforcement learning:
   space no input — and therefore no *policy* — can affect. It is the linear, exact
   version of the reachable-set question that determines what any RL agent can possibly
   accomplish on a system.
-- **Observability ↔ identifiability.** An unobservable mode is a latent direction the
-  outputs never reveal, so no estimator can recover it from data. This is precisely the
-  gap between a fully observed MDP and a **POMDP**, where the agent must act on a belief
-  over hidden state.
-- **The weakenings LQR needs.** Optimal control does not require full
-  controllability/observability, only **stabilizability** (every uncontrollable mode is
-  already stable) and **detectability** (every unobservable mode is already stable).
-  These are the exact conditions under which the dynamic-programming value function of
+- **Observability ↔ state estimation.** A problem is already a **POMDP** when the current
+  output does not determine the state, even if the system is observable. The Week-11
+  oscillator reads position 1 in both states $(1, 2)$ and $(1, -2)$; half a time unit
+  later, with no input, the readings are $1.608$ and $-0.057$. Observability says that the
+  *history* of outputs and inputs determines the state, so a filter can resolve it. An
+  unobservable mode is one that no history resolves, however long. Whether the *model* can
+  be learned from data is a separate question, which depends on the inputs used.
+- **The weakenings LQR needs.** Optimal control does not require full controllability or
+  observability, only **stabilizability** of $(\statemat,\inputmat)$ (every uncontrollable
+  mode is already stable) and **detectability** of $(\statemat,Q^{1/2})$ (every mode that
+  the state cost $Q$ does not see is already stable). For a positive definite input cost,
+  these are the exact conditions under which the dynamic-programming value function of
   Week 13 exists and yields a stabilizing policy — a structural prerequisite, checked
-  before any optimization, for the Bellman recursion to have a well-behaved fixed point.
+  before any optimization. Observing a mode does not put it into the cost. The plant
+  $x_{k+1} = 2x_k + u_k$ with $y_k = x_k$ and stage cost $u_k^2$ is observable, but the cost
+  never sees the state. The optimal policy is $u = 0$, the value function is $0$, and the
+  state doubles at every step. Detectability of $(\statemat,\outputmat)$ is a separate
+  condition, which the Kalman filter needs.
 
 ## What's next
 
 - **Week 13 (LQR/LQG).** Put a quadratic cost on the controllable linear model and the
   Bellman equation collapses to the **algebraic Riccati equation** — the Lyapunov
-  equation of this chapter with a control term subtracted. Stabilizability and
-  detectability are exactly what make its stabilizing solution exist; duality makes the
-  optimal regulator and the optimal estimator one calculation. This is where dynamic
-  programming and control theory become the same equation.
+  equation of this chapter with a control term subtracted. Stabilizability is needed for a
+  stabilizing solution to exist. Detectability of $(\statemat,Q^{1/2})$ makes it the only
+  positive semidefinite solution, and therefore the value function. Without detectability
+  there can be others: for the plant above the equation has the solutions 0 and 3, and only
+  3 stabilizes. Duality makes the optimal regulator and the optimal estimator one
+  calculation. This is where dynamic programming and control theory become the same
+  equation.
 
 ## Exercises
 
@@ -255,7 +310,7 @@ reinforcement learning:
    $\dot V = \dot{\statevec}^\top P \statevec + \statevec^\top P \dot{\statevec} = \statevec^\top(\statemat^\top P + P\statemat)\statevec = -\statevec^\top Q \statevec < 0$
    for $\statevec \neq 0$. A positive-definite function strictly decreasing along every
    trajectory forces $\statevec \to 0$ (Lyapunov's direct method), so the origin is
-   asymptotically stable — without computing a single eigenvalue.
+   asymptotically stable. The argument uses no eigenvalue of $\statemat$.
    </details>
 
 3. **(Compute)** For $\statemat = \begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix}$,
@@ -291,10 +346,11 @@ reinforcement learning:
    <summary>Solution</summary>
 
    See `experiments/python/week12/test_structural.py`: `is_controllable`/`is_observable`
-   match the Kalman rank conditions; `lyapunov_solve` returns a positive-definite $P$ for
-   the Hurwitz oscillator and an indefinite $P$ for an unstable $\statemat$ (the
-   certificate failing exactly when stability does); and `observability_matrix(A.T, C.T)`
-   equals `controllability_matrix(A, C).T`.
+   match the Kalman rank conditions; `lyapunov_solve` returns a positive definite $P$ for
+   the Hurwitz oscillator and the negative definite $P = \diag(-\tfrac12, -\tfrac14)$ for
+   the unstable $\statemat = \diag(1, 2)$. The number of negative eigenvalues of $P$ is the
+   number of unstable modes, so $P$ is indefinite only when stable and unstable modes are
+   mixed. Finally, `observability_matrix(A.T, B.T)` equals `controllability_matrix(A, B).T`.
    </details>
 
 6. **(Extend)** The rank tests are exact in arithmetic but decided numerically by a
@@ -313,8 +369,15 @@ reinforcement learning:
    `--scaling-demo` prints both verdicts side by side (the default stays $2$; the absolute
    one flips to $1$, then $0$). The lesson: controllability is binary in exact arithmetic
    but graded in finite precision, and "numerically uncontrollable" names a chosen
-   tolerance, not the system — the Gramian's smallest eigenvalue is the tolerance-free
-   measure of *how* controllable a system is.
+   tolerance, not the system. Even the relative default can misjudge: for
+   $\statemat = \diag(-1,\dots,-12)$ and a column of ones, a controllable pair, it reports
+   rank 11.
+
+   The Gramian gives a graded answer instead of a verdict. Take the unit state that is
+   hardest to reach from the origin. With unlimited time, the cheapest input that reaches it
+   has energy $\int \lVert u \rVert^2\,dt = 1/\lambda_{\min}(W_c)$. This number is not free of
+   convention either: $\lambda_{\min}$ depends on the units of state and input, and under the
+   scaling above it falls as $\varepsilon^2$.
    </details>
 
 ## Companion code
@@ -327,18 +390,22 @@ The Week-12 companion lives at `experiments/python/week12/` (Python, on `scipy` 
   controllability and observability matrices with their rank tests; the controllability
   Gramian; and a built (un)controllable / (un)observable dual pair.
 - **`test_structural.py`** — mathematical-correctness tests: the stability tests agree
-  with the eigenvalues; the Lyapunov $P$ is positive definite **iff** $\statemat$ is
-  Hurwitz, with residual $\statemat^\top P + P\statemat + Q \approx 0$; the rank
-  conditions classify the controllable/observable examples and their rank-deficient
-  duals; the Gramian solves $\statemat W_c + W_c\statemat^\top = -\inputmat\inputmat^\top$
-  and is positive definite iff controllable; and duality holds as
-  $\obsvmat(\statemat,\outputmat) = \ctrbmat(\statemat^\top,\outputmat^\top)^\top$.
+  with the eigenvalues, also for complex eigenvalues and on the boundary; the Lyapunov $P$
+  is positive definite **iff** $\statemat$ is Hurwitz (checked on random matrices), with
+  residual $\statemat^\top P + P\statemat + Q \approx 0$, and the discrete-time equation
+  does the same for Schur; the rank conditions classify the controllable/observable
+  examples and their rank-deficient duals; the Gramian solves
+  $\statemat W_c + W_c\statemat^\top = -\inputmat\inputmat^\top$, is positive definite iff
+  controllable (random systems of both kinds), and gives the input energy; duality holds as
+  $\obsvmat(\statemat,\outputmat) = \ctrbmat(\statemat^\top,\outputmat^\top)^\top$; and the
+  examples of the structural bridge behave as stated.
 
 A Julia twin at `experiments/julia/week12/` (`structural.jl`, on `ControlSystems.jl`) mirrors
-these tests on the same literal matrices. The one deviation is the duality check: the Python suite
-draws random matrices, and the Julia suite uses fixed literal ones because RNG streams do not
-match across languages. It also cross-checks `ctrb`/`obsv`/`gram` against the library to
-$10^{-9}$.
+these tests on the same literal matrices. Checks that draw random matrices in Python differ,
+because RNG streams do not match across languages: the Julia duality check uses fixed literal
+matrices, and the "iff" checks on random matrices are Python only. So are the checks of
+policy evaluation, of the input energy and of the scalar example in Chapter 10's Exercise 3. The
+Julia suite also cross-checks `ctrb`/`obsv`/`gram` against the library to $10^{-9}$.
 
 ```bash
 # structural algorithms + correctness tests (scipy + python-control cross-check)
