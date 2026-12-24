@@ -1,10 +1,12 @@
-"""Linear value-function approximation: semi-gradient TD(0) and LSTD.
+"""Linear value-function approximation: semi-gradient TD(0), LSTD, and their exact limits.
 
 Companion to Chapter 5 (Week 5). Both operate on a generic finite, episodic MDP
 ``(P, R, terminals)`` with an arbitrary feature matrix ``Phi`` (shape ``(S, d)``), so
 ``V_theta(s) = Phi[s] @ theta``. The estimate uses no model in the update (only the
 sampled successor); the Week-1 ``dp.policy_evaluation`` provides the exact ``v_pi``
 oracle, and with tabular-complete (one-hot) features the TD fixed point *is* ``v_pi``.
+``projection_matrix`` and ``expected_td_update`` build the chapter's exact objects from a
+known chain, for the fixed point and for the stability of the averaged update.
 
 Run::
 
@@ -25,6 +27,26 @@ def _nonterminal(n_states: int, terminals: Sequence[int]) -> list[int]:
     return [s for s in range(n_states) if s not in terminal_set]
 
 
+def projection_matrix(Phi: np.ndarray, mu: np.ndarray) -> np.ndarray:
+    """``Pi_mu``: the projection onto the span of ``Phi`` in the ``mu``-weighted norm (Def. 5.2)."""
+    D = np.diag(mu)
+    return Phi @ np.linalg.pinv(Phi.T @ D @ Phi) @ Phi.T @ D
+
+
+def expected_td_update(
+    Phi: np.ndarray, P_pi: np.ndarray, r_pi: np.ndarray, mu: np.ndarray, gamma: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """``(A_mu, b)`` of the averaged semi-gradient update ``theta <- theta + alpha (b - A_mu theta)``.
+
+    States are drawn from ``mu`` and successors from the chain ``P_pi`` of the target policy.
+    The TD fixed point solves ``A_mu theta = b``. For small ``alpha`` the iteration is stable
+    when every eigenvalue of ``A_mu`` has positive real part, apart from the zero eigenvalues
+    of weight directions that ``Phi`` maps to zero.
+    """
+    D = np.diag(mu)
+    return Phi.T @ D @ (np.eye(len(mu)) - gamma * P_pi) @ Phi, Phi.T @ D @ r_pi
+
+
 def semi_gradient_td(
     Phi: np.ndarray,
     P: np.ndarray,
@@ -42,8 +64,10 @@ def semi_gradient_td(
     """On-policy semi-gradient TD(0) for linear ``V_theta`` (Chapter 5, Def. 5.1).
 
     Uses a constant step size with Polyak--Ruppert averaging (the mean of ``theta`` over
-    the second half of episodes), which converges robustly to the on-policy TD fixed
-    point; with tabular-complete features that fixed point is ``v_pi``. Set
+    the second half of episodes). Averaging removes the noise of the constant step, but
+    successive transitions are dependent, so an offset of order ``alpha`` from the on-policy
+    TD fixed point remains, however many episodes are run: 0.014 at ``alpha = 0.05`` on the
+    random walk with tabular-complete features, for which the fixed point is ``v_pi``. Set
     ``average=False`` to return the final (unaveraged) iterate. Returns the weight
     vector ``theta`` of length ``d = Phi.shape[1]``.
     """
@@ -89,8 +113,11 @@ def lstd(
 
     Accumulates ``A = sum_t phi(s_t)(phi(s_t) - gamma phi(s_{t+1}))^T`` and
     ``b = sum_t phi(s_t) r_{t+1}`` from sampled transitions, then returns
-    ``theta = A^{-1} b`` (least-squares solve for robustness). Converges to the same
-    on-policy fixed point as :func:`semi_gradient_td`, with no step size.
+    ``theta = A^{-1} b`` (least-squares solve for robustness). As the data grow it converges
+    to the on-policy TD fixed point. It has no step size, hence not the offset of
+    :func:`semi_gradient_td`. On finite data with one-hot features it returns the exact
+    values of the empirical chain, whose transition probabilities are the observed
+    frequencies.
     """
     n_states, n_actions = R.shape
     terminal_set = set(terminals)

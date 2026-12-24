@@ -29,8 +29,8 @@ that pin down optimal behaviour in it. The claim is small and load-bearing —
 *the optimal value function is the unique fixed point of a $\discount$-contraction,
 and value iteration and policy iteration are two ways of reaching that fixed
 point.* Everything later — LQR, MPC, model-based and model-free RL — computes,
-approximates, or learns this same fixed point when the MDP is too large, too
-continuous, or unknown.
+approximates, or learns the solution of a Bellman equation of this kind when the MDP
+is too large, too continuous, or unknown.
 
 <NoteBox title="Chapter 1 — at a glance">
 **Goal.** Define the finite MDP; derive the Bellman expectation and optimality
@@ -41,17 +41,18 @@ iteration and policy iteration off the contraction.
 
 **Key insight — the DP bridge.** A value function is a *fixed point*. The
 optimality operator $\bellmanopt$ contracts the sup-norm by $\discount$, so by the
-Banach fixed-point theorem it has exactly one fixed point, $\optvaluefn$, and
-*every* iterate converges to it geometrically. This one fact is the spine of the
-book: LQR (Ch. 13) is this fixed point in closed form on linear-quadratic
-dynamics; MPC (Ch. 15) is this fixed point recomputed online over a finite
-horizon; model-free RL (Ch. 5+) is stochastic approximation of the same operator
-from samples.
+Banach fixed-point theorem it has exactly one fixed point, $\optvaluefn$, and the
+iterates from *every* start converge to it geometrically. The equation it solves,
+$\optvaluefn = \bellmanopt\optvaluefn$, is the spine of the book: LQR (Ch. 13) solves
+it on linear-quadratic dynamics, where stabilizability and detectability take the
+place of the discount; MPC (Ch. 15) applies finitely many Bellman steps online;
+model-free RL (Ch. 4 onward) is stochastic approximation of the same operator from
+samples.
 </NoteBox>
 
 ## Notation and conventions
 
-We use the case convention of Sutton &amp; Barto <Cite key="sutton2018rl" />
+We use the case convention of <Cite key="sutton2018rl" />
 throughout: **lowercase** names a *true* object we want ($\valuefn_\policy$), and
 **uppercase** names an *estimate* we hold and update ($V_k$).
 
@@ -80,9 +81,9 @@ state, with the *Markov property* that the future depends on the past only throu
 the current state.
 
 <Theorem kind="definition" n="1.1" name="Finite MDP" id="ch01:def:mdp">
-A **finite Markov decision process** is a tuple $(\statespace, \actionspace,
-\transition, \discount)$ with $\statespace, \actionspace$ finite, discount
-$\discount \in [0,1)$, and dynamics
+A **finite Markov decision process** is a tuple $(\statespace, \actionspace, \transition, \discount)$
+with $\statespace, \actionspace$ finite, rewards in a finite set
+$\mathcal{R} \subset \R$, discount $\discount \in [0,1)$, and dynamics
 $$
 \transition(s',r \mid s,a) \defeq \Prob\!\big(S_{t+1}=s',\, R_{t+1}=r \,\big|\, S_t=s,\, A_t=a\big),
 $$
@@ -98,9 +99,9 @@ $$
 The Markov property is the modelling commitment that earns us everything that
 follows: because the next state and reward depend only on $(S_t, A_t)$, a value
 function needs only one argument — the current state — and the recursion below
-closes on itself.<MarginNote variant="note" label="Why finite, why $\discount<1$">Finiteness makes $\R^{\statespace}$ finite-dimensional; $\discount<1$ makes the operators contractions. Relax either and the clean fixed-point theory weakens — see Ch. 2, and the $\discount = 1$ caveat after the contraction theorem below.</MarginNote> The canonical reference for the finite-MDP formalism and its
-solution methods is Puterman <Cite key="puterman1994mdp" />; the founding
-treatment of the underlying optimization principle is Bellman <Cite key="bellman1957dp" />.
+closes on itself.<MarginNote variant="note" label="Why finite, why γ < 1">Finiteness makes $\R^{\statespace}$ finite-dimensional; $\discount<1$ makes the operators contractions. Relax either and the clean fixed-point theory weakens — see the $\discount = 1$ caveat after the contraction theorem below.</MarginNote> The canonical reference for the finite-MDP formalism and its
+solution methods is <Cite key="puterman1994mdp" />; the founding
+treatment of the underlying optimization principle is <Cite key="bellman1957dp" />.
 
 <Theorem kind="definition" n="1.2" name="Policy and discounted return" id="ch01:def:policy-return">
 A **(stationary) policy** $\policy(a\mid s)$ is a distribution over actions for each
@@ -110,8 +111,9 @@ $$
 G_t \defeq \sum_{k=0}^{\infty} \discount^{k} R_{t+k+1}.
 $$
 Because rewards are bounded on a finite MDP and $\discount<1$, the series
-converges absolutely, with $\lvert G_t\rvert \le R_{\max}/(1-\discount)$ where
-$R_{\max} \defeq \max_{s,a}\lvert\reward(s,a)\rvert$.
+converges absolutely, with $\lvert G_t\rvert \le R_{\max}/(1-\discount)$, where
+$R_{\max} \defeq \max_{r \in \mathcal{R}}\lvert r\rvert$ is the largest reward magnitude.
+Expected rewards obey the same bound, $\lvert\reward(s,a)\rvert \le R_{\max}$.
 </Theorem>
 
 ## Value functions
@@ -149,8 +151,9 @@ $$
 </Theorem>
 
 <Theorem kind="proof">
-Start from the definition and peel off one step of the return, $G_t = R_{t+1} +
-\discount\, G_{t+1}$:
+Start from the definition and peel off one step of the return, $G_t = R_{t+1} + \discount\, G_{t+1}$.
+Write $\E_\policy[\,\cdot \mid s,a,r,s'\,]$ for the expectation given $S_t=s$, $A_t=a$,
+$R_{t+1}=r$ and $S_{t+1}=s'$:
 
 $$
 \begin{aligned}
@@ -158,19 +161,21 @@ $$
 &= \E_\policy[\,R_{t+1} + \discount\, G_{t+1} \mid S_t = s\,]
   && \text{(Def. 1.3; unroll }G_t\text{)} \\
 &= \sum_{a} \policy(a\mid s) \sum_{s',r} \transition(s',r\mid s,a)\,
-   \E_\policy[\,r + \discount\, G_{t+1} \mid S_{t+1}=s'\,]
+   \E_\policy[\,r + \discount\, G_{t+1} \mid s,a,r,s'\,]
   && \text{(law of total expectation, condition on }A_t, S_{t+1}, R_{t+1}\text{)} \\
 &= \sum_{a} \policy(a\mid s) \sum_{s',r} \transition(s',r\mid s,a)\,
-   \big[\, r + \discount\, \E_\policy[\,G_{t+1}\mid S_{t+1}=s'\,] \,\big]
+   \big[\, r + \discount\, \E_\policy[\,G_{t+1}\mid s,a,r,s'\,] \,\big]
   && \text{(linearity; }r\text{ is fixed once we condition)} \\
 &= \sum_{a} \policy(a\mid s) \sum_{s',r} \transition(s',r\mid s,a)\,
    \big[\, r + \discount\, \valuefn_\policy(s') \,\big]
-  && \text{(Markov property: }\E_\policy[G_{t+1}\mid S_{t+1}=s']=\valuefn_\policy(s')\text{).}
+  && \text{(Markov property: }\E_\policy[G_{t+1}\mid s,a,r,s']=\valuefn_\policy(s')\text{).}
 \end{aligned}
 $$
 
 The Markov property is what licenses the last line: the expected return from
-$t+1$ onward depends on the past only through $S_{t+1}=s'$. $\qquad\blacksquare$
+$t+1$ onward depends on the past only through $S_{t+1}=s'$, and it equals
+$\valuefn_\policy(s')$ because the policy and the dynamics do not change with time.
+$\qquad\blacksquare$
 </Theorem>
 
 Read as a system of $\lvert\statespace\rvert$ linear equations in the unknowns
@@ -195,7 +200,10 @@ By Theorem 1.1, $\valuefn_\policy$ is a fixed point: $\bellman^\policy \valuefn_
 In vector form $\bellman^\policy v = \reward_\policy + \discount P_\policy v$ with
 $P_\policy$ the $\lvert\statespace\rvert\times\lvert\statespace\rvert$ transition
 matrix — an *affine* map, so its fixed point solves the linear system $(I -
-\discount P_\policy)\valuefn_\policy = \reward_\policy$. We will use that closed form for
+\discount P_\policy)\valuefn_\policy = \reward_\policy$. The system has exactly one solution. If
+$(I - \discount P_\policy)v = 0$, then
+$\norm{v}_\infty = \discount\norm{P_\policy v}_\infty \le \discount\norm{v}_\infty$, because
+$P_\policy v$ averages the entries of $v$, and hence $v = 0$. We will use that closed form for
 policy *evaluation* below.
 
 ## Optimality: the Bellman optimality equation
@@ -226,26 +234,44 @@ in each state it puts all mass on actions attaining the maximum.
 </Theorem>
 
 <Theorem kind="proof">
-We argue from Bellman's *principle of optimality* <Cite key="bellman1957dp" />,
-assuming for now that $\optvaluefn$ is well defined; the next section discharges
-that assumption — Theorem 1.3 and Corollary 1.1 establish existence and
-uniqueness *without* using this equation, so the reasoning is not circular. An
-optimal trajectory's tail is itself optimal from the state it reaches. Fix $s$.
-Any policy chooses a first action (or distribution over them) and then continues;
-its value cannot exceed taking the best first action $a$ and continuing
-optimally, which is exactly $\max_a [\reward(s,a) + \discount \sum_{s'}
-\transition(s'\mid s,a)\,\optvaluefn(s')]$ — so $\optvaluefn(s)$ is at most the
-right-hand side. Conversely, the policy that takes the maximizing $a$ and then
-follows an optimal policy achieves that value, so $\optvaluefn(s)$ is at least the
-right-hand side. Equality gives the optimality equation; the two bounds coincide
-exactly when the policy is greedy for $\optvaluefn$. $\qquad\blacksquare$
+The equation puts the *principle of optimality* of <Cite key="bellman1957dp" />
+into symbols: take the best first action, then continue optimally from the state it
+leads to. To prove it we borrow one fact from the next section. For a value vector $v$,
+write $\bellmanopt v$ for the first maximum above with $v$ in place of $\optvaluefn$
+(Definition 1.6 below). Both $\bellmanopt$ and every $\bellman^\policy$ are
+contractions, so each has exactly one fixed point, and iterating it from any start
+converges to that point (Theorem 1.3 and the Banach fixed-point theorem). The proof of
+Theorem 1.3 uses only the definitions, so the argument is not circular. Let $\hat v$ be
+the fixed point of $\bellmanopt$. We show that $\hat v = \optvaluefn$.
+
+*Some policy attains $\hat v$.* In each state let $\hat{\policy}$ choose an action that
+attains the maximum in $\bellmanopt\hat v$; there is one, because $\actionspace$ is
+finite. Then $\bellman^{\hat{\policy}}\hat v = \bellmanopt\hat v = \hat v$. The only
+fixed point of $\bellman^{\hat{\policy}}$ is $\valuefn_{\hat{\policy}}$ (Theorem 1.1),
+so $\valuefn_{\hat{\policy}} = \hat v$.
+
+*No policy exceeds $\hat v$.* Let $\policy$ be any policy. An average over actions is at
+most the maximum, so $\bellman^\policy\hat v \le \bellmanopt\hat v = \hat v$ in every
+state. The transition weights are nonnegative, so $\bellman^\policy$ preserves
+inequalities between value vectors, and applying it repeatedly gives
+$(\bellman^\policy)^k\hat v \le \hat v$ for every $k$. The left side converges to
+$\valuefn_\policy$, so $\valuefn_\policy \le \hat v$.
+
+Hence $\optvaluefn = \hat v$, which is the first equality, and the single policy
+$\hat{\policy}$ attains $\optvaluefn$ in all states at once. For the second equality,
+$\qfn_\policy(s,a) = \reward(s,a) + \discount\sum_{s'}\transition(s'\mid s,a)\,\valuefn_\policy(s')$
+is largest when $\valuefn_\policy = \optvaluefn$, so $\optqfn(s,a)$ is the bracket in
+the theorem. Finally, $\policy$ is optimal iff $\optvaluefn$ is the fixed point of
+$\bellman^\policy$, that is, iff $\bellman^\policy\optvaluefn = \bellmanopt\optvaluefn$.
+An average over actions equals the maximum exactly when all its mass is on maximizing
+actions. $\qquad\blacksquare$
 </Theorem>
 
 The $\max$ over actions makes this equation *nonlinear* — there is no matrix
-inverse to solve it.<MarginNote variant="tip" label="Self-explanation">Before reading on: why can we no longer write $(I-\discount P)v = \reward$? Which step of the expectation operator did the $\max$ replace?</MarginNote> That nonlinearity is the entire reason we iterate
-rather than solve. Bertsekas <Cite key="bertsekas2017dpvol1" /> develops the
-resulting theory abstractly as fixed-point iteration of monotone contraction
-operators; we specialize it to finite MDPs.
+inverse to solve it.<MarginNote variant="tip" label="Self-explanation">Before reading on: why can we no longer write $(I-\discount P)v = \reward$? Which step of the expectation operator did the $\max$ replace?</MarginNote> That nonlinearity is why we iterate
+rather than solve one linear system. <Cite key="bertsekas2022abstract" />
+develops the resulting theory abstractly as fixed-point iteration of monotone
+contraction operators; we specialize it to finite MDPs.
 
 <Theorem kind="definition" n="1.6" name="Bellman optimality operator" id="ch01:def:optimality-operator">
 The **Bellman optimality operator** $\bellmanopt : \R^{\statespace} \to
@@ -304,19 +330,19 @@ $\norm{\bellmanopt u - \bellmanopt v}_\infty \le \discount\norm{u-v}_\infty$. $\
 </Theorem>
 
 The discount $\discount < 1$ is doing all the work: it is literally the
-contraction modulus. With $\discount = 1$ the bound is vacuous and the fixed-point
-theory needs extra structure (proper policies, average cost) — the subject of
-later asides.
+contraction modulus. With $\discount = 1$ the bound no longer shrinks distances, and the
+fixed-point theory needs extra structure. One kind is a terminal state that every policy
+reaches with probability one (a policy that does is called *proper*). Another is to
+replace the discounted sum by the average reward per step.
+<Cite key="bertsekas2017dpvol1" />, Chapter 5, treats both.
 
 <Theorem kind="corollary" n="1.1" name="Unique value functions and geometric convergence" id="ch01:fixed-point">
 Because $(\R^{\statespace}, \norm{\cdot}_\infty)$ is complete and both operators are
 $\discount$-contractions, the **Banach fixed-point theorem** gives:
 
-1. $\bellman^\policy$ has a unique fixed point, necessarily $\valuefn_\policy$; and
-   $\bellmanopt$ has a unique fixed point, necessarily $\optvaluefn$. In particular
-   $\optvaluefn$ *exists and is unique*, and an optimal stationary policy exists
-   (any greedy policy for $\optvaluefn$ — the policy-improvement theorem below
-   confirms such a policy attains $\optvaluefn$).
+1. $\bellman^\policy$ has a unique fixed point, which is $\valuefn_\policy$ by Theorem 1.1;
+   and $\bellmanopt$ has a unique fixed point, which is $\optvaluefn$ by Theorem 1.2. In
+   particular an optimal stationary policy exists: any greedy policy for $\optvaluefn$.
 2. The iterates $V_{k+1} \defeq \bellmanopt V_k$ converge to $\optvaluefn$ from any
    start $V_0$, geometrically:
    $$
@@ -326,7 +352,7 @@ $\discount$-contractions, the **Banach fixed-point theorem** gives:
 
 This corollary is the payoff. It converts an existence question ("is there a best
 policy?") into a convergent algorithm ("iterate the operator"), and it tells us
-the error shrinks by a factor $\discount$ every sweep.
+that each sweep leaves at most $\discount$ times the error before it.
 
 ## Value iteration
 
@@ -337,31 +363,32 @@ point.*
 V ← 0  (any initial vector in ℝ^𝒮)
 repeat:
     V ← 𝒯* V            # one sweep of the optimality operator
-until ‖ΔV‖∞ < ε(1−γ)/γ   # stopping rule, justified below
+until γ‖ΔV‖∞ < ε(1−γ)    # stopping rule, justified below
 return V, and the greedy policy π(s) = argmax_a [ r(s,a) + γ Σ p(s'|s,a) V(s') ]
 ```
 
 Corollary 1.1 guarantees convergence. The stopping rule deserves a word: a small
-*Bellman residual* $\norm{V_{k+1} - V_k}_\infty$ bounds the true error, because
+*Bellman residual* $\norm{V_k - V_{k-1}}_\infty$, the change made by the last sweep,
+bounds the true error, because
 
 $$
 \norm{V_{k} - \optvaluefn}_\infty \le \frac{\discount}{1-\discount}\,\norm{V_{k} - V_{k-1}}_\infty .
 $$
 
-This telescopes from the contraction — write $V_k - \optvaluefn = \sum_{j\ge k}(V_{j+1} - V_j)$ and bound each term geometrically (Exercise 5). So stopping when
-$\norm{\Delta V}_\infty < \varepsilon(1-\discount)/\discount$ certifies
+This telescopes from the contraction — write $\optvaluefn - V_k = \sum_{j\ge k}(V_{j+1} - V_j)$ and bound each term geometrically (Exercise 5). So stopping when
+$\discount\norm{\Delta V}_\infty < \varepsilon(1-\discount)$ certifies
 $\norm{V - \optvaluefn}_\infty < \varepsilon$ — a guarantee we can *check at
 runtime* without knowing $\optvaluefn$. The companion
 `experiments/python/week01/dp.py` implements exactly this loop with the explicit
 operator as a standalone function, as the roadmap's Week-1 task asks.
 
 On the canonical slippery $4 \times 4$ FrozenLake with $\discount = 0.99$, the fixed point it
-returns is the value function below: value rises toward the goal in the bottom-right corner,
-and the holes and the goal itself are absorbing, so their value is zero.
+returns is the value function below: the value is highest in the cell next to the goal in the
+bottom-right corner, and the holes and the goal itself are absorbing, so their value is zero.
 
 <Figure
   src="/figures/ch01/frozenlake-v-star.png"
-  alt="A four-by-four grid of optimal state values, shaded from dark at zero to bright near 0.86, rising toward the goal cell in the bottom-right corner; the five absorbing cells (four holes and the goal) show 0.00."
+  alt="A four-by-four grid of optimal state values, shaded from dark at zero to bright near 0.86; the brightest cell is next to the goal cell in the bottom-right corner; the five absorbing cells (four holes and the goal) show 0.00."
   caption="Optimal value v* of slippery FrozenLake-v1 (4x4, gamma = 0.99) from value iteration. Holes and the goal are absorbing with value 0; the reward of 1 is collected on the transition into the goal. Policy iteration reaches the same values within 1e-6, and the Bellman optimality residual of this fixed point is below 1e-6, both pinned by test_frozenlake_value_and_policy_iteration_agree in experiments/python/week01/test_dp.py. Produced by experiments/python/week01/frozenlake.py."
   id="ch01:fig:frozenlake-vstar"
   width="60%"
@@ -371,7 +398,7 @@ and the holes and the goal itself are absorbing, so their value is zero.
 
 Value iteration improves the *value* every sweep and reads off a policy at the
 end. Policy iteration instead alternates two exact steps on the *policy*, and was
-Howard's original 1960 algorithm <Cite key="howard1960dp" />:
+the original algorithm of <Cite key="howard1960dp" />:
 
 1. **Policy evaluation.** Given $\policy$, solve the linear system
    $(I - \discount P_\policy)\,\valuefn_\policy = \reward_\policy$ for $\valuefn_\policy$
@@ -379,7 +406,10 @@ Howard's original 1960 algorithm <Cite key="howard1960dp" />:
 2. **Policy improvement.** Set $\policy'(s) = \argmax_a \qfn_\policy(s,a)$, greedy
    w.r.t. the freshly evaluated values.
 
-Repeat until the policy stops changing. The step that makes this work is:
+Repeat until the current policy is already greedy for its own value. (In floating point,
+test this up to a small tolerance. Testing whether the policy *changed* can loop forever
+when optimal actions tie, because rounding can keep switching between them; see
+<Cite key="sutton2018rl" />, Exercise 4.4.) The step that makes this work is:
 
 <Theorem kind="theorem" n="1.4" name="Policy improvement theorem" id="ch01:thm:policy-improvement">
 Let $\policy'$ be greedy with respect to $\valuefn_\policy$, so that
@@ -414,11 +444,18 @@ optimal. $\qquad\blacksquare$
 Because the MDP is finite there are finitely many deterministic policies, each
 iteration strictly improves until none does, so policy iteration terminates at an
 *exact* optimum in finitely many steps. Value iteration and policy iteration are
-the two poles of what Sutton &amp; Barto <Cite key="sutton2018rl" /> call
-**generalized policy iteration**: any interleaving of "make the value consistent
-with the policy" and "make the policy greedy for the value" converges to the same
-fixed point. Week 2 studies what happens between the poles — asynchronous,
-Gauss–Seidel, and prioritized sweeps.
+the two poles of what <Cite key="sutton2018rl" /> call
+**generalized policy iteration**: alternate "make the value consistent with the
+policy" with "make the policy greedy for the value." When every step is a full
+synchronous sweep (all states updated from the same old values), this converges to
+$\optvaluefn$ from any start, whatever the number of evaluation sweeps between two
+improvements. When states are evaluated and improved one at a time, or in place, the
+start matters. Convergence is guaranteed from $V_0 \le \bellman^{\policy_0} V_0$ (for
+example $V_0 = 0$ with nonnegative rewards), as long as every state keeps being evaluated
+and improved; from other starts a fixed order can cycle forever
+<Cite key="williams1993analysis" />. Week 2 relaxes the sweep but keeps the maximum over
+actions in every update (asynchronous, Gauss–Seidel, and prioritized sweeps), and that
+converges from every start.
 
 ## The dynamic-programming bridge
 
@@ -429,16 +466,22 @@ limits. Discretize time and state and the cost-to-go obeys the discrete Bellman
 recursion above; take the limit of vanishing time-step on a continuous state and
 the same recursion becomes the **Hamilton–Jacobi–Bellman** equation. Control
 flips the convention from maximizing reward to minimizing a running cost
-$\ell = -\reward$, with cost-to-go $J$; the stationary discounted HJB equation is
+$\ell = -\reward$, with cost-to-go $J$ and dynamics $\dot x = f(x,a)$. Over a short time
+step $h$ the recursion reads $J(x) = \min_a[\,h\,\ell(x,a) + e^{-\rho h}J(x + h f(x,a))\,]$,
+up to terms that vanish faster than $h$; here $e^{-\rho} = \discount$ is the discount over
+one unit of time. Where $J$ is differentiable, expand to first order in $h$, cancel
+$J(x)$ and divide by $h$. As $h \to 0$ this gives, formally, the stationary discounted
+HJB equation
 $$
 \rho\, J(x) = \min_{a}\Big[\, \ell(x,a) + \nabla J(x)^{\!\top} f(x,a) \,\Big],
 \qquad \rho = -\ln\discount,
 $$
 whose $\rho J$ term is the continuous-time echo of the discount $\discount$ that
 drove the contraction above (set $\rho = 0$ for the undiscounted limit). Value
-iteration is the fixed-point solver for the discrete equation; the LQR Riccati recursion (Ch. 13) is the
-*closed-form* solver for the HJB equation when $f$ is linear and $\ell$ is
-quadratic. Holding this identity in view is the point of the whole curriculum:
+iteration is the fixed-point solver for the discrete equation, and on linear-quadratic
+problems it becomes the Riccati recursion (Ch. 13). In continuous time, with $f$ linear
+and $\ell$ quadratic, the HJB equation reduces to the continuous-time Riccati equation.
+Holding this identity in view is the point of the whole curriculum:
 control theory and RL are two dialects for the same fixed point.
 
 ## What's next
@@ -510,18 +553,18 @@ control theory and RL are two dialects for the same fixed point.
    </details>
 
 5. **(Implement)** Add the certified stopping rule to value iteration: stop when
-   $\norm{\Delta V}_\infty < \varepsilon(1-\discount)/\discount$ and verify
+   $\discount\norm{\Delta V}_\infty < \varepsilon(1-\discount)$ and verify
    empirically that the returned $V$ satisfies $\norm{V-\optvaluefn}_\infty <
    \varepsilon$ on the two-state MDP (using the analytic $\optvaluefn=(9,10)$). Run
    against `experiments/python/week01/dp.py`.
    <details>
    <summary>Solution</summary>
 
-   The bound follows by writing $V_k - \optvaluefn = \sum_{j\ge k}(V_{j+1}-V_j)$
+   The bound follows by writing $\optvaluefn - V_k = \sum_{j\ge k}(V_{j+1}-V_j)$
    and bounding each term by the contraction:
-   $\norm{V_{j+1}-V_j}_\infty \le \discount^{\,j-k}\norm{V_{k}-V_{k-1}}_\infty$, a
-   geometric series summing to $\frac{\discount}{1-\discount}\norm{\Delta
-   V}_\infty$. The companion's `value_iteration(..., tol=ε)` implements this and
+   $\norm{V_{j+1}-V_j}_\infty \le \discount^{\,j-k+1}\norm{V_{k}-V_{k-1}}_\infty$, a
+   geometric series summing to $\frac{\discount}{1-\discount}\norm{\Delta V}_\infty$ with
+   $\Delta V = V_k - V_{k-1}$. The companion's `value_iteration(..., tol=ε)` implements this and
    its test asserts the resulting error is below $\varepsilon$.
    </details>
 
@@ -532,34 +575,38 @@ control theory and RL are two dialects for the same fixed point.
    <summary>Solution</summary>
 
    Feasibility means $v \ge \bellmanopt v$ pointwise; by monotonicity of
-   $\bellmanopt$ this implies $v \ge \optvaluefn$, so $\optvaluefn$ is the smallest
+   $\bellmanopt$ the iterates $(\bellmanopt)^k v$ then decrease, and they converge to
+   $\optvaluefn$, so $v \ge \optvaluefn$. Hence $\optvaluefn$ is the smallest
    feasible point and minimizing $\sum_s v(s)$ selects it. The constraints
    linearize the $\max$ (one inequality per action), turning the nonlinear
-   optimality equation into an LP — the basis of the dual/occupancy-measure view
-   revisited with safe RL in Week 25.
+   optimality equation into an LP. A feasible point of the dual LP is the *occupancy
+   measure* of some policy: the expected discounted number of visits to each
+   state–action pair, summed over the starting states.
    </details>
 
 ## Companion code
 
 The Week-1 companion lives at `experiments/python/week01/` (the repo's
-three-language convention). It is pure NumPy at the core — the algorithms and the
-correctness tests carry no environment dependency — with a Gymnasium adapter for the
-canonical FrozenLake showcase (Gymnasium is a core dependency of the companion env).
+three-language convention). It is pure NumPy at the core: the algorithms do not use an
+environment. Only the canonical FrozenLake showcase and its tests use Gymnasium, a core
+dependency of the companion env.
 
 - **`dp.py`** — the Bellman optimality operator as an explicit function, plus
   `value_iteration`, `policy_evaluation` (exact linear solve), `policy_improvement`,
   and `policy_iteration`, all on a generic finite MDP `(P, R, gamma)`.
 - **`test_dp.py`** — mathematical-correctness tests: convergence to the *analytic*
-  $\optvaluefn=(9,10)$ on the two-state MDP of Exercise 3, the contraction
-  inequality of Theorem 1.3, the fixed-point identity, the geometric bound, and
-  VI/PI agreement on slippery FrozenLake.
+  $\optvaluefn=(9,10)$ on the two-state MDP of Exercise 3, $\optvaluefn$ as the maximum
+  over all deterministic policies (Theorem 1.2), the contraction inequality of
+  Theorem 1.3, the fixed-point identity, the geometric bound, and VI/PI agreement on
+  slippery FrozenLake.
 - **`frozenlake.py`** — builds `(P, R, gamma)` from `gymnasium`'s `FrozenLake-v1`
   and runs VI and PI as a worked showcase; `--plot` regenerates the figure above.
 
 A JAX twin at `experiments/jax/week01/` (`dp_jax.py`, `test_dp_jax.py`) re-implements the
 Bellman operator and value iteration and is parity-locked to the NumPy reference: the analytic
-optimum, fixed-point identity and contraction hold to $10^{-12}$, and its fixed points and greedy
-policies match `dp.py` to $10^{-9}$ at float64, including on slippery FrozenLake.
+optimum, fixed-point identity and contraction hold to $10^{-12}$, and its fixed points match
+`dp.py` to $10^{-9}$ at float64, including on slippery FrozenLake. Optimal actions tie there, so
+the test compares the *values* of the two greedy policies, which match to $10^{-9}$ as well.
 
 ```bash
 # core algorithms + correctness tests

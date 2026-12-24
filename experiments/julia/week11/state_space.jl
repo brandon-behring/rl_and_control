@@ -49,6 +49,19 @@ Exact zero-order-hold state-transition matrix `A_d = exp(A * dt)`.
 discretize_zoh(A::AbstractMatrix, dt::Float64) = exp(A * dt)
 
 """
+    zoh_pair(A, B, dt) -> (A_d, B_d)
+
+Exact zero-order-hold pair for an input held constant over `dt`: `A_d = exp(A dt)` and
+`B_d = (int_0^dt exp(A tau) dtau) B`, the top blocks of one matrix exponential,
+`exp([A B; 0 0] dt) = [A_d B_d; 0 I]`. No inverse of `A` is needed, so `A` may be singular.
+"""
+function zoh_pair(A::AbstractMatrix, B::AbstractMatrix, dt::Float64)
+    n, m = size(B)
+    top = exp([A B; zeros(m, n + m)] * dt)[1:n, :]
+    return top[:, 1:n], top[:, (n + 1):end]
+end
+
+"""
     discretize_euler(A, dt) -> Matrix
 
 Forward-Euler state-transition matrix `A_d ≈ I + A * dt` (first-order ZOH).

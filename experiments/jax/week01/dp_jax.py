@@ -100,7 +100,8 @@ def value_iteration(
     """Value iteration via ``jax.lax.while_loop`` with the certified stopping rule.
 
     Halts when the Bellman residual ``||V_{k+1} - V_k||_inf < tol*(1-gamma)/gamma``,
-    guaranteeing ``||V - v_*||_inf < tol`` — the same rule as the NumPy original.
+    guaranteeing ``||V - v_*||_inf < tol`` — the same rule as the NumPy original. For
+    ``gamma = 0`` one sweep is exact.
 
     Raises
     ------
@@ -112,7 +113,7 @@ def value_iteration(
     P = jnp.asarray(P, dtype=jnp.float64)
     R = jnp.asarray(R, dtype=jnp.float64)
     _validate_mdp(P, R, gamma)
-    threshold = tol * (1.0 - gamma) / gamma
+    threshold = tol * (1.0 - gamma) / gamma if gamma > 0.0 else jnp.inf
     n_states = P.shape[0]
 
     def cond(state: tuple[jnp.ndarray, jnp.ndarray, jnp.ndarray]) -> jnp.ndarray:

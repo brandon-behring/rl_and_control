@@ -28,8 +28,9 @@ computed value functions by iterating the Bellman operator. This chapter takes t
 first step of *reinforcement learning* proper: the model is unknown, and value is
 **estimated from sampled experience**. The load-bearing shift is one substitution —
 replace the model expectation inside the value definition with an empirical average
-over complete sampled returns. The estimate is *unbiased* and needs no model, but
-it pays for that in *variance* and requires *episodic* tasks that terminate.
+over complete sampled returns. The first-visit estimate defined below is *unbiased* and
+needs no model, but it pays for that in *variance* and requires *episodic* tasks that
+terminate.
 
 <NoteBox title="Chapter 3 — at a glance">
 **Goal.** Define the first-visit Monte Carlo estimator of $\valuefn_\policy$ and
@@ -43,9 +44,10 @@ sampling, seeing why that correction is fragile.
 \E_\policy[G_t \mid S_t = s]$. Dynamic programming evaluated that expectation
 *analytically* through the model; Monte Carlo evaluates it *statistically* by
 averaging sampled returns — the same target, estimated by quadrature instead of by
-the Bellman backup. Dropping the model removes bias but injects variance and forces
-episodes to terminate; Week 4's temporal-difference learning rebalances exactly
-this trade.
+the Bellman backup. The average of first-visit returns needs no model, and it has no
+bias, because each return is a sample with mean $\valuefn_\policy(s)$ and is not built on
+other estimates. It pays in variance, and episodes must terminate; Week 4's
+temporal-difference learning rebalances exactly this trade.
 </NoteBox>
 
 ## From a known model to sampled returns
@@ -63,10 +65,10 @@ estimates it the way one estimates any expectation without a closed form — dra
 samples and average.<MarginNote variant="note" label="Known-math anchor">This is Monte Carlo *integration*: an expectation is an integral, and the sample mean is its unbiased estimator with error $O(\sigma/\sqrt{N})$ — dimension-free, but only $\sqrt{N}$ in the sample budget.</MarginNote>
 
 That reframing — **value estimation as quadrature** — sets the terms for the whole
-chapter. The sample mean of returns is unbiased regardless of dimension, and its
-error falls like $1/\sqrt{N}$ in the number of episodes $N$; the variance $\sigma^2$
+chapter. The sample mean of independent returns is unbiased regardless of dimension, and
+its error falls like $1/\sqrt{N}$ in the number of episodes $N$; the variance $\sigma^2$
 of the return is the price of having no model. Two structural requirements follow:
-episodes must **terminate** (an infinite return has no sample), and estimating
+episodes must **terminate** (a return is known only when its episode ends), and estimating
 $\valuefn_\policy$ requires *acting under* $\policy$ — or correcting for the fact
 that we did not, which is the off-policy problem below.
 
@@ -75,46 +77,50 @@ that we did not, which is the off-policy problem below.
 To estimate $\valuefn_\policy$, generate episodes under $\policy$ and, for each
 state, average the returns that followed visits to it. The **first-visit** variant
 averages only the return following the *first* time each state is reached in an
-episode, which gives one independent draw per episode (every-visit MC reuses
-correlated within-episode returns).
+episode, so an episode contributes at most one draw and the draws are independent
+(every-visit MC averages all the overlapping returns of an episode).
 
 <Theorem kind="definition" n="3.1" name="First-visit Monte Carlo estimator" id="ch03:def:fv-mc">
-Run $N$ episodes under $\policy$. For state $s$, let $\mathcal{I}(s)$ index the
-episodes in which $s$ is visited, and for episode $i \in \mathcal{I}(s)$ let
-$G^{(i)}(s)$ be the return from the **first** visit to $s$. The first-visit Monte
-Carlo estimate is the sample mean
+Let episodes under $\policy$ terminate with probability one, and run $N$ of them. For
+state $s$, let $\mathcal{I}(s)$ index the episodes in which $s$ is visited, and for
+episode $i \in \mathcal{I}(s)$ let $G^{(i)}(s)$ be the return from the **first** visit
+to $s$. The first-visit Monte Carlo estimate is the sample mean
 $$
-V_N(s) \defeq \frac{1}{\lvert\mathcal{I}(s)\rvert} \sum_{i \in \mathcal{I}(s)} G^{(i)}(s).
+V_N(s) \defeq \frac{1}{\lvert\mathcal{I}(s)\rvert} \sum_{i \in \mathcal{I}(s)} G^{(i)}(s),
 $$
+defined once at least one episode has visited $s$.
 </Theorem>
 
 <Theorem kind="proposition" n="3.1" name="Unbiasedness and consistency" id="ch03:prop:fv-unbiased">
-Each first-visit return $G^{(i)}(s)$ is an independent sample of $(G_t \mid S_t = s)$
-under $\policy$. Hence $V_N(s)$ is **unbiased**, $\E[V_N(s)] = \valuefn_\policy(s)$,
+Given that $n\ge1$ of the $N$ episodes visit $s$, their first-visit returns
+$G^{(i)}(s)$ are $n$ independent samples of $(G_t \mid S_t = s)$ under $\policy$. Hence
+$V_N(s)$ is **unbiased** for every $n\ge1$,
+$\E\big[V_N(s) \,\big|\, \lvert\mathcal{I}(s)\rvert = n\big] = \valuefn_\policy(s)$,
 and by the strong law of large numbers $V_N(s) \to \valuefn_\policy(s)$ almost
 surely as $\lvert\mathcal{I}(s)\rvert \to \infty$.
 </Theorem>
 
 <Theorem kind="proof">
-Fix $s$. In each episode the first visit to $s$ occurs at some time $t$, and the
-return from that point, $G^{(i)}(s)$, is by construction a draw of the random
-variable $G_t$ conditioned on $S_t = s$ and on following $\policy$ thereafter — so
-its expectation is exactly $\valuefn_\policy(s)$ by the definition above. Different
-episodes are generated independently, and using only the *first* visit means each
-episode contributes one draw that does not depend on the others (every-visit
-sampling would reuse correlated within-episode returns). The $G^{(i)}(s)$ are thus
-i.i.d. with mean $\valuefn_\policy(s)$; a sample mean of i.i.d. draws is unbiased,
-and the strong law gives almost-sure convergence. $\qquad\blacksquare$
+Fix $s$. Whether the first visit to $s$ happens at time $k$ is decided by
+$S_0,\dots,S_k$ alone. So, by the Markov property, what follows the first visit
+depends on the past only through $S_k = s$, and the return from there has the law of
+$G_t$ given $S_t = s$ under $\policy$. Its expectation is exactly $\valuefn_\policy(s)$
+by the definition above. (The *last* visit would not do: that $s$ never occurs again is
+information about the future.) Different episodes are generated independently, so given
+which of them visit $s$, the $G^{(i)}(s)$ are i.i.d. with mean $\valuefn_\policy(s)$. A
+sample mean of i.i.d. draws is unbiased, and the strong law gives almost-sure
+convergence. $\qquad\blacksquare$
 </Theorem>
 
 The estimator carries **no bias and no model** — it never references $\transition$,
 only realized returns. Its weakness is variance: a single return aggregates all the
 randomness of a whole trajectory, so $\sigma^2$ can be large and convergence is only
-$1/\sqrt{N}$. Sutton &amp; Barto <Cite key="sutton2018rl" /> treat first- and
-every-visit MC and the bias each incurs; every-visit MC is biased in finite samples
-(its within-episode returns overlap, so the averaged samples are correlated, though
-the bias vanishes as $N\to\infty$) but also consistent, and is often simpler to
-implement.
+$1/\sqrt{N}$. <Cite key="sutton2018rl" /> treat both first- and
+every-visit MC. Every-visit MC is also consistent, and often simpler to implement, but it
+is biased in finite samples. Correlation between the averaged returns would not bias a
+mean by itself. The cause is that the number of visits in an episode is random and
+depends on the same trajectory as the returns, so the estimate is a ratio of two
+correlated sums. The bias vanishes as $N\to\infty$.
 
 ## Monte Carlo control
 
@@ -133,11 +139,13 @@ standard fixes guarantee every action keeps being sampled:
   action is ever starved; improvement then converges to the best $\varepsilon$-soft
   policy rather than the unconstrained optimum.
 
-Either way the GPI logic of Chapter 1 carries over — evaluate, improve, repeat — with
-the policy-improvement theorem still guaranteeing monotone improvement at each step
-that uses an accurate $\qfn$ estimate. The convergence of exploring-starts MC control
-is taken as a working assumption here (it is not fully settled in general); Sutton
-&amp; Barto <Cite key="sutton2018rl" /> discuss the subtlety.
+Either way the GPI logic of Chapter 1 carries over — evaluate, improve, repeat.
+Monotone improvement is guaranteed only for the exact $\qfn_\policy$, not for a sampled
+estimate. The policy-improvement theorem (Theorem 1.4) covers the greedy step; the
+$\varepsilon$-greedy step needs its own version, within the $\varepsilon$-soft policies
+(Sutton &amp; Barto, Section 5.4). The convergence of exploring-starts MC control
+is taken as a working assumption here (it is not fully settled in general);
+<Cite key="sutton2018rl" /> discuss the subtlety.
 
 ## Off-policy prediction and importance sampling
 
@@ -160,28 +168,32 @@ V^{\text{ord}}_N(s) = \frac{1}{\lvert\mathcal{I}(s)\rvert}\sum_{i} \rho^{(i)} G^
 \qquad
 V^{\text{wt}}_N(s) = \frac{\sum_{i} \rho^{(i)} G^{(i)}}{\sum_{i} \rho^{(i)}} .
 $$
+If every ratio is zero, the weighted estimate is set to $0$.
 </Theorem>
 
 <Theorem kind="proposition" n="3.2" name="Ordinary IS is unbiased; weighted IS is consistent" id="ch03:prop:is">
-Assuming coverage ($b(a\mid s) > 0$ whenever $\policy(a\mid s) > 0$), ordinary
-importance sampling is **unbiased**, $\E_b[\rho_{t:T-1} G_t \mid S_t = s] =
-\valuefn_\policy(s)$. Weighted importance sampling is **biased** in finite samples
-but **consistent** ($V^{\text{wt}}_N \to \valuefn_\policy$), and typically has far
-lower variance.
+Assume coverage ($b(a\mid s) > 0$ whenever $\policy(a\mid s) > 0$), and that episodes
+terminate with probability one under both $b$ and $\policy$. Ordinary importance
+sampling is then **unbiased**,
+$\E_b[\rho_{t:T-1} G_t \mid S_t = s] = \valuefn_\policy(s)$. Weighted importance sampling
+is in general **biased** in finite samples but **consistent**
+($V^{\text{wt}}_N \to \valuefn_\policy$), and typically has far lower variance.
 </Theorem>
 
 <Theorem kind="proof">
 The probability of a trajectory's action sequence under $\policy$ equals
 $\rho_{t:T-1}$ times its probability under $b$, because the environment factors
 $\transition(s',r\mid s,a)$ appear identically in both and cancel — only the policy
-factors survive in the ratio. This is a change of measure: for any function $f$ of
+factors survive in the ratio. This is a change of measure on the finite trajectories,
+which carry all the probability under both policies: for any function $f$ of
 the trajectory, $\E_b[\rho_{t:T-1}\, f] = \E_\policy[f]$. Taking $f = G_t$ gives
 $\E_b[\rho_{t:T-1} G_t \mid S_t = s] = \E_\policy[G_t\mid S_t=s] = \valuefn_\policy(s)$,
 so the ordinary estimator (a sample mean of $\rho^{(i)}G^{(i)}$) is unbiased.
-The weighted estimator divides by $\sum_i \rho^{(i)}$ rather than the count; as a
-ratio of two correlated sample means it is biased at finite $N$, but both means
-converge ($\frac1N\sum\rho^{(i)}G^{(i)}\to\valuefn_\policy$ and
-$\frac1N\sum\rho^{(i)}\to 1$), so the ratio converges to $\valuefn_\policy(s)$. $\qquad\blacksquare$
+The weighted estimator divides by $\sum_i \rho^{(i)}$ rather than the count
+$n=\lvert\mathcal{I}(s)\rvert$; as a ratio of two correlated sample means it is in
+general biased at finite $n$, but both means
+converge ($\frac1n\sum\rho^{(i)}G^{(i)}\to\valuefn_\policy(s)$ and
+$\frac1n\sum\rho^{(i)}\to 1$), so the ratio converges to $\valuefn_\policy(s)$. $\qquad\blacksquare$
 </Theorem>
 
 The two estimators sit at opposite ends of the bias–variance axis, and the variance
@@ -189,8 +201,8 @@ end is where off-policy Monte Carlo becomes **fragile**. The ratio $\rho_{t:T-1}
 a *product* over the episode; if $\policy$ and $b$ differ enough — or the horizon is
 long — the product swings across orders of magnitude, and the variance of ordinary
 IS can be **unbounded**: a single rare trajectory with a huge ratio dominates the
-average.<MarginNote variant="tip" label="Beyond this chapter">Per-decision importance sampling cuts variance further by not reweighting rewards earned before an action; bounded-variance off-policy estimators recur in Weeks 4–5.</MarginNote> Weighted IS caps this — its estimate can never exceed the largest observed
-return — trading a vanishing bias for a decisive variance reduction, which is why it
+average.<MarginNote variant="tip" label="Beyond this chapter">Per-decision importance sampling drops from each reward the ratios of the actions taken after it. It stays unbiased, and often (not always) lowers the variance.</MarginNote> Weighted IS caps this — its estimate can never exceed the largest observed
+return — trading a vanishing bias for a variance that stays bounded, which is why it
 is the practical default. Both degrade as the horizon grows and more ratio factors
 multiply in; this fragility is a major reason the field leans on the lower-variance,
 *bootstrapped* methods of Week 4.
@@ -202,11 +214,11 @@ opposite information. DP needs the model and bootstraps — each value is writte
 terms of other current estimates — giving low variance but model dependence and bias
 while the estimates are wrong. MC needs only the ability to *sample* episodes and
 never bootstraps — each value is an average of full returns — giving no model
-dependence and no bias but high variance, and only for terminating tasks. Plotted on
-two axes, *bootstrapping* and *sampling*, DP samples nothing and bootstraps fully;
-MC samples fully and bootstraps not at all. Week 4's temporal-difference learning is
-the missing corner: sample like MC, bootstrap like DP, and inherit a blend of their
-bias and variance.
+dependence and no bias from bootstrapping, but high variance, and only for terminating
+tasks. Plotted on two axes, *bootstrapping* and *sampling*, DP samples nothing and
+bootstraps fully; MC samples fully and bootstraps not at all. Week 4's
+temporal-difference learning is the missing corner: sample like MC, bootstrap like DP,
+and inherit a blend of their bias and variance.
 
 ## What's next
 
@@ -220,18 +232,20 @@ bias and variance.
 ## Exercises
 
 1. **(Prove)** Show the first-visit Monte Carlo estimator is unbiased for
-   $\valuefn_\policy(s)$ for every fixed sample size, citing where independence across
-   episodes is used (Prop. 3.1).
+   $\valuefn_\policy(s)$ given that $n$ episodes visit $s$, for every fixed $n\ge1$, citing
+   where independence across episodes is used (Prop. 3.1).
    <details>
    <summary>Solution</summary>
 
-   Each first-visit return $G^{(i)}(s)$ has $\E[G^{(i)}(s)] = \valuefn_\policy(s)$ by
-   the definition of the value as the expected return from $s$ under $\policy$. The
-   estimator is the mean of $\lvert\mathcal{I}(s)\rvert$ such draws, so by linearity
-   $\E[V_N(s)] = \valuefn_\policy(s)$ — unbiased at any $N$. Independence (one draw per
-   episode, first visit only) is not needed for unbiasedness but is what makes the
-   variance $\sigma^2/\lvert\mathcal{I}(s)\rvert$ and licenses the strong law for
-   consistency.
+   Given that episode $i$ visits $s$, its first-visit return has mean
+   $\valuefn_\policy(s)$: the first visit is recognized from the past alone, and by the
+   Markov property the return from there is a return from $s$ under $\policy$. The other
+   episodes are independent, so conditioning on which of them visit $s$ does not change
+   this mean. The estimator is the average of $n$ such draws, so by linearity its mean,
+   given that $n$ episodes visit $s$, is $\valuefn_\policy(s)$ for every $n\ge1$.
+   Independence also makes the variance $\sigma^2/n$ and licenses the strong law for
+   consistency. A program that returns $0$ for a state it never visited is biased toward
+   $0$ when $N$ is small.
    </details>
 
 2. **(Derive)** Starting from the trajectory likelihood under $\policy$ and $b$,
@@ -263,35 +277,52 @@ bias and variance.
 
 4. **(Implement)** On the companion's random-walk MDP, verify first-visit MC
    converges to the analytic $\valuefn_\policy$ from `dp.policy_evaluation`, and that
-   ordinary IS is unbiased while weighted IS has lower variance across seeds.
+   ordinary IS is unbiased. Then compare the variance of ordinary and weighted IS when
+   the behaviour policy steps right, toward the reward, with probability $0.2$, and when
+   it does so with probability $0.7$.
    <details>
    <summary>Solution</summary>
 
    See `experiments/python/week03/test_mc.py`: it computes $\valuefn_\policy$ exactly
    with the Week-1 linear solve, then asserts first-visit MC matches it within a
-   sampling tolerance, the ordinary-IS mean across many seeds is unbiased, and — when
-   the behaviour policy *under-samples the reward path* (the heavy-tailed regime; under
-   a mild mismatch ordinary IS is already low-variance) — the weighted-IS empirical
-   variance is below the ordinary-IS variance.
+   sampling tolerance, and that the mean of many single-episode ordinary-IS estimates
+   does too. (A weighted estimate from one episode is just its return, so its mean is
+   $\valuefn_b(s)$ and not $\valuefn_\policy(s)$.) When the behaviour policy *under-samples
+   the reward path* (the heavy-tailed regime), the weighted-IS empirical variance is below
+   the ordinary-IS variance. When it favours that path moderately (stepping right with
+   probability $0.7$), the order is reversed. Exercise 5 shows what happens when it
+   favours the path strongly.
    </details>
 
-5. **(Extend)** Make the behaviour policy progressively worse (further from
-   $\policy$) and measure how ordinary- and weighted-IS variance grow. Relate the
-   blow-up to the product structure of $\rho_{t:T-1}$.
+5. **(Extend)** On the random walk the target steps right, toward the reward, with
+   probability $\tfrac12$. Let the behaviour policy do so with probability $q$, move $q$ away
+   from $\tfrac12$ in both directions, and measure how ordinary- and weighted-IS variance
+   change. Relate the blow-up to the product structure of $\rho_{t:T-1}$.
    <details>
    <summary>Solution</summary>
 
-   As $b$ diverges from $\policy$, individual step ratios stray from $1$ and their
-   product's variance compounds geometrically in the horizon; ordinary-IS variance
-   grows fastest (it can be unbounded), weighted-IS more slowly (bounded by the
-   largest return). The companion's `--mismatch` sweep exhibits the monotone growth.
+   The direction matters. For one episode from the middle state with $\discount=0.9$, the
+   variance of $\rho\,G$ can be computed exactly. It is 0.095 at $q=0.5$. Toward smaller
+   $q$ the rewarded episodes become rare and carry large ratios, and the variance only
+   grows: 0.26 at $q=0.4$, 0.85 at $0.3$, 5.5 at $0.2$, infinite at $0.1$. Toward larger $q$
+   they become frequent, and the variance first *falls*: 0.0056 at $q=0.7$, then 0.020 at
+   $0.8$, infinite at $0.9$. The product structure explains the infinite ends. One step
+   right and one step left together multiply $\rho$ by $1/(4q(1-q))\ge1$, so the ratio
+   grows geometrically along episodes that wander back and forth. Far from $q=\tfrac12$
+   its square grows faster than such episodes become rare, and the variance is infinite.
+
+   The weighted estimate stays within the range of the observed returns, so its variance
+   is bounded. With 300 episodes it is lower than the ordinary variance at $q=0.2$, and
+   more than ten times higher at $q=0.7$. At $q=0.02$ almost no episode reaches the
+   reward, nearly every weighted estimate is $0$, and its error is mostly bias.
+   `test_mc.py` computes the exact variances and checks these three cases.
    </details>
 
 ## Companion code
 
 The Week-3 companion lives at `experiments/python/week03/` and **reuses the Week-1
 linear solve** (`dp.policy_evaluation`) as the exact oracle against which the sampled
-estimates are checked — the core suite has no environment dependency.
+estimates are checked. Only the Blackjack showcase and its test use Gymnasium.
 
 - **`randomwalk.py`** — builds a small episodic random-walk MDP (terminal states at
   both ends) as a generic `(P, R)` array pair, so $\valuefn_\policy$ is available in
@@ -299,17 +330,19 @@ estimates are checked — the core suite has no environment dependency.
 - **`mc.py`** — episode sampling from a generic `(P, R, policy)`, first-visit MC
   prediction, and off-policy prediction with both ordinary and weighted importance
   sampling. Pure NumPy.
-- **`test_mc.py`** — statistical-correctness tests: first-visit MC converges to the
-  analytic $\valuefn_\policy$ within a sampling tolerance; ordinary IS is unbiased
-  across seeds; weighted IS has strictly lower empirical variance.
+- **`test_mc.py`** — statistical-correctness tests: first-visit MC counts the first
+  visit of an episode and converges to the analytic $\valuefn_\policy$ within a sampling
+  tolerance; ordinary IS is unbiased and weighted IS is not; weighted IS has the lower
+  empirical variance when the behaviour policy makes the rewarded path rare, and the
+  higher one when it favours that path moderately.
 - **`blackjack.py`** — the canonical Sutton &amp; Barto Monte-Carlo showcase: MC
-  control on Gymnasium's `Blackjack-v1` (optional extra; skipped when Gymnasium is
-  absent).
+  control on Gymnasium's `Blackjack-v1` (Gymnasium is a core dependency of the companion
+  env).
 
 ```bash
-# core algorithms + correctness tests (pure NumPy, no Gymnasium needed)
+# core algorithms + correctness tests
 PYTHONPATH=. pytest experiments/python/week03/test_mc.py -q
 
-# canonical Blackjack MC-control showcase (optional: pip install "gymnasium")
+# canonical Blackjack MC-control showcase
 PYTHONPATH=. python experiments/python/week03/blackjack.py
 ```

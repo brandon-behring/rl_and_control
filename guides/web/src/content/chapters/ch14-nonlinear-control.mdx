@@ -3,7 +3,7 @@ week: 14
 part: control
 title: 'Nonlinear Control: Lyapunov Design, Feedback Linearization, and Sliding Modes'
 status: implemented
-description: 'When the plant is nonlinear, eigenvalues and Riccati equations describe only a local picture. This chapter builds the tools that replace them: Lyapunov''s direct method and LaSalle''s invariance principle as global stability certificates, feedback linearization that cancels the nonlinearity by coordinate change, sliding-mode control that enforces a surface in finite time and is robust to matched uncertainty, and input-to-state stability and backstepping as the constructive bridge to robust and adaptive design — with the Lyapunov function read as the control-theoretic cousin of the reinforcement-learning value function.'
+description: 'When the plant is nonlinear, eigenvalues and Riccati equations describe only a local picture. This chapter builds the tools that replace them: Lyapunov''s direct method and LaSalle''s invariance principle as stability certificates that reach beyond the linearization, feedback linearization that cancels the nonlinearity by coordinate change, sliding-mode control that enforces a surface in finite time and is robust to matched uncertainty, and input-to-state stability and backstepping as the constructive bridge to robust and adaptive design — with the Lyapunov function read as the control-theoretic cousin of the reinforcement-learning value function.'
 roadmap_lines: [449, 466]
 code_path: experiments/python/week14/nonlinear.py
 tests_path: experiments/python/week14/test_nonlinear.py
@@ -17,7 +17,7 @@ import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/Margin
 
 <PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
-{/* Macros used: preset base \statevec \statemat \inputmat \norm, the RL set \valuefn
+{/* Macros used: preset base \statevec \statemat \inputmat \norm \abs \E, the RL set \valuefn
     \optvaluefn \policy \discount \reward, and the control set: \lyap (V) \liederiv (ℒ)
     \classK (𝒦), plus \lqrgain (K) \riccati (P) from Week 13. See STYLE.md §2. */}
 
@@ -36,17 +36,18 @@ trajectory."
 <NoteBox title="Chapter 14 — at a glance">
 **Goal.** Build the four load-bearing tools of nonlinear control — Lyapunov's direct method
 (+ LaSalle), feedback linearization, sliding-mode control, and input-to-state stability with
-backstepping — each as a *constructive* design method, not just an analysis test, and each
-checked numerically on the inverted pendulum.
+backstepping — each as a *constructive* design method, not just an analysis test, the first
+three checked numerically on a pendulum.
 
 **Reading time.** ~55 minutes; ~95 with the proofs and exercises.
 
 **Key insight — the Lyapunov / value-function bridge.** A Lyapunov function $\lyap(\statevec)$
-is the control-theoretic cousin of the reinforcement-learning value function. Chapter 1's value
-decreases *in expectation* under a good policy (the Bellman operator is a contraction); a
-Lyapunov certificate decreases *along every trajectory*, $\dot{\lyap} < 0$. Chapter 13 made the
-kinship literal: the optimal cost-to-go $\statevec^\top\riccati\statevec$ is **both** the value
-function and a Lyapunov function. Optimal control *derives* $\lyap$ by solving the whole problem;
+is the control-theoretic cousin of the reinforcement-learning value function. Under the optimal
+policy the undiscounted optimal cost-to-go falls *in expectation*, at every step, by exactly the
+stage cost; a Lyapunov certificate falls *along every trajectory*, $\dot{\lyap} < 0$. Chapter 13
+made the kinship literal: when $(\statemat,Q^{1/2})$ is observable, for example when $Q\succ0$,
+the optimal cost-to-go $\statevec^\top\riccati\statevec$ is **both** the value function and a
+Lyapunov function. Optimal control *derives* $\lyap$ by solving the whole problem;
 nonlinear control **designs** $\lyap$ directly, trading optimality for a sample-free, certified
 controller that exploits structure. That trade — structure versus sampling — is the chapter's
 thesis and the hinge to Part III.
@@ -55,15 +56,16 @@ thesis and the hinge to Part III.
 ## Why the linear tools run out
 
 A nonlinear system $\dot{\statevec} = f(\statevec, u)$, $f(0,0)=0$, linearized at the origin
-gives $\dot{\statevec} \approx \statemat\statevec + \inputmat u$ with $\statemat = \partial
-f/\partial\statevec$. Lyapunov's *indirect* method says: if $\statemat$ (closed-loop) is Hurwitz,
-the origin is *locally* asymptotically stable — and that is all it says. It is silent on how large
+gives $\dot{\statevec} \approx \statemat\statevec + \inputmat u$ with
+$\statemat = \partial f/\partial\statevec$. Lyapunov's *indirect* method says: if $\statemat$ (closed-loop) is Hurwitz,
+the origin is *locally* asymptotically stable, and if $\statemat$ has an eigenvalue with positive
+real part, the origin is unstable — and that is all it says. It is silent on how large
 the basin is, blind to multiple equilibria and limit cycles, and useless when the linearization is
 marginal (eigenvalues on the imaginary axis), which is exactly when nonlinear terms decide
 stability. The pendulum makes this concrete: about the hanging equilibrium the linearization is a
-lightly damped oscillator, but the *global* behavior — every release angle spiraling to rest — is a
-nonlinear, energy statement the eigenvalues cannot certify. We need a tool that sees the whole
-state space at once.
+lightly damped oscillator, but the behavior *far from it* — every release from rest short of the
+upright position spiraling down to rest — is a nonlinear, energy statement the eigenvalues cannot
+certify. We need a tool that works on a whole region of the state space at once.
 
 ## Lyapunov's direct method
 
@@ -73,10 +75,10 @@ sublevel sets, and if the decrease is strict they slide down to the equilibrium.
 differential equation is required — the certificate is checked by differentiation alone.
 
 <Theorem kind="definition" n="14.1" name="Stability of an equilibrium" id="ch14:def:stability">
-The origin of $\dot{\statevec} = f(\statevec)$, $f(0)=0$, is **stable** (in the sense of Lyapunov)
-if for every $\varepsilon > 0$ there is a $\delta > 0$ such that $\norm{\statevec(0)} < \delta$
-implies $\norm{\statevec(t)} < \varepsilon$ for all $t \geq 0$; **asymptotically stable** if it is
-stable and $\statevec(t) \to 0$ for all $\statevec(0)$ near the origin; and **globally
+Let $f$ be locally Lipschitz with $f(0)=0$. The origin of $\dot{\statevec} = f(\statevec)$ is
+**stable** (in the sense of Lyapunov) if for every $\varepsilon > 0$ there is a $\delta > 0$ such
+that $\norm{\statevec(0)} < \delta$ implies $\norm{\statevec(t)} < \varepsilon$ for all $t \geq 0$;
+**asymptotically stable** if it is stable and $\statevec(t) \to 0$ for all $\statevec(0)$ near the origin; and **globally
 asymptotically stable** if that holds for every $\statevec(0)$.
 </Theorem>
 
@@ -85,27 +87,32 @@ Let $\lyap : \mathcal{D} \to \mathbb{R}$ be continuously differentiable on a nei
 $\mathcal{D}$ of the origin, **positive definite** ($\lyap(0)=0$ and $\lyap(\statevec)>0$ for
 $\statevec \neq 0$), with derivative along the flow $\dot{\lyap}(\statevec) = \nabla\lyap(\statevec)^\top f(\statevec)$.
 If $\dot{\lyap}(\statevec) \leq 0$ on $\mathcal{D}$ the origin is stable; if $\dot{\lyap}(\statevec) < 0$ for
-$\statevec \neq 0$ it is asymptotically stable; and if additionally $\lyap$ is radially unbounded
-($\lyap(\statevec)\to\infty$ as $\norm{\statevec}\to\infty$) it is globally asymptotically stable.
+$\statevec \neq 0$ it is asymptotically stable; and if moreover $\mathcal{D}=\mathbb{R}^n$ and
+$\lyap$ is radially unbounded ($\lyap(\statevec)\to\infty$ as $\norm{\statevec}\to\infty$) it is
+globally asymptotically stable.
 </Theorem>
 
 <Theorem kind="proof">
-Fix $\varepsilon>0$ and a ball $B_\varepsilon \subset \mathcal{D}$. Let $m = \min_{\norm{\statevec}=\varepsilon}\lyap(\statevec) > 0$
-by positive definiteness, and choose $\delta$ so that $\lyap(\statevec) < m$ on $\norm{\statevec}<\delta$.
+Fix $\varepsilon>0$ so small that the closed ball $\norm{\statevec}\leq\varepsilon$ lies in $\mathcal{D}$. Let $m = \min_{\norm{\statevec}=\varepsilon}\lyap(\statevec) > 0$
+by positive definiteness, and choose $\delta<\varepsilon$ so that $\lyap(\statevec) < m$ on $\norm{\statevec}<\delta$.
 Since $\dot{\lyap}\leq 0$, $\lyap(\statevec(t))$ is non-increasing, so a trajectory starting inside
 $\norm{\statevec}<\delta$ has $\lyap(\statevec(t)) < m$ for all $t$ and can never reach the shell
-$\norm{\statevec}=\varepsilon$ — stability. If $\dot{\lyap}<0$ strictly, $\lyap(\statevec(t))$ is a
-decreasing function bounded below by $0$, hence convergent; its limit must be a point where
-$\dot{\lyap}=0$, which is only the origin — asymptotic stability. Radial unboundedness makes every
-sublevel set compact, so the argument is global. $\qquad\blacksquare$
+$\norm{\statevec}=\varepsilon$ — stability. If $\dot{\lyap}<0$ away from the origin,
+$\lyap(\statevec(t))$ decreases to a limit $\lyap_\infty\geq0$. If $\lyap_\infty$ were positive, the
+trajectory would stay in a compact set that does not contain the origin. There
+$\dot{\lyap}\leq-\mu<0$ for some constant $\mu$, so $\lyap(\statevec(t))$ would become negative in
+finite time, which is impossible. So $\lyap_\infty=0$ and $\statevec(t)\to0$ — asymptotic stability
+(Exercise 2 gives the details). If $\mathcal{D}=\mathbb{R}^n$ and $\lyap$ is radially unbounded,
+every sublevel set is compact and can replace the ball, so the argument holds for every initial
+state. $\qquad\blacksquare$
 </Theorem>
 
 The pendulum is the worked example.<MarginNote variant="note" label="Energy as certificate">For the hanging pendulum with damping $d$, the mechanical energy $\lyap = \tfrac12\dot\phi^2 + (g/\ell)(1-\cos\phi)$ has $\dot{\lyap} = -d\,\dot\phi^2$. The gravity terms cancel; only dissipation survives. The companion checks this equals $\nabla\lyap^\top f$ at sampled states.</MarginNote> Take the energy $\lyap(\phi,\dot\phi) = \tfrac12\dot\phi^2 + (g/\ell)(1-\cos\phi)$,
 positive definite about the hanging equilibrium. Along the damped dynamics its rate is
 $\dot{\lyap} = -d\,\dot\phi^2 \leq 0$ — *negative semidefinite*, not definite, because it vanishes on
 the whole line $\dot\phi = 0$, not just at the origin. Theorem 14.1 then gives only stability, not
-asymptotic stability, even though we know every trajectory decays. The gap is closed by an
-invariance argument <Cite key="khalil2002nonlinear" />.
+asymptotic stability, even though a pendulum released near the bottom does come to rest there. The
+gap is closed by an invariance argument <Cite key="khalil2002nonlinear" />.
 
 <Theorem kind="theorem" n="14.2" name="LaSalle's invariance principle" id="ch14:thm:lasalle">
 Let $\Omega$ be a compact set, positively invariant under $\dot{\statevec}=f(\statevec)$, and let
@@ -114,20 +121,74 @@ starting in $\Omega$ converges to the **largest invariant set** contained in
 $\{\statevec \in \Omega : \dot{\lyap}(\statevec)=0\}$.
 </Theorem>
 
-For the damped pendulum $\{\dot{\lyap}=0\}$ is $\{\dot\phi=0\}$; the only complete trajectory that
-stays there is the equilibrium (if $\dot\phi\equiv 0$ then $\ddot\phi\equiv 0$ forces $\sin\phi=0$),
-so LaSalle upgrades stability to asymptotic stability with a semidefinite $\dot{\lyap}$. The
-companion confirms it: energy decreases monotonically and the state converges to the origin.
+For the damped pendulum, take a level $c$ below $2g/\ell$, the energy of rest at the upright
+position, and let $\Omega$ be the part of $\{\lyap\leq c\}$ that is connected to the origin. This
+$\Omega$ is compact and positively invariant. The set $\{\dot{\lyap}=0\}$ is $\{\dot\phi=0\}$; a
+trajectory that stays there is an equilibrium (if $\dot\phi\equiv 0$ then $\ddot\phi\equiv 0$ forces
+$\sin\phi=0$), and the only equilibrium in $\Omega$ is the origin. So LaSalle upgrades stability to
+asymptotic stability with a semidefinite $\dot{\lyap}$, and every release from rest short of the
+upright position converges to the origin, because it lies in such an $\Omega$ for $c$ close enough to
+$2g/\ell$. The companion confirms it: energy decreases monotonically and the state converges to the
+origin. The result is not global, because every $\phi=2\pi k$ is an equilibrium as well. With
+$g=9.81$, $\ell=1$ and $d=1$, a pendulum that starts at the bottom with $\dot\phi(0)=10$ goes over the
+top once and comes to rest at $\phi=2\pi$.
 
-**The bridge to Chapters 1 and 13.** A Lyapunov function is a value function read backwards.
-Chapter 1's $\valuefn_\policy$ satisfies the Bellman equation and *decreases in expectation* under
-an improving policy; a Lyapunov $\lyap$ *decreases along every deterministic trajectory*,
-$\dot{\lyap}<0$ — the autonomous, worst-case analog of "the value goes down." Chapter 13 fused the
-two: there we proved $\statevec^\top\riccati\statevec$ drops by exactly the stage cost each step, so
-the optimal cost-to-go *is* a Lyapunov function. The difference is *where the certificate comes
-from*. Optimal control solves the whole Hamilton–Jacobi–Bellman problem and gets $\lyap$ as a
-byproduct; Lyapunov design **guesses** $\lyap$ (often a physical energy) and only checks a
-derivative — cheaper, structure-exploiting, and not tied to optimality.
+**The same method for a map.** Chapter 15 needs a version for a discrete-time system
+$\statevec_{k+1}=f(\statevec_k)$ <Cite key="rawlings2017mpc" />. One step of the proof changes. A
+continuous trajectory has to cross the shell $\norm{\statevec}=\varepsilon$ to leave the ball, but a
+discrete orbit can jump over it. Bounds on $\lyap$ that hold on the whole region replace the crossing
+argument. They use **class-$\classK$** functions: continuous, strictly increasing, and zero at zero.
+In words: if such a function of the distance from the origin bounds $\lyap$ from below, another one
+bounds the fall of $\lyap$ at each step from below, and $\lyap$ is small near the origin, then the
+origin is stable and attracts the whole region.
+
+<Theorem kind="theorem" n="14.3" name="Lyapunov's direct method in discrete time" id="ch14:thm:discrete-lyapunov">
+Let $f(0)=0$, and let $\mathcal{D}$ be a neighborhood of the origin that is positively invariant
+under $\statevec_{k+1}=f(\statevec_k)$. Let $\lyap:\mathcal{D}\to\mathbb{R}$, let
+$\alpha_1,\alpha_2,\alpha_3$ be class-$\classK$ functions, and let $r>0$, such that
+$$
+\begin{aligned}
+\lyap(\statevec) &\geq \alpha_1(\norm{\statevec}) && \text{on } \mathcal{D},\\
+\lyap(f(\statevec))-\lyap(\statevec) &\leq -\alpha_3(\norm{\statevec}) && \text{on } \mathcal{D},\\
+\lyap(\statevec) &\leq \alpha_2(\norm{\statevec}) && \text{on } \mathcal{D}\cap\{\norm{\statevec}\leq r\}.
+\end{aligned}
+$$
+Then the origin is asymptotically stable (Definition 14.1 with $k$ in place of $t$), and every orbit
+that starts in $\mathcal{D}$ converges to it.
+</Theorem>
+
+<Theorem kind="proof">
+Fix $\varepsilon>0$. Choose $\delta\leq r$ so small that the ball $\norm{\statevec}<\delta$ lies in
+$\mathcal{D}$ and $\alpha_2(\delta)<\alpha_1(\varepsilon)$. If $\norm{\statevec_0}<\delta$, then
+$\alpha_1(\norm{\statevec_k})\leq\lyap(\statevec_k)\leq\lyap(\statevec_0)\leq\alpha_2(\delta)<\alpha_1(\varepsilon)$
+for every $k$, so $\norm{\statevec_k}<\varepsilon$ — stability. For any $\statevec_0\in\mathcal{D}$,
+adding up the decrease gives $\sum_k\alpha_3(\norm{\statevec_k})\leq\lyap(\statevec_0)$, because
+$\lyap\geq0$. The terms of a convergent series tend to zero, and $\alpha_3$ is strictly increasing,
+so $\norm{\statevec_k}\to0$. $\qquad\blacksquare$
+</Theorem>
+
+Neither $f$ nor $\lyap$ has to be continuous, but the bounds are essential: positive definiteness
+and strict decrease, which are enough in Theorem 14.1, are not enough for a discontinuous map. On the
+real line take $\lyap(x)=\min(\abs{x},1/\abs{x})$ with $\lyap(0)=0$, and let $f(x)=2/x$ for
+$0<\abs{x}\leq1$, $f(x)=2x$ for $\abs{x}>1$, and $f(0)=0$. Then $\lyap$ is positive definite and halves
+at every step, yet the orbit from $0.1$ goes to $20$, $40$, $80$ and on to infinity. Here
+$\lyap(x)\to0$ as $\abs{x}\to\infty$, so no class-$\classK$ lower bound exists.
+
+**The bridge to Chapters 1 and 13.** A Lyapunov function is a value function read backwards. A finite
+undiscounted cost-to-go satisfies the Bellman equation with $\discount=1$, so it *decreases in
+expectation*, by exactly the stage cost, at every step under its own policy; a Lyapunov $\lyap$
+*decreases along every deterministic trajectory*, $\dot{\lyap}<0$ — the autonomous, worst-case
+analog of "the cost-to-go goes down." Chapter 1's discounted value has no such property. If $\reward$
+is the expected reward of the step, the Bellman equation gives
+$\E[\valuefn_\policy(s')]=(\valuefn_\policy(s)-\reward)/\discount$, which is below
+$\valuefn_\policy(s)$ only where $\reward>(1-\discount)\valuefn_\policy(s)$; in the two-state example of
+Chapter 1 (Exercise 3) the values along the optimal path are $9, 10, 10, \dots$. Chapter 13 fused the
+two ideas: there we proved $\statevec^\top\riccati\statevec$ drops by exactly the stage cost each
+step, so the optimal cost-to-go *is* a Lyapunov function whenever $\riccati\succ0$, that is, whenever
+$(\statemat,Q^{1/2})$ is observable. The difference is *where the certificate comes from*. Optimal
+control solves the whole Hamilton–Jacobi–Bellman problem and gets $\lyap$ as a byproduct; Lyapunov
+design **guesses** $\lyap$ (often a physical energy) and only checks a derivative — cheaper,
+structure-exploiting, and not tied to optimality.
 
 ## Feedback linearization
 
@@ -142,9 +203,9 @@ for $k < r-1$ near $\statevec_0$ and $\liederiv_g \liederiv_f^{r-1}h(\statevec_0
 $r$ is the number of differentiations of $y$ before the input $u$ appears explicitly.
 </Theorem>
 
-When the relative degree equals the state dimension, the change of coordinates
-$(\,h, \liederiv_f h, \dots, \liederiv_f^{r-1}h\,)$ turns the system into a chain of integrators, and
-the control
+When the relative degree equals the state dimension, the local change of coordinates
+$(\,h, \liederiv_f h, \dots, \liederiv_f^{r-1}h\,)$ turns the system near $\statevec_0$ into a chain
+of integrators, and the control
 $$
 u = \frac{1}{\liederiv_g \liederiv_f^{r-1}h(\statevec)}\big(-\liederiv_f^{r}h(\statevec) + v\big)
 $$
@@ -174,35 +235,46 @@ cancellation*.
 
 Sliding-mode control trades smoothness for robustness. Instead of canceling the dynamics, it forces
 the state onto a designer-chosen surface and *keeps it there* despite model error, as long as the
-uncertainty enters through the same channel as the control (**matched uncertainty**).
+uncertainty enters through the same channel as the control (**matched uncertainty**) and is smaller
+than the switching gain.
 
 <Theorem kind="proposition" n="14.2" name="Finite-time reaching" id="ch14:prop:sliding">
-Let $s(\statevec)$ define a sliding surface $s=0$ on which the reduced dynamics are stable, and
-suppose the control enforces the reaching law $\dot s = -\eta\,\mathrm{sign}(s)$ with $\eta>0$.
+Let $s(\statevec)$ define a sliding surface $s=0$ on which the reduced dynamics are globally
+asymptotically stable. Suppose the control enforces the reaching law
+$\dot s = -\eta\,\mathrm{sign}(s)$ with $\eta>0$, and solutions exist until $s$ reaches $0$.
 Then $\tfrac{d}{dt}\tfrac12 s^2 = -\eta\,\abs{s} \leq -\eta\sqrt{2}\,\big(\tfrac12 s^2\big)^{1/2}$,
 so $\abs{s}$ reaches $0$ in **finite time** bounded by $\abs{s(0)}/\eta$, after which the trajectory
 stays on $s=0$ and the reduced dynamics carry it to the origin.
 </Theorem>
 
 For the pendulum, take $s = \dot\theta + \lambda\theta$ ($\lambda>0$); on $s=0$ the reduced dynamics
-are $\dot\theta = -\lambda\theta$, which decays. The control
+are $\dot\theta = -\lambda\theta$, which decays. Off the surface $\dot\theta = -\lambda\theta + s$ is
+linear, so $\theta$ stays finite while $s$ is driven to $0$. The control
 $u = \tfrac1b\big(-a\sin\theta + (d-\lambda)\dot\theta - \eta\,\mathrm{sat}(s/\Phi)\big)$
-drives $s$ into a boundary layer of width $\Phi$.<MarginNote variant="tip" label="Chattering">The ideal $\mathrm{sign}(s)$ switches infinitely fast on $s=0$ — *chattering*, which excites unmodeled modes and wears actuators. Replacing it with the saturation $\mathrm{sat}(s/\Phi)$ smooths the law at the price of a small residual set instead of exact convergence.</MarginNote> The robustness is the
-selling point: a *wrong* gravity estimate still drives $s\to 0$, because the gravity term enters
+drives $s$ into a boundary layer of width $\Phi$.<MarginNote variant="tip" label="Chattering">The ideal $\mathrm{sign}(s)$ switches infinitely fast on $s=0$ — *chattering*, which excites unmodeled modes and wears actuators. Replacing it with the saturation $\mathrm{sat}(s/\Phi)$ smooths the law at a price: inside the layer $s$ only decays exponentially, and a constant matched disturbance $\delta$ leaves $s=\Phi\delta/\eta$.</MarginNote> The robustness is the
+selling point: a *wrong* gravity estimate still drives $s\to 0$, because the gravity error enters
 through the same input channel as $u$ and is dominated by a large enough $\eta$
-<Cite key="slotine1991applied" />. The companion verifies all three claims — finite-time reaching
-within the $\abs{s(0)}/\eta$ bound, the surface maintained inside the boundary layer thereafter, and
-convergence under a deliberately mismatched model.
+<Cite key="slotine1991applied" />. Reaching can then take longer. If the error adds a term $\delta$
+to $\dot s$ and $\eta>\sup\abs{\delta}$, the reaching time is at most
+$\abs{s(0)}/(\eta-\sup\abs{\delta})$ (Exercise 4). The companion verifies four claims: reaching
+within $\abs{s(0)}/\eta$ for the exact model, the surface maintained inside the boundary layer
+thereafter, reaching within the longer bound under a matched error, and convergence with a wrong
+gravity estimate. For $g/\ell=9.81$, $\Phi=0.02$, $\lambda=3$, $\eta=12$, $\theta(0)=0.6$,
+$\dot\theta(0)=0$ and an estimate of $g$ that is too small by the factor $1.3$, the layer is
+reached after $0.165$ s, later than $\abs{s(0)}/\eta=0.150$ s and within the longer bound of
+$0.185$ s.
 
-**Lyapunov is doing the work both times.** Computed torque imposes a stable *linear* Lyapunov
-function; sliding mode uses $\tfrac12 s^2$ as a Lyapunov function for the *surface*. Each design is a
-recipe for a certificate — which is exactly what the next two ideas systematize.
+**Lyapunov is doing the work both times.** Computed torque imposes a stable *linear* closed loop,
+which has a quadratic Lyapunov function; sliding mode uses $\tfrac12 s^2$ as a Lyapunov function for
+the *surface*. Each design is a recipe for a certificate — which is exactly what the next two ideas
+systematize.
 
 ## Input-to-state stability and backstepping
 
 Real systems have disturbances. **Input-to-state stability** (ISS) is the right generalization of
-asymptotic stability to forced systems, and it is stated with *comparison functions*: a class-$\classK$
-function is continuous, strictly increasing, and zero at zero.
+asymptotic stability to forced systems, and it is stated with *comparison functions*: the
+class-$\classK$ functions of Theorem 14.3, and class-$\classK\mathcal{L}$ functions $\beta(r,t)$,
+which are class-$\classK$ in $r$ for each fixed $t$ and decrease to zero in $t$ for each fixed $r$.
 
 <Theorem kind="definition" n="14.3" name="Input-to-state stability" id="ch14:def:iss">
 The system $\dot{\statevec} = f(\statevec, u)$ is **input-to-state stable** if there exist a
@@ -215,10 +287,10 @@ The state is eventually bounded by a gain $\gamma$ of the input size, and decays
 input does.
 </Theorem>
 
-ISS, due to Sontag, makes "small disturbance, small deviation" precise and *composable*: a cascade
-of ISS subsystems is ISS, which is what lets large nonlinear designs be built and certified piece by
-piece <Cite key="sontag1998mathematical" />. **Backstepping** is the constructive engine that
-exploits this. For systems in strict-feedback (cascade) form, it builds the controller and a
+ISS, defined in <Cite key="sontag1998mathematical" />, makes "small disturbance, small deviation"
+precise and *composable*: a cascade of ISS subsystems is ISS <Cite key="kellett2023nonlinear" />,
+which is what lets large nonlinear designs be built and certified piece by piece. **Backstepping**
+is the constructive engine that exploits this. For systems in strict-feedback (cascade) form, it builds the controller and a
 Lyapunov function *recursively*: stabilize the first subsystem treating the next state as a *virtual
 control*, define the error between that state and its desired value, augment the Lyapunov function
 with a quadratic in the error, and step inward until the real input appears
@@ -267,16 +339,20 @@ Lyapunov-style guarantees — RL's reach with control's certificates.
    Theorem 14.1 gives stability and LaSalle (Theorem 14.2) upgrades it to asymptotic stability.
    </details>
 
-2. **(Prove)** Show that $\dot{\lyap}<0$ for $\statevec\neq 0$ implies the limit of $\lyap(\statevec(t))$
-   is a value at which $\dot{\lyap}=0$, and conclude the origin is asymptotically stable.
+2. **(Prove)** Let $\dot{\lyap}<0$ for $\statevec\neq 0$ in Theorem 14.1. Show that
+   $\lyap(\statevec(t))\to0$ along every trajectory that starts close enough to the origin, and
+   conclude that the origin is asymptotically stable.
    <details>
    <summary>Solution</summary>
 
-   $\lyap(\statevec(t))$ is monotonically decreasing and bounded below by $0$, hence convergent to
-   some $\lyap_\infty\geq 0$. If $\lyap_\infty>0$ the trajectory stays in the compact shell
-   $\{c_1\leq\lyap\leq\lyap(\statevec(0))\}$ where $\dot{\lyap}\leq -\mu<0$, forcing $\lyap\to-\infty$ —
-   a contradiction. So $\lyap_\infty=0$, and by positive definiteness $\statevec(t)\to0$. (This is the
-   strict-decrease half of Theorem 14.1; LaSalle handles the semidefinite case.)
+   By the stability half of Theorem 14.1, a trajectory that starts close enough stays in a closed
+   ball $B\subset\mathcal{D}$. Along it $\lyap(\statevec(t))$ is non-increasing and bounded below by
+   $0$, hence convergent to some $\lyap_\infty\geq 0$. If $\lyap_\infty>0$ the trajectory stays in the
+   compact set $\{\statevec\in B:\lyap(\statevec)\geq\lyap_\infty\}$, which does not contain the
+   origin. The continuous function $\dot{\lyap}$ has a negative maximum $-\mu$ there, forcing
+   $\lyap\to-\infty$ — a contradiction. So $\lyap_\infty=0$, and by positive definiteness
+   $\statevec(t)\to0$. (This is the strict-decrease half of Theorem 14.1; LaSalle handles the
+   semidefinite case.)
    </details>
 
 3. **(Compute)** A system has relative degree $r=2$: $\dot{x}_1 = x_2$, $\dot{x}_2 = \sin x_1 + u$,
@@ -292,7 +368,7 @@ Lyapunov-style guarantees — RL's reach with control's certificates.
    </details>
 
 4. **(Prove)** For the reaching law $\dot s = -\eta\,\mathrm{sign}(s)$, show $\abs{s(t)}$ hits zero by
-   time $\abs{s(0)}/\eta$. Why does matched uncertainty not change this bound?
+   time $\abs{s(0)}/\eta$. How does matched uncertainty change this bound?
    <details>
    <summary>Solution</summary>
 
@@ -301,32 +377,37 @@ Lyapunov-style guarantees — RL's reach with control's certificates.
    $\abs{s(0)}/\eta$. A matched disturbance $\delta$ enters as $\dot s = -\eta\,\mathrm{sign}(s) + \delta$;
    choosing $\eta > \sup\abs{\delta}$ keeps $s\dot s \leq -(\eta-\sup\abs{\delta})\abs{s} < 0$, so the
    surface is still reached — the gain $\eta$ *dominates* the uncertainty rather than canceling it.
+   The guaranteed time grows to $\abs{s(0)}/(\eta-\sup\abs{\delta})$. To keep the bound
+   $\abs{s(0)}/\eta$, use the switching gain $\eta+\sup\abs{\delta}$.
    </details>
 
-5. **(Implement)** In the companion, verify the three sliding-mode claims: finite-time reaching within
-   $\abs{s(0)}/\eta$, the surface maintained in the boundary layer afterward, and convergence under a
-   mismatched model.
+5. **(Implement)** In the companion, verify the sliding-mode claims: finite-time reaching within
+   $\abs{s(0)}/\eta$ for the exact model, the surface maintained in the boundary layer afterward, and
+   convergence under a mismatched model, with the reaching bound of Exercise 4.
    <details>
    <summary>Solution</summary>
 
    See `experiments/python/week14/test_nonlinear.py`: `test_sliding_mode_reaches_surface_in_bounded_time`
-   checks the reaching bound and boundary-layer maintenance; `test_sliding_mode_robust_to_matched_parameter_error`
-   builds the controller with a wrong length (so a wrong gravity coefficient) yet still reaches the
-   surface and converges — matched-uncertainty robustness.
+   checks the reaching bound and boundary-layer maintenance; `test_matched_disturbance_changes_the_reaching_bound`
+   adds a constant matched disturbance; and `test_sliding_mode_robust_to_matched_parameter_error`
+   gives the controller a wrong gravity, yet it still reaches the surface, later than
+   $\abs{s(0)}/\eta$, and converges — matched-uncertainty robustness.
    </details>
 
-6. **(Extend)** Argue why the quadratic LQR cost-to-go $\statevec^\top\riccati\statevec$ of Chapter 13 is
+6. **(Extend)** Argue when the quadratic LQR cost-to-go $\statevec^\top\riccati\statevec$ of Chapter 13 is
    a Lyapunov function for the optimal closed loop, and use this to connect Lyapunov design to value
    functions.
    <details>
    <summary>Solution</summary>
 
    From Chapter 13, along the optimal closed loop $\statevec_k^\top\riccati\statevec_k - \statevec_{k+1}^\top\riccati\statevec_{k+1} = \statevec_k^\top(Q + \lqrgain^\top R\lqrgain)\statevec_k \geq 0$,
-   so $\lyap=\statevec^\top\riccati\statevec$ is positive definite with $\Delta\lyap\leq 0$ — a Lyapunov
-   function that *also* equals the optimal value. Lyapunov design chooses such a certificate directly
-   (energy, $\tfrac12 s^2$, a backstepping sum) instead of solving the optimal-control problem for it —
-   the same object, reached without the full Hamilton–Jacobi–Bellman computation. This is the seam
-   model-based RL works along in Part III.
+   so $\lyap=\statevec^\top\riccati\statevec$ satisfies $\Delta\lyap\leq 0$. If $(\statemat,Q^{1/2})$ is
+   observable, for example if $Q\succ0$, then $\riccati\succ0$ and $\lyap$ is a Lyapunov function that
+   *also* equals the optimal value. With detectability alone $\riccati$ is only positive semidefinite,
+   and $\lyap$ is zero along the unobservable directions. Lyapunov design chooses such a certificate
+   directly (energy, $\tfrac12 s^2$, a backstepping sum) instead of solving the optimal-control
+   problem for it — the same object, reached without the full Hamilton–Jacobi–Bellman computation.
+   This is the seam model-based RL works along in Part III.
    </details>
 
 ## Companion code
@@ -335,15 +416,17 @@ The Week-14 companion lives at `experiments/python/week14/` (pure `numpy`, RK4 i
 controller evaluated at each stage for a faithful continuous-time closed loop).
 
 - **`nonlinear.py`** — the pendulum model (hanging and upright conventions); the energy Lyapunov
-  function with its analytic and numeric $\dot{\lyap}$; a certificate check that passes for the damped
-  pendulum and *fails* for the anti-damped one; the computed-torque feedback-linearizing law and its
-  target linear system; and the boundary-layer sliding-mode law with the sliding surface and reaching
-  time.
+  function with its analytic and numeric $\dot{\lyap}$; a check of the sign of $\dot{\lyap}$ that
+  passes for the damped pendulum and *fails* for the anti-damped one; the computed-torque
+  feedback-linearizing law and its target linear system; and the boundary-layer sliding-mode law with
+  the sliding surface and reaching time.
 - **`test_nonlinear.py`** — mathematical-correctness tests: $\dot{\lyap}=-d\dot\phi^2$ matches the
-  numeric $\nabla\lyap^\top f$; the certificate discriminates damped from anti-damped; the damped
-  pendulum's energy is monotone and the state converges (LaSalle); feedback linearization reproduces
-  the target linear system *exactly* with the prescribed poles; and sliding mode reaches the surface
-  in bounded time, stays in the boundary layer, and is robust to matched parameter error.
+  numeric $\nabla\lyap^\top f$; the sign check discriminates damped from anti-damped; the damped
+  pendulum's energy is monotone and the state converges (LaSalle), unless it starts fast enough to go
+  over the top; the discrete-time example after Theorem 14.3 diverges although $\lyap$ falls; feedback
+  linearization reproduces the target linear system *exactly* with the prescribed poles; and sliding
+  mode reaches the surface in bounded time, stays in the boundary layer, and is robust to matched
+  parameter error within the bound of Exercise 4.
 
 ```bash
 # nonlinear-control algorithms + correctness tests

@@ -167,7 +167,8 @@ def value_iteration(
 
     Uses the *certified* stopping rule: it halts when the Bellman residual
     ``||V_{k+1} - V_k||_inf < tol * (1 - gamma) / gamma``, which guarantees
-    ``||V - v_*||_inf < tol`` (Chapter 1, Exercise 5).
+    ``||V - v_*||_inf < tol`` for the returned ``V = V_{k+1}`` (Chapter 1,
+    Exercise 5). For ``gamma = 0`` one sweep is exact.
 
     Parameters
     ----------
@@ -180,7 +181,7 @@ def value_iteration(
         If ``max_iter`` sweeps are exhausted before the residual bound is met.
     """
     n_states, _ = validate_mdp(P, R, gamma)
-    threshold = tol * (1.0 - gamma) / gamma
+    threshold = tol * (1.0 - gamma) / gamma if gamma > 0.0 else np.inf
     V = np.zeros(n_states)
     residuals: list[float] = []
     policy = np.zeros(n_states, dtype=int)
@@ -210,7 +211,13 @@ def policy_evaluation(
 
     With ``method="solve"`` (default) it solves the linear system
     ``(I - gamma * P_pi) v_pi = r_pi`` directly; with ``method="iterative"`` it
-    applies T^pi to convergence. Returns ``v_pi``, shape (S,).
+    applies T^pi until one sweep changes no value by ``tol`` or more. Returns
+    ``v_pi``, shape (S,).
+
+    Raises
+    ------
+    RuntimeError
+        If ``method="iterative"`` has not converged after ``max_iter`` sweeps.
     """
     n_states, n_actions = validate_mdp(P, R, gamma)
     pi = _as_stochastic(policy, n_actions)
@@ -225,7 +232,7 @@ def policy_evaluation(
             if np.abs(V_new - V).max() < tol:
                 return V_new
             V = V_new
-        return V
+        raise RuntimeError(f"policy evaluation did not converge in {max_iter} sweeps")
     raise ValueError(f"method must be 'solve' or 'iterative'; got {method!r}")
 
 
@@ -238,15 +245,16 @@ def policy_iteration(
     P: np.ndarray, R: np.ndarray, gamma: float, max_iter: int = 10_000, tol: float = 1e-9
 ) -> PIResult:
     """Policy iteration (Howard, 1960): alternate exact evaluation and greedy
-    improvement until the policy is stable (Chapter 1, Theorem 1.4).
+    improvement until the policy is greedy for its own value (Chapter 1, Theorem 1.4).
 
     On a finite MDP this reaches an *exact* optimum in finitely many iterations.
 
     Termination is tie-robust: we stop once the incumbent policy is already greedy
     with respect to its own value function (every action's value within ``tol`` of
     the best), which is exactly the Bellman optimality condition. Comparing the
-    argmax policy for identity instead would loop forever whenever optimal actions
-    tie -- common on the symmetric, slippery FrozenLake dynamics.
+    argmax policy for identity instead can loop forever when optimal actions tie,
+    because rounding can keep switching the argmax between them -- this happens on
+    the symmetric, slippery FrozenLake dynamics.
 
     Raises
     ------

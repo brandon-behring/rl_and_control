@@ -6,19 +6,23 @@
 # first move, and re-solves at the next state (receding horizon). With the terminal
 # cost set to the DARE solution `P` from week13 (`dare_gain`) and no active
 # inequality constraints, the MPC first move equals the LQR law `u = -K x` exactly
-# (Proposition 15.w) — the finite horizon recovers the infinite-horizon optimum
+# (Proposition 15.1) — the finite horizon recovers the infinite-horizon optimum
 # because the terminal cost IS the optimal cost-to-go.
 #
 # Two parity rails (STYLE.md §8; ch15 D5):
 #   * `kkt_solve_unconstrained` solves the equality-constrained (no-inequality) QP in
 #     closed form by a single dense linear solve — the <1e-9 analytic rail;
-#   * `build_mpc_qp` / `solve_mpc` solve the same problem with OSQP (first-order ADMM),
-#     which agrees to ~1e-6 with polishing and tightened tolerances, never 1e-9.
+#   * `build_mpc_qp` / `solve_mpc` solve the same problem with OSQP (first-order ADMM).
+#     When its final polishing step succeeds the result is accurate to rounding, but
+#     polishing can fail, so the tests ask only for ~1e-6 on this rail.
 #
 # The terminal region `Ω = {x : x'P x ≤ c}` is the Lyapunov sublevel set on which the
-# local LQR law respects the constraints (`terminal_region`). It is quadratic, so it
-# is the terminal set in the stability theorem and a verified invariant in the test
-# suite — NOT an imposed solver constraint (OSQP solves QPs, not QCQPs).
+# local LQR law respects the constraints (`terminal_region`). It is quadratic, so it is
+# a verified invariant in the test suite — NOT an imposed solver constraint (OSQP solves
+# QPs, not QCQPs). Two linear terminal sets can be imposed instead: a polytope
+# `|H_f x_N| ≤ 1` and a box `|x_N| ≤ xN_max`. With `H_f = [K; K (A - B K)] / u_max` the
+# polytope is admissible for the double integrator of the tests (Definition 15.2); the
+# box is only control invariant, which is enough for recursive feasibility (Theorem 15.2).
 #
 # References: Rawlings, Mayne & Diehl, *Model Predictive Control: Theory, Computation,
 # and Design*, 2nd ed.; Mayne, Rawlings, Rao & Scokaert (2000), "Constrained model
@@ -35,7 +39,8 @@ using OSQP
     terminal_region(P, K, u_max; x_max=nothing) -> c
 
 Largest `c` such that the LQR law `u = -K x` (and, if `x_max` is given, the state)
-respects the box constraints everywhere on the sublevel set `Ω = {x : x'P x ≤ c}`.
+respects the box constraints everywhere on the sublevel set `Ω = {x : x'P x ≤ c}`. `P`
+must be positive definite, which holds for `Q ≻ 0`.
 
 For a single input, `max_{x'P x ≤ c} (K x)^2 = c · (K P^{-1} K^T)`, so the input
 constraint `|K x| ≤ u_max` gives `c = u_max^2 / (K P^{-1} K^T)`. With a symmetric
@@ -67,7 +72,7 @@ is `U'(Su' Q̄ Su + R̄) U + 2 U' Su' Q̄ Sx x0 + const`, where `Q̄ = blkdiag(Q
 and `R̄ = blkdiag(R,…,R)`. The minimiser is `U = -(Su' Q̄ Su + R̄) \\ (Su' Q̄ Sx x0)`.
 Returns the input sequence `U` (`m × N`), the first move `u0`, and the predicted
 state trajectory `X` (`n × (N+1)`). This is exact to machine precision — the rail
-against which the OSQP solve is checked (Proposition 15.w; STYLE.md §8 D5).
+against which the OSQP solve is checked (Proposition 15.1; STYLE.md §8 D5).
 """
 function kkt_solve_unconstrained(A::AbstractMatrix,
                                  B::AbstractMatrix,
@@ -108,16 +113,18 @@ end
 
 """
     build_mpc_qp(A, B, Q, R, P_f, x0, N; u_max=nothing, x_max=nothing, xN_max=nothing,
-                 eps_abs=1e-8, eps_rel=1e-8, max_iter=20000) -> (; model, x, u)
+                 H_f=nothing, eps_abs=1e-8, eps_rel=1e-8, max_iter=20000)
+        -> (; model, x, u)
 
 Build (but do not solve) the finite-horizon constrained-LQ QP over JuMP with the OSQP
 backend. Decision variables are the predicted states `x[1:n, 1:N+1]` and inputs
 `u[1:m, 1:N]`; the dynamics `x_{k+1} = A x_k + B u_k` are equality constraints and the
 initial state `x_1 = x0` is fixed. Optional symmetric box constraints `|u| ≤ u_max`
 (all stages), `|x_i| ≤ x_max` (predicted stages `2..N+1`, leaving the fixed `x0`
-free), and a terminal box `|x_{N+1}| ≤ xN_max` are linear, so the problem stays a QP.
-A tight terminal box is reachable only for a long enough horizon — the lever for the
-recursive-feasibility demonstration. The objective is the terminal-cost LQ form
+free), a terminal box `|x_{N+1}| ≤ xN_max` and a terminal polytope `|H_f x_{N+1}| ≤ 1`
+(row by row) are linear, so the problem stays a QP. A tight terminal set is reachable
+only for a long enough horizon — the lever for the recursive-feasibility
+demonstration. The objective is the terminal-cost LQ form
 `Σ_{k=1}^{N} (x_k'Q x_k + u_k'R u_k) + x_{N+1}'P_f x_{N+1}`.
 
 Returns the model plus variable handles. Solving is `solve_mpc` (R12: build once,
@@ -133,6 +140,7 @@ function build_mpc_qp(A::AbstractMatrix,
                       u_max::Union{Real, Nothing}=nothing,
                       x_max::Union{Real, Nothing}=nothing,
                       xN_max::Union{Real, Nothing}=nothing,
+                      H_f::Union{AbstractMatrix, Nothing}=nothing,
                       eps_abs::Float64=1e-8,
                       eps_rel::Float64=1e-8,
                       max_iter::Int=20000)
@@ -158,6 +166,9 @@ function build_mpc_qp(A::AbstractMatrix,
     end
     if xN_max !== nothing
         @constraint(model, -xN_max .<= x[:, N + 1] .<= xN_max)
+    end
+    if H_f !== nothing
+        @constraint(model, -1 .<= H_f * x[:, N + 1] .<= 1)
     end
     @objective(model, Min,
                sum(x[:, k]' * Q * x[:, k] + u[:, k]' * R * u[:, k] for k in 1:N) +
@@ -186,15 +197,18 @@ function solve_mpc(prob)
 end
 
 """
-    receding_horizon(A, B, Q, R, P_f, x0, steps, N; u_max=nothing, x_max=nothing)
-        -> (; X, U, V)
+    receding_horizon(A, B, Q, R, P_f, x0, steps, N; u_max=nothing, x_max=nothing,
+                     xN_max=nothing, H_f=nothing) -> (; X, U, V)
 
 Closed-loop receding-horizon simulation: at each step build and solve the MPC QP from
 the current state, apply the first move `u0`, propagate `x_{t+1} = A x_t + B u0`, and
 record the realised state trajectory `X` (`n × (steps+1)`), applied inputs `U`
-(`m × steps`), and the sequence of MPC values `V` (length `steps`). Under the terminal
-ingredients `V` is non-increasing and the state converges to the origin (the Lyapunov
-argument of Theorem 15.y, executed and sampled in the test suite).
+(`m × steps`), and the sequence of MPC values `V` (length `steps`), where `V[t]` is the
+value at the state `X[:, t]`. The constraints are those of [`build_mpc_qp`](@ref).
+[`solve_mpc`](@ref) raises on an infeasible problem, so a run that returns is a run that
+stayed feasible at every step (Theorem 15.2). Under admissible terminal ingredients `V`
+falls by at least the stage cost per step and the state converges to the origin
+(Lemma 15.1 and Theorem 15.1, executed and sampled in the test suite).
 """
 function receding_horizon(A::AbstractMatrix,
                           B::AbstractMatrix,
@@ -205,14 +219,17 @@ function receding_horizon(A::AbstractMatrix,
                           steps::Int,
                           N::Int;
                           u_max::Union{Real, Nothing}=nothing,
-                          x_max::Union{Real, Nothing}=nothing)
+                          x_max::Union{Real, Nothing}=nothing,
+                          xN_max::Union{Real, Nothing}=nothing,
+                          H_f::Union{AbstractMatrix, Nothing}=nothing)
     n, m = size(A, 1), size(B, 2)
     X = zeros(n, steps + 1)
     U = zeros(m, steps)
     V = zeros(steps)
     X[:, 1] = Float64.(collect(x0))
     for t in 1:steps
-        prob = build_mpc_qp(A, B, Q, R, P_f, X[:, t], N; u_max=u_max, x_max=x_max)
+        prob = build_mpc_qp(A, B, Q, R, P_f, X[:, t], N; u_max=u_max, x_max=x_max,
+                            xN_max=xN_max, H_f=H_f)
         res = solve_mpc(prob)
         U[:, t] = res.u0
         V[t] = res.value
