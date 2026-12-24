@@ -22,7 +22,7 @@ All 12 free items acquired (2026-04-01). PDFs in `~/Claude/research-kb/fixtures/
 | 5 | Lewis/Vrabie/Syrmos — Optimal Control 3rd ed. | `lewis_vrabie_syrmos_optimal_control_3e.pdf` | `[downloaded]` | P1 |
 | 6 | Doyle/Francis/Tannenbaum — Feedback Control Theory | `doyle_francis_tannenbaum_feedback_control.pdf` | `[downloaded]` | P2 |
 | 7 | Liberzon — Calculus of Variations + Optimal Control | `liberzon_calculus_variations_optimal_control.pdf` | `[downloaded]` | P2 |
-| 8 | Ioannou/Sun — Adaptive Control | `ioannou_sun_adaptive_control.pdf` | `[downloaded]` | P2 |
+| 8 | Sastry/Bodson — Adaptive Control: Stability, Convergence, and Robustness | `ioannou_sun_adaptive_control.pdf` (misnamed file) | `[downloaded]` | P2 |
 | 9 | Ioannou/Sun — Robust Adaptive Control | `ioannou_sun_robust_adaptive_control.pdf` | `[downloaded]` | P3 |
 | 10 | Szepesvari — Algorithms for RL | `szepesvari_algorithms_for_rl.pdf` | `[downloaded]` | P2 |
 | 11 | Hespanha — LQR/LQG lecture notes | `hespanha_lqr_lqg_notes.pdf` | `[downloaded]` | P2 |
@@ -30,18 +30,15 @@ All 12 free items acquired (2026-04-01). PDFs in `~/Claude/research-kb/fixtures/
 
 ## arXiv Papers — Status
 
-See `paper_index.md` for full list. Current: 87 downloaded, 37 needed (paywalled).
+See `paper_index.md` for the full list and the status of each paper.
 
 ## Books — To Purchase
 
 See `books_to_acquire.md` for full acquisition list with ISBNs and pricing.
-Buy in chronological order as curriculum progresses.
 
-**Critical purchases** (block specific weeks):
-- Khalil — Nonlinear Systems 3rd ed. (~$90) → blocks W14
-- Slotine/Li — Applied Nonlinear Control (~$50) → W14 supplement
-- Bertsekas — RL+OC Vol I (~$90) → W19 (only 2019 draft present)
-- Bertsekas — RL+OC Vol II (~$90) → W22
+No purchase is outstanding and none blocks a week. Bertsekas's *Reinforcement Learning and Optimal
+Control* (2019) is one volume; the owned copy is the 268-page draft, and the printed book has 388
+pages. The two-volume work by the same author is *Dynamic Programming and Optimal Control*; Volume I is owned.
 
 ---
 

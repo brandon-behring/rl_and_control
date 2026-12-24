@@ -6,7 +6,7 @@ prevents the dossier↔index drift this document exists to stop (patterned on
 
 ## The three layers
 
-1. **`references/paper_index.md`** — the broad literature *map* (~135 papers, 15+
+1. **`references/paper_index.md`** — the broad literature *map* (~313 papers, 20
    thematic sections). Wide net; tracks acquisition/ingestion status
    (`[needed]`/`[downloaded]`/`[in-kb]`/…). Not all of these are cited.
 2. **`references/dossiers/<NN>_<family>/bib_ledger.yml`** — the per-method-family
