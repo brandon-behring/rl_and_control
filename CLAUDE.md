@@ -36,7 +36,7 @@ Current state: `docs/CURRENT_STATUS.md`.
 - **Design rationale**: `notes/curriculum_design.md` (why this ordering; week→capstone matrix)
 - **Deferred scope**: `docs/plans/active/DEFERRED_IDEAS.md` (what's deliberately not happening, and why)
 - **Audits**: `audits/` (current canonical: `2026-12-05_stall_reality_audit.md`)
-- **Paper index**: `references/paper_index.md` (~313 papers, 20 sections: 16 core, 3 elective, 1 proposed)
+- **Paper index**: `references/paper_index.md` (~344 papers, 20 sections: 16 core, 3 elective, 1 proposed)
 - **Week briefs**: `references/briefs/` (Weeks 16-28: claim, core, exact numbers with a script that
   recomputes them, sources, statements to avoid)
 - **Books**: `references/books_to_acquire.md` (free + owned texts with ISBNs and URLs; no purchase outstanding)

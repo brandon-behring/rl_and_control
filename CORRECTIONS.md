@@ -1356,13 +1356,13 @@ The entries stand in groups, and in each group the more important ones come firs
 
 **Files:** `references/upstream_repos.md`
 
-### C131 — The index has about 313 papers in 20 sections
+### C131 — The index has about 344 papers in 20 sections
 
 **Was:** “(~135 papers, 18 sections: 15 core + 3 elective)” (`CLAUDE.md`). “~135 papers across 18 sections (15 core + 3 elective).” (index). “the broad literature *map* (~135 papers, 15+” (source hierarchy). “paper_index.md retains the full curation (~125 papers across 18 sections).” (mapping).
 
-**Now:** “(~313 papers, 20 sections: 16 core, 3 elective, 1 proposed)” (`CLAUDE.md`). “~313 papers across 20 sections (16 core, 3 elective, 1 for a proposed elective).” (index). “the broad literature *map* (~313 papers, 20” (source hierarchy). “paper_index.md retains the full curation (~313 papers across 20 sections).” (mapping).
+**Now:** “(~344 papers, 20 sections: 16 core, 3 elective, 1 proposed)” (`CLAUDE.md`). “~344 papers across 20 sections (16 core, 3 elective, 1 for a proposed elective).” (index). “the broad literature *map* (~344 papers, 20” (source hierarchy). “paper_index.md retains the full curation (~344 papers across 20 sections).” (mapping).
 
-**Evidence:** Counted: 313 rows after the additions of this batch; 132 rows before it. The sections on robust control and on the choice of the next measurement are new. Caught by counting the rows.
+**Evidence:** Counted: 344 rows after the additions of this batch; 132 rows before it. The sections on robust control and on the choice of the next measurement are new. Caught by counting the rows.
 
 **Files:** `CLAUDE.md`, `references/SOURCE_HIERARCHY.md`, `references/paper_index.md`, `references/dossiers/mapping.md`
 
@@ -1393,6 +1393,7 @@ Every arXiv identifier of the index was resolved, and title and authors were com
 | “Cost-Matching MPC for Humanoids” | “Cost-Matching Model Predictive Control for Efficient RL in Humanoid Locomotion” | arXiv record 2603.28243; see C88 |
 | “Control-Oriented RL: A Survey (Wiley)” | “Control Oriented Reinforcement Learning: A Survey of Recent Progress and Applications (International Journal of Robust and Nonlinear Control 36(2):694-718” | doi:10.1002/rnc.70152; the paper was not read |
 | “(m,b)-VAML: Calibrated Value-Aware Model Learning (ICML)” | “Calibrated Value-Aware Model Learning with Probabilistic Environment Models ((m,b)-VAML, ICML)” | arXiv record 2505.22772 |
+| “RL vs MPC on Power Oscillation Damping (IEEE Trans SMC-B 39(2):517-529)” | “Reinforcement Learning Versus Model Predictive Control: A Comparison on a Power System Problem (IEEE Transactions on Systems, Man, and Cybernetics, Part B 39(2):517-529, [doi](https://doi.org/10.1109/TSMCB.2008.2007630))” | Crossref; the paper compares both methods on the damping of power oscillations |
 | “PixelBrax: Learning Control from Pixels End-to-End on GPU (2025)” | “PixelBrax: Learning Continuous Control from Pixels End-to-End on the GPU” | arXiv record 2502.00021 |
 | “HPIPM: A High-Performance QP Solver Framework for MPC” | “HPIPM: A High-Performance Quadratic Programming Framework for MPC” | arXiv record 2003.02547 |
 | “Survey of Model-Based RL (Luo et al.)” | “A Survey on Model-Based RL (Luo et al., Science China Information Sciences 67(2):121101)” | arXiv record 2206.09328 |

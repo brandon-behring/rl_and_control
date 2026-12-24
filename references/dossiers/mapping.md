@@ -83,7 +83,7 @@ out-of-scope topics for the method-family enrichment effort.
 1. Find the section in the "Primary mapping table" third-column.
 2. Open the matching dossier; the entries there are primary-source-grounded
    with 5-bullet summaries.
-3. paper_index.md retains the full curation (~313 papers across 20 sections).
+3. paper_index.md retains the full curation (~344 papers across 20 sections).
    The dossiers add primary-source verification + structured synthesis.
 
 **From an evidence_matrix.md worksheet slot → method-family dossier:**
