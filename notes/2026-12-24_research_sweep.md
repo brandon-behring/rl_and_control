@@ -102,9 +102,9 @@ another agent, and a script that recomputes its numbers.
 
 ## 6. What is not known, or was not checked
 
-- **No person has reviewed this work.** Research, checks and proofs were done by language-model agents, each report
-  checked by a second one that had not written it. Such a check finds slips; it does not replace a reader who knows the
-  field. The proofs in the briefs are short so that they can be read.
+- **No person has reviewed this work.** Research, checks and proofs were done by language-model agents. A second one that
+  had not written the result checked it, except for the three reports named next. Such a check finds slips; it does not
+  replace a reader who knows the field. The proofs in the briefs are short so that they can be read.
 - Three first-round reports had no second check: the state of the tools, the inventory of this repository's assets, and
   the integrity of the references. Their facts were read from the live source on the day, and versions age quickly.
 - 138 of the 185 rows in the dossier ledgers are still marked unverified, by this repository's rule that a row is
