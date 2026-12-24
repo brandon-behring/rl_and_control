@@ -2,10 +2,10 @@
 
 Companion to Chapter 9 (Week 9). Off-policy actor-critic for continuous actions: a
 deterministic actor improved through the critic (the deterministic policy gradient),
-twin critics whose minimum forms the bootstrap target (clipped double Q-learning, the
-continuous cousin of Double DQN), delayed policy updates, and target-policy smoothing.
-The testable pieces (``smooth_target_action``, ``td3_target``, ``soft_update``) are
-exposed; only the training loop needs Gymnasium.
+twin critics whose minimum forms the bootstrap target (clipped double Q-learning), delayed
+policy updates, and target-policy smoothing. The testable pieces (``smooth_target_action``,
+``td3_target``, ``actor_loss``, ``soft_update``) are exposed; only the training loop needs
+Gymnasium.
 
 Run::
 
@@ -100,7 +100,10 @@ def smooth_target_action(
     noise_clip: float,
     max_action: float,
 ) -> torch.Tensor:
-    """Target-policy smoothing: add clipped noise, then clamp to the action bounds."""
+    """Target-policy smoothing: add clipped noise, then clamp to the action bounds.
+
+    All four arguments are in units of the action.
+    """
     smoothed = next_action + torch.clamp(noise, -noise_clip, noise_clip)
     return torch.clamp(smoothed, -max_action, max_action)
 
@@ -117,14 +120,27 @@ def td3_target(
     noise_clip: float = 0.5,
     noise: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    """Clipped double-Q TD3 target ``r + gamma (1-d) min(Q1', Q2')`` at the smoothed action."""
+    """Clipped double-Q TD3 target ``r + gamma (1-d) min(Q1', Q2')`` at the smoothed action.
+
+    ``policy_noise`` and ``noise_clip`` are fractions of ``max_action``, as in the code of the
+    TD3 authors. ``noise``, if given, is in units of the action.
+    """
     with torch.no_grad():
         next_action = actor_target(next_states)
         if noise is None:
-            noise = torch.randn_like(next_action) * policy_noise
-        next_action = smooth_target_action(next_action, noise, noise_clip, max_action)
+            noise = torch.randn_like(next_action) * policy_noise * max_action
+        next_action = smooth_target_action(next_action, noise, noise_clip * max_action, max_action)
         q1, q2 = critic_target(next_states, next_action)
         return rewards + gamma * (1.0 - dones) * torch.min(q1, q2)
+
+
+def actor_loss(actor: Actor, critic: Critic, states: torch.Tensor) -> torch.Tensor:
+    """``-mean Q1(s, mu(s))``. Its negative gradient averages ``grad mu(s) grad_a Q1(s, mu(s))``.
+
+    That is the deterministic policy gradient with the batch's states in place of the
+    discounted visitation of ``mu`` (Chapter 9, after Theorem 9.1).
+    """
+    return -critic(states, actor(states))[0].mean()
 
 
 def soft_update(target: nn.Module, source: nn.Module, tau: float) -> None:
@@ -153,6 +169,7 @@ def train(
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     env = gym.make(env_name)
+    env.action_space.seed(seed)  # the first start_steps actions are drawn from it
     obs_dim = int(env.observation_space.shape[0])
     act_dim = int(env.action_space.shape[0])
     max_action = float(env.action_space.high[0])
@@ -196,9 +213,9 @@ def train(
             critic_loss.backward()
             critic_opt.step()
             if step % policy_delay == 0:
-                actor_loss = -critic(s, actor(s))[0].mean()
+                loss = actor_loss(actor, critic, s)
                 actor_opt.zero_grad()
-                actor_loss.backward()
+                loss.backward()
                 actor_opt.step()
                 soft_update(actor_t, actor, tau)
                 soft_update(critic_t, critic, tau)
