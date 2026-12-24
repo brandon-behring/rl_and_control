@@ -3,7 +3,7 @@ week: 7
 part: foundations
 title: 'Policy Gradient Foundations'
 status: implemented
-description: 'Optimizing a parameterized stochastic policy directly by gradient ascent on expected return: the policy gradient theorem via the log-derivative trick, REINFORCE, and baselines as variance-reducing control variates. Policy gradients as Monte Carlo sensitivity analysis — and the advantage that bridges to actor-critic.'
+description: 'Optimizing a parameterized stochastic policy directly by gradient ascent on expected return: the policy gradient theorem via the log-derivative trick, REINFORCE, and baselines as control variates. Policy gradients as Monte Carlo sensitivity analysis — and the advantage that bridges to actor-critic.'
 roadmap_lines: [321, 334]
 code_path: experiments/python/week07/reinforce.py
 tests_path: experiments/python/week07/test_reinforce.py
@@ -19,7 +19,7 @@ import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/Margin
 
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
     \policy \valuefn \qfn \advantage \return \discount \transition \defeq — plus
-    preset base macros \E \argmax. Policy parameters theta and objective J use stock
+    preset base macros \E \argmax \norm. Policy parameters theta and objective J use stock
     symbols. See STYLE.md §2. New this chapter: \advantage, \return. */}
 
 **Where we are.** Every method so far learned a *value* and acted greedily — the
@@ -34,25 +34,26 @@ analysis**.
 
 <NoteBox title="Chapter 7 — at a glance">
 **Goal.** State the objective $J(\theta)$; prove the policy gradient theorem with the
-log-derivative trick; read REINFORCE off it; prove a state-dependent baseline leaves
-the gradient unbiased while cutting variance; and identify the advantage as the
-variance-minimizing weight.
+log-derivative trick; read REINFORCE off it; prove that a state-dependent baseline
+changes the variance of the estimate and not its mean; and identify the advantage as the
+centered weight that a learned value function supplies.
 
 **Reading time.** ~35 minutes; ~55 with the proofs and exercises.
 
 **Key insight — the DP bridge.** Value-based RL solved the Bellman fixed point and
 *derived* a policy by $\argmax$. Policy gradients optimize the policy as the primal
-object and let value functions return only as a **baseline/critic** (Week 8). The
-weight that minimizes the estimator's variance is the **advantage** $\advantage =
-\qfn - \valuefn$ — the same advantage that drives actor-critic and that, in continuous
-time, is the adjoint/Hamiltonian sensitivity of optimal control (Part II).
+object and let value functions return only as a **baseline/critic** (Week 8).
+Subtracting the value centers the weight of each action and gives the **advantage**
+$\advantage = \qfn - \valuefn$, which drives actor-critic. It is not in general the weight
+of least variance. In continuous time and per unit of time, the advantage is a difference
+of Hamiltonians (Part II).
 </NoteBox>
 
 ## The objective and the score
 
 Let the policy be $\policy_\theta(a\mid s)$, differentiable in $\theta$. A trajectory
-$\tau = (S_0, A_0, R_1, \dots)$ has return $\return(\tau) = \sum_{t\ge 0}\discount^t
-R_{t+1}$, and the objective is its expectation,
+$\tau = (S_0, A_0, R_1, \dots)$ has return
+$\return(\tau) = \sum_{t\ge 0}\discount^t R_{t+1}$, and the objective is its expectation,
 $$
 J(\theta) \defeq \E_{\tau\sim\policy_\theta}\!\big[\,\return(\tau)\,\big].
 $$
@@ -63,25 +64,31 @@ dependence, via one identity.
 
 ## The policy gradient theorem
 
-The gradient of $J$ has a famously clean form, due to Sutton et&nbsp;al.
+The gradient of $J$ has a famously clean form, due to
 <Cite key="sutton2000policy" />: an expectation of the score weighted by the
 action-value, with **no derivative of the unknown dynamics** anywhere in it.
 
 <Theorem kind="theorem" n="7.1" name="Policy gradient theorem" id="ch07:thm:pg">
-The gradient of the expected return is
+Let the rewards and the length $T$ of an episode be bounded. Let $\policy_\theta(a\mid s)>0$
+for every action, and let the score $\nabla_\theta\log\policy_\theta(a\mid s)$ be bounded,
+uniformly in $(s,a)$, for all parameters near $\theta$. Then the gradient of the expected
+return is
 $$
 \nabla_\theta J(\theta)
-= \E_{\tau\sim\policy_\theta}\!\Big[\, \return(\tau)\sum_{t\ge 0}\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\Big]
-= \E_{\policy_\theta}\!\Big[\sum_{t\ge 0}\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\qfn_{\policy_\theta}(S_t,A_t)\Big].
+= \E_{\tau\sim\policy_\theta}\!\Big[\, \return(\tau)\sum_{t<T}\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\Big]
+= \E_{\policy_\theta}\!\Big[\sum_{t<T}\discount^t\,\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\qfn_{\policy_\theta}(S_t,A_t)\Big].
 $$
-No derivative of the dynamics or the reward appears — only the score of the policy.
+No derivative of the dynamics or the reward appears — only the score of the policy. The
+factor $\discount^t$ is there because $J$ discounts rewards from time $0$, while
+$\qfn_{\policy_\theta}(S_t,A_t)$ discounts them from time $t$.
 </Theorem>
 
 <Theorem kind="proof">
 Write $J(\theta) = \int p_\theta(\tau)\,\return(\tau)\,d\tau$ with trajectory density
-$p_\theta(\tau) = p(s_0)\prod_t \policy_\theta(a_t\mid s_t)\,\transition(s_{t+1}\mid s_t,a_t)$.
-Differentiate and apply the **log-derivative trick** $\nabla_\theta p_\theta =
-p_\theta\nabla_\theta\log p_\theta$:
+$p_\theta(\tau) = p(s_0)\prod_t \policy_\theta(a_t\mid s_t)\,\transition(s_{t+1},r_{t+1}\mid s_t,a_t)$.
+Differentiate and apply the **log-derivative trick**
+$\nabla_\theta p_\theta = p_\theta\nabla_\theta\log p_\theta$. The bounds in the hypotheses
+let the derivative pass under the integral.
 $$
 \begin{aligned}
 \nabla_\theta J
@@ -93,18 +100,26 @@ $$
   && \text{(definition of expectation).}
 \end{aligned}
 $$
-In $\log p_\theta(\tau) = \log p(s_0) + \sum_t\big[\log\policy_\theta(a_t\mid s_t) +
-\log\transition(s_{t+1}\mid s_t,a_t)\big]$ the initial-state and dynamics terms do not
-depend on $\theta$, so $\nabla_\theta\log p_\theta(\tau) = \sum_t\nabla_\theta\log
-\policy_\theta(a_t\mid s_t)$ — **the model need not be known or differentiated.** That
-gives the first form. Using causality (an action cannot influence past rewards,
-$\E[\nabla_\theta\log\policy_\theta(A_t\mid S_t)R_{t'}] = 0$ for $t' \le t$) replaces
-$\return(\tau)$ by the return-to-go, whose conditional expectation is
-$\qfn_{\policy_\theta}(S_t,A_t)$, giving the second. $\qquad\blacksquare$
+In $\log p_\theta(\tau)$ the product becomes a sum of three kinds of terms:
+$\log p(s_0)$, $\log\policy_\theta(a_t\mid s_t)$ and $\log\transition(s_{t+1},r_{t+1}\mid s_t,a_t)$.
+The initial-state and dynamics terms do not depend on $\theta$, so
+$\nabla_\theta\log p_\theta(\tau) = \sum_t\nabla_\theta\log\policy_\theta(a_t\mid s_t)$ —
+**the model need not be known or differentiated.** That gives the first form.
+
+The second form follows from causality: an action cannot influence past rewards, so
+$\E[\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,R_{t'}] = 0$ for $t' \le t$. Of $\return(\tau)$,
+the score at time $t$ therefore keeps only the later rewards,
+$\sum_{k\ge t}\discount^k R_{k+1} = \discount^t\return_t$. Given $(S_t,A_t)$, the return-to-go
+$\return_t$ has expectation $\qfn_{\policy_\theta}(S_t,A_t)$. $\qquad\blacksquare$
 </Theorem>
 
-The estimator is **Monte Carlo sensitivity analysis**: it estimates $\nabla_\theta\E[
-\cdot]$ from samples *without* differentiating the sampled function, by reweighting
+The hypotheses are sufficient, not necessary. A softmax policy with bounded features meets
+them. A Gaussian policy has an unbounded score, and there a bound on the moments of the
+score near $\theta$ takes the place of the last hypothesis. In a task without end the sum of
+scores in the first form need not converge, but for $\discount<1$ the second form still holds.
+
+The estimator is **Monte Carlo sensitivity analysis**: it estimates $\nabla_\theta\E[\cdot]$
+from samples *without* differentiating the sampled function, by reweighting
 each sample by its score.<MarginNote variant="note" label="Known-math anchor">The score-function (likelihood-ratio) estimator from simulation/sensitivity analysis: $\nabla_\theta\E_{p_\theta}[f] = \E_{p_\theta}[f\,\nabla_\theta\log p_\theta]$. REINFORCE is this estimator applied to trajectories.</MarginNote> It is unbiased and, being Monte Carlo (Chapter 3), high-variance —
 which the rest of the chapter attacks.
 
@@ -114,11 +129,25 @@ Sampling the theorem's expectation gives the **REINFORCE** algorithm
 <Cite key="williams1992simple" />: roll out episodes under $\policy_\theta$, form the
 returns-to-go $\return_t$, and ascend
 $$
-\widehat{\nabla_\theta J} = \sum_t \nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\return_t,
+\widehat{\nabla_\theta J} = \sum_{t<T} \discount^t\,\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\return_t,
 \qquad \theta \leftarrow \theta + \alpha\,\widehat{\nabla_\theta J}.
 $$
 It is unbiased and model-free, the policy-space counterpart of Monte Carlo value
-estimation — and inherits Monte Carlo's variance.<MarginNote variant="note" label="The MC tax">REINFORCE is Monte Carlo in policy space (Ch. 3): unbiased but high-variance — one trajectory is a noisy single sample. The baseline is the fix.</MarginNote> The single most effective fix is a
+estimation — and inherits Monte Carlo's variance.<MarginNote variant="note" label="The MC tax">REINFORCE is Monte Carlo in policy space (Ch. 3): unbiased but high-variance — one trajectory is a noisy single sample. The baseline is the fix.</MarginNote>
+
+Most implementations, the companion included, drop the factor $\discount^t$. With it, states
+late in a long episode have almost no weight, and the policy is hardly trained there. Without
+it, late decisions count as much as early ones, and for $\discount<1$ the update is in general
+a biased estimate of $\nabla_\theta J$. Its mean need not be the gradient of any function
+<Cite key="nota2020policy" />, and it can point the wrong way when states share parameters.
+Take two decisions in a row, in $s_0$ and then in $s_1$, with $\discount=\tfrac12$ and one
+parameter $\theta$. In both states action 1 has probability $1/(1+e^{-\theta})$. It costs $1$
+in $s_0$ and pays $\tfrac32$ in $s_1$, and action 0 pays nothing. At $\theta=0$ the gradient of
+$J$ is $-0.0625$, but the mean of the update without $\discount^t$ is $+0.1250$. Following
+that update leads to the policy that always takes action 1, which is the worst that $\theta$
+can express. For episodes of bounded length the bias vanishes as $\discount\to1$.
+
+With or without the factor, the variance remains. The single most effective fix is a
 baseline.
 
 ## Baselines as control variates
@@ -129,7 +158,7 @@ $$
 \E_{\policy_\theta}\!\big[\,\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,b(S_t)\,\big] = 0,
 $$
 so subtracting $b(S_t)$ from the return weight in the policy gradient leaves it
-**unbiased**, while choosing $b$ to track the typical return reduces its variance.
+**unbiased**. The choice of $b$ changes the variance, which can fall or rise.
 </Theorem>
 
 <Theorem kind="proof">
@@ -141,56 +170,75 @@ $$
 = \nabla_\theta\sum_a\policy_\theta(a\mid s) = \nabla_\theta 1 = 0.
 $$
 Hence $\E[\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,b(S_t)] = \E[b(S_t)\cdot 0] = 0$:
-subtracting $b(S_t)$ changes the gradient's *variance* but not its *mean*. The
-variance-minimizing choice makes the weight a centered quantity; taking $b(s) =
-\valuefn_{\policy_\theta}(s)$ turns the weight into the **advantage** $\advantage(s,a) =
-\qfn(s,a) - \valuefn(s)$. $\qquad\blacksquare$
+subtracting $b(S_t)$ changes the gradient's *variance* but not its *mean*. $\qquad\blacksquare$
 </Theorem>
 
-A baseline is precisely a **control variate**: a zero-mean term subtracted to shrink
-variance without moving the estimate.<MarginNote variant="tip" label="Why the advantage">$\advantage = \qfn - \valuefn$ measures how much better an action is than the state's average. Weighting by "better than average" removes the action-independent part of the signal — the noisiest.</MarginNote> With $b = \valuefn$, the policy gradient becomes
-$\E[\sum_t \nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\advantage(S_t,A_t)]$ — the form
-every actor-critic method (Week 8) estimates. Learning the baseline $\valuefn$ is what
-makes it a *critic*.
+A baseline is precisely a **control variate**: a zero-mean term subtracted to change the
+variance without moving the estimate. For one sampled decision in state $s$, with
+$A\sim\policy_\theta(\cdot\mid s)$, the variance is least at
+$$
+b^*(s) = \frac{\E\big[\norm{\nabla_\theta\log\policy_\theta(A\mid s)}^2\,\qfn_{\policy_\theta}(s,A)\big]}{\E\big[\norm{\nabla_\theta\log\policy_\theta(A\mid s)}^2\big]},
+$$
+the average of the action-values with each action weighted by the squared size of its score
+<Cite key="greensmith2004variance" />. (Over an episode the terms of different steps can be
+correlated, and the best baseline then differs from this formula.) The usual choice is
+another one: $b = \valuefn_{\policy_\theta}$ turns the weight into the **advantage**
+$\advantage(s,a) = \qfn(s,a) - \valuefn(s)$.<MarginNote variant="tip" label="Why the advantage">$\advantage = \qfn - \valuefn$ measures how much better an action is than the state's average. The part it removes does not depend on the action, so it says nothing about the gradient (Prop. 7.1).</MarginNote>
+
+The value is a convenient baseline: it removes any offset that all actions share, and a
+critic can learn it. It equals $b^*$ when $\qfn$ is uncorrelated with the squared size of the
+score, as for a uniform softmax policy with one logit per action. For a peaked policy it can
+be worse than no baseline. Take two actions with probabilities $0.9$ and $0.1$, rewards $1$
+and $0$, and one logistic parameter. The variance is $0.0009$ without a baseline, $0.0576$
+with $b=\valuefn=0.9$, and $0$ with $b^*=0.1$. Now add $100$ to both rewards. The variance is
+$901.8$ without a baseline and still $0.0576$ with $b=\valuefn$.
+
+With $b = \valuefn$, the policy gradient becomes
+$\nabla_\theta J = \E[\sum_{t<T} \discount^t\,\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\advantage(S_t,A_t)]$ —
+the form every actor-critic method (Week 8) estimates, usually without the factor
+$\discount^t$. Learning the baseline $\valuefn$ is what makes it a *critic*.
 
 ## The dynamic-programming bridge
 
 Policy gradients invert the value-based pattern. Chapters 4–6 solved a Bellman fixed
 point and *read off* a greedy policy; here the policy is the primal object optimized
-by gradient ascent, and value functions re-enter only as the **baseline/critic** that
-tames variance. Three threads carry forward:
+by gradient ascent, and value functions re-enter only as the **baseline/critic** in the
+weight. Three threads carry forward:
 
 - **To actor-critic (Week 8).** Learn $\valuefn$ (or the advantage directly) as the
   baseline; the policy is the *actor*, the value the *critic*. Generalized advantage
-  estimation tunes the bias–variance of $\advantage$, and trust regions (PPO/TRPO)
-  control the ascent step size in policy space.
+  estimation tunes the bias–variance of $\advantage$. TRPO and PPO control the size of each
+  step in policy space, TRPO by a constraint and PPO by the shape of its objective.
 - **To continuous control (Week 9).** No $\argmax$ over actions is ever taken, so
   continuous action spaces are immediate — the setting where DDPG, TD3, and SAC live.
 - **To optimal control (Part II).** Differentiating an expected cost through the
   dynamics is the discrete, stochastic cousin of the **adjoint/Hamiltonian** sensitivity
-  of Pontryagin's principle — direct policy search is trajectory optimization with the
-  model replaced by samples.
+  of Pontryagin's principle. The score-function estimator does not need that derivative —
+  direct policy search is trajectory optimization with the model replaced by samples.
 
 ## What's next
 
 - **Week 8** learns the baseline as a **critic** (actor-critic), tunes the
-  advantage with generalized advantage estimation, and adds **trust regions**
-  (TRPO/PPO) to bound the policy update — turning REINFORCE's noisy ascent into a
-  stable, sample-reusing optimizer.
+  advantage with generalized advantage estimation, and controls the size of each policy
+  step: TRPO with a **trust region**, PPO with a clipped objective. In practice this turns
+  REINFORCE's noisy ascent into a stable optimizer, and lets PPO reuse each batch.
 
 ## Exercises
 
-1. **(Derive)** Derive the policy gradient theorem from $J(\theta) =
-   \E_{\tau}[\return(\tau)]$ using the log-derivative trick, and show the dynamics
-   terms drop (Theorem 7.1).
+1. **(Derive)** Derive the policy gradient theorem from
+   $J(\theta) = \E_{\tau}[\return(\tau)]$ using the log-derivative trick, and show the dynamics
+   terms drop (Theorem 7.1). Where does the factor $\discount^t$ come from?
    <details>
    <summary>Solution</summary>
 
-   $\nabla_\theta J = \int\nabla_\theta p_\theta(\tau)\return(\tau)d\tau = \E_\tau[
-   \return(\tau)\nabla_\theta\log p_\theta(\tau)]$. Since $\log p_\theta(\tau)$ splits
+   $\nabla_\theta J = \int\nabla_\theta p_\theta(\tau)\return(\tau)d\tau = \E_\tau[\return(\tau)\nabla_\theta\log p_\theta(\tau)]$.
+   Since $\log p_\theta(\tau)$ splits
    into initial-state, policy, and dynamics terms and only the policy terms carry
-   $\theta$, $\nabla_\theta\log p_\theta(\tau) = \sum_t\nabla_\theta\log\policy_\theta(a_t
-   \mid s_t)$ — the model cancels.
+   $\theta$, $\nabla_\theta\log p_\theta(\tau) = \sum_t\nabla_\theta\log\policy_\theta(a_t\mid s_t)$
+   — the model drops out. The score at time $t$ has zero mean given everything before $A_t$,
+   so it is uncorrelated with the earlier rewards. The later rewards enter $\return(\tau)$ as
+   $\sum_{k\ge t}\discount^k R_{k+1} = \discount^t\return_t$, and that is where the factor
+   $\discount^t$ comes from.
    </details>
 
 2. **(Prove)** Show a state-dependent baseline $b(s)$ leaves the policy gradient
@@ -198,60 +246,65 @@ tames variance. Three threads carry forward:
    <details>
    <summary>Solution</summary>
 
-   $\E_{a\sim\policy_\theta(\cdot\mid s)}[\nabla_\theta\log\policy_\theta(a\mid s)] =
-   \sum_a\nabla_\theta\policy_\theta(a\mid s) = \nabla_\theta\sum_a\policy_\theta(a\mid s)
-   = \nabla_\theta 1 = 0$. Multiplying by $b(s)$ (constant in $a$) and taking the outer
+   $\E_{a\sim\policy_\theta(\cdot\mid s)}[\nabla_\theta\log\policy_\theta(a\mid s)] = \sum_a\nabla_\theta\policy_\theta(a\mid s) = \nabla_\theta\sum_a\policy_\theta(a\mid s) = \nabla_\theta 1 = 0$.
+   Multiplying by $b(s)$ (constant in $a$) and taking the outer
    expectation over $S$ preserves the zero.
    </details>
 
-3. **(Compute)** For a softmax policy $\policy_\theta(a\mid s) \propto
-   \exp(\theta_a^\top\phi(s))$, compute the score $\nabla_{\theta_j}\log\policy_\theta(a
-   \mid s)$.
+3. **(Compute)** For a softmax policy
+   $\policy_\theta(a\mid s) \propto \exp(\theta_a^\top\phi(s))$, compute the score
+   $\nabla_{\theta_j}\log\policy_\theta(a\mid s)$.
    <details>
    <summary>Solution</summary>
 
-   $\nabla_{\theta_j}\log\policy_\theta(a\mid s) = \big(\mathbf{1}[j=a] -
-   \policy_\theta(j\mid s)\big)\phi(s)$ — the feature, weighted by "taken minus
-   probability." Summed over $a\sim\policy_\theta$ this is zero (Prop. 7.1), the
+   $\nabla_{\theta_j}\log\policy_\theta(a\mid s) = \big(\mathbf{1}[j=a] - \policy_\theta(j\mid s)\big)\phi(s)$
+   — the feature, weighted by "taken minus
+   probability." Averaged over $a\sim\policy_\theta$ this is zero (Prop. 7.1), the
    discrete face of the expected-score identity.
    </details>
 
 4. **(Implement)** In the companion, verify the returns-to-go computation, that the
-   expected score is zero (the baseline mechanism), that a baseline reduces gradient
-   variance without bias, and that REINFORCE learns CartPole above the random baseline.
+   expected score is zero (the baseline mechanism), that the estimator needs the factor
+   $\discount^t$ on the two-step example, that a baseline changes the variance of the
+   estimator and not its mean, and that REINFORCE learns CartPole above the return of a
+   random policy.
    <details>
    <summary>Solution</summary>
 
    See `experiments/python/week07/test_reinforce.py`: a hand-checked discounted
    return-to-go; $\sum_a\policy(a\mid s)\nabla_\theta\log\policy(a\mid s)\approx 0$ for a
-   softmax network; a bandit where the baselined estimator has strictly lower variance;
-   and a seeded CartPole run whose mean return clears the ~22 random baseline.
+   softmax network; the exact mean of the estimator with and without $\discount^t$; the exact
+   mean and variance for $b=0$, $b=\valuefn$ and $b=b^*$ on the one-decision examples;
+   and a seeded CartPole run whose mean return clears the ~22 of a random policy.
    </details>
 
-5. **(Extend)** Add an **entropy bonus** $\beta\,\mathcal{H}(\policy_\theta(\cdot\mid
-   s))$ to the objective and explain its effect on exploration. (The roadmap's JAX
+5. **(Extend)** Add an **entropy bonus** $\beta\,\mathcal{H}(\policy_\theta(\cdot\mid s))$
+   to the objective and explain its effect on exploration. (The roadmap's JAX
    `jax.grad` variant is deferred to the dedicated JAX track.)
    <details>
    <summary>Solution</summary>
 
    The entropy bonus rewards less-peaked policies, slowing premature convergence to a
-   deterministic policy and sustaining exploration; its gradient adds $\beta\nabla_\theta
-   \mathcal{H}$, pushing toward higher-entropy distributions. It reappears, promoted from
+   deterministic policy and sustaining exploration; its gradient adds
+   $\beta\nabla_\theta\mathcal{H}$, pushing toward higher-entropy distributions. It reappears, promoted from
    a bonus to the *objective*, in maximum-entropy RL (Week 9, SAC).
    </details>
 
 ## Companion code
 
 The Week-7 companion lives at `experiments/python/week07/` and is **PyTorch**
-REINFORCE on `CartPole-v1`, with and without a value baseline.
+REINFORCE on `CartPole-v1`, with and without a learned value baseline. In both versions the
+training loop drops $\discount^t$ and standardizes the weights within each episode to mean 0
+and standard deviation 1. The loop is therefore a normalized heuristic, and not the estimator
+of Theorem 7.1.
 
 - **`reinforce.py`** — a softmax `PolicyNetwork`, the discounted `compute_returns`
-  (returns-to-go), and a REINFORCE training loop with an optional learned-value
-  baseline and return normalization.
+  (returns-to-go), `reinforce_loss` (the estimator, with $\discount^t$, a baseline and
+  standardization as options), and a training loop with an optional learned-value baseline.
 - **`test_reinforce.py`** — component-correctness tests (hand-checked returns-to-go;
   the expected score $\sum_a\policy\,\nabla\log\policy = 0$ that underlies Prop. 7.1;
-  a bandit where the baselined gradient estimator has strictly lower variance) plus a
-  seeded CartPole run learning well above the random-return baseline.
+  the chapter's examples for $\discount^t$ and for the baseline, by exact enumeration) plus a
+  seeded CartPole run learning well above the return of a random policy.
 
 ```bash
 # component tests + a seeded CartPole learning check (PyTorch; ~1-2 min on CPU)
