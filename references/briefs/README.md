@@ -23,7 +23,7 @@ Chapters 1 to 15 are cited in their corrected form, which `CORRECTIONS.md` and
 | 23 | The optimal value of a lookahead with bounded inputs has a gradient in the model and the weights at every state; the optimal plan has none where an input reaches its bound, and sampling plans needs more samples the longer the lookahead | [w23](w23_tdmpc_differentiable_mpc.md) |
 | 24 | A linear state-space layer is a Kalman predictor when data drive it, and only then; its free-running imagination and the closed loop are two other loops | [w24](w24_ssm_world_models.md) |
 | 25 | A guarantee is a one-step inequality for a monotone Bellman operator, for a safe set as for a pessimistic value | [w25](w25_offline_safe.md) |
-| 27-28 | Latency has a price that dynamic programming computes exactly, and the evidence for learning against optimization is a matter of objectives and of amortization | [w27-28](w27-28_capstone_synthesis.md) |
+| 27-28 | Latency has a price that dynamic programming computes exactly, and the evidence for learning against optimization is a matter of objectives and of amortization, not of the number of states | [w27-28](w27-28_capstone_synthesis.md) |
 | Electives | Only the part of sim-to-real that asks when to randomize, identify or adapt is ready to become a chapter, and it needs no GPU; also multi-agent, hierarchy, choosing the next measurement, KL control, and additions to Part I | [electives](electives.md) |
 
 ## Shared plants
@@ -44,6 +44,10 @@ $a = 2$ they are $P = 2+\sqrt5$ and $K = \varphi$. Both loops have the multiplie
 Kalman predictor for P1 with unit noises is the dual problem and has the same numbers: error variance $\Sigma = P$ and
 gain $L = K$. P4 is used as a cost problem in two forms, one minus the reward in Week 19 and minus the reward in Week 20;
 the optimal policy is the same.
+
+Two variants of P1 have unit noise, no charge on $u$ and a hidden input gain, which is $+1$ or $-1$. In the *two-gain
+plant* of Week 17 it stays the same for ever; in the *switching plant* of Weeks 17 and 27-28 it flips with probability
+$h$ after each step.
 
 ## Three facts that several weeks use
 
@@ -74,10 +78,12 @@ $F'(P_1)$, and near $P_2$ the coordinate $1/w$ is multiplied by $1/F'(P_1)$, so 
 
 </details>
 
-**2. Stale information costs one Lyapunov step per period.** Let $P$ solve the Riccati equation, set $\bar P_0 = P$ and
-$\bar P_{d+1} = Q + A^\top \bar P_d A$, and let the noise be independent with mean zero and covariance $W$. When the
-controller sees the state $d$ steps late, the least average cost is $J_d = \operatorname{tr}(\bar P_d W)$. Re-planning
-only every $m$ steps costs $(J_0 + \dots + J_{m-1})/m$ on average. A plan of $N$ steps with terminal weight $P$, executed
+**2. Stale information costs one Lyapunov step per period.** Let the plant be linear and known, without bounds on state or
+input, and let the noise be independent with mean zero and covariance $W$. Let $P$ solve the Riccati equation, and set
+$\bar P_0 = P$ and $\bar P_{d+1} = Q + A^\top \bar P_d A$. When the controller knows its past inputs and the exact states
+up to $d$ steps ago, the least average cost is $J_d = \operatorname{tr}(\bar P_d W)$. Re-planning only every $m$ steps
+costs $(J_0 + \dots + J_{m-1})/m$ on average, and a solver that is busy for $d$ steps before it can start again costs
+$(J_d + \dots + J_{2d-1})/d$. A plan of $N$ steps with terminal weight $P$, executed
 without feedback, has the expected cost $x_0^\top P x_0 + J_0 + \dots + J_{N-1}$. On P1 with $a = 1$ and unit noise,
 $J_d = \varphi + d$. On P2 with $W = I$, $J_0$ to $J_3$ are 4.954584, 11.557754, 23.895126 and 43.966702.
 
@@ -91,7 +97,7 @@ $x_t - \hat x_t = \sum_{i<d} A^i w_{t-1-i}$. Its contribution is
 $\sum_{i<d}\operatorname{tr}\big(A^{i\top}K^\top MK A^i W\big)$. The Riccati equation says
 $K^\top MK = Q + A^\top PA - P$, so the sum telescopes to $\operatorname{tr}\big((\bar P_d - P)W\big)$. With a plan
 every $m$ steps the information is $0, 1, \dots, m-1$ steps old in turn, and in a blind plan it is $t$ steps old at step
-$t$. ∎
+$t$. Theorem 28.1 extends the lower bound from controllers with bounded $\mathbb E\lvert x_t\rvert^2$ to all policies. ∎
 
 </details>
 
@@ -105,12 +111,13 @@ Theorem 25.2). Each chapter needs one sentence that points to the other three.
 
 | Statement | Home | Used in |
 |---|---|---|
-| Lyapunov theorem for $x^+ = f(x)$ | Chapter 14, Theorem 14.3 | 16, 19, 21-22, 28 |
+| Lyapunov theorem for $x^+ = f(x)$ | Chapter 14, Theorem 14.3 | 16, 19, 21-22 |
 | Its linear case: the discrete Lyapunov equation | Chapter 12, *Internal stability*, after Theorem 12.2 | 16, 18, 19, 20, 24 |
 | Comparison: if $T$ is monotone, $W \le TW$ gives $W \le T^nW$, and $W \ge TW$ gives $W \ge T^nW$ | Week 16, Lemma 16.1 | 18, 19, 25 |
 | Dissipation inequality with a storage function and a general supply rate | Week 16, Lemma 16.2 | 18, 20 |
 | Multipliers of equalities and inequalities, KKT conditions, envelope theorem | Week 16, Theorem 16.2 | 20, 23 |
-| Belief as the state of a dynamic program | Week 17 | 24 |
+| Belief as the state of a dynamic program | Week 17, Theorem 17.3 | 24, 27-28, electives |
+| When certainty equivalence, and when any controller, has a finite average cost on the switching plant | Week 17, Theorem 17.7 | 27-28 |
 | Loop transfer function, Nyquist criterion, sensitivity, H-infinity norm; return difference; small gain | Week 18, Definitions 18.2 and 18.3, Theorem 18.2 | 19, 20, 28, electives |
 | Loss of a policy as a sum of action gaps; loss of the policy that is greedy for an approximate value | Week 19, Theorems 19.1 and 19.2 | 20, 21-22, 23, 25 |
 | Linear-quadratic facts; discounted LQR as LQR for $(\sqrt\gamma A, \sqrt\gamma B)$ | Week 19, Theorem 19.3 | 20 |
@@ -147,14 +154,17 @@ The chapters fix the notation (`STYLE.md` section 2). For quantities that they d
 Plants are in $x, u$; Markov decision processes are in $s, a$. Every brief says in its first paragraph whether it
 minimizes cost or maximizes reward.
 
-Four letters change their meaning from brief to brief:
+Some letters change their meaning from brief to brief:
 
 | Letter | Meanings |
 |---|---|
-| $\beta$ | factor on the terminal cost (16); kept share of the stage cost in relaxed descent (19, 21-22); true input gain over the modelled one (20); margin at a failure (25) |
+| $\beta$ | factor on the terminal cost (16); kept share of the stage cost in relaxed descent (19, 21-22); true input gain over the modelled one (20); the hidden input gain (17; Weeks 27-28 write $b$ for it); margin at a failure (25) |
 | $M$ | $R + B^\top PB$ (Fact 2, 19); matrix of a closed loop (18, 24) |
-| $d$ | delay (Fact 2); a quotient of determinants (Proposition 20.4) |
-| $\lambda$ | multiplier of an equality, with $\eta$ for an inequality (16); multiplier of an inequality (23); eigenvalue (18) |
+| $d$ | delay (Fact 2); a quotient of determinants (Proposition 20.4); an unknown constant disturbance (17, Exercise 3) |
+| $m$ | steps between two plans (Fact 2); mean of the hidden input gain (17) |
+| $L$ | gain of the one-step predictor (24); $L_n$ is the loss with $n$ steps to go (17) |
+| $\kappa$ | budget (25); $4a^2h(1-h)$ on the switching plant (17); decay rate of a mode under optimal control (27-28) |
+| $\lambda$ | multiplier of an equality, with $\eta$ for an inequality (16; in Week 17 $\eta$ is half the log-odds of the hidden gain); multiplier of an inequality (23); eigenvalue (18); noise level (17) |
 
 ## Check the numbers
 
