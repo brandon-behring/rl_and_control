@@ -23,7 +23,7 @@ Current state: `docs/CURRENT_STATUS.md`.
 ## Hardware Constraints
 
 - **CPU**: 64-core AMD Threadripper 3990X
-- **RAM**: 256 GB
+- **RAM**: 128 GB (the system reports 123.6 GiB)
 - **GPU**: RTX 2070S 8GB (a 24 GB card such as the RTX 3090 is not acquired; no date set)
 - **Sweet spot**: Tabular RL, state-based continuous control (MuJoCo/Brax), small world models
 - MPC solvers and Julia work are CPU-only (leverage 64 cores)
@@ -36,7 +36,9 @@ Current state: `docs/CURRENT_STATUS.md`.
 - **Design rationale**: `notes/curriculum_design.md` (why this ordering; week→capstone matrix)
 - **Deferred scope**: `docs/plans/active/DEFERRED_IDEAS.md` (what's deliberately not happening, and why)
 - **Audits**: `audits/` (current canonical: `2026-12-05_stall_reality_audit.md`)
-- **Paper index**: `references/paper_index.md` (~135 papers, 18 sections: 15 core + 3 elective)
+- **Paper index**: `references/paper_index.md` (~344 papers, 20 sections: 16 core, 3 elective, 1 proposed)
+- **Week briefs**: `references/briefs/` (Weeks 16-28: claim, core, exact numbers with a script that
+  recomputes them, sources, statements to avoid)
 - **Books**: `references/books_to_acquire.md` (free + owned texts with ISBNs and URLs; no purchase outstanding)
 - **Courses**: `references/courses.md` (free online courses with links)
 - **Upstream repos**: `references/upstream_repos.md` (~60 repos in 14 categories, 4-role taxonomy)
@@ -71,8 +73,10 @@ Shared notation where applicable. Both repos query the same research-kb MCP inst
 - `research_kb_search` — query papers and concepts
 - `research_kb_audit_assumptions` — track causal claims
 - `research_kb_citation_network` — explore paper relationships
-- Domain: `reinforcement_learning` holds this curriculum's papers and books, control texts
-  included (there is no separate `control_theory` domain)
+- Search **without** a domain filter: the textbooks are filed under `reinforcement_learning`, but
+  most of the arXiv papers under another domain
+- Judge hits by title or arXiv id, not by rank, and check that the source has text. A miss is not
+  evidence of absence: try other wording, then `research_kb_search` with `use_expand=false`
 
 ## Development Standards
 

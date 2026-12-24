@@ -38,14 +38,17 @@ inner evaluation is solved.** That single axis organizes the whole family.
   ($m{=}\infty$) are its endpoints. The unifying treatment is `puterman1994mdp`.
 - **Asynchronous / Gauss–Seidel VI** — drop the full simultaneous sweep; update
   states one at a time, reusing the latest values within a pass. Converges as long
-  as every state is updated infinitely often (`bertsekas2017dpvol1`).
-- **Prioritized sweeping** — order the asynchronous updates by Bellman-residual
-  magnitude via a priority queue, spending compute where values are still moving
-  (`moore1993prioritized`); order-of-magnitude fewer updates on large MDPs.
+  as every state is updated infinitely often (Bertsekas, *Dynamic Programming and
+  Optimal Control*, Vol. II, 4th ed., Section 2.6).
+- **Prioritized sweeping** — order the asynchronous updates by a priority queue, so
+  that the work goes where values are still moving (`moore1993prioritized`). On maze
+  tasks it often finds optimal solutions 5 to 10 times faster (Sutton & Barto 2018,
+  Example 8.4).
 - **Real-time DP** — asynchronous updates restricted to states visited along
   greedy *trajectories*, interleaved with acting; converges on the relevant
-  reachable set without enumerating all states (`barto1995rtdp`). The bridge to
-  model-free RL: Q-learning is its Monte-Carlo cousin.
+  reachable states without updating all the others, if the starting values are
+  optimistic (`barto1995rtdp`). The bridge to model-free RL: Q-learning replaces the
+  expectation in the update by a sample.
 
 Generalized policy iteration (`sutton2018rl`) is the umbrella: *make the value
 consistent with the policy, make the policy greedy for the value* — every method
@@ -61,9 +64,10 @@ a unique fixed point reached geometrically (ch01 Thm 1.3, Cor 1.1).
 
 - **Synchronous VI** is direct Banach iteration: $\lVert V_k - v_*\rVert_\infty
   \le \gamma^k \lVert V_0 - v_*\rVert_\infty$.
-- **Asynchronous / prioritized / RTDP** need one more ingredient — **monotonicity**
-  of $\mathcal{T}^*$ — to show partial sweeps still converge provided no state is
-  starved (`bertsekas2017dpvol1`; the abstract-DP operator view).
+- **Asynchronous / prioritized** updates converge for the same reason in any order, as
+  long as no state is starved: a contraction in the sup norm brings each state closer
+  to $v_*$ on its own (Bertsekas, Vol. II, Section 2.6). **RTDP** does stop updating
+  some states, and needs optimistic starting values instead.
 - **Policy iteration** rides the **policy improvement theorem** (ch01 Thm 1.4):
   greedy improvement is monotone, finitely many deterministic policies exist, so
   PI strictly improves until it hits the optimality equation.
@@ -78,12 +82,15 @@ reappears as the complexity through-line below.
 
 Two strands, both governed by $1/(1-\gamma)$ ([`03_complexity_and_sample_bounds.md`](03_complexity_and_sample_bounds.md)):
 
-- **Iteration counts (known model).** VI reaches an ε-optimal policy in a number
-  of sweeps that grows like $\log(1/\varepsilon)/\log(1/\gamma)$ — only
-  logarithmically in accuracy, but linearly in the effective horizon
-  (`tseng1990horizon`). PI's worst-case iteration count is tighter and was
-  improved/generalized by `scherrer2013improved`; the decidability/hardness of VI
-  on broader (incl. non-discounted) MDP classes is mapped by `balaji2018vicomplexity`.
+- **Iteration counts (known model).** For rewards of size at most one and
+  $V_0 = 0$, VI reaches accuracy $\varepsilon$ in about
+  $\log(1/(\varepsilon(1-\gamma)))/\log(1/\gamma)$ sweeps: logarithmic in the
+  accuracy, linear in the effective horizon $1/(1-\gamma)$ up to a logarithm. For a
+  problem with $H$ stages `tseng1990horizon` gives an algorithm whose time is
+  proportional to $\log(1/\varepsilon)$, $\log H$ and $1/(1-\gamma)$. Howard's PI ends
+  after at most $O(\frac{m}{1-\gamma}\log\frac{1}{1-\gamma})$ iterations, with $m$ actions
+  in total (`scherrer2013improved`). Computing an optimal policy for a horizon that is
+  written in binary is EXP-complete (`balaji2018vicomplexity`).
 - **Sample complexity (generative model).** When the kernel is accessed through a
   sampling oracle, model-based VI needs $\tilde{O}\!\big(N(1-\gamma)^{-3}
   \varepsilon^{-2}\big)$ samples for an ε-optimal action-value (`azar2013sample`,

@@ -38,8 +38,8 @@ residual via a priority queue; real-time DP restricts them to states on greedy
 trajectories.
 
 **Complexity Claims.** Synchronous VI reaches $\varepsilon$-accuracy in
-$O\big((1-\gamma)^{-1}\log(1/\varepsilon)\big)$ sweeps (ch01 Cor 1.1; `tseng1990horizon`
-gives the precise log-horizon result). PI terminates in finitely many iterations;
+$O((1-\gamma)^{-1}\log(1/(\varepsilon(1-\gamma))))$ sweeps for bounded rewards (ch02 Prop 2.2);
+for a problem with $H$ stages `tseng1990horizon` needs time proportional to $\log H$. PI terminates in finitely many iterations;
 worst-case PI bounds were improved by `scherrer2013improved` (pending). Per-sweep
 cost is $O(\lvert S\rvert^2\lvert A\rvert)$ with a dense kernel. With only a
 generative model, model-based VI needs $\tilde O\big(\lvert S\rvert\lvert
@@ -50,7 +50,7 @@ throughout.
 
 **Hardware Story.** CPU-bound and trivially vectorized (the backup is `R + gamma *
 (P @ V)`); the binding constraint is *memory*, $O(\lvert S\rvert^2\lvert A\rvert)$
-for a dense $P$, not compute. The 64-core / 256 GB workstation is far more than the
+for a dense $P$, not compute. The 64-core / 128 GB workstation is far more than the
 tabular regime needs; dense kernels hit the memory wall around $\lvert S\rvert\sim
 10^4$ before they hit a compute wall. No GPU involved. Gauss–Seidel halves the
 working set (no second value buffer); prioritized sweeping/RTDP trade a queue or
@@ -69,10 +69,9 @@ free knobs are the stopping tolerance and the update order, neither of which
 changes the fixed point reached.
 
 **Counter-Evidence.** Prioritized sweeping's "order-of-magnitude fewer backups"
-is accuracy- and structure-dependent: the companion (`async_dp.py`) shows it wins
-to a *target* accuracy on sparse-reward grids and the margin grows with $\lvert
-S\rvert$, but the edge narrows toward machine precision (near the fixed point the
-queue thrashes) and on small dense grids. Tabular exactness does **not** survive
+counts only the *value updates*: on the companion's sparse-reward grids (`async_dp.py`)
+it needs fewer of them than synchronous VI, but each update also re-evaluates the backup
+at all predecessors, and counted in evaluations it is slower on most of these grids. Tabular exactness does **not** survive
 function approximation — bootstrapping + off-policy + approximation is the deadly
 triad (Week 5). And the $(1-\gamma)^{-3}$ sample cost is precisely the pressure
 that pushes the curriculum out of the exact-model regime into sampling (Week 3+)
@@ -88,17 +87,19 @@ Family `02_dqn_family`.*
 **Method Definition.** Deep Q-Network: Q-learning with a neural-network action-value
 approximator, trained *off-policy* from an experience-replay buffer with a
 periodically-frozen target network (`mnih2015human`; origin `mnih2013playing`).
-Refinements: **Double DQN** decouples action selection from evaluation to cut the
-max-overestimation bias (`vanhasselt2016double`); **Dueling** splits value and
+Refinements: **Double DQN** selects the action with the online network and evaluates it with
+the target network, which reduces the max-overestimation bias (`vanhasselt2016double`); **Dueling** splits value and
 advantage streams (`wang2016dueling`); **Prioritized Experience Replay** samples by
-Bellman residual (`schaul2016prioritized`); **Rainbow** combines six improvements and
+a power of the last absolute TD error (`schaul2016prioritized`); **Rainbow** combines six improvements and
 ablates them (`hessel2018rainbow`). Regime: discrete actions, value-based, off-policy,
 function approximation — the deadly triad (ch05) survived by engineering (ch06).
 
-**Complexity Claims.** No convergence guarantee — the triad forfeits the contraction
-(ch05). Stability is empirical, from replay (decorrelation + reuse + re-weighting) and
-the frozen target (a sequence of stationary regressions). The $\max$ target
-overestimates (ch06 Prop 6.1); Double DQN corrects most of it. Sample-hungry: Atari DQN
+**Complexity Claims.** No convergence guarantee: with off-policy data the averaged update
+of a bootstrapping method can be unstable (ch05). Stability is empirical, from replay
+(less correlated samples and reuse, at the price of more off-policy data) and the frozen
+target (a sequence of regressions, each with a fixed target function). The $\max$ target
+overestimates (ch06 Prop 6.1); Double DQN reduces the bias, by less the more its two
+networks agree. Sample-hungry: Atari DQN
 trained on ~200M frames; Rainbow improved data efficiency several-fold. Per-update cost
 is one minibatch forward/backward on the Q-network.
 
@@ -143,14 +144,21 @@ and trust-region methods — TRPO's KL ball and PPO's clipped surrogate
 overestimation fix TD3 (`fujimoto2018td3`), and maximum-entropy SAC (`haarnoja2018sac`,
 auto-temperature `haarnoja2019sacapps`).
 
-**Complexity Claims.** Policy-gradient estimators are unbiased but high-variance
-(Monte Carlo); baselines and the GAE $\lambda$ dial trade bias for variance. On-policy
-methods are sample-inefficient (data discarded per update); the PPO clip buys a few
+**Complexity Claims.** The Monte Carlo policy-gradient estimator is unbiased if it keeps
+the factor $\gamma^t$, which most implementations drop, and its variance is high. A
+state-dependent baseline changes only the variance; the $\lambda$ of GAE trades variance
+against the bias of the critic. On-policy
+methods are sample-inefficient (data discarded per update); the PPO clip allows a few
 epochs of reuse. Off-policy replay is more sample-efficient but reopens the deadly
-triad and overestimation (TD3's clipped double-Q). No global convergence guarantee
-under function approximation; two-timescale actor-critic converges with a linear critic
-(`konda2000actor`), and SAC's soft Bellman operator is a $\gamma$-contraction (soft
-value iteration converges).
+triad and overestimation (TD3's clipped double-Q). With exact advantages, tabular softmax
+natural policy gradient converges globally at a rate $O(1/T)$ that does not depend on the
+number of states (Agarwal et al. 2021, arXiv:1908.00261); function approximation adds error terms, and no
+global guarantee covers the deep methods as they are run. For the average cost of a
+finite MDP, actor-critic with a linear TD(1) critic whose features contain the components of
+$\nabla_\theta\log\pi_\theta(a\mid s)$, and with an actor slower than the critic, satisfies
+$\liminf_k \lVert\nabla J(\theta_k)\rVert = 0$ with probability one (`konda2000actor`,
+Theorem 2); a neural critic is not covered. SAC's soft Bellman operator is a
+$\gamma$-contraction, so soft value iteration converges.
 
 **Hardware Story.** State-based continuous control is the repo's sweet spot: the
 companions (REINFORCE/PPO on CartPole, TD3 on Pendulum) train on CPU in 1–3 minutes.
@@ -166,16 +174,18 @@ CartPole-v1 (REINFORCE, PPO) and Pendulum-v1 (TD3).
 
 **Reproducibility Constraints.** The most severe of any family here. Deep policy
 gradients are the canonical reproducibility-crisis case (`henderson2018deeprl`), and
-**implementation matters**: much of PPO's edge is code-level detail — advantage
-normalization, value clipping, learning-rate annealing, orthogonal init
+**implementation matters**: most of PPO's gain over TRPO comes from code-level details,
+of which value-function clipping, reward scaling, orthogonal initialization and
+learning-rate annealing were tested in all 16 on/off combinations
 (`engstrom2020implementation`). Results are seed- and hyperparameter-sensitive, and
 torch multi-thread float reductions perturb exact reproduction. The companions
 therefore test the *math components* (the GAE recursion, the clip's value and gradient,
 the twin-critic minimum, the DPG/Boltzmann identities) and assert wide-margin learning,
 never a benchmark number.
 
-**Counter-Evidence.** No convergence guarantee under function approximation (the deadly
-triad). On-policy sample-inefficiency versus off-policy and model-based methods.
+**Counter-Evidence.** No convergence guarantee covers the deep methods as they are run, and
+the off-policy ones combine function approximation, bootstrapping and off-policy data, the
+deadly triad. On-policy sample-inefficiency versus off-policy and model-based methods.
 DDPG is brittle and overestimating without TD3's three fixes. Trust regions are only
 approximate (the PPO clip is not the exact KL constraint TRPO solves). The
 reproducibility findings mean headline numbers require careful ablation, and SAC trades
@@ -214,7 +224,7 @@ convergence rates.
 **Hardware Story.** CPU-bound; QP solves run in microseconds-to-milliseconds, and
 embedded real-time deployment is the explicit design target (online optimization,
 `wang2010fastmpc`; code generation, `mattingley2012cvxgen`). The repo companion is Julia
-(`JuMP` + `OSQP`) on the 2-state double integrator — trivial compute; the 64-core / 256 GB
+(`JuMP` + `OSQP`) on the 2-state double integrator — trivial compute; the 64-core / 128 GB
 workstation vastly exceeds what linear MPC needs. No GPU. The binding cost is solver
 iterations × problem size, not memory.
 
@@ -222,7 +232,7 @@ iterations × problem size, not memory.
 LQR oracle: the MPC≡LQR identity is the correctness anchor, checked on two rails. Standard
 practice benchmarks are process-control and mechatronic regulation; the community
 `caron2024qpbenchmark` suite compares QP solvers head-to-head. Companion instance: double
-integrator, terminal cost = DARE $P$, box input/state/terminal constraints, horizons
+integrator, terminal cost = DARE $P$, box constraints on input and state, a box or a polytope as terminal set, horizons
 $\horizon\in\{1,\dots,40\}$.
 
 **Reproducibility Constraints.** The QP solution is unique (strictly convex, $R\succ0$),
@@ -234,7 +244,7 @@ precision it cannot deliver — the rail discipline is the reproducibility contr
 
 **Counter-Evidence.** The guarantees are **nominal**: a disturbance or model error can
 violate the constraints the plan respects — robust and tube MPC (`mayne2005robust`,
-Week 16) tighten constraints to recover them, the gap MPC shares with LQR's Doyle warning
+Week 18) tighten constraints to recover them, the gap MPC shares with LQR's Doyle warning
 (`doyle1978lqg`). Computing an invariant terminal set is nontrivial in general; the
 companion uses the ellipsoidal Lyapunov sublevel set $\{x:x^\top P x\le c\}$, imposed as a
 *verified invariant plus terminal cost* rather than a QCQP constraint (OSQP solves QPs).
@@ -256,8 +266,9 @@ operator on a quadratic value function $\valuefn^*(x)=x^\top P x$ (ch13 Thm 13.1
 Infinite-horizon LQR solves the **algebraic Riccati equation** (discrete DARE / continuous
 CARE) for the stationary gain $K$, optimal policy $u=-Kx$ (Thm 13.2). **LQG** extends to
 noisy partial observation: a Kalman filter (the *dual* Riccati, by the Week-12 duality)
-feeds the LQR gain through the **separation principle**. Stabilizability + detectability
-(Week 12) are the existence/uniqueness conditions for the stabilizing solution.
+feeds the LQR gain through the **separation principle**. If $(A,B)$ is stabilizable
+and $(A,Q^{1/2})$ detectable (Week 12), the equation has exactly one positive-semidefinite
+solution, and it stabilizes.
 
 **Complexity Claims.** The Riccati step is $O(n^3)$ (matrix products + an $m\times m$
 solve); the ARE is solved in $O(n^3)$ by Schur/Hamiltonian methods (`laub1979schur`).
@@ -265,9 +276,15 @@ Unlike the general MDP there is **no $(1-\gamma)^{-1}$ horizon factor** — the 
 structure gives a direct algebraic solve rather than iterate-to-$\varepsilon$; the
 finite-horizon recursion converges to the ARE geometrically (the closed-loop spectral
 radius sets the rate). As an RL benchmark LQR's sample complexity is sharply
-characterized: certainty-equivalent control is $O(\varepsilon^{-2})$-efficient
-(`mania2019certainty`) with matching identification bounds (`dean2020sample`), and policy
-gradient converges globally despite non-convexity (`fazel2018global`).
+characterized: certainty-equivalent control has a cost gap quadratic in the model error,
+so $O(1/N)$ in the number of samples (`mania2019certainty`), against $O(1/\sqrt N)$ for the
+robust design of `dean2020sample`, which tolerates larger model errors; and policy gradient
+converges globally despite non-convexity (`fazel2018global`). That paper calls policy
+iteration its Gauss-Newton step with step size 1; with the gradient $2E_K\Sigma_K$ that it
+defines, where $E_K=(R+B^\top P_KB)K-B^\top P_KA$, $P_K$ is the cost matrix of the gain $K$
+and $\Sigma_K$ the sum of the state correlation matrices along a trajectory, policy
+iteration is step size $1/2$, and step size 1 leaves the cost unchanged (Bu et al. 2019,
+arXiv:1907.08921, checked numerically).
 
 **Hardware Story.** Trivial for the model-based solve: 2-state examples solve instantly,
 the binding cost is the $O(n^3)$ ARE solve (irrelevant below $n\sim10^3$), pure CPU, no
@@ -284,8 +301,8 @@ sample-complexity bounds (`dean2020sample`, `tu2018lstd`, `mania2019certainty`) 
 hardness results (`tsiamis2022learning`). Doyle's plant is the standard robustness
 counter-benchmark.
 
-**Reproducibility Constraints.** Fully deterministic given $(A,B,Q,R)$ — the ARE solution
-is unique under stabilizability + detectability, bit-reproducible, validated against a
+**Reproducibility Constraints.** Fully deterministic given $(A,B,Q,R)$ — the positive-semidefinite ARE
+solution is unique under stabilizability + detectability, bit-reproducible, validated against a
 closed-form / library oracle rather than a statistical threshold. The one subtlety is the
 numerical conditioning of the ARE solve under poor scaling (echoing Week 12's
 rank-tolerance lesson). No seeds, no sampling — the opposite of the RL families.
@@ -293,8 +310,11 @@ rank-tolerance lesson). No seeds, no sampling — the opposite of the RL familie
 **Counter-Evidence.** The headline cautionary result is `doyle1978lqg`: LQG has **no
 guaranteed stability margins** (ch13 Prop 13.1, reproduced in the companion) — nominal
 optimality does not imply robustness, the gap robust control exists to close. LQR's own
-guarantees ($[\tfrac12,\infty)$ gain, $60^\circ$ phase margin) are *full-state* and
-evaporate under output feedback. The linear-quadratic assumptions are restrictive — real
+guarantees (gain margin $(\tfrac12,\infty)$, $60^\circ$ phase margin) hold in *continuous
+time* with *full state*, for one gain common to all inputs, or for each input separately
+when $R$ is diagonal. With output feedback there is no guaranteed margin, and in discrete
+time the guaranteed range depends on the plant (ch13 Prop 13.1): with one input it is
+$(\tfrac1{1+s},\tfrac1{1-s})$, $s^2=R/(R+B^\top PB)$. The linear-quadratic assumptions are restrictive — real
 systems are nonlinear (Week 14), constrained (MPC, Week 15), and uncertain (adaptive
 control, Week 17); LQR is the local, unconstrained special case. And even this "easy"
 target can be hard to *learn*: `tsiamis2022learning` exhibits linear systems whose control

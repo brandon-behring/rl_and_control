@@ -15,7 +15,7 @@ GUIDE := guides/web
 	status-snapshot status-check check-bibkeys check-xrefs check-roadmap-lines \
 	fix-roadmap-lines lint check \
 	test test-unit test-integration test-validation test-watch test-julia \
-	script-test figures sync-to-kb sync-to-kb-dry-run graph-export clean
+	script-test figures sync-to-kb sync-to-kb-dry-run graph-export graph-refresh clean
 
 # Default — print available targets.
 help:
@@ -47,6 +47,7 @@ help:
 	@echo "    script-test     - unit tests for scripts/ parsers"
 	@echo "    sync-to-kb      - sync paper_index.md ingestion state with research-kb"
 	@echo "    graph-export    - build citation graph JSON for brandon-behring.dev"
+	@echo "    graph-refresh   - re-apply paper_index.md to that JSON (no research-kb call)"
 	@echo "    clean           - remove guide build artifacts"
 
 # ---- Guide content gate ---------------------------------------------------
@@ -154,6 +155,9 @@ sync-to-kb-dry-run:
 # Build the merged citation graph JSON for brandon-behring.dev.
 graph-export:
 	python3 scripts/build_graph_export.py
+
+graph-refresh:
+	python3 scripts/build_graph_export.py --refresh-overlay
 
 # Remove guide build artifacts (LaTeX archive is left untouched).
 clean:

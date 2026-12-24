@@ -18,7 +18,7 @@ Mirror of dossier file `03_sample_efficient_atari_image_control.md`. File
   - **Source:** https://arxiv.org/abs/2111.00210
   - **Code:** https://github.com/YeWR/EfficientZero
   - **Mechanism:** Adds three modifications to MuZero: self-supervised SimSiam consistency loss between latent states and observation embeddings, end-to-end value-prefix prediction to limit compounding error, and learned-model-based off-policy correction of TD targets.
-  - **Result:** First algorithm to achieve super-human mean and median performance on Atari 100k (~194% / 109% human-normalized), validating model-based MCTS with self-supervised latent consistency as the SOTA low-data Atari recipe.
+  - **Result:** First algorithm to achieve super-human mean and median performance on Atari 100k (~194% / 109% human-normalized), with model-based MCTS and self-supervised latent consistency. BBF (arXiv:2305.19452) and EfficientZero V2 (arXiv:2403.00564) later reached higher mean scores.
   - **Status:** Unverified.
 
 ## C3. Benchmark referenced across image-based work

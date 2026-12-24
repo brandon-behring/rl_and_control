@@ -50,7 +50,11 @@ thorough; a clean chapter is a valid result.
    Lyapunov results; on-policy vs off-policy hypotheses on convergence claims
    (GLIE, Robbins-Monro step sizes, coverage of the behavior policy); deadly-triad
    conditions; separation-principle preconditions; LQG-margin claims (Doyle: LQG
-   has NO guaranteed margins — flag any prose implying otherwise).
+   has NO guaranteed margins — flag any prose implying otherwise); LQR-margin
+   claims (gain margin (1/2, ∞) and 60° phase margin are *continuous-time*
+   results; discrete-time LQR has no uniform margins); "stable only at one gain"
+   (always wrong: stability holds on an open set of gains). Check the chapter
+   against the digest "Never reintroduce" at the top of `CORRECTIONS.md`.
 2. **Derivations** — does each step follow? Flag skipped steps that hide a
    non-trivial claim, sign/index errors, and "it can be shown that" gaps that are
    actually load-bearing.

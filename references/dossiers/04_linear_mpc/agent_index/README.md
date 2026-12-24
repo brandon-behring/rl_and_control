@@ -7,7 +7,7 @@
 **Self-containedness guarantee:** this folder has no hard dependence on sibling files outside itself. Move it elsewhere and it still works.
 **Scope:** 1989-2024, with emphasis on the canonical solver papers (OSQP 2020, qpOASES 2014, HPIPM 2020) and the modern textbook trio (Rawlings-Mayne-Diehl 2017, Borrelli-Bemporad-Morari 2017, Kouvaritakis-Cannon 2016).
 **Coverage:** 18 entries across 4 topic files; structured 5-bullet entries (Source / Code / Mechanism / Result / Status).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
@@ -70,8 +70,8 @@ Routes by question type. Each points to a specific file and section anchor.
 - **"What's the textbook for explicit and hybrid MPC?"** → `01_foundations_and_theory.md` § A4 (Borrelli, Bemporad & Morari 2017).
 - **"What's the textbook that covers robust AND stochastic linear MPC?"** → `01_foundations_and_theory.md` § A4 (Kouvaritakis & Cannon 2016).
 - **"How does tube MPC handle bounded disturbances?"** → `04_robust_and_tube_mpc.md` § D1 (Mayne, Seron & Rakovic 2005).
-- **"How is the tube cross-section / RPI set computed?"** → `04_robust_and_tube_mpc.md` § D2 (Rakovic, Kerrigan, Kouvaritakis & Mayne 2005, mRPI).
-- **"What's the difference between OSQP and HPIPM?"** → see § B1 vs § B3 — OSQP is dense general-purpose ADMM with arbitrary problem shape; HPIPM is structure-aware IPM that exploits the block-banded OCP KKT system.
+- **"How is the tube cross-section / RPI set computed?"** → `04_robust_and_tube_mpc.md` § D2 (Rakovic, Kerrigan, Kouramas & Mayne 2005, mRPI).
+- **"What's the difference between OSQP and HPIPM?"** → see § B1 vs § B3 — OSQP is a general-purpose ADMM solver for sparse convex QPs of any structure; HPIPM is structure-aware IPM that exploits the block-banded OCP KKT system.
 - **"Why is warm-starting important for MPC?"** → § B1 (OSQP factorization caching), § B2 (qpOASES homotopy starting from prior solution) — consecutive MPC QPs perturb the previous one parametrically.
 
 ## Glossary
@@ -98,8 +98,7 @@ without forcing the reader to search.
 ## Verification & limits
 
 - Citations resolved as of 2026-05-17.
-- All entries currently `status: unverified`; the audit phase (`/dossier-audit`)
-  upgrades to `verified` after WebFetch confirmation of title + author + year.
+- The current status of each entry is the `status:` field of `../bib_ledger.yml`; `/dossier-audit` upgrades an entry to `verified` after confirmation against the primary source.
 - Textbook entries have no arXiv handle; primary_url points at publisher
   landing pages or author hosts. Recheck publisher URLs periodically — book
   product pages drift more than DOIs.

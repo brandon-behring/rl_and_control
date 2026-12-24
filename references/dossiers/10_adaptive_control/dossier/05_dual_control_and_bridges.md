@@ -1,7 +1,8 @@
 # Adaptive Control — Dual Control & Modern Bridges
 
-Fel'dbaum's 1960s dual-control formulation predates MRAC and STR but
-sets up the deeper question the rest of adaptive control side-steps: in
+Fel'dbaum's 1960 dual-control formulation is contemporary with the first
+MRAC work (1958) and predates the STR (1973). It asks the question that the
+rest of adaptive control side-steps: in
 a stochastic system with unknown parameters, optimal control inputs
 both *direct* the system AND *probe* it for information. The full
 dual-control problem is computationally intractable, so most practical
@@ -16,7 +17,7 @@ modern learning.
 
 | Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
 |-------|----------------|-------|-----------|--------|----------------------|------------------|
-| Dual Control Theory, I | Fel'dbaum (1960) | Avtomatika i Telemekhanika 21(9), 1240-1249 / Automation and Remote Control transl. 1961 | (no arXiv) | — | Formulates stochastic optimal control with unknown parameters as a dynamic program over information states, exposing the inherent tradeoff: optimal control inputs both regulate the plant *and* generate information that reduces parameter uncertainty. | Originates the dual-control problem and the probing-vs-caution tradeoff; predates and conceptually contains MRAC / STR as approximations that drop the probing component. |
+| Dual Control Theory, I and II | Fel'dbaum (1960) | Avtomatika i Telemekhanika 21(9), 1240-1249 and 21(11), 1453-1464 / Automation and Remote Control transl. 1961 | https://www.mathnet.ru/eng/at12624, https://www.mathnet.ru/eng/at12665 | — | Part I introduces the idea and formulates the problem; Part II gives the general algorithm, a dynamic program over information states. Optimal control inputs both regulate the plant *and* generate information that reduces parameter uncertainty. | Originates the dual-control problem: the input must both regulate the plant and probe it. It is contemporary with the first MRAC work and predates the STR; both can be read as approximations that drop the probing component. |
 
 ## E2. Modern dual control / stochastic MPC bridge
 

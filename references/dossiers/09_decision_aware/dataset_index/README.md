@@ -3,9 +3,9 @@
 <!-- AGENT-INDEX: this folder is a self-contained reference for the substrates used in decision-aware / value-equivalent model-learning research (MuZero, VAML, VaGraM). Read this README first. -->
 
 **Purpose:** index the substrates evaluated by MuZero / EfficientZero
-/ VAML / VaGraM / TreeQN — Atari ALE, Atari-100k, DM Control, Procgen.
+/ λ-models / (m,b)-VAML / TreeQN — Atari ALE, Atari-100k, DM Control, Procgen.
 **Coverage:** 4 entries.
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
@@ -32,7 +32,7 @@ Adjacent dossiers:
 
 - **"MuZero's primary benchmark?"** → `01_substrates.md` § A1 (ALE, especially the Atari 57-game protocol).
 - **"Sample-efficient EfficientZero benchmark?"** → `01_substrates.md` § A1 (Atari 100k).
-- **"VAML / VaGraM continuous-control evaluation?"** → `01_substrates.md` § A1 (DM Control Suite).
+- **"Continuous-control evaluation of value-aware losses?"** → `01_substrates.md` § A1 (DM Control Suite for λ-models and (m,b)-VAML; VaGraM used Gym tasks, which are not catalogued here).
 - **"Generalization test for decision-aware methods?"** → `01_substrates.md` § A1 (Procgen).
 
 ## Glossary

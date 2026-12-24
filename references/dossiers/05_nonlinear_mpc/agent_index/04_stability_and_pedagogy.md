@@ -9,9 +9,9 @@ canonical textbooks (Rawlings-Mayne-Diehl, Grüne-Pannek).
 - **Constrained MPC Stability & Optimality** — Mayne, Rawlings, Rao & Scokaert (Automatica 2000).
   - **Source:** https://doi.org/10.1016/S0005-1098%2899%2900214-9
   - **Code:** — (theoretical survey)
-  - **Mechanism:** Survey unifying constrained MPC stability results into a single framework: terminal-equality, terminal-cost-only, terminal-set + terminal-cost, and contractive-constraint families. Establishes the "four ingredients" recipe (terminal cost + terminal set + local control law + monotone value function).
-  - **Result:** The canonical reference for "when does MPC have a closed-loop stability guarantee?" Frames the four-ingredients construction that virtually every subsequent stability proof for constrained MPC / NMPC reduces to.
-  - **Status:** Unverified.
+  - **Mechanism:** Survey unifying constrained MPC stability results into a single framework: terminal-equality, terminal-cost-only, terminal-set + terminal-cost, and contractive-constraint families. Names three ingredients (terminal cost F, terminal constraint set Xf, local controller κf) and gives four conditions, A1-A4, that are sufficient for closed-loop stability: Xf is closed, contains the origin and lies in the state constraints; κf satisfies the input constraints on Xf; Xf is positively invariant under κf; F is a local Lyapunov function on Xf.
+  - **Result:** The canonical reference for "when does MPC have a closed-loop stability guarantee?" Frames the three ingredients and four conditions that virtually every subsequent stability proof for constrained MPC / NMPC reduces to.
+  - **Status:** Verified.
 
 - **Quasi-Infinite Horizon NMPC** — Chen & Allgöwer (Automatica 1998).
   - **Source:** https://doi.org/10.1016/S0005-1098%2898%2900073-9
@@ -26,24 +26,24 @@ canonical textbooks (Rawlings-Mayne-Diehl, Grüne-Pannek).
   - **Source:** https://ieeexplore.ieee.org/document/5672577/
   - **Code:** — (theoretical paper)
   - **Mechanism:** For nonlinear systems and economic stage costs satisfying strong duality of the steady-state problem, constructs a rotated Lyapunov function: stage-cost shifted by a duality term. The rotated cost decreases along closed-loop trajectories even when the raw economic cost does not.
-  - **Result:** First explicit Lyapunov function for economic (non-tracking) MPC. Opens the dissipativity-based line of stability proofs for economic MPC; valid for both terminal-constraint and terminal-cost formulations.
+  - **Result:** First explicit Lyapunov function for economic (non-tracking) MPC. Opens the dissipativity-based line of stability proofs for economic MPC; stated with a terminal equality constraint, for finite and infinite horizons; the terminal-cost case is Amrit, Rawlings & Angeli (Annual Reviews in Control 35(2), 178-186, 2011, doi:10.1016/j.arcontrol.2011.10.011).
   - **Status:** Unverified.
 
 - **Average Performance of Economic MPC** — Angeli, Amrit & Rawlings (IEEE TAC 2012).
   - **Source:** https://doi.org/10.1109/TAC.2011.2179349
   - **Code:** — (theoretical paper)
-  - **Mechanism:** Analyzes the asymptotic average closed-loop cost of economic MPC and shows it never exceeds the optimal steady-state operation cost. Proposes two modified controllers that asymptotically guarantee strictly better performance than the optimal periodic control.
-  - **Result:** Establishes the average-performance guarantee that justifies economic MPC over a steady-state setpoint controller in dissipative systems. Provides the closed-loop average-cost bound underpinning the entire economic-MPC line.
+  - **Mechanism:** Analyzes the asymptotic average closed-loop cost of economic MPC and shows it never exceeds the optimal steady-state operation cost. Proposes two modified controllers: one whose average cost is guaranteed to be no worse than that of a chosen periodic orbit, and one that enforces constraints on average quantities.
+  - **Result:** Establishes that the average cost of economic MPC, with the best steady state as terminal constraint, is never worse than the cost of that steady state. The bound needs no dissipativity. If the system is dissipative, steady-state operation is already optimal on average, so a lower average cost is possible only without dissipativity.
   - **Status:** Unverified.
 
 ## D3. Pedagogy & textbooks
 
 - **Model Predictive Control (textbook, 2nd Edition)** — Rawlings, Mayne & Diehl (Nob Hill Publishing 2017).
-  - **Source:** http://www.nobhillpublishing.com/mpc-paperback/index-mpc.html
+  - **Source:** https://sites.engineering.ucsb.edu/~jbraw/mpc/
   - **Code:** https://bitbucket.org/rawlings-group/mpc-tools-casadi (MPCTools — companion code release on CasADi; the old `github.com/JBRawlings/MPC-Tools` URL is 404, checked 2026-12-05)
   - **Mechanism:** Graduate textbook covering linear and nonlinear MPC. The 2nd edition adds Diehl as coauthor and a new Chapter 8 "Numerical Optimal Control" with direct multiple shooting, direct collocation, RTI, and IPOPT/HPIPM-style QP solvers.
   - **Result:** Canonical theoretical reference for both linear and nonlinear MPC. Unifies the stability theorems (Mayne et al. 2000) with the algorithmic treatment (Diehl) in one volume; widely adopted for graduate MPC courses.
-  - **Status:** Unverified.
+  - **Status:** Verified.
 
 - **Nonlinear Model Predictive Control (textbook, 2nd Edition)** — Grüne & Pannek (Springer 2017).
   - **Source:** https://doi.org/10.1007/978-3-319-46024-6

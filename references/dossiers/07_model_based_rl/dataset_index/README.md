@@ -6,7 +6,7 @@
 Dreamer / SimPLe / EfficientZero — continuous-control simulators
 (MuJoCo, DM Control), pixel-input Atari, offline datasets (V-D4RL,
 D4RL), and manipulation benchmarks (Meta-World, RoboNet).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 **Coverage:** 8 entries across 1 topic file.
 
 ## ⚠️ Scope boundary
@@ -36,7 +36,7 @@ Adjacent dossiers:
 - **"Multi-robot pre-collected demos?"** → § A1 (RoboNet — 7 robot platforms).
 - **"Procedural-generation environment with rich tasks?"** → § A1 (MiniHack).
 - **"Standard offline-RL benchmark with locomotion + manipulation?"** → § A1 (D4RL).
-- **"What's the difference between Atari ALE and Atari 100k?"** → § A1: ALE is the env; 100k is a sample-budget PROTOCOL ON ALE used in SimPLe / EfficientZero / DreamerV2 for sample-efficiency comparisons.
+- **"What's the difference between Atari ALE and Atari 100k?"** → § A1: ALE is the env; 100k is a sample-budget PROTOCOL ON ALE used in SimPLe / EfficientZero for sample-efficiency comparisons.
 
 ## Glossary
 

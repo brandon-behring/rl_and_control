@@ -35,7 +35,7 @@ ch01 (`bellman1957dp`, `howard1960dp`, `puterman1994mdp`, `bertsekas2017dpvol1`,
 primary-source-checked (see ledger `verified:` notes). The remaining 3
 (`silver2015ucl`, `scherrer2013improved`, `balaji2018vicomplexity`) stay
 `unverified` until a chapter cites them — verified just-in-time per
-[`../../SOURCE_HIERARCHY.md`](../../SOURCE_HIERARCHY.md), not front-loaded.
+[`../../../SOURCE_HIERARCHY.md`](../../../SOURCE_HIERARCHY.md), not front-loaded.
 
 Cross-topic narrative, decision rubric, and lookup recipes:
 [`00_synthesis.md`](00_synthesis.md).

@@ -1,9 +1,9 @@
 # Dataset ledger — Model-Based Reinforcement Learning
 # Topic 07 of the rl_and_control method-family dossier set.
 #
-# Model-based RL is evaluated heavily on continuous-control (DM Control,
-# MuJoCo) for Dreamer/PETS/MBPO and on pixel-input Atari (ALE,
-# Atari-100k) for SimPLe/EfficientZero/DreamerV2. Offline variants
+# Model-based RL is evaluated heavily on continuous control (DM Control for
+# Dreamer and TD-MPC, other MuJoCo tasks for PETS and MBPO) and on
+# pixel-input Atari (ALE for DreamerV2, Atari-100k for SimPLe/EfficientZero). Offline variants
 # (V-D4RL, RoboNet) are increasingly important. All entries unverified.
 
 entries:
@@ -15,7 +15,7 @@ entries:
   status: unverified
   task_family: other
   license: 'Apache-2.0'
-  size: '~30 continuous-control tasks across ~10 domains'
+  size: '28 benchmarking tasks in 14 domains'
   access_method: 'direct (pip install dm_control)'
   auth_required: false
   citation: 'Tassa et al. (2018), arXiv:1801.00690'
@@ -51,7 +51,7 @@ entries:
   status: unverified
   task_family: other
   license: 'MIT (code per upstream LICENSE; dataset license unspecified — datasets hosted on Google Drive/GCS without an explicit redistribution license)'
-  size: 'Visual offline RL datasets across 4 DM Control domains, 4 levels of suboptimality each'
+  size: 'Visual offline RL datasets for 3 DM Control tasks, 5 levels each'
   access_method: 'direct (Google Drive / GCS)'
   auth_required: false
   citation: 'Lu, Ball, Parker-Holder, Osborne & Roberts (2022), arXiv:2206.04779'
@@ -87,8 +87,8 @@ entries:
   status: unverified
   task_family: other
   license: 'CC-BY-4.0 (datasets) + Apache-2.0 (code)'
-  size: 'Multi-domain: MuJoCo locomotion, Adroit, kitchen, Flow, CARLA, Atari subset'
-  access_method: 'direct via env.get_dataset(). NOTE: upstream README declares D4RL deprecated as of ~2024; users redirected to Minari (offline datasets) + Gymnasium-Robotics (environments). Existing env.get_dataset() API still works but is no longer the recommended path.'
+  size: 'Multi-domain: MuJoCo locomotion, AntMaze, PointMaze, MiniGrid FourRooms, Adroit, kitchen, Flow, CARLA; no Atari'
+  access_method: 'Minari: D4RL/... for AntMaze, PointMaze, MiniGrid FourRooms, Adroit and kitchen, mujoco/... for newly generated MuJoCo locomotion data. The original package is unmaintained; its environments moved to Gymnasium, MiniGrid and Gymnasium-Robotics.'
   auth_required: false
   citation: 'Fu, Kumar, Nachum, Tucker & Levine (2020), arXiv:2004.07219'
 

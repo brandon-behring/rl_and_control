@@ -6,14 +6,14 @@
 **Primary intended consumer:** future Claude Code / LLM agents working in the `rl_and_control` curriculum or adjacent deep-RL projects who need primary-source-grounded context on PG/AC methods. Secondary consumers: humans reading the material directly.
 **Self-containedness guarantee:** this folder has no hard dependence on sibling files outside itself. Move it elsewhere and it still works.
 **Scope:** 1992-2021 PG/AC literature; ~23 entries across 4 topic files; structured 5-bullet entries (Source / Code / Mechanism / Result / Status).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
 This folder covers **policy-gradient and actor-critic methods**: algorithms that parameterize a policy and optimize it by following the gradient of expected return (with or without a critic baseline). It is NOT a general deep-RL survey; specifically out of scope:
 
 - **Value-based / pure Q-learning methods** (DQN family, double Q-learning, Rainbow, distributional DQN). See sibling `02_dqn_family/` for those. PG/AC methods reference them when inheriting tricks (target networks, double-Q minimization in TD3) but those papers are filed under DQN.
-- **Tabular / exact-MDP methods** (VI, PI, prioritized sweeping). See sibling `01_tabular_dp/`. PG assumes function approximation.
+- **Tabular / exact-MDP methods** (VI, PI, prioritized sweeping). See sibling `01_tabular_dp/`. The papers here use function approximation; tabular policy-gradient theory exists and is out of scope.
 - **Pure model-based RL** (PETS, Dreamer, MBPO). See sibling `07_model_based_rl/`. Some entries here (REDQ in particular) are benchmarked against MBPO but the model-learning machinery is filed there.
 - **RLHF for LLMs** — PPO-RLHF is a high-impact application but is filed in `manning_rlhf_book` and similar; not duplicated here.
 - **IRL / imitation / GAIL** — separate objective (reward inference); out of scope.
@@ -40,7 +40,7 @@ Routes by question type. Each points to a specific file and section anchor.
 
 - **"Where is the policy gradient theorem stated?"** → `01_foundations.md` § A2 (Sutton, McAllester, Singh, Mansour 2000).
 - **"What's the canonical REINFORCE reference?"** → `01_foundations.md` § A1 (Williams 1992).
-- **"Who first proved actor-critic convergence?"** → `01_foundations.md` § A2 (Konda & Tsitsiklis 2000).
+- **"Who proved actor-critic convergence with a linear critic?"** → `01_foundations.md` § A2 (Konda & Tsitsiklis 2000).
 - **"What's the natural policy gradient?"** → `01_foundations.md` § A3 (Kakade 2001; Peters & Schaal 2008 for the natural actor-critic).
 - **"Where's the deterministic policy gradient theorem?"** → `01_foundations.md` § A4 (Silver et al. 2014).
 - **"What's the canonical TRPO paper?"** → `02_trust_region_and_on_policy.md` § B1 (Schulman et al. 2015).
@@ -70,7 +70,7 @@ Canonical term + aliases + one-line definition.
 
 - **REINFORCE**: the score-function policy-gradient estimator of Williams (1992); `∇θ J(θ) = E[∇θ log π(a|s) · R]`. Foundational; ancestor of all on-policy PG methods.
 - **Policy Gradient Theorem (PGT)**: Sutton et al. 2000's result that the gradient of expected return can be written as an expectation over states and actions of `∇θ log π(a|s) · Q^π(s,a)`, with a compatible value-function approximator preserving unbiasedness.
-- **Actor-Critic**: a PG variant where a learned value function (the "critic") provides a low-variance baseline or advantage estimate for actor (policy) updates. Konda & Tsitsiklis 2000 gave the first convergence proof.
+- **Actor-Critic**: a PG variant where a learned value function (the "critic") provides a low-variance baseline or advantage estimate for actor (policy) updates. Konda & Borkar (SIAM J. Control Optim. 38(1), 94-123, 1999) proved convergence for lookup-table policies; Konda & Tsitsiklis (NIPS 1999) extended the analysis to parametrized policies with a linear critic.
 - **GAE (Generalized Advantage Estimation)**: Schulman et al. 2016's exponentially-discounted sum of TD residuals controlled by parameter λ ∈ [0,1]; trades off bias and variance in advantage estimation. λ=0 → TD; λ=1 → Monte Carlo.
 - **TRPO (Trust Region Policy Optimization)**: Schulman et al. 2015's policy-update method that maximizes a surrogate objective subject to a per-step KL-divergence constraint between old and new policy.
 - **PPO (Proximal Policy Optimization)**: Schulman et al. 2017's simpler successor to TRPO that uses a clipped probability-ratio surrogate objective in place of the KL constraint, allowing multiple SGD epochs per rollout batch.
@@ -85,8 +85,8 @@ Canonical term + aliases + one-line definition.
 
 ## Verification & limits
 
-- Citations resolved as of 2026-05-17 (Stage 2 = unverified; audit phase upgrades after WebFetch confirmation).
-- All 23 entries are `status: unverified` in the ledger. The audit phase (`/dossier-audit`) is responsible for primary-source confirmation.
+- Citations resolved as of 2026-05-17.
+- The current status of each entry is the `status:` field of `../bib_ledger.yml`; `/dossier-audit` upgrades an entry to `verified` after confirmation against the primary source.
 - Quantitative claims in this synthesis (sample-efficiency ratios, throughput numbers) reproduce what the cited papers report in their abstracts; full numeric details require reading the bodies.
 - This synthesis is a snapshot of the 1992-2021 PG/AC literature. The field continues to evolve (most actively in distributed implementations and entropy-regularized off-policy variants); periodic refresh recommended.
 

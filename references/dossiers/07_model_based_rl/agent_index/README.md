@@ -16,7 +16,7 @@ sibling files outside itself. Move it elsewhere and it still works.
 (2021). Survey + benchmarks dated through 2023.
 **Coverage:** 18 entries across 4 topic files; structured 5-bullet entries
 (Source / Code / Mechanism / Result / Status).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## Scope boundary
 
@@ -82,10 +82,10 @@ Routes by question type. Each points to a specific file and section anchor.
 - **"What's the Bayesian-NN PILCO extension?"** → `01` § A3 (Gal, McAllister & Rasmussen 2016, deep-PILCO).
 - **"How does NN-MPC compare to model-free on MuJoCo?"** → `01` § A2 (Nagabandi et al. 2018).
 - **"What's RSSM and where was it introduced?"** → `02` § B2 (Hafner et al. 2019, PlaNet).
-- **"What's the Dreamer v1 / v2 / v3 difference?"** → `02` § B3 / B4 / B5 — actor-critic on imagination → discrete latents for Atari → symlog + single-config across 150+ domains.
+- **"What's the Dreamer v1 / v2 / v3 difference?"** → `02` § B3 / B4 / B5 — actor-critic on imagination → discrete latents for Atari → symlog + one configuration for more than 150 tasks.
 - **"How does TD-MPC combine MPC and TD?"** → `02` § B6 (Hansen, Wang & Su 2022).
 - **"What's the Atari 100k benchmark?"** → `03` § C1 (Kaiser et al. 2020, SimPLe established 100k as the regime).
-- **"What's the SOTA Atari 100k method?"** → `03` § C2 (Ye et al. 2021, EfficientZero — super-human mean/median).
+- **"Which method first reached super-human mean and median scores on Atari 100k?"** → `03` § C2 (Ye et al. 2021, EfficientZero). Later methods with higher mean scores: BBF (arXiv:2305.19452) and EfficientZero V2 (arXiv:2403.00564).
 - **"What's the standard pixel-control benchmark for Dreamer / PlaNet / TD-MPC?"** → `03` § C3 (Tassa et al. 2018, DMControl).
 - **"What's the MBPO theoretical contribution beyond Dyna?"** → `04` § D1 (Janner et al. 2019, branched-rollout error bound).
 - **"How is offline MBRL different from online MBRL?"** → `04` § D2 (Yu et al. 2020 MOPO + Kidambi et al. 2020 MOReL).
@@ -107,15 +107,15 @@ Routes by question type. Each points to a specific file and section anchor.
 - **PETS (Probabilistic Ensembles with Trajectory Sampling):** Chua et al. (2018). Ensemble probabilistic dynamics + CEM-MPC. The canonical PETS reference. TS1 and TSinf are two variants of how trajectories are sampled through the ensemble.
 - **PILCO:** Probabilistic Inference for Learning Control. GP-dynamics policy-search method. Deisenroth & Rasmussen (2011).
 - **RSSM (Recurrent State-Space Model):** the dynamics architecture introduced by PlaNet, with both a deterministic GRU path and a stochastic latent path. Used by PlaNet, Dreamer v1/v2/v3.
-- **SimPLe (Simulated Policy Learning):** Kaiser et al. (2020). PPO trained on rollouts from a learned video-prediction model on Atari at 100k frames.
-- **Symlog scaling:** signed-log transformation used by DreamerV3 to normalize prediction targets across rewards/returns with widely different magnitudes. Allows a single hyper-parameter configuration to span 150+ domains.
-- **TD-MPC:** Temporal-Difference Model Predictive Control. Hansen, Wang & Su (2022). Latent-dynamics CEM-MPC with a TD-learned terminal value function.
+- **SimPLe (Simulated Policy Learning):** Kaiser et al. (2020). PPO trained on rollouts from a learned video-prediction model on Atari with 100k agent steps (400k frames).
+- **Symlog scaling:** signed-log transformation used by DreamerV3 to normalize prediction targets across rewards/returns with widely different magnitudes. Allows one hyperparameter configuration for more than 150 tasks.
+- **TD-MPC:** Temporal-Difference Model Predictive Control. Hansen, Wang & Su (2022). Latent-dynamics MPC, planned by MPPI with CEM-style top-k elites, with a TD-learned terminal value function.
 - **World Model (Ha-Schmidhuber):** VAE + MDN-RNN + small evolved controller; the deep-RL rebirth of model-based RL with full "training inside the model" demos.
 
 ## Verification & limits
 
 - Citations resolved as of 2026-05-17.
-- All entries currently `Unverified`; per-paper title/authors/year cross-check against primary URLs is the audit phase's job.
+- The current status of each entry is the `status:` field of `../bib_ledger.yml`; `/dossier-audit` upgrades an entry to `verified` after confirmation against the primary source.
 - This synthesis is a snapshot. Dreamer v3, TD-MPC2, and EfficientZero v2-style work post-2023 may shift the SOTA frontier; recheck for any "current SOTA" claim.
 
 **Independent audit, round 1 (2026-05-17):** A complementary-scope review pass focused on primary-source URLs + venue accuracy. Prior rounds covered none. Findings: 0 dropped, 0 corrected, 1 optional gloss. Optional gloss: World Models entry says "(NeurIPS 2018 preprint version)" — arXiv 1803.10122 is the March 2018 preprint; the NeurIPS 2018 conference paper was retitled "Recurrent World Models Facilitate Policy Evolution". Current phrasing left as-is but could be tightened. 15/18 entries fully verified end-to-end against arXiv; 2 institutional-PDF PILCO entries deferred to a future round; 1 Sutton 1991 ACM DOI verified at lower confidence. Recommendation: clean — stop here.

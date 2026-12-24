@@ -16,13 +16,16 @@ machine**, so the acquisition list reflects reality rather than a stale curation
   (Princeton 2023, clean primary) and **Sastry** (Springer, a scan) were acquired
   2026-06-02; Kellett-Braun and Slotine are MinerU-ingested (see Notes).
 - **Week 17 (adaptive)** lists Åström-Wittenmark (absent) but is fully covered by owned
-  **Ioannou-Sun** (×2) + Liu/Jiang ADP.
+  **Ioannou-Sun** *Robust Adaptive Control* + Liu/Jiang ADP. **Sastry-Bodson** (1989) is also on
+  disk, as a scan without a text layer, so it is not searchable.
 - **Per-week papers** are fetched just-in-time. W1–13's are in research-kb under
   `papers/other/` (the byte-identical repo-root copies were removed 2026-12-05). The key
   W20–25 arXiv readings (Gros-Zanon, PETS/MBPO, PlaNet/Dreamer, TD-MPC, Drama/R2I/S4WM,
   IQL/CQL, Reiter) are already `[in-kb]` in `paper_index.md`; W26's JEPA paper is
-  `papers/other/lecun_jepa_2022.pdf`. The non-arXiv W16-21 papers (Grüne 2013/2019, the
-  dual-control set, Zames, DGKF, Dyna) are also in research-kb (checked 2026-12-05).
+  `papers/other/lecun_jepa_2022.pdf`. The non-arXiv W16-21 papers (Grüne 2013/2019,
+  DGKF, Dyna) are also in research-kb with text. Seven classics have only a record there, without
+  text: Bellman 1957, Howard 1960, Feldbaum, Pontryagin et al. 1962, Bar-Shalom & Tse 1974, Zames
+  1981 and Mayne 2014 (checked 2026-12-24).
 
 Paths below are relative to `~/Claude/research-kb/fixtures/` unless noted. `[KB]` = also
 indexed/searchable in research-kb. Page counts from `pdfinfo`.
@@ -39,7 +42,7 @@ indexed/searchable in research-kb. Page counts from `pdfinfo`.
 | 6 | DQN family | Mnih 2015; Double/Dueling/PER/Rainbow | papers — JIT (cited, verified) |
 | 7 | Policy gradient | Williams 1992; Sutton 2000; S/B Ch 13 | ✅ book; papers `papers/other/sutton_pg_1999.pdf`, `papers/other/kakade_npg_2001.pdf` |
 | 8 | AC / GAE / PPO / TRPO | Konda-Tsitsiklis 2000; TRPO; GAE; PPO | paper `papers/other/konda_actorcritic_2000.pdf`; rest cited/verified |
-| 9 | Off-policy continuous | DDPG; TD3; SAC; DPG; Todorov 2007 | papers — JIT (cited, verified); Todorov: valid 8-page PDF at `papers/other/todorov_linearly_solvable_2006.pdf`, not yet ingested (`paper_index` `[downloaded]`); the former repo-root copy of that name was an HTML homepage, removed 2026-12-05 |
+| 9 | Off-policy continuous | DDPG; TD3; SAC; DPG; Todorov 2006 | papers — JIT (cited, verified); Todorov: valid 8-page PDF at `papers/other/todorov_linearly_solvable_2006.pdf`, not yet ingested (`paper_index` `[downloaded]`); the former repo-root copy of that name was an HTML homepage, removed 2026-12-05 |
 | 10 | RL robotics survey | Lee/Miki/Radosavovic/Kaufmann/Degrave | acquired (CLAUDE.md); arXiv/Nature OA |
 
 ## Part II — Control theory (W11–18)
@@ -52,7 +55,7 @@ indexed/searchable in research-kb. Page counts from `pdfinfo`.
 | **14** | **Nonlinear control** | **Khalil; Slotine/Li; Åström/Murray nonlinear** | ✅ **Kellett & Braun** (primary; acquired 2026-06-02, MinerU-ingested) + Slotine (MinerU re-extracted 2026-06-03) + Sontag + Åström-Murray; Sastry acquired as a scan (human-read only); Khalil scan-only (optional). Free: ETH-Zürich NLSC notes |
 | 15 | MPC fundamentals | Rawlings/Mayne/Diehl; Mayne 2000; OSQP/CasADi | ✅ `library_books/rawlings_mayne_diehl_mpc_2e.pdf` (821p); solver docs free |
 | 16 | Nonlinear / economic MPC | CasADi; acados; economic MPC; Grüne | ✅ Rawlings; Liberzon `library_books/optimization/…Calculus of Variations and Optimal Control…(2012).pdf` (254p); solver docs free |
-| 17 | Adaptive control | Åström/Wittenmark; Ioannou/Sun; Annaswamy 2023 | ⚠️ Åström-Wittenmark absent **but covered** by ✅ `library_books/ioannou_sun_robust_adaptive_control.pdf` (834p) + `ioannou_sun_adaptive_control.pdf` (196p) + Liu/Yu-Jiang ADP |
+| 17 | Adaptive control | Åström/Wittenmark; Ioannou/Sun; Annaswamy 2023 | ⚠️ Åström-Wittenmark absent **but covered** by ✅ `library_books/ioannou_sun_robust_adaptive_control.pdf` (834p) + Liu/Yu-Jiang ADP; also Sastry/Bodson 1989 as `ioannou_sun_adaptive_control.pdf` (misnamed; 196 double-page scans, no text layer) |
 | 18 | Robust control | Doyle/Francis/Tannenbaum; H∞ notes | ✅ `library_books/doyle_francis_tannenbaum_feedback_control.pdf` (219p); Dullerud-Paganini *Robust Control* owned |
 
 ## Part III — Convergence (W19–28)

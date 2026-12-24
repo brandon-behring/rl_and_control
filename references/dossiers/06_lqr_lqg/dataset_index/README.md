@@ -5,7 +5,7 @@
 **Purpose:** index the linear-system benchmark suite relevant to LQR /
 LQG / sample-complexity-of-LQR research.
 **Coverage:** 1 entry (Controlgym).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary — why deeply sparse
 
@@ -33,7 +33,7 @@ For paper synthesis, see [`../agent_index/`](../agent_index/) and
 
 ## Glossary
 
-- **LQR**: Linear Quadratic Regulator. Closed-form optimal control on linear-Gaussian dynamics with quadratic cost. Kalman (1961).
+- **LQR**: Linear Quadratic Regulator. Closed-form optimal control on linear-Gaussian dynamics with quadratic cost. Kalman (1960).
 - **LQG**: Linear Quadratic Gaussian. LQR + Kalman filter via the separation principle.
 - **Riccati equation**: the algebraic / differential equation whose solution gives the optimal LQR gain.
 - **Controlgym**: 36 linear industrial control environments for benchmarking. Zhang et al. (2024).

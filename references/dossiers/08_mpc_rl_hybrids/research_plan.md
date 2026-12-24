@@ -12,9 +12,10 @@ MPC+RL synthesis material in `notes/rl_mpc_synthesis.md`.
 - A1. RL-tuned parametric MPC (Gros–Zanon line)
   - Source types: journal (IEEE TAC), arXiv preprint, conference (L4DC, CDC)
   - Notes: Treat MPC as a parametric policy whose cost / model / constraint
-    parameters are tuned by RL (Q-learning, policy gradient) to minimize
-    Bellman error. The key theoretical result: optimal closed-loop policy
-    achievable even with a wrong dynamics model. Anchored on Gros & Zanon
+    parameters are tuned by RL (Q-learning, policy gradient). The key
+    theoretical result is an existence theorem: for any model there are stage
+    and terminal costs, built from Q* and V*, for which the scheme returns the
+    optimal policy; learning is not guaranteed to find them. Anchored on Gros & Zanon
     2020 IEEE TAC, extended for safety in Zanon & Gros 2021 and the MPC-
     MDP equivalence in Kordabad/Zanon/Gros 2024.
 
@@ -37,16 +38,16 @@ MPC+RL synthesis material in `notes/rl_mpc_synthesis.md`.
 - A4. Safe RL via MPC backstop and safety filters
   - Source types: journal (IEEE TAC, Automatica), arXiv preprint
   - Notes: Use a (robust) MPC to project an RL policy's actions onto a
-    safety set, providing closed-loop constraint guarantees while RL
-    handles exploration / performance. Zanon & Gros 2021 (robust MPC as
+    safety set; the constraint guarantees hold only while the uncertainty set
+    contains every real transition. Zanon & Gros 2021 (robust MPC as
     safe Q-learning) and Wabersich & Zeilinger predictive safety filters
     (2018-2022) anchor this area.
 
 - A5. Theoretical bridges (Bertsekas Newton method, MPC↔MDP equivalence)
   - Source types: textbook, journal (IFAC, IEEE TAC), survey
   - Notes: Connecting tissue: one-step lookahead as a Newton step on the
-    Bellman equation (Bertsekas 2022, 2024 IFAC), formal MPC-MDP
-    equivalence under regularity (Kordabad et al. 2024), the Reiter et
+    Bellman equation (Bertsekas 2022, 2024 IFAC), an existence
+    result for undiscounted finite-horizon problems (Kordabad et al. 2024), the Reiter et
     al. 2025 synthesis survey, and Negenborn et al. 2005's older bridge
     work. Pedagogical material that frames how the two communities map
     onto each other.
@@ -64,7 +65,7 @@ MPC+RL synthesis material in `notes/rl_mpc_synthesis.md`.
   dividing line: this dossier requires a *learned* component (value,
   cost, model) integrated with online optimization.
 
-- **Pure model-based RL without MPC-style online planning** — Dyna, PETS,
+- **Pure model-based RL without MPC-style online planning** — Dyna,
   MBPO, Dreamer. Covered in `07_model_based_rl/`. Methods that learn a
   model and use it for *simulated rollouts during training* but execute
   via a stateless policy at inference do NOT qualify as MPC+RL.
@@ -98,8 +99,11 @@ MPC+RL synthesis material in `notes/rl_mpc_synthesis.md`.
 
 ## Known landmark papers
 
-- `gros2020data` — Gros & Zanon 2020 IEEE TAC. Proves RL-tuned MPC can
-  reach the optimal policy of the real system even with a wrong model.
+- `gros2020data` — Gros & Zanon 2020 IEEE TAC. Proves that an
+  MPC scheme with a wrong model still has the optimal policy of the real system if
+  its stage and terminal costs are built from V* and Q*, on the states where its
+  condition (9) holds; RL then searches for such
+  costs, without a guarantee of finding them.
   Foundational `rl_tuned_mpc` result.
 - `zanon2021safe` — Zanon & Gros 2021 IEEE TAC. Robust MPC as a safety
   filter for Q-learning; the canonical `safe_rl_mpc` paper.

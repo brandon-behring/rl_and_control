@@ -8,7 +8,7 @@ uses the `A` anchor prefix.
 - **Arcade Learning Environment (ALE)** — Bellemare, Naddaf, Veness & Bowling (2013), Farama Foundation (2022+).
   - **Source:** https://github.com/Farama-Foundation/Arcade-Learning-Environment
   - **Access:** direct (`pip install gymnasium[atari]`); auth_required: N
-  - **Schema:** Stella-emulator-based interface to ~57 Atari 2600 games.
+  - **Schema:** Stella-emulator-based interface to hundreds of Atari 2600 games, of which 57 are the usual benchmark set.
   - **Size+License:** GPLv2 emulator + custom (ROMs bundled since v0.10).
   - **Tasks:** MuZero's primary benchmark; EfficientZero evaluation; value-equivalent model-learning experiments.
   - **Status:** Unverified.
@@ -26,7 +26,7 @@ uses the `A` anchor prefix.
   - **Access:** direct (`pip install dm_control`); auth_required: N
   - **Schema:** ~30 continuous-control tasks on MuJoCo.
   - **Size+License:** Apache-2.0.
-  - **Tasks:** Continuous-control evaluation for VAML / VaGraM / value-equivalent model-learning methods.
+  - **Tasks:** Continuous-control evaluation for λ-models and (m,b)-VAML. VaGraM was evaluated on Gym tasks (Pendulum, Hopper and the MuJoCo suite), not here.
   - **Status:** Unverified.
 
 - **Procgen Benchmark** — Cobbe, Hesse, Hilton & Schulman (ICML 2020).

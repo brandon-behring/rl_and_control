@@ -14,7 +14,7 @@ MPC for bounded-disturbance linear systems.
 
 ## D2. Minimal RPI set computation
 
-- **Invariant approximations of the mRPI set** — Rakovic, Kerrigan, Kouvaritakis & Mayne (IEEE TAC 2005).
+- **Invariant approximations of the mRPI set** — Rakovic, Kerrigan, Kouramas & Mayne (IEEE TAC 2005).
   - **Source:** https://doi.org/10.1109/TAC.2005.843854
   - **Code:** — (no widely-known repo; reference implementations in MPT3, see C2)
   - **Mechanism:** Finite-time algorithm to compute outer polyhedral approximations of the minimal robust positively invariant (mRPI) set of an asymptotically stable discrete-time LTI system with polyhedrally bounded additive disturbance. Iterative Minkowski-sum construction with an a-priori-specified accuracy tolerance.
