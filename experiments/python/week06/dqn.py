@@ -1,9 +1,10 @@
 """A minimal Deep Q-Network on CartPole-v1, with Double and Dueling variants.
 
 Companion to Chapter 6 (Week 6) — the curriculum's first PyTorch code. It keeps the
-Bellman optimality backup of Chapter 1 as a regression target and adds the two
-deadly-triad countermeasures of the chapter: a circular experience-replay buffer and a
-periodically-frozen target network. The pieces (replay buffer, target updates, the
+Bellman optimality backup of Chapter 1 as a regression target and adds the chapter's two
+pieces of engineering: a circular experience-replay buffer, which averages over past
+policies and decorrelates the data, and a periodically copied target network, which holds
+the bootstrap target fixed between copies. The pieces (replay buffer, target updates, the
 done-masked TD target, the Double-DQN selection/evaluation split) are exposed as small
 functions so the correctness suite can check them without an environment; only the
 training loop needs Gymnasium.
@@ -80,7 +81,10 @@ class QNetwork(nn.Module):
 
 
 class DuelingQNetwork(nn.Module):
-    """Dueling architecture: Q(s,a) = V(s) + (A(s,a) - mean_a A(s,a))."""
+    """Dueling architecture: Q(s,a) = V(s) + (A(s,a) - mean_a A(s,a)).
+
+    With the mean subtracted, the ``value`` stream equals ``mean_a Q(s, a)``.
+    """
 
     def __init__(self, obs_dim: int, n_actions: int, hidden: int = 128) -> None:
         super().__init__()
@@ -195,6 +199,7 @@ def train(
             s, a, r, s_next, d = buffer.sample(batch_size)
             target_q = td_target(r, s_next, d, target, gamma, online_net=online, double=double)
             q = online(s).gather(1, a.unsqueeze(1)).squeeze(1)
+            # Huber loss: its gradient is the error clipped to [-1, 1].
             loss = F.smooth_l1_loss(q, target_q)
             optimizer.zero_grad()
             loss.backward()
