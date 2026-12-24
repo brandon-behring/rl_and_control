@@ -4,10 +4,14 @@ Two layers, per the STYLE.md §8 testing bar:
 
 * self-framework correctness — the analytic two-state optimum, the T* fixed-point
   identity, the gamma-contraction, and fail-fast validation, asserted < 1e-12;
-* cross-framework parity — value-iteration fixed points, greedy policies, and
-  operator outputs must match the NumPy reference (``python/week01/dp.py``)
-  < 1e-9 at float64 (in practice they agree to ~1e-15), including on the
-  canonical slippery FrozenLake MDP (tier2).
+* cross-framework parity — value-iteration fixed points, the values of the greedy
+  policies, and operator outputs must match the NumPy reference
+  (``python/week01/dp.py``) < 1e-9 at float64 (in practice they agree to ~1e-15),
+  including on the canonical slippery FrozenLake MDP (tier2). The greedy policies
+  themselves are compared only on the two-state MDP, where the optimum is unique.
+
+``assert_allclose`` adds a relative tolerance of 1e-7 unless told otherwise, so every
+call passes ``rtol=0``.
 
 Run::
 
@@ -60,8 +64,8 @@ def test_x64_is_enabled() -> None:
 
 def test_value_iteration_converges_to_analytic_optimum() -> None:
     P, R, gamma = two_state_mdp()
-    result = dp_jax.value_iteration(P, R, gamma, tol=1e-10)
-    np.testing.assert_allclose(np.asarray(result.values), V_STAR, atol=1e-6)
+    result = dp_jax.value_iteration(P, R, gamma, tol=1e-13)
+    np.testing.assert_allclose(np.asarray(result.values), V_STAR, rtol=0, atol=1e-12)
     np.testing.assert_array_equal(np.asarray(result.policy), OPTIMAL_POLICY)
 
 
@@ -69,7 +73,7 @@ def test_optimality_operator_fixed_point() -> None:
     # T* v_* == v_* (Theorem 1.2): the analytic optimum is a fixed point, < 1e-12.
     P, R, gamma = two_state_mdp()
     TV, greedy = dp_jax.bellman_optimality_operator(V_STAR, P, R, gamma)
-    np.testing.assert_allclose(np.asarray(TV), V_STAR, atol=1e-12)
+    np.testing.assert_allclose(np.asarray(TV), V_STAR, rtol=0, atol=1e-12)
     np.testing.assert_array_equal(np.asarray(greedy), OPTIMAL_POLICY)
 
 
@@ -96,6 +100,14 @@ def test_certified_stopping_rule_meets_accuracy() -> None:
     assert float(np.abs(np.asarray(result.values) - V_STAR).max()) < eps
 
 
+def test_zero_discount_needs_one_sweep() -> None:
+    # gamma = 0: v_*(s) = max_a r(s, a), and the stopping rule must not divide by gamma.
+    P, R, _ = two_state_mdp()
+    result = dp_jax.value_iteration(P, R, 0.0)
+    np.testing.assert_array_equal(np.asarray(result.values), [0.0, 1.0])
+    assert result.n_iter == 1
+
+
 def test_invalid_mdp_fails_fast() -> None:
     P, R, gamma = two_state_mdp()
     with pytest.raises(ValueError):
@@ -113,7 +125,7 @@ def test_value_iteration_parity_two_state() -> None:
     P, R, gamma = two_state_mdp()
     ref = dp.value_iteration(P, R, gamma, tol=1e-10)
     jx = dp_jax.value_iteration(P, R, gamma, tol=1e-10)
-    np.testing.assert_allclose(np.asarray(jx.values), ref.values, atol=PARITY_ATOL)
+    np.testing.assert_allclose(np.asarray(jx.values), ref.values, rtol=0, atol=PARITY_ATOL)
     np.testing.assert_array_equal(np.asarray(jx.policy), ref.policy)
 
 
@@ -122,15 +134,17 @@ def test_operator_parity_on_random_values() -> None:
     P, R, gamma = two_state_mdp()
     rng = np.random.default_rng(1)
     policy = np.array([1, 0])
+    stochastic = np.array([[0.3, 0.7], [0.6, 0.4]])
     for _ in range(50):
         v = rng.normal(size=2) * 10.0
         TV_ref, greedy_ref = dp.bellman_optimality_operator(v, P, R, gamma)
         TV_jax, greedy_jax = dp_jax.bellman_optimality_operator(v, P, R, gamma)
-        np.testing.assert_allclose(np.asarray(TV_jax), TV_ref, atol=PARITY_ATOL)
+        np.testing.assert_allclose(np.asarray(TV_jax), TV_ref, rtol=0, atol=PARITY_ATOL)
         np.testing.assert_array_equal(np.asarray(greedy_jax), greedy_ref)
-        Te_ref = dp.bellman_expectation_operator(v, policy, P, R, gamma)
-        Te_jax = dp_jax.bellman_expectation_operator(v, policy, P, R, gamma)
-        np.testing.assert_allclose(np.asarray(Te_jax), Te_ref, atol=PARITY_ATOL)
+        for pi in (policy, stochastic):
+            Te_ref = dp.bellman_expectation_operator(v, pi, P, R, gamma)
+            Te_jax = dp_jax.bellman_expectation_operator(v, pi, P, R, gamma)
+            np.testing.assert_allclose(np.asarray(Te_jax), Te_ref, rtol=0, atol=PARITY_ATOL)
 
 
 @pytest.mark.tier2
@@ -143,9 +157,9 @@ def test_value_iteration_parity_frozenlake() -> None:
     gamma = 0.99
     ref = dp.value_iteration(P, R, gamma, tol=1e-10)
     jx = dp_jax.value_iteration(P, R, gamma, tol=1e-10)
-    np.testing.assert_allclose(np.asarray(jx.values), ref.values, atol=PARITY_ATOL)
+    np.testing.assert_allclose(np.asarray(jx.values), ref.values, rtol=0, atol=PARITY_ATOL)
     # Optimal actions can tie on the symmetric slippery dynamics, so compare the
     # *values of the greedy policies* (policy-invariant), not the argmax indices.
     v_ref = dp.policy_evaluation(ref.policy, P, R, gamma)
     v_jax = dp.policy_evaluation(np.asarray(jx.policy), P, R, gamma)
-    np.testing.assert_allclose(v_jax, v_ref, atol=PARITY_ATOL)
+    np.testing.assert_allclose(v_jax, v_ref, rtol=0, atol=PARITY_ATOL)
