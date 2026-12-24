@@ -3,7 +3,7 @@ week: 2
 part: foundations
 title: 'Asynchronous and Prioritized Dynamic Programming'
 status: implemented
-description: 'Keeping the gamma-contraction but varying the schedule: asynchronous and Gauss–Seidel value iteration, prioritized sweeping, and real-time DP. Why the order of backups is free — monotonicity plus a constant-shift identity — and how update order and residual size set the practical convergence rate.'
+description: 'Keeping the gamma-contraction but varying the schedule: asynchronous and Gauss–Seidel value iteration, prioritized sweeping, and real-time DP. Why the order of backups is free — the contraction holds in the sup norm, state by state — and how update order and residual size set the practical convergence rate.'
 roadmap_lines: [228, 245]
 code_path: experiments/python/week02/async_dp.py
 tests_path: experiments/python/week02/test_async_dp.py
@@ -30,14 +30,17 @@ moving. This chapter keeps the contraction and varies only the *schedule* — wh
 states we back up, in what order, and using whose values. The load-bearing claim
 is that **the order is nearly free**: as long as every state is updated infinitely
 often, asynchronous dynamic programming converges to the same fixed point
-$\optvaluefn$, and ordering the updates well — Gauss–Seidel, prioritized sweeping,
-real-time DP — buys large savings without touching the convergence theory.
+$\optvaluefn$, and ordering the updates well — Gauss–Seidel, prioritized sweeping —
+can save work without touching the convergence theory. Real-time DP goes further and
+stops updating the states it no longer visits; its guarantee is a different one and
+needs an optimistic start.
 
 <NoteBox title="Chapter 2 — at a glance">
 **Goal.** Define asynchronous and Gauss–Seidel value iteration; prove they
-converge using two structural properties (monotonicity and a constant-shift
-identity); read prioritized sweeping and real-time DP off the same theory; and
-quantify how update order and the discount set the number of backups.
+converge because the contraction holds state by state (monotonicity and a
+constant-shift identity make this visible); read prioritized sweeping off the same
+theory, and see what real-time DP needs beyond it; and quantify how update order and
+the discount set the number of backups.
 
 **Reading time.** ~35 minutes; ~55 with the proof and exercises.
 
@@ -60,13 +63,21 @@ truncate the evaluation. **Modified policy iteration** <Cite key="puterman1994md
 runs $m$ sweeps of the expectation operator $\bellman^\policy$ in place of the
 exact solve: $m=1$ recovers value iteration, $m\to\infty$ recovers policy
 iteration, and intermediate $m$ trades evaluation cost against the number of outer
-improvements. Sutton &amp; Barto <Cite key="sutton2018rl" /> frame the entire
-family as two interacting processes — make the value consistent with the policy,
-make the policy greedy for the value — that converge to the same fixed point
-regardless of how finely they are interleaved.
+improvements. <Cite key="sutton2018rl" /> frame the entire
+family as two interacting processes: make the value consistent with the policy, and
+make the policy greedy for the value. With full synchronous sweeps, every $m$ gives
+convergence to $\optvaluefn$ from any start. Interleaving the two processes one state
+at a time is more delicate. If every state keeps being evaluated and improved, it
+converges from a start with $V_0 \le \bellman^{\policy_0}V_0$, but from other starts a
+fixed order can cycle forever. In the six-state example of
+<Cite key="williams1993analysis" /> (Theorem 4.2.2) with $\discount=0.9$, the values are
+back where they began after every 24 steps, and the error is 20 at every step, while
+$\optvaluefn=30$ in each state; `test_async_dp.py` replays it.
 
 This chapter relaxes a different lockstep: not *how much* we evaluate between
-improvements, but *which states* we touch on each pass and *in what order*.
+improvements, but *which states* we touch on each pass and *in what order*. Every
+update below takes the maximum over actions, so a state is evaluated and improved in
+the same step, and this cycling cannot occur (Theorem 2.1).
 
 ## Asynchronous value iteration
 
@@ -91,9 +102,10 @@ freshly written values of its predecessors, is **Gauss–Seidel value iteration*
 The synchronous operator of Chapter 1 reuses *no* in-pass information; Gauss–Seidel
 reuses *all* of it; general asynchronous iteration lives anywhere between. The
 question is whether dropping the barrier costs us the convergence guarantee. It
-does not, and the reason is two structural facts that cost one line each.
+does not. The reason is that the contraction holds in the sup norm, which bounds every
+state separately. Two structural facts that cost one line each make this visible.
 
-## Why the order is free: monotonicity and the constant-shift identity
+## Why the order is free: a sup-norm contraction shrinks boxes
 
 <Theorem kind="proposition" n="2.1" name="Monotonicity and constant-shift" id="ch02:prop:monotone-shift">
 Let $T$ be either Bellman operator ($\bellman^\policy$ or $\bellmanopt$). For all
@@ -119,8 +131,10 @@ $v+c\,\mathbf 1$ adds exactly $\discount c$ to every $Q_v(s,a)$; and
 $\max_a(x_a+\discount c)=\max_a x_a+\discount c$ (likewise for the average). $\qquad\blacksquare$
 </Theorem>
 
-These two facts — and not the full contraction algebra — are what make
-asynchronous order irrelevant.
+Together these two facts give the sup-norm contraction of Theorem 1.3 again, and the
+sup norm is what makes the order irrelevant. Its balls are boxes: the bound
+$\lvert(\bellmanopt V)(s)-\optvaluefn(s)\rvert\le\discount\norm{V-\optvaluefn}_\infty$
+holds for each state on its own, whatever was updated before it.
 
 <Theorem kind="theorem" n="2.1" name="Asynchronous convergence" id="ch02:thm:async-convergence">
 Run asynchronous value iteration (Def. 2.1) from any $V_0$, updating every state
@@ -155,12 +169,12 @@ gives $\discount^{m}c$ after $m$ rounds; fairness guarantees infinitely many
 rounds, so $V_k\to\optvaluefn$. $\qquad\blacksquare$
 </Theorem>
 
-Synchronous value iteration is the special case in which a round is a single
-simultaneous sweep, and the bound collapses to Chapter 1's
+The same argument covers a simultaneous sweep, which is one round, and the bound
+becomes Chapter 1's
 $\norm{V_k-\optvaluefn}_\infty\le\discount^{k}\norm{V_0-\optvaluefn}_\infty$. The
-abstract version — monotone contraction operators converge under any fair
-asynchronous schedule — is the backbone of Bertsekas's treatment of dynamic
-programming <Cite key="bertsekas2017dpvol1" />.<MarginNote variant="note" label="Why monotonicity?">Pure contraction gives synchronous convergence; the *order-independence* is what needs monotonicity and constant-shift. They bound the iterate in a shrinking box, whichever component moves next.</MarginNote>
+abstract version is Proposition 2.6.2 of <Cite key="bertsekas2022abstract" />: a
+contraction in a sup norm, possibly weighted, converges under any fair asynchronous
+schedule, whether or not the operator is monotone.<MarginNote variant="note" label="Why the sup norm?">A contraction in the sup norm shrinks a box, coordinate by coordinate. A Euclidean contraction need not: $x\mapsto 0.99\,Qx$, with $Q$ a rotation by $120^\circ$, converges synchronously and diverges under Gauss–Seidel.</MarginNote>
 
 ## Gauss–Seidel sweeps and the numerical-analysis analogy
 
@@ -184,44 +198,63 @@ order rather than fixing it.
 ## The Bellman residual and residual scheduling
 
 How do we know where values are still moving? The same quantity that certifies
-stopping. Recall from Chapter 1 the local **Bellman residual** at a state, the
-amount one more backup would change it,
+stopping. The local **Bellman residual** at a state is the amount one more backup
+would change it,
 $$
 \Delta(s) \defeq \big\lvert (\bellmanopt V)(s) - V(s) \big\rvert ,
 $$
-and that the global residual $\norm{\bellmanopt V - V}_\infty$ controls the true
-error through $\norm{V-\optvaluefn}_\infty \le \frac{\discount}{1-\discount}
-\norm{\bellmanopt V - V}_\infty$. A uniform sweep spends equal effort on states
-with $\Delta(s)\approx 0$ (already converged) and on states with large $\Delta(s)$
-(still far off). **Residual scheduling** is the obvious correction: back up states
-in decreasing order of $\Delta(s)$, and skip states whose residual sits below a
-tolerance $\theta$. Asynchronous convergence (Thm. 2.1) licenses any such order
-as long as no state is starved.
+and the global residual $\norm{\bellmanopt V - V}_\infty = \max_s\Delta(s)$ controls
+the true error through
+$$
+\norm{V-\optvaluefn}_\infty \le \frac{1}{1-\discount}\,\norm{\bellmanopt V - V}_\infty .
+$$
+This is the triangle inequality,
+$\norm{V-\optvaluefn}_\infty \le \norm{V-\bellmanopt V}_\infty + \norm{\bellmanopt V-\optvaluefn}_\infty$,
+whose last term is at most $\discount\norm{V-\optvaluefn}_\infty$. Chapter 1's smaller
+constant $\discount/(1-\discount)$ bounds the error *after* the backup, that of
+$\bellmanopt V$; here we stop without making it.
+
+A uniform sweep spends equal effort on states with $\Delta(s)\approx 0$, which a
+backup would not change now, and on states with large $\Delta(s)$. (A small $\Delta(s)$
+does not say that $V(s)$ is right: at $V=0$ it is zero wherever no action pays an
+immediate reward.) **Residual scheduling** is the obvious correction: back up states
+in decreasing order of $\Delta(s)$, and skip states whose residual is at most a
+tolerance $\theta$. With $\theta=0$, asynchronous convergence (Thm. 2.1) licenses any
+such order as long as no state is starved. With $\theta>0$, stop when every residual is
+at most $\theta$; the error is then at most $\theta/(1-\discount)$.
 
 ## Prioritized sweeping
 
 Prioritized sweeping <Cite key="moore1993prioritized" /> makes residual scheduling
 precise with a priority queue, and adds the key idea that a backup only changes a
-state's *predecessors*, so only their priorities need refreshing.<MarginNote variant="tip" label="Implementation">A queue without decrease-key: the companion pushes duplicates and skips a popped state whose residual has since fallen below $\theta$ (lazy deletion).</MarginNote>
+state's *predecessors*, so only their priorities need refreshing.<MarginNote variant="tip" label="Implementation">The companion's heap has no `remove`: old entries stay in it, and a popped entry is skipped if its state has been re-evaluated since (lazy deletion).</MarginNote>
 
 ```text
 initialize V ← 0;  priority queue PQ keyed by Bellman residual
-seed PQ with every state s at priority |(𝒯* V)(s) − V(s)|
-repeat:
+seed PQ with every state s whose residual |(𝒯* V)(s) − V(s)| exceeds θ
+while PQ is not empty:
     s ← PQ.pop_max()                      # largest-residual state
     V(s) ← (𝒯* V)(s)                       # one optimality backup
     for each (s̄, a) with p(s | s̄, a) > 0:  # predecessors that feed s
         e ← |(𝒯* V)(s̄) − V(s̄)|             # their refreshed residual
+        PQ.remove(s̄)                       # its old priority is out of date
         if e > θ:  PQ.push(s̄, priority = e)
-until PQ empty                            # every residual below θ
+return V                                  # every residual at most θ
 ```
 
-On a sparse-reward problem the queue concentrates work near the frontier where
-values are actually changing, leaving the converged interior untouched; Moore and
-Atkeson report order-of-magnitude reductions in backups to reach a target accuracy
-on large MDPs. The method is exact-model dynamic programming — it needs
-$\transition$ to form both the backup and the predecessor sets — but it is the
-direct ancestor of the sampled prioritized-replay schemes that return in Week 6.
+On a sparse-reward problem the queue concentrates updates near the frontier where
+values are actually changing. It saves *updates*, and not always computing time: each
+update is followed by one residual evaluation per predecessor, and an evaluation costs
+as much as a backup. On the companion's $10\times10$ grid with $\discount=0.95$, accuracy
+$10^{-3}$ takes about 1,700 updates against 4,300 synchronous backups, but about 6,700
+residual evaluations. Moore and Atkeson, whose method also learns the model while it
+acts, use a cheaper priority: the size of the change just made, times the probability of
+the transition into the changed state. On mazes, <Cite key="sutton2018rl" />
+(Example 8.4) report that prioritized sweeping finds optimal solutions with fewer
+updates than Dyna-Q, which chooses its simulated updates at random. The saving is often
+a factor of 5 to 10. The version here is exact-model dynamic programming — it needs
+$\transition$ to form both the backup and the predecessor sets — but it is the direct
+ancestor of the sampled prioritized-replay schemes that return in Week 6.
 
 ## Real-time dynamic programming
 
@@ -231,6 +264,7 @@ enumerating states, RTDP backs up only the states it actually visits while actin
 greedily, interleaving computation with control.
 
 ```text
+initialize V optimistically: V(s) ≥ v*(s) for every s, and V = 0 at terminal states
 repeat for each trial:
     s ← start state
     while s is not terminal:
@@ -239,13 +273,25 @@ repeat for each trial:
         s ← sample s' ∼ p(· | s, a)     # follow the greedy trajectory
 ```
 
-Because backups concentrate on the states reachable under good policies, RTDP can
-solve problems whose full state space is far too large to sweep, converging on the
-*relevant* subset without ever touching the rest. It is also the conceptual hinge
-to model-free learning: replace the expectation $\sum_{s'}\transition(s'\mid s,a)$
-in the backup with the single sampled successor, and the deterministic backup
-becomes a stochastic one — RTDP's Monte-Carlo cousin is Q-learning, which Weeks 3–4
-build from exactly this move.<MarginNote variant="tip" label="Looking ahead">RTDP needs the model only to *sample* a successor. Drop the explicit $\transition$ and learn from sampled transitions and you have left dynamic programming for reinforcement learning.</MarginNote>
+Because backups concentrate on the states that greedy trajectories visit, RTDP can
+solve problems whose full state space is far too large to sweep. States that the
+trajectories stop visiting are no longer updated, and some may never be reached, so
+Theorem 2.1 does not apply and the start matters. If $V_0\ge\optvaluefn$ (for example
+$V_0=R_{\max}/(1-\discount)$ at every nonterminal state), then with probability one $V$
+converges to $\optvaluefn$ on the states that the trials keep visiting, and the actions
+that RTDP keeps choosing there are optimal. The reason has two halves. A backup preserves
+$V\ge\optvaluefn$ (monotonicity), so the limit is at least $\optvaluefn$. On the states
+visited forever, the limit is also the value of a policy that never leaves them, so it is
+at most $\optvaluefn$. Without optimism RTDP can settle on a suboptimal action: a better
+one whose successor values are still too low is never tried. Sutton &amp; Barto,
+Section 8.7, state the conditions for undiscounted tasks with goal states.
+
+RTDP is also the conceptual hinge to model-free learning. Its backup averages over
+successors *inside* the maximum, so it needs the model for every action. For action
+values the average is on the outside,
+$\optqfn(s,a)=\E[\,R_{t+1}+\discount\max_{a'}\optqfn(S_{t+1},a')\mid S_t=s,A_t=a\,]$,
+and one sampled transition can stand in for it. That move gives Q-learning, which Week 4
+builds.<MarginNote variant="tip" label="Looking ahead">RTDP samples only the next state; its backup and its greedy choice still average over $\transition$. Learn from the sampled transitions alone and you have left dynamic programming for reinforcement learning.</MarginNote>
 
 ## Counting the work: iterations and samples
 
@@ -253,13 +299,13 @@ How many backups does the discount cost us? For synchronous value iteration the
 geometric bound answers it directly.
 
 <Theorem kind="proposition" n="2.2" name="Iteration complexity of value iteration" id="ch02:prop:vi-complexity">
-Starting from $V_0=0$, synchronous value iteration reaches
+Let $0<\discount<1$. Starting from $V_0=0$, synchronous value iteration reaches
 $\norm{V_k-\optvaluefn}_\infty\le\varepsilon$ after
 $$
 k \;\ge\; \frac{\ln\!\big(R_{\max}\,/\,[\varepsilon(1-\discount)]\big)}{\ln(1/\discount)}
-\;=\; O\!\Big(\frac{1}{1-\discount}\,\ln\frac{1}{\varepsilon}\Big)
+\;=\; O\!\Big(\frac{1}{1-\discount}\,\ln\frac{R_{\max}}{\varepsilon(1-\discount)}\Big)
 $$
-sweeps, where $R_{\max}=\max_{s,a}\lvert\reward(s,a)\rvert$.
+sweeps, with $R_{\max}$ the largest reward magnitude (Definition 1.2).
 </Theorem>
 
 <Theorem kind="proof">
@@ -272,19 +318,25 @@ $1/\ln(1/\discount)\le 1/(1-\discount)$. $\qquad\blacksquare$
 </Theorem>
 
 The count is only *logarithmic* in the accuracy $\varepsilon$ but *linear* in the
-effective horizon $1/(1-\discount)$ — push $\discount$ toward $1$ and the work
-grows without bound. Tseng <Cite key="tseng1990horizon" /> made this precise,
-showing stationary discounted MDPs are solved in time proportional to
-$\log$ of the horizon. The same $1/(1-\discount)$ governs the *sample* cost once
-the model is unknown: given only a generative model (a sampler for
-$\transition$), estimating an $\varepsilon$-optimal value needs
-$\tilde O\!\big(\lvert\statespace\rvert\lvert\actionspace\rvert
-(1-\discount)^{-3}\varepsilon^{-2}\big)$ samples, a bound matched from both sides
-by Azar et&nbsp;al. <Cite key="azar2013sample" /> and achieved in near-optimal
-*time* by the variance-reduced value iteration of Sidford et&nbsp;al.
-<Cite key="sidford2018near" />. That cubic blow-up in the horizon is precisely the
-pressure that drives the curriculum out of the exact-model regime and into
-sampling (Week 3) and function approximation (Week 5).
+effective horizon $1/(1-\discount)$, up to one more logarithm of the horizon — push
+$\discount$ toward $1$ and the work grows without bound. (The extra logarithm goes away
+if the accuracy is measured relative to $R_{\max}/(1-\discount)$, the bound on the
+values.) For problems with a finite number $H$ of stages,
+<Cite key="tseng1990horizon" /> finds an $\varepsilon$-approximate solution in time
+proportional to $\log(1/\varepsilon)$, $\log H$ and $1/(1-\discount)$.
+
+The same $1/(1-\discount)$ governs the *sample* cost once the model is unknown. Take
+rewards in $[0,1]$ and suppose we have only a generative model (a sampler for
+$\transition$). Estimating $\optqfn$ to accuracy $\varepsilon$ in the sup norm, with high
+probability, then needs
+$\tilde O\!\big(\lvert\statespace\rvert\lvert\actionspace\rvert(1-\discount)^{-3}\varepsilon^{-2}\big)$
+samples, a bound matched from both sides by <Cite key="azar2013sample" /> and achieved in
+near-optimal *time* by the variance-reduced value iteration of
+<Cite key="sidford2018near" />. The cubic factor is the price of sampling the model;
+sweeps with an exact model do not pay it. The factor
+$\lvert\statespace\rvert\lvert\actionspace\rvert$ is the price of a table with one entry
+per state and action. The curriculum meets the first when it starts to sample (Week 3)
+and attacks the second with function approximation (Week 5).
 
 ## The dynamic-programming bridge
 
@@ -332,17 +384,27 @@ $\max$. Two threads carry forward:
    </details>
 
 2. **(Derive)** Argue that one full Gauss–Seidel sweep is one "round" in the sense
-   of Theorem 2.1, and conclude that Gauss–Seidel value iteration converges at
-   least as fast (per sweep) as synchronous value iteration.
+   of Theorem 2.1, and conclude that Gauss–Seidel value iteration has the same
+   guaranteed factor $\discount$ per sweep as synchronous value iteration. Show that
+   from a start with $V_0\le\bellmanopt V_0$ it is at least as close to $\optvaluefn$
+   after every sweep, state by state. Does this hold from every start?
    <details>
    <summary>Solution</summary>
 
    A left-to-right sweep updates each state exactly once, so by the end every state
    has been backed up since the sweep began — a round — and Theorem 2.1 gives
    $\norm{V-\optvaluefn}_\infty\le\discount\norm{V_{\text{pre}}-\optvaluefn}_\infty$.
-   Synchronous VI achieves the same per-sweep factor but reads only stale values;
-   Gauss–Seidel additionally uses freshly updated predecessors within the sweep, so
-   its actual contraction per sweep is no worse and usually strictly better.
+   Synchronous VI has the same guarantee.
+
+   Let $V_0\le\bellmanopt V_0$ (for example $V_0=0$ with nonnegative rewards). By
+   monotonicity every backup then raises a value or leaves it, and never above
+   $\optvaluefn$. Gauss–Seidel reads entries at least as large as the stale ones, so
+   after each sweep its values lie between the synchronous values and $\optvaluefn$.
+
+   From other starts it can be worse. Take one action and two states, all transition
+   probabilities $\tfrac12$, rewards $-1$ and $1$, $\discount=0.9$ and $V_0=0$. One
+   synchronous sweep gives $\optvaluefn=(-1,1)$ exactly; one Gauss–Seidel sweep gives
+   $(-1,\,0.55)$.
    </details>
 
 3. **(Compute)** A backup at state $s$ changes the residual of which other states?
@@ -360,20 +422,22 @@ $\max$. Two threads carry forward:
 
 4. **(Implement)** In the companion, run synchronous VI, Gauss–Seidel VI, and
    prioritized sweeping on the stochastic gridworld and verify (i) all three reach
-   the policy-iteration value $\optvaluefn$, and (ii) to reach a fixed *target
-   accuracy* $\varepsilon$ — set the prioritized-sweeping threshold
-   $\theta=\varepsilon(1-\discount)/\discount$ — prioritized sweeping spends fewer
-   state-backups than the synchronous sweep count
-   $\lvert\statespace\rvert\times(\text{sweeps})$.
+   the policy-iteration value $\optvaluefn$, and (ii) to reach a moderate *target
+   accuracy* such as $\varepsilon=10^{-3}$ — set the prioritized-sweeping threshold
+   $\theta=\varepsilon(1-\discount)$ — prioritized sweeping makes fewer value updates
+   than the $\lvert\statespace\rvert\times(\text{sweeps})$ backups of synchronous VI.
+   Count its residual evaluations as well.
    <details>
    <summary>Solution</summary>
 
    See `experiments/python/week02/test_async_dp.py`: it asserts each method matches
-   `dp.policy_iteration`, and that at $\varepsilon=10^{-3}$ the prioritized-sweeping
-   backup count is below the synchronous total. The win is in reaching *useful*
-   accuracy fast — the queue concentrates on high-residual states — and it widens
-   with $\lvert\statespace\rvert$; the edge narrows as $\varepsilon$ approaches
-   machine precision, where residuals near the fixed point thrash the queue.
+   `dp.policy_iteration`, and that at $\varepsilon=10^{-3}$ on the $10\times10$ grid
+   prioritized sweeping makes about 1,700 updates against 4,300 synchronous backups,
+   with about 6,700 residual evaluations. The win is in reaching *useful* accuracy
+   with few updates — the queue concentrates on high-residual states — and it widens
+   slowly with $\lvert\statespace\rvert$: the ratio of backups to updates is 2.3 on the
+   $6\times6$ grid and 2.8 on the $14\times14$ grid. It shrinks as $\varepsilon$ does: on
+   the $10\times10$ grid it is 2.6 at $\varepsilon=10^{-3}$ and 1.8 at $\varepsilon=10^{-6}$.
    </details>
 
 5. **(Extend)** Perturb the gridworld's transition model (raise the slip
@@ -382,12 +446,18 @@ $\max$. Two threads carry forward:
    <details>
    <summary>Solution</summary>
 
-   A model error of size $\delta$ in $\transition$ perturbs the fixed point by
-   $O\!\big(\discount\delta/(1-\discount)\big)$ (a *simulation-lemma* bound — a
-   perturbation bound on the DP fixed point): the same
-   effective horizon that sets the iteration count also amplifies model error,
-   which is the quantitative reason model misspecification hurts more as
-   $\discount\to1$. The companion's `--slip` sweep exhibits the effect.
+   Let the new model have transition rows $\transition(\cdot\mid s,a)$ that differ from
+   the old ones by at most $\delta$ in $\ell_1$ norm, and expected rewards that differ
+   by at most $\delta_r$. The fixed point then moves by at most
+   $(\delta_r+\discount\,\delta\,\norm{\optvaluefn}_\infty)/(1-\discount)$ (a
+   *simulation-lemma* bound — a perturbation bound on the DP fixed point). The effective
+   horizon can enter twice, because $\norm{\optvaluefn}_\infty$ can itself be as large as
+   $R_{\max}/(1-\discount)$. This is the quantitative reason model misspecification hurts
+   more as $\discount\to1$. On the gridworld, raising the slip by $d$ changes a row by at
+   most $2d$. Run the companion with `--slip 0.2` and with `--slip 0.3`. No value falls by
+   more than $0.072$, although the bound is $5.7$; in the top-left cell $\optvaluefn$ falls
+   from $0.414$ to $0.349$. An arrow of the greedy policy changes only where two actions are
+   equally good or nearly so.
    </details>
 
 ## Companion code
@@ -401,19 +471,20 @@ asynchronous methods are checked against the same reference fixed point.
   `(P, R, gamma)` MDP in the `dp.py` representation: a goal cell, a per-step cost,
   and a slip probability that randomizes the intended move. Pure NumPy.
 - **`async_dp.py`** — Gauss–Seidel (in-place) value iteration and model-based
-  prioritized sweeping with an explicit predecessor index and a backup counter,
-  both built on the `dp.py` operators.
+  prioritized sweeping with an explicit predecessor index and counters for updates and
+  residual evaluations, both built on the `dp.py` operators.
 - **`test_async_dp.py`** — mathematical-correctness tests: Gauss–Seidel and
   prioritized sweeping converge to the *same* $\optvaluefn$ as `value_iteration`
   and `policy_iteration` (from arbitrary starts); the constant-shift and
-  monotonicity properties of Proposition 2.1 hold numerically; and prioritized
-  sweeping uses fewer backups than a synchronous sweep schedule *to reach a target
-  accuracy* on a sparse-reward grid.
+  monotonicity properties of Proposition 2.1 hold numerically; single-state policy
+  iteration cycles on the example of Williams and Baird, and synchronous sweeps do not;
+  and prioritized sweeping makes fewer value updates than a synchronous sweep schedule
+  *to reach a target accuracy* on a sparse-reward grid, with more residual evaluations.
 
 ```bash
 # core algorithms + correctness tests (pure NumPy, no Gymnasium needed)
 PYTHONPATH=. pytest experiments/python/week02/test_async_dp.py -q
 
-# worked comparison + optional value/residual heatmaps (saved locally, not committed)
+# worked comparison + optional value heatmap (saved locally, not committed)
 PYTHONPATH=. python experiments/python/week02/async_dp.py --plot
 ```
