@@ -43,7 +43,8 @@ export default await defineBookConfig({
   githubBranch: 'main',
   // RL macros (Week 1+). Semantic names, shallow-merged over the academic
   // preset's base library — which already ships \E \R \argmax \norm \tr … so we
-  // do NOT redefine those. KaTeX runs strict:'error': every macro a chapter
+  // do NOT redefine those, with one exception (\statevec, last entry below).
+  // KaTeX runs strict:'error': every macro a chapter
   // uses must resolve here or in the base set, else the build fails. See
   // STYLE.md §2 for the table and the upstream-first / lean-add discipline.
   katexMacros: {
@@ -76,7 +77,14 @@ export default await defineBookConfig({
     '\\uset': '\\mathcal{U}', // input constraint set 𝒰 (Week 15)
     '\\termset': '\\mathcal{X}_f', // terminal constraint set 𝒳_f (Week 15)
     '\\mpcvalue': 'V_N', // MPC value function / optimal N-horizon cost (Week 15)
+    // Override: the base library prints \statevec as a bold h, the hidden state of an
+    // SSM layer. In this book the state is x (STYLE.md §13).
+    '\\statevec': '\\boldsymbol{x}',
   },
+  // Tables in MDX need GitHub-flavored Markdown. @astrojs/mdx 5.0.6 takes this flag
+  // from the Astro config, and Astro 6.4 leaves it unset by default, so tables were
+  // printed as text (book-scaffold-astro#241). Astro logs a deprecation notice for it.
+  markdown: { gfm: true },
   output: 'static',
   routes: { chapters: true },
 });
