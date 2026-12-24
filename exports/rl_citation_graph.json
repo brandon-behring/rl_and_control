@@ -5,9 +5,9 @@
     "topic": "RL and optimal control",
     "source": "research-kb",
     "generated_at": "2026-06-10T09:45:05.677758+00:00",
-    "node_count": 119,
-    "edge_count": 460,
-    "ingested_count": 119,
+    "node_count": 118,
+    "edge_count": 459,
+    "ingested_count": 118,
     "not_ingested_count": 0,
     "node_types": [
       "source"
@@ -20,7 +20,7 @@
       "role": "anchor.rl_optimal_control"
     },
     "overlay_source": "rl_and_control/references/paper_index.md",
-    "overlay_node_count": 91,
+    "overlay_node_count": 90,
     "overlay_added_not_ingested": 0,
     "sections": [
       "1. DP/MPC Foundations",
@@ -35,12 +35,10 @@
       "4. Model-Based RL",
       "5. RL Robotics Successes",
       "6. MPC-RL Convergence",
-      "7. MPC Solvers",
       "8. Decision-Aware Learning",
       "9. Adaptive Control",
       "E-A. Multi-Agent RL (Elective)",
-      "E-C. Hierarchical RL (Elective)",
-      "E-D. Sim-to-Real (Elective Supplement)"
+      "E-C. Hierarchical RL (Elective)"
     ],
     "overrides_source": "references/graph_overrides.json",
     "overrides_applied": 8,
@@ -69,9 +67,9 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "2. RL Foundations",
-        "key_finding": "DQN: experience replay + target networks stabilize deep Q-learning; Atari from pixels",
+        "key_finding": "First DQN: Q-learning with a convolutional network and experience replay on seven Atari games, from raw pixels; no target network",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2015
+        "paper_index_year": 2013
       }
     },
     {
@@ -95,7 +93,7 @@
         "source_type": "paper",
         "section": "3. Off-Policy Continuous Control",
         "key_finding": "DPG: deterministic policy gradient theorem; foundation for DDPG",
-        "paper_index_status": "in-kb",
+        "paper_index_status": "needed",
         "paper_index_year": 2014,
         "url": "https://proceedings.mlr.press/v32/silver14.html"
       }
@@ -270,7 +268,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "2. RL Foundations",
-        "key_finding": "Separate value and advantage streams improve sample efficiency on Atari",
+        "key_finding": "Separate value and advantage streams improve policy evaluation when many actions have similar values",
         "paper_index_status": "in-kb",
         "paper_index_year": 2016
       }
@@ -397,7 +395,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "5. RL Robotics Successes",
-        "key_finding": "Randomizing visual parameters in sim enables zero-shot real-world transfer",
+        "key_finding": "Randomizing textures and lighting in simulation transfers an object detector (error about 1.5 cm), which was then used for grasping; not a control policy",
         "paper_index_status": "in-kb",
         "paper_index_year": 2017
       }
@@ -423,7 +421,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "E-A. Multi-Agent RL (Elective)",
-        "key_finding": "MADDPG: centralized training + decentralized execution paradigm for multi-agent continuous control",
+        "key_finding": "MADDPG: one centralized critic per agent with decentralized actors, for cooperative and competitive particle-world tasks",
         "paper_index_status": "in-kb",
         "paper_index_year": 2017
       }
@@ -504,7 +502,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "15. Implementation and Reproducibility",
-        "key_finding": "Hyperparameters, seeds, and codebases cause more variance than algorithm differences",
+        "key_finding": "Shows how non-determinism, seeds, hyperparameters and codebases make reported results hard to compare",
         "paper_index_status": "in-kb",
         "paper_index_year": 2018
       }
@@ -557,10 +555,10 @@
         "kb_status": "ingested",
         "citation_authority": null,
         "source_type": "paper",
-        "section": "E-D. Sim-to-Real (Elective Supplement)",
-        "key_finding": "Progressive neural networks transfer learned features from sim to real without catastrophic forgetting",
+        "section": "5. RL Robotics Successes",
+        "key_finding": "Randomized dynamics plus a recurrent policy trained only in simulation: puck pushing on a real arm in 89% of 28 trials; without memory 67% of 12, and without memory or randomization none of 10",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2017
+        "paper_index_year": 2018
       }
     },
     {
@@ -686,7 +684,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "E-A. Multi-Agent RL (Elective)",
-        "key_finding": "QMIX: factorized Q-function with monotonicity constraint; SOTA on StarCraft micromanagement",
+        "key_finding": "QMIX: factorized Q-function with a monotonicity constraint; outperformed independent Q-learning and value decomposition networks on StarCraft II micromanagement in 2018",
         "paper_index_status": "in-kb",
         "paper_index_year": 2018
       }
@@ -710,7 +708,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "5. RL Robotics Successes",
-        "key_finding": "DeepMimic: dynamics randomization + reference motion enables physical robot imitation",
+        "key_finding": "RL that imitates reference motion clips yields simulated characters with dynamic skills; no physical robot and no dynamics randomization",
         "paper_index_status": "in-kb",
         "paper_index_year": 2018
       }
@@ -779,7 +777,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "4. Model-Based RL",
-        "key_finding": "PETS: ensemble of probabilistic NNs for planning; competitive with model-free in 100x fewer samples",
+        "key_finding": "PETS: ensemble of probabilistic networks for planning; on half-cheetah, 8 times fewer samples than SAC and 125 times fewer than PPO",
         "paper_index_status": "in-kb",
         "paper_index_year": 2018
       }
@@ -837,9 +835,9 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "5. RL Robotics Successes",
-        "key_finding": "PPO + domain randomization on Shadow Hand; precursor to Rubik's cube work",
+        "key_finding": "PPO, domain randomization and a policy with memory on a Shadow Hand: median 13 consecutive rotations against 3 to 3.5 for policies without memory",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2019
+        "paper_index_year": 2020
       }
     },
     {
@@ -884,7 +882,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "1. DP/MPC Foundations",
-        "key_finding": "Extends LQR beyond quadratic costs; convex formulation with constraints",
+        "key_finding": "Extends LQR to \"extended quadratic\" costs, a quadratic plus the indicator function of an affine set; the constraints are linear equalities only",
         "paper_index_status": "in-kb",
         "paper_index_year": 2022
       }
@@ -964,7 +962,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "6. MPC-RL Convergence",
-        "key_finding": "Parameterize MPC cost/constraints as RL policy; Q-learning updates MPC parameters",
+        "key_finding": "For any model, wrong or not, there are stage and terminal costs, built from Q* and V*, for which MPC returns the optimal policy (Theorem 1, on the states where condition (9) holds); Q-learning and policy gradients then tune a parametrized scheme, without a guarantee of finding such costs",
         "paper_index_status": "in-kb",
         "paper_index_year": 2020
       }
@@ -986,7 +984,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "6. MPC-RL Convergence",
-        "key_finding": "MPC-based policy class guarantees constraint satisfaction during RL exploration",
+        "key_finding": "MPC-based policy class guarantees constraint satisfaction during RL exploration if the uncertainty set contains every real transition",
         "paper_index_status": "in-kb",
         "paper_index_year": 2021
       }
@@ -1010,7 +1008,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "4. Model-Based RL",
-        "key_finding": "MBPO: short model rollouts branching from real data; monotonic improvement guarantee",
+        "key_finding": "MBPO: short model rollouts (k = 1 to 25) branched from replay states. Improvement is guaranteed only when the model return rises by more than a worst-case penalty, and that bound, taken literally, is best at k = 0; short rollouts rest on measured model generalisation",
         "paper_index_status": "in-kb",
         "paper_index_year": 2019
       }
@@ -1049,7 +1047,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "5. RL Robotics Successes",
-        "key_finding": "Automatic domain randomization enables sim-to-real transfer for dexterous manipulation",
+        "key_finding": "Automatic domain randomization with a recurrent policy transfers cube manipulation to a real hand; a conventional solver computes the sequence of face turns and the policy only carries it out; a full scramble (applied to a solved cube, which the authors count as equivalent to solving it) was completed in 2 of ten trials with sensed face angles and in none with vision only",
         "paper_index_status": "in-kb",
         "paper_index_year": 2019
       }
@@ -1072,9 +1070,9 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "15. Implementation and Reproducibility",
-        "key_finding": "Head-to-head comparison; MPC better with accurate model, DDPG better under model mismatch",
+        "key_finding": "With an exact model and test inputs inside the training range, DDPG matches MPC with a long enough horizon (episode cost 5.8 % above the optimum); outside that range it degrades; under large modelling errors it does better than this MPC, which is not a robust one",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2019
+        "paper_index_year": 2021
       }
     },
     {
@@ -1175,7 +1173,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "6. MPC-RL Convergence",
-        "key_finding": "Maximum likelihood model training misaligned with control performance; proposes alternatives",
+        "key_finding": "Maximum likelihood model training misaligned with control performance; proposes a first re-weighting remedy",
         "paper_index_status": "in-kb",
         "paper_index_year": 2020
       }
@@ -1222,7 +1220,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "13. Safe RL + Control Theory",
-        "key_finding": "Combines control Lyapunov functions and control barrier functions with model-free RL",
+        "key_finding": "RL learns the model-error terms in the Lyapunov and barrier constraints of a quadratic-program controller",
         "paper_index_status": "in-kb",
         "paper_index_year": 2020
       }
@@ -1273,7 +1271,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "15. Implementation and Reproducibility",
-        "key_finding": "Code-level choices (clipping, normalization) matter more than algorithm choice for PPO/TRPO",
+        "key_finding": "Code-level optimizations, found only in the implementations or described as auxiliary details, explain most of PPO's gain in reward over TRPO; value clipping, reward scaling, initialization and learning-rate annealing are ablated",
         "paper_index_status": "in-kb",
         "paper_index_year": 2020
       }
@@ -1297,7 +1295,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "11. Offline RL",
-        "key_finding": "CQL: lower-bounds Q-values on out-of-distribution actions; prevents overestimation without data",
+        "key_finding": "CQL: with a large enough penalty weight, the learned state value is a lower bound on the policy's value (Theorem 3.2); Q itself is a lower bound at each action only in the variant that does not raise the Q-values of the actions in the data (Theorem 3.1)",
         "paper_index_status": "in-kb",
         "paper_index_year": 2020
       }
@@ -1321,31 +1319,9 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "E-A. Multi-Agent RL (Elective)",
-        "key_finding": "Independent PPO competitive with specialized MARL methods; questions need for complex architectures",
+        "key_finding": "Systematic comparison of three classes of multi-agent algorithms on cooperative tasks",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2020
-      }
-    },
-    {
-      "id": "source:arxiv:2009.05228",
-      "type": "source",
-      "label": "Wang & Jiang 2020",
-      "data": {
-        "title": "Conditional Coupled Generative Adversarial Networks for Zero-Shot Domain Adaptation",
-        "year": 2020,
-        "authors": [
-          "Jinghua Wang",
-          "Jianmin Jiang"
-        ],
-        "arxiv_id": "2009.05228",
-        "source_id": "d8580001-996e-472b-adea-e830c58b7d2f",
-        "kb_status": "ingested",
-        "citation_authority": null,
-        "source_type": "paper",
-        "section": "E-D. Sim-to-Real (Elective Supplement)",
-        "key_finding": "Taxonomy: domain randomization, system identification, domain adaptation, curriculum transfer",
-        "paper_index_status": "in-kb",
-        "paper_index_year": 2020
+        "paper_index_year": 2021
       }
     },
     {
@@ -1367,7 +1343,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "4. Model-Based RL",
-        "key_finding": "DreamerV2: discrete latent representations; first world model to match model-free on Atari",
+        "key_finding": "DreamerV2: discrete latents; first agent with human-level performance on the Atari benchmark of 55 tasks that learns its behaviour inside a separately trained world model",
         "paper_index_status": "in-kb",
         "paper_index_year": 2020
       }
@@ -1416,7 +1392,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "8. Decision-Aware Learning",
-        "key_finding": "Model need only be value-equivalent, not observation-equivalent; formalizes decision-aware models",
+        "key_finding": "A model need only give the same Bellman updates with respect to a set of policies and a set of functions; it need not predict observations",
         "paper_index_status": "in-kb",
         "paper_index_year": 2020
       }
@@ -1443,7 +1419,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "E-A. Multi-Agent RL (Elective)",
-        "key_finding": "MAPPO: simple PPO with parameter sharing matches specialized MARL algorithms on SMAC",
+        "key_finding": "MAPPO: PPO with a centralized critic is competitive with off-policy methods on four cooperative testbeds",
         "paper_index_status": "in-kb",
         "paper_index_year": 2022
       }
@@ -1592,7 +1568,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "8. Decision-Aware Learning",
-        "key_finding": "VaGraM: weights model gradients by value gradient magnitude; improves policy-relevant accuracy",
+        "key_finding": "VaGraM: weights each state dimension's squared error by the squared value gradient in that dimension; helps with small networks and with extra state dimensions that play no role in the task (up to 15 on Hopper; at 20 it fails too); in the revised runs on par with MBPO on HalfCheetah and Walker2d and unstable on Ant; assumes near-deterministic dynamics",
         "paper_index_status": "in-kb",
         "paper_index_year": 2022
       }
@@ -1619,7 +1595,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "13. Safe RL + Control Theory",
-        "key_finding": "Comprehensive taxonomy of safe RL: constrained MDPs, Lyapunov methods, barrier functions, shielding",
+        "key_finding": "Review of safe RL organised by five deployment questions (\"2H3W\"), with sample complexity and benchmarks",
         "paper_index_status": "in-kb",
         "paper_index_year": 2024
       }
@@ -1645,7 +1621,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "4. Model-Based RL",
-        "key_finding": "Comprehensive taxonomy: dynamics models, planning, policy learning, and hybrid approaches",
+        "key_finding": "Survey of how the model is learned and how it is used (planning, generated data, gradients through the model, value-aware losses), with offline, goal-conditioned, multi-agent and meta-RL",
         "paper_index_status": "in-kb",
         "paper_index_year": 2024
       }
@@ -1668,7 +1644,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "4. Model-Based RL",
-        "key_finding": "IRIS: autoregressive Transformer world model; 2 hours of game-play matches 50M frame methods",
+        "key_finding": "IRIS: autoregressive Transformer world model; after 2 hours of play, mean human-normalised score 1.046 and better than humans on 10 of 26 games, the best at the time among methods without lookahead search",
         "paper_index_status": "in-kb",
         "paper_index_year": 2023
       }
@@ -1691,7 +1667,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "6. MPC-RL Convergence",
-        "key_finding": "Proves MPC policy is equivalent to an MDP policy under specific structural conditions",
+        "key_finding": "For any MDP and any model on which V* stays finite in expectation, there exist a stage and a terminal cost for which an undiscounted finite-horizon MPC scheme returns pi*, V* and Q*; existence only, since the costs are built from V* and Q*",
         "paper_index_status": "in-kb",
         "paper_index_year": 2024
       }
@@ -1739,7 +1715,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "4. Model-Based RL",
-        "key_finding": "DreamerV3: single algorithm across 150+ tasks; symlog predictions + entropy regularization",
+        "key_finding": "DreamerV3: one algorithm with one set of hyperparameters across more than 150 tasks, made robust by normalizing returns, balancing the loss terms and compressing large values with the function sign(x)·ln(1 + abs(x))",
         "paper_index_status": "in-kb",
         "paper_index_year": 2023
       }
@@ -1767,7 +1743,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "12. Representation Learning",
-        "key_finding": "I-JEPA: predicts latent representations rather than pixels; avoids representation collapse",
+        "key_finding": "I-JEPA: predicts latent representations rather than pixels; an asymmetric, slowly updated target encoder prevents collapse in practice",
         "paper_index_status": "in-kb",
         "paper_index_year": 2023
       }
@@ -1817,9 +1793,9 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "6. MPC-RL Convergence",
-        "key_finding": "Augments MPC with learned value function as terminal cost; bridges optimality gap",
+        "key_finding": "Differentiable MPC as the last layer of a PPO-trained actor; a network outputs its cost; input bounds but no state constraints",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2023
+        "paper_index_year": 2026
       }
     },
     {
@@ -1840,7 +1816,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "10. SSM World Models",
-        "key_finding": "S4WM: S4 world model competitive with GRU/Transformer on Atari; better long-term predictions",
+        "key_finding": "S4WM: the S4 world model beats RSSM and Transformer-XL on offline long-horizon generation, and on recall when the context is long (Transformer-XL recalls better when it is short), in Memory Maze and MiniGrid; no Atari and no trained policy, only a skill-level MPC demonstration; the RSSM generates rollouts at about 10x the throughput",
         "paper_index_status": "in-kb",
         "paper_index_year": 2023
       }
@@ -1865,7 +1841,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "8. Decision-Aware Learning",
-        "key_finding": "Unifies decision-aware model learning approaches under single theoretical framework",
+        "key_finding": "Survey of 46 papers in four categories; reports no consensus on what to model",
         "paper_index_status": "in-kb",
         "paper_index_year": 2024
       }
@@ -1888,7 +1864,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "6. MPC-RL Convergence",
-        "key_finding": "Single 317M-param world model across 104 tasks; no task-specific tuning",
+        "key_finding": "One set of hyperparameters on 104 tasks, with one agent per task; separately, one 317M-parameter agent on 80 tasks",
         "paper_index_status": "in-kb",
         "paper_index_year": 2024
       }
@@ -1912,9 +1888,9 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "10. SSM World Models",
-        "key_finding": "SSMs equivalent to Wiener models in systems identification; control-theoretic interpretation",
+        "key_finding": "A stack of SSM layers is a series of Wiener systems; Schur-stable layers make the stack incrementally input-to-state stable (Prop. 2)",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2023
+        "paper_index_year": 2024
       }
     },
     {
@@ -1937,7 +1913,7 @@
         "section": "6. MPC-RL Convergence",
         "key_finding": "Differentiates through MPC rollout to optimize closed-loop cost over entire trajectory",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2023
+        "paper_index_year": 2025
       }
     },
     {
@@ -1959,7 +1935,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "10. SSM World Models",
-        "key_finding": "Recurrent imagination with reverse imagination for credit assignment over long horizons",
+        "key_finding": "R2I (Recall to Imagine): an S5-style SSM replaces DreamerV3's GRU; best on memory tasks, above human level on Memory Maze up to 13x13, comparable to DreamerV3 on Atari and DMC, up to 9x faster training steps",
         "paper_index_status": "in-kb",
         "paper_index_year": 2024
       }
@@ -2008,7 +1984,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "1. DP/MPC Foundations",
-        "key_finding": "Formal unification of MPC and RL through abstract DP; rollout as common thread",
+        "key_finding": "Conceptual framework linking RL and MPC through Newton's method: off-line training plus on-line play",
         "paper_index_status": "in-kb",
         "paper_index_year": 2024
       }
@@ -2034,7 +2010,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "5. RL Robotics Successes",
-        "key_finding": "Comprehensive survey of deployed RL systems; identifies common sim-to-real patterns",
+        "key_finding": "Survey of deep RL on robots, graded by six levels of real-world success from simulation only to commercial products; the more mature solutions mostly transfer from simulation without training on the robot",
         "paper_index_status": "in-kb",
         "paper_index_year": 2025
       }
@@ -2059,7 +2035,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "10. SSM World Models",
-        "key_finding": "Mamba world model matches DreamerV3 with 40% fewer parameters; SSM recurrence for latent dynamics",
+        "key_finding": "Mamba-2 world model with 7M parameters; Atari100k human-normalised mean 105 % (median 27 %), below the 200M DreamerV3 (125 %/49 %) and above a 12M DreamerV3 (37 %/7 %); trains on a laptop GPU",
         "paper_index_status": "in-kb",
         "paper_index_year": 2025
       }
@@ -2083,7 +2059,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "5. RL Robotics Successes",
-        "key_finding": "HIL-SERL: human corrections during RL training enable sub-millimeter precision manipulation",
+        "key_finding": "HIL-SERL: demonstrations plus online human corrections during real-robot RL reach near-perfect success on precision-assembly and dual-arm tasks, in 1-2.5 h of training on nearly all of them (6 h for the timing belt)",
         "paper_index_status": "in-kb",
         "paper_index_year": 2025
       }
@@ -2105,7 +2081,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "4. Model-Based RL",
-        "key_finding": "Continuous control from pixels entirely in JAX; end-to-end differentiable",
+        "key_finding": "Continuous control from pixels in JAX, with physics, rendering and training all on the GPU",
         "paper_index_status": "in-kb",
         "paper_index_year": 2025
       }
@@ -2136,7 +2112,7 @@
         "section": "1. DP/MPC Foundations",
         "key_finding": "Survey of MPC-RL integration; taxonomy of combination strategies",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2025
+        "paper_index_year": 2026
       }
     },
     {
@@ -2184,7 +2160,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "10. SSM World Models",
-        "key_finding": "SSM world models enable 10x faster imagination rollouts versus RNN-based Dreamer variants",
+        "key_finding": "S5 world model in DreamerV3: world-model training up to 10x faster, full training loop up to 4x; the model rollouts on which the policy is trained stay sequential, because each action depends on the state before it; real quadrotor flight",
         "paper_index_status": "in-kb",
         "paper_index_year": 2025
       }
@@ -2207,8 +2183,8 @@
         "kb_status": "ingested",
         "citation_authority": null,
         "source_type": "paper",
-        "section": "7. MPC Solvers",
-        "key_finding": "GPU-parallelized MPC with thousands of parallel solves; enables population-based MPC",
+        "section": "6. MPC-RL Convergence",
+        "key_finding": "MPC² (MPC with Morphology-aware Proportional Control): sampling-based planning of target postures over a proportional controller, for a high-dimensional human body model; at 20% of real-time speed",
         "paper_index_status": "in-kb",
         "paper_index_year": 2025
       }
@@ -2232,7 +2208,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "13. Safe RL + Control Theory",
-        "key_finding": "Constrained MDP formulation for safe RL; Lagrangian and primal-dual approaches",
+        "key_finding": "Constrained MDP formulation for safe RL; Lagrangian and primal-dual approaches; mainly constraints on expected cumulative cost, with state-wise constraints and shields treated briefly",
         "paper_index_status": "in-kb",
         "paper_index_year": 2025
       }
@@ -2258,7 +2234,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "8. Decision-Aware Learning",
-        "key_finding": "Calibrates value-aware loss with bias-variance control; more stable than prior VAML methods",
+        "key_finding": "Shows that sample-based value-aware losses, MuZero's included, are uncalibrated for stochastic models, that is, the true model need not minimize them; subtracting the variance over at least two model samples repairs model learning, but a MuZero-type loss still does not learn correct per-state values with a stochastic model",
         "paper_index_status": "in-kb",
         "paper_index_year": 2025
       }
@@ -2308,7 +2284,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "12. Representation Learning",
-        "key_finding": "V-JEPA 2: unified video model for perception, prediction, and action; enables planning from video",
+        "key_finding": "V-JEPA 2: video model for perception and prediction; robot planning uses a separate action-conditioned model trained on less than 62 h of robot video, tested in ten trials per task in each of two labs",
         "paper_index_status": "in-kb",
         "paper_index_year": 2025
       }
@@ -2332,7 +2308,7 @@
         "section": "13. Safe RL + Control Theory",
         "key_finding": "Survey of Lyapunov and barrier function methods for safety guarantees in RL",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2025
+        "paper_index_year": 2026
       }
     },
     {
@@ -2354,9 +2330,9 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "6. MPC-RL Convergence",
-        "key_finding": "GPU-accelerated differentiable MPC solver; enables batch optimization at scale",
+        "key_finding": "GPU-accelerated differentiable MPC solver for batches of problems; no inequality constraints",
         "paper_index_status": "in-kb",
-        "paper_index_year": 2025
+        "paper_index_year": 2026
       }
     },
     {
@@ -2378,7 +2354,7 @@
         "citation_authority": null,
         "source_type": "paper",
         "section": "6. MPC-RL Convergence",
-        "key_finding": "Learns MPC cost from RL demonstrations; applies to humanoid locomotion",
+        "key_finding": "Fits the MPC's cost-to-go to returns measured along recorded closed-loop trajectories, without re-solving the MPC problem during training; no demonstrations; simulation only",
         "paper_index_status": "in-kb",
         "paper_index_year": 2026
       }
@@ -6055,15 +6031,6 @@
       "id": "e:331",
       "source": "source:arxiv:2310.06253",
       "target": "source:arxiv:2011.03506",
-      "type": "cites",
-      "data": {
-        "weight": 1.0
-      }
-    },
-    {
-      "id": "e:332",
-      "source": "source:arxiv:2310.06253",
-      "target": "source:arxiv:2009.05228",
       "type": "cites",
       "data": {
         "weight": 1.0
