@@ -18,7 +18,7 @@ files outside itself. Move it elsewhere and it still works.
 complexity bounds.
 **Coverage:** 13 entries across 3 topic files; structured 5-bullet entries
 (Source / Code / Mechanism / Result / Status).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
@@ -80,7 +80,7 @@ dossier at `../dossier/`. Lookup recipes below reference these anchors.
 - **"What is real-time DP (RTDP)?"** → `02_async_and_prioritized.md` § B2 (Barto, Bradtke & Singh 1995).
 - **"How many VI iterations does it take to reach ε-optimal?"** → `03_complexity_and_sample_bounds.md` § C1 (Tseng 1990).
 - **"Best upper bound on policy iteration's iteration count?"** → `03_complexity_and_sample_bounds.md` § C1 (Scherrer 2013).
-- **"VI complexity / decidability beyond discounted MDPs?"** → `03_complexity_and_sample_bounds.md` § C1 (Balaji et al. 2018).
+- **"How hard is value iteration for a finite horizon?"** → `03_complexity_and_sample_bounds.md` § C1 (Balaji et al. 2018).
 - **"What's the sample complexity of solving an MDP with a generative model?"** → `03_complexity_and_sample_bounds.md` § C2 (Azar, Munos & Kappen 2013).
 - **"Sharpest near-optimal sample bound for discounted MDP via a sampler?"** → `03_complexity_and_sample_bounds.md` § C2 (Sidford et al. 2018).
 - **"What's the principle of optimality?"** → § Glossary; primary citation A1.
@@ -108,9 +108,7 @@ dossier at `../dossier/`. Lookup recipes below reference these anchors.
 ## Verification & limits
 
 - Citations resolved as of 2026-05-17.
-- All 13 entries currently carry `Status: Unverified` — the `/dossier-audit`
-  phase (Phase D of the rl_and_control enrichment plan) is responsible for
-  WebFetch confirmation against the linked primary sources.
+- The current status of each entry is the `status:` field of `../bib_ledger.yml`; `/dossier-audit` upgrades an entry to `verified` after confirmation against the primary source.
 - Some classical references (Bellman 1957, Howard 1960) link to scanned or
   third-party-hosted full texts rather than publisher pages; these are stable
   but not the publisher's canonical URL.

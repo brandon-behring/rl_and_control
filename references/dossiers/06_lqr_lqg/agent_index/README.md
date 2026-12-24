@@ -19,7 +19,7 @@ across 4 topic files.
 **Coverage:** 16 entries (4 foundation, 2 algorithm, 6 rl_benchmark, 4
 pedagogy); structured 5-bullet entries (Source / Code / Mechanism /
 Result / Status).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
@@ -59,7 +59,7 @@ anchors.
 
 | File | Topic | When to read |
 |---|---|---|
-| `01_foundations_classical_lqr_lqg.md` | Kalman's 1960-61 LQR + Kalman filter + LQG / separation principle (anchors A1./A2./A3.) | Start here for the foundational papers and the LQR/LQG formalism |
+| `01_foundations_classical_lqr_lqg.md` | Kalman's 1960-61 LQR + Kalman filter + LQG / separation principle and Doyle's margin result (anchors A1.-A4.) | Start here for the foundational papers and the LQR/LQG formalism |
 | `02_riccati_algorithms.md` | Numerical ARE solvers + system level synthesis (anchors B1./B2.) | When you need an ARE solver reference or modern synthesis framework |
 | `03_lqr_rl_benchmark.md` | LQR with unknown dynamics: Recht / Dean / Fazel / Tsiamis (anchors C1./C2./C3./C4.) | When learning-to-control LQR with sample-complexity / policy-gradient guarantees |
 | `04_textbook_canon.md` | Kwakernaak, Anderson-Moore, Lewis-Vrabie-Syrmos, Bertsekas (anchors D1./D2.) | When you want a textbook pointer for self-study or curriculum |
@@ -75,7 +75,7 @@ Routes by question type. Each points to a specific file and section anchor.
 - **"What algorithm does Matlab `care` / `dare` use?"** → `02_riccati_algorithms.md` § B1 (Laub 1979 Schur method).
 - **"What is system level synthesis (SLS)?"** → `02_riccati_algorithms.md` § B2 (Anderson, Doyle, Low & Matni 2019).
 - **"What's the canonical RL-on-LQR survey?"** → `03_lqr_rl_benchmark.md` § C1 (Recht 2019).
-- **"What's the first sample-complexity bound for learning LQR?"** → `03_lqr_rl_benchmark.md` § C2 (Dean et al. 2020).
+- **"Where is a sample-complexity bound for learning LQR?"** → `03_lqr_rl_benchmark.md` § C2 (Dean et al. 2020).
 - **"Does certainty equivalence work for LQR?"** → `03_lqr_rl_benchmark.md` § C2 (Mania, Tu & Recht 2019 — yes, fast rate).
 - **"Does policy gradient converge on LQR despite non-convex K-parameterization?"** → `03_lqr_rl_benchmark.md` § C3 (Fazel et al. 2018 — yes, gradient domination).
 - **"How fast does LSTD policy evaluation converge on LQR?"** → `03_lqr_rl_benchmark.md` § C3 (Tu & Recht 2018).
@@ -111,21 +111,20 @@ Canonical term + aliases + one-line definition.
   designs the closed-loop response rather than the controller; underlies
   the robust LQR in Dean et al. 2020.
 - **Coarse-ID control**: the model-then-design template of Dean et al.
-  — system identification followed by robust LQR via SLS. Yields the
-  first end-to-end finite-sample LQR suboptimality bound.
+  — system identification followed by robust LQR via SLS. Yields an
+  end-to-end finite-sample LQR suboptimality bound.
 - **Certainty equivalence**: plug an LSE-fit model into LQR as if it
   were the true system. Suboptimality scales as (parameter error)².
 - **Gradient domination**: the LQR cost J(K) satisfies
-  J(K) - J(K*) ≤ c‖∇J(K)‖² near stabilizing K; this Polyak-Łojasiewicz-
+  J(K) - J(K*) ≤ c‖∇J(K)‖² for every stabilizing K, if the covariance of the
+  initial state has full rank; this Polyak-Łojasiewicz-
   type condition is what makes policy gradient globally convergent on
   LQR despite the non-convex K-parameterization (Fazel et al. 2018).
 
 ## Verification & limits
 
 - Citations resolved as of 2026-05-17.
-- All entries are `status: unverified`; `/dossier-audit` upgrades after
-  WebFetch confirmation of title + first-author + year against primary
-  URLs.
+- The current status of each entry is the `status:` field of `../bib_ledger.yml`; `/dossier-audit` upgrades an entry to `verified` after confirmation against the primary source.
 - Two entries (`kalman1961control`, `kwakernaak1972linear`) link to
   archive scans rather than DOIs; flag for human-eye verification.
 - The RL-benchmark sub-literature is fast-moving; 2023-2026 papers

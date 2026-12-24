@@ -1,8 +1,7 @@
 # Bibliography ledger — MPC + RL Hybrids
 # Topic 08 of the rl_and_control method-family dossier set.
-# Generated 2026-05-17. All entries marked unverified per the toolkit's
-# time-pressed default; /dossier-audit promotes to verified after WebFetch
-# confirmation.
+# Generated 2026-05-17. The `status:` field of each entry is current; an entry is
+# `verified` once title, first author and year match the primary source.
 
 entries:
 
@@ -29,8 +28,9 @@ entries:
   title: 'BP-MPC: Optimizing the Closed-Loop Performance of MPC using BackPropagation'
   status: unverified
   claim_family: rl_tuned_mpc
-  authors: Zuliani, Balta & Lygeros (2023)
-  venue: arXiv preprint 2023 (IEEE Transactions on Automatic Control 2025 acceptance not confirmed on arXiv landing)
+  authors: Zuliani, Balta & Lygeros (2025; arXiv 2023)
+  venue: IEEE Transactions on Automatic Control 70(9), 5690-5704 (2025), doi:10.1109/tac.2025.3545767
+  code_url: https://github.com/RiccardoZuliani98/bpmpc
 
 - bibkey: lawrence2025mpcritic
   primary_url: https://arxiv.org/abs/2504.01086
@@ -38,7 +38,7 @@ entries:
   status: unverified
   claim_family: rl_tuned_mpc
   authors: Lawrence, Banker & Mesbah (2025)
-  venue: CDC 2025
+  venue: IEEE CDC 2025, 1048-1054, doi:10.1109/cdc57313.2025.11312516
 
 # --- A2. TD-MPC family ---
 
@@ -66,7 +66,7 @@ entries:
   status: unverified
   claim_family: td_mpc
   authors: Sikchi, Zhou & Held (2022)
-  venue: CoRL 2021 (PMLR 164); "Best Paper Finalist" claim is on author pages but not on arXiv comments
+  venue: CoRL 2021 (PMLR 164); best paper finalist (conference announcement of 2021-11-08)
   code_url: https://github.com/hari-sikchi/LOOP
 
 - bibkey: lowrey2019polo
@@ -130,7 +130,7 @@ entries:
   status: unverified
   claim_family: safe_rl_mpc
   authors: Wabersich & Zeilinger (2021)
-  venue: Automatica 129, 109597 (originally arXiv 2018, CDC 2018 conference version)
+  venue: Automatica 129, 109597 (first version arXiv:1812.05506v1, 2018)
 
 # --- A5. Theoretical bridges ---
 
@@ -164,10 +164,10 @@ entries:
   status: unverified
   claim_family: theory_bridge
   authors: Reiter, Hoffmann, Reinhardt, Messerer, Baumgärtner, Sawant, Boedecker, Diehl & Gros (2025)
-  venue: arXiv preprint (to appear, Annual Reviews in Control 2026)
+  venue: Annual Reviews in Control 61, 101045 (2026), doi:10.1016/j.arcontrol.2026.101045; arXiv 2025
 
 - bibkey: negenborn2005learning
-  primary_url: http://www.dcsc.tudelft.nl/~bdeschutter/pub/rep/04_021.pdf
+  primary_url: https://doi.org/10.3182/20050703-6-CZ-1902.00280
   title: 'Learning-Based Model Predictive Control for Markov Decision Processes'
   status: unverified
   claim_family: theory_bridge

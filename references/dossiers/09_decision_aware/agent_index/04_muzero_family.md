@@ -19,7 +19,7 @@ research line.
   - **Source:** https://arxiv.org/abs/2111.00210
   - **Code:** —
   - **Mechanism:** MuZero variant with three key extensions: self-supervised consistency loss on latent representations (SimSiam-style), value-prefix prediction, and off-policy reanalyse with limited interactions.
-  - **Result:** First model-based agent to exceed human-level Atari performance with only 100K interaction frames (approximately 2 hours of gameplay), per the paper's headline claim.
+  - **Result:** First model-based agent to exceed human-level Atari performance with only 100k agent steps (400k frames, about 2 hours of play), per the paper's headline claim.
   - **Status:** Unverified.
 
 - **Sampled MuZero** — Hubert, Schrittwieser, Antonoglou, Barekatain, Schmitt & Silver (ICML 2021).

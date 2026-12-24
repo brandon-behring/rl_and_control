@@ -1,8 +1,7 @@
 # Bibliography ledger — Policy Gradient & Actor-Critic for RL
 # Topic 03 of the rl_and_control method-family dossier set.
-# Generated 2026-05-17 by subagent on Stage-2 protocol. All entries marked
-# unverified per the toolkit's time-pressed default; /dossier-audit promotes
-# to verified after WebFetch confirmation.
+# Generated 2026-05-17. The `status:` field of each entry is current; an entry is
+# `verified` once title, first author and year match the primary source.
 
 entries:
 

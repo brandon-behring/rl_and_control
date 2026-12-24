@@ -8,7 +8,7 @@ code-generation toolchains (acados, ACADO, FORCES NLP).
 ## B1. The real-time iteration scheme
 
 - **Real-Time Optimization and NMPC of DAE Processes** — Diehl, Bock, Schlöder, Findeisen, Nagy & Allgöwer (Journal of Process Control 2002).
-  - **Source:** https://www.sciencedirect.com/science/article/abs/pii/S0959152402000176
+  - **Source:** https://doi.org/10.1016/S0959-1524%2801%2900023-3
   - **Code:** — (introduced in the paper; subsequent implementations in ACADO and acados)
   - **Mechanism:** Splits each sampling instant into a preparation phase (linearization, integration, condensing) done before the new state is measured, and a feedback phase (solve a small condensed QP) done after — so the controller delivers a control action within a small fraction of the sampling interval.
   - **Result:** First publication of the real-time iteration scheme, demonstrated on a binary distillation column DAE model. Establishes that "one Newton-type iteration per sampling instant" is sufficient for closed-loop nonlinear control of large DAE systems.
@@ -33,13 +33,13 @@ code-generation toolchains (acados, ACADO, FORCES NLP).
 - **ACADO Toolkit** — Houska, Ferreau & Diehl (Optimal Control Applications and Methods 2011).
   - **Source:** https://doi.org/10.1002/oca.939
   - **Code:** https://github.com/acado/acado
-  - **Mechanism:** Self-contained C++ environment for direct optimal control, with multiple-shooting transcription, the RTI scheme, and code generation of a target-deployable embedded NMPC solver from a symbolic ODE/DAE model. Object-oriented design for plug-in algorithm extensions.
-  - **Result:** Establishes the "symbolic model -> code-generated embedded solver" paradigm for NMPC. Widely used through the 2010s; effectively succeeded by acados, but ACADO remains a citation reference and an installation option for legacy code bases.
+  - **Mechanism:** Self-contained C++ environment for direct optimal control with single and multiple shooting, SQP, real-time iterations and symbolic functions that can be exported as C code. The export of a complete NMPC solver is a later extension by the same authors (Automatica 47(10), 2279-2285, 2011). Object-oriented design for plug-in algorithm extensions.
+  - **Result:** Gives an extensible open-source toolkit for dynamic optimization, widely used through the 2010s. Code generation for NMPC was introduced earlier, by Ohtsuka's AutoGenU (2004). Effectively succeeded by acados, but ACADO remains a citation reference and an installation option for legacy code bases.
   - **Status:** Unverified.
 
-- **FORCES NLP** — Zanelli, Domahidi, Jerez & Morari (International Journal of Control 2017).
+- **FORCES NLP** — Zanelli, Domahidi, Jerez & Morari (International Journal of Control 93(1), 13-29, 2020; online 2017).
   - **Source:** https://publications.syscop.de/Zanelli2017b.pdf
-  - **Code:** — (commercial via https://www.embotech.com/products/forcespro/)
+  - **Code:** — (commercial: https://forces.embotech.com/Documentation/)
   - **Mechanism:** Interior-point NLP solver specialized to the multistage block-diagonal structure of OCPs, with custom code generation targeting embedded micro-controllers. Distributed as embotech's commercial FORCES PRO product.
-  - **Result:** The commercial counterpart to acados. Optimized for short-horizon dense NMPC on automotive-grade hardware; widely used in industrial NMPC deployments (vehicle dynamics, drone trajectory control).
+  - **Result:** Exploits the multistage sparsity of OCPs in an interior-point method and generates stand-alone code for embedded targets.
   - **Status:** Unverified.

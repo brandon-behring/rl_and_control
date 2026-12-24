@@ -2,7 +2,7 @@
 
 The three canonical solvers in the topic string (OSQP, qpOASES, HPIPM)
 plus the close cousins that share their target application — real-time
-linear MPC on embedded or HFT-grade hardware. Three solver families are
+linear MPC on embedded hardware. Three solver families are
 represented: operator splitting (OSQP), parametric active-set (qpOASES),
 and structure-exploiting interior-point (HPIPM, PIQP, fast-MPC). CVXGEN is
 the canonical code-generation tool that compiles small MPC QPs to

@@ -6,7 +6,7 @@ Research plan: [`../research_plan.md`](../research_plan.md)
 
 ## Stats
 
-- Total entries: **23**
+- Total entries: **24**
 - Topic files: 4
 
 ## Entries per claim_family
@@ -31,7 +31,6 @@ Research plan: [`../research_plan.md`](../research_plan.md)
 
 ## Status note
 
-All 23 entries are currently `status: unverified` in the ledger. The
-audit phase (`/dossier-audit`, run in Phase D of the rl_and_control
-enrichment plan) is responsible for WebFetch confirmation and the
-upgrade to `status: verified`.
+The current status of each entry is the `status:` field of `../bib_ledger.yml`.
+The audit phase (`/dossier-audit`) upgrades an entry to `status: verified` after
+confirmation against the primary source.

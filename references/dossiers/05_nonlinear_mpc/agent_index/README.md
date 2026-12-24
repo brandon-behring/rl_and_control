@@ -7,7 +7,7 @@
 **Self-containedness guarantee:** this folder has no hard dependence on sibling files outside itself. Move it elsewhere and it still works.
 **Scope:** 1984-2022; the modern receding-horizon-NLP pipeline from Bock-Plitt direct multiple shooting through acados.
 **Coverage:** 19 entries across 4 topic files; structured 5-bullet entries (Source / Code / Mechanism / Result / Status).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## Scope boundary
 
@@ -57,7 +57,8 @@ reference these anchors.
 ## Lookup recipes
 
 - **"What's the foundational paper for direct multiple shooting?"** → `01_formulation_and_solvers.md` § A1 (Bock & Plitt 1984).
-- **"What solver is inside acados / do-mpc / CasADi?"** → `01_formulation_and_solvers.md` § A2 (IPOPT, Wächter & Biegler 2006).
+- **"What NLP solver do do-mpc and CasADi call?"** → `01_formulation_and_solvers.md` § A2 (IPOPT, Wächter & Biegler 2006).
+- **"What solver is inside acados?"** → `01_formulation_and_solvers.md` § A3 (HPIPM, inside SQP or the real-time iteration; not IPOPT).
 - **"What's the canonical NLP textbook for understanding IPOPT internals?"** → `01_formulation_and_solvers.md` § A2 (Biegler 2010).
 - **"Where does the QP subproblem go inside acados?"** → `01_formulation_and_solvers.md` § A3 (HPIPM, Frison & Diehl 2020).
 - **"Why is acados fast on small matrices?"** → `01_formulation_and_solvers.md` § A3 (BLASFEO, Frison et al. 2018).
@@ -67,7 +68,7 @@ reference these anchors.
 - **"What's the commercial alternative to acados?"** → `02_real_time_and_embedded.md` § B2 (FORCES NLP / embotech FORCES PRO).
 - **"What's CasADi and why does everyone use it?"** → `03_modeling_frameworks.md` § C1 (Andersson, Gillis, Horn, Rawlings & Diehl 2019).
 - **"What's do-mpc?"** → `03_modeling_frameworks.md` § C1 (Lucia et al. 2017 — Python toolbox on CasADi).
-- **"What gives NMPC a closed-loop stability guarantee?"** → `04_stability_and_pedagogy.md` § D1 (Mayne, Rawlings, Rao & Scokaert 2000 — the four ingredients survey).
+- **"What gives NMPC a closed-loop stability guarantee?"** → `04_stability_and_pedagogy.md` § D1 (Mayne, Rawlings, Rao & Scokaert 2000 — three ingredients, four conditions).
 - **"How do you construct a terminal cost / terminal set?"** → `04_stability_and_pedagogy.md` § D1 (Chen & Allgöwer 1998 quasi-infinite horizon).
 - **"What's economic MPC?"** → `04_stability_and_pedagogy.md` § D2 (Diehl, Amrit & Rawlings 2011 + Angeli, Amrit & Rawlings 2012).
 - **"What's the canonical NMPC textbook?"** → `04_stability_and_pedagogy.md` § D3 (Rawlings, Mayne & Diehl 2017).
@@ -92,14 +93,14 @@ without forcing the reader to search.
 - **Direct multiple shooting**: Bock & Plitt's OCP discretization that parameterizes controls piecewise and integrates dynamics in independent intervals with NLP equality constraints enforcing continuity.
 - **Direct collocation**: OCP discretization that represents both states and controls by polynomials on finite elements, with collocation equations replacing the ODE.
 - **Terminal cost / terminal set**: Stabilizing ingredients added to a finite-horizon NMPC that make the closed loop Lyapunov-stable (Mayne et al. 2000 framework).
-- **Economic MPC**: NMPC variant where the stage cost is an economic objective rather than a tracking cost; stability requires dissipativity rather than the classical positive-definite stage cost.
+- **Economic MPC**: NMPC variant where the stage cost is an economic objective rather than a tracking cost; the standard stability proof assumes strict dissipativity in place of a positive-definite stage cost.
 
 ## Verification & limits
 
 - Citations resolved as of 2026-05-17 (compile date).
-- All 19 entries are currently `Unverified`. The /dossier-audit phase
-  upgrades to `Verified` after WebFetch confirmation of title +
-  first-author + year + venue against the primary URL.
+- The current status of each entry is the `status:` field of `../bib_ledger.yml`.
+  The /dossier-audit phase upgrades an entry to `verified` after confirmation of
+  title + first author + year + venue against the primary URL.
 - This synthesis is a snapshot. acados, do-mpc, CasADi, and HPIPM are
   actively developed; the cited papers describe the canonical algorithmic
   designs but specific API details and performance numbers in those papers

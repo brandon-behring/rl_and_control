@@ -74,8 +74,8 @@ entries:
   status: unverified
   task_family: other
   license: 'CC-BY-4.0 (datasets) + Apache-2.0 (code)'
-  size: 'Multi-domain: MuJoCo locomotion, Adroit, kitchen, Flow, CARLA, Atari subset'
-  access_method: 'direct via env.get_dataset(); HF mirror also available. NOTE: upstream README declares D4RL deprecated as of ~2024; users redirected to Minari (offline datasets) + Gymnasium-Robotics (environments). Existing env.get_dataset() API still works but is no longer the recommended path.'
+  size: 'Multi-domain: MuJoCo locomotion, AntMaze, PointMaze, MiniGrid FourRooms, Adroit, kitchen, Flow, CARLA; no Atari'
+  access_method: 'Minari: D4RL/... for AntMaze, PointMaze, MiniGrid FourRooms, Adroit and kitchen, mujoco/... for newly generated MuJoCo locomotion data. The original package is unmaintained; its environments moved to Gymnasium, MiniGrid and Gymnasium-Robotics.'
   auth_required: false
   citation: 'Fu, Kumar, Nachum, Tucker & Levine (2020), arXiv:2004.07219'
 
@@ -89,7 +89,7 @@ entries:
   size: 'Atari, DM Control Suite, DM Locomotion, Real-World RL Suite domains'
   access_method: 'direct (TF Records via GCS); requires installation per domain'
   auth_required: false
-  citation: 'Gulcehre et al. (2020), NeurIPS 2020 Datasets & Benchmarks; arXiv:2006.13888'
+  citation: 'Gulcehre et al. (2020), NeurIPS 2020; arXiv:2006.13888'
 
 - bibkey: atarigrandchallenge2017kurin
   primary_url: https://arxiv.org/abs/1705.10998

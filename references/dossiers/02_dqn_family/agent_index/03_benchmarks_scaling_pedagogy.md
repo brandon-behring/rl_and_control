@@ -11,13 +11,13 @@ reference implementations + textbook (C3).
   - **Code:** https://github.com/Farama-Foundation/Arcade-Learning-Environment
   - **Mechanism:** Stella-emulator-based RL interface that exposes reward, observation (RAM or 210×160 RGB frame), legal actions, and lives-remaining for hundreds of Atari 2600 games. Single API across all games.
   - **Result:** Becomes the canonical discrete-action deep-RL benchmark substrate. Every DQN-family paper reports results on subsets of its ~57-game suite ("Atari-57").
-  - **Status:** Unverified.
+  - **Status:** Verified.
 
 - **Revisiting the Arcade Learning Environment: Evaluation Protocols and Open Problems for General Agents** — Machado, Bellemare, Talvitie, Veness, Hausknecht & Bowling (JAIR 2018).
   - **Source:** https://arxiv.org/abs/1709.06009
   - **Code:** https://github.com/Farama-Foundation/Arcade-Learning-Environment
   - **Mechanism:** Reviews methodological inconsistencies across published ALE evaluations and proposes a stochasticity mechanism: sticky actions (25% probability of repeating the previous action) that prevents agents from memorizing deterministic action sequences.
-  - **Result:** Establishes the sticky-actions convention used in Rainbow and subsequent work. Identifies open problems (multi-mode evaluation, generalization across games) that motivate later benchmarks.
+  - **Result:** Introduces the sticky-actions convention for later evaluations (Rainbow used no-op starts and human starts, not sticky actions). Identifies open problems (multi-mode evaluation, generalization across games) that motivate later benchmarks.
   - **Status:** Unverified.
 
 ## C2. Distributed-systems scaling
@@ -57,11 +57,11 @@ reference implementations + textbook (C3).
   - **Code:** https://github.com/DLR-RM/stable-baselines3
   - **Mechanism:** PyTorch reimplementation of the Stable Baselines library. Implements A2C, PPO, DDPG, SAC, TD3, HER, and DQN with shared infrastructure and unit-test coverage. Benchmarked against published reference scores per algorithm.
   - **Result:** The most widely-used PyTorch reference DQN implementation in the practitioner community as of 2025. Default choice for "I want a working DQN baseline" outside research-framework contexts.
-  - **Status:** Unverified.
+  - **Status:** Verified.
 
 - **Reinforcement Learning: An Introduction (2nd Edition)** — Sutton & Barto (MIT Press 2018).
   - **Source:** http://incompleteideas.net/book/the-book-2nd.html
   - **Code:** — (textbook; reference implementations are part of the book's companion site)
-  - **Mechanism:** Comprehensive RL textbook structured around prediction (value estimation) and control (policy improvement). Chapter 9 covers value-function approximation theory and the deadly triad's failure modes. Chapter 11 covers off-policy methods with FA. §16.5 presents DQN as a case study.
+  - **Mechanism:** Comprehensive RL textbook structured around prediction (value estimation) and control (policy improvement). Chapter 9 covers on-policy prediction with function approximation. Chapter 11 covers off-policy methods and the deadly triad. §16.5 presents DQN as a case study.
   - **Result:** The canonical RL pedagogical reference. Situates DQN within the broader prediction/control + on/off-policy + tabular/FA taxonomy, providing the conceptual scaffolding for the DQN-family literature.
   - **Status:** Unverified.

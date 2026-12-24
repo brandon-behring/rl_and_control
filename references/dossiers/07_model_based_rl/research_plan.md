@@ -28,12 +28,12 @@ and ground the model-based-RL block of the curriculum.
   - Notes: World Models (Ha & Schmidhuber 2018); PlaNet's Recurrent State-
     Space Model; Dreamer v1 actor-critic via latent imagination; Dreamer v2
     discrete-latent for Atari; Dreamer v3's symlog-normalized single-
-    configuration agent across 150+ domains; latent-MPC hybrid TD-MPC.
+    configuration agent on more than 150 tasks; latent-MPC hybrid TD-MPC.
 
 - A4. High-sample-efficiency Atari and image-based control (SimPLe, EfficientZero)
   - Source types: arXiv, ICLR / NeurIPS proceedings
-  - Notes: Methods evaluated against the Atari 100k benchmark (~100k frames
-    = ~2 hours of human play). SimPLe video-prediction model rollouts;
+  - Notes: Methods evaluated against the Atari 100k benchmark (100k agent steps,
+    400k frames, about 2 hours of play). SimPLe video-prediction model rollouts;
     EfficientZero (MuZero + self-supervised consistency + value-prefix).
     Pixel-based DMControl is the continuous-control analogue evaluated by
     PlaNet / Dreamer / TD-MPC.
@@ -81,7 +81,7 @@ and ground the model-based-RL block of the curriculum.
   SimPLe, PlaNet, Dreamer v1/v2/v3, EfficientZero, TD-MPC, MOPO, MOReL,
   Nagabandi MB-MF.
 - `theory` — Theoretical contributions: branched-rollout error bounds,
-  monotonic-improvement guarantees under model error, pessimistic MDP
+  bounds on policy improvement under model error, pessimistic MDP
   constructions, sample-complexity results.
 - `benchmark` — Benchmark / evaluation contributions: Atari 100k as an
   evaluation regime, DMControl as the pixel-continuous-control benchmark.
@@ -94,8 +94,9 @@ and ground the model-based-RL block of the curriculum.
   of "learn a model, plan with the model, act in the world" as one loop.
 - `chua2018pets` — PETS: probabilistic ensemble dynamics + CEM-MPC; the
   reference point for ensemble-uncertainty MBRL.
-- `janner2019mbpo` — MBPO: bounds model-induced error via short branched
-  rollouts; the reference point for "when to trust your model" theory.
+- `janner2019mbpo` — MBPO: short branched rollouts, supported by measured
+  model error; taken literally, its first bound is best without model
+  rollouts (k = 0).
 - `hafner2019planet` — PlaNet: the RSSM latent-dynamics architecture
   reused by all subsequent Dreamer variants.
 - `hafner2020dreamer` — Dreamer v1: actor-critic via latent imagination
@@ -103,9 +104,9 @@ and ground the model-based-RL block of the curriculum.
 - `hafner2021dreamerv2` — Dreamer v2: discrete-latent world model that
   matches model-free SOTA on Atari.
 - `hafner2023dreamerv3` — Dreamer v3: a single config + symlog
-  normalization works across 150+ domains; the current canonical
+  normalization works on more than 150 tasks; the current canonical
   reference for "general" world-model RL.
 - `kaiser2020simple` — SimPLe: the first model-based agent to beat
-  Rainbow at 100k Atari frames using a learned video-prediction model.
+  Rainbow at 100k Atari agent steps using a learned video-prediction model.
 - `ye2021efficientzero` — EfficientZero: MuZero + self-supervised
   consistency objectives; first to reach super-human mean Atari 100k score.

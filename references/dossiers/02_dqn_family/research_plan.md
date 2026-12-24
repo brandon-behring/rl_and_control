@@ -12,8 +12,8 @@ feeding the DQN-family worksheet in `evidence_matrix.md`.
   - Source types: NeurIPS workshop paper, Nature journal article,
     foundational reproducibility studies
   - Notes: Mnih 2013 (NeurIPS DRL Workshop) introduces experience replay
-    + target network for deep Q-learning on Atari raw pixels; Mnih 2015
-    (Nature) scales to 49 Atari games with full benchmark suite. The
+    for deep Q-learning on Atari raw pixels; Mnih 2015 (Nature) adds the
+    target network and scales to 49 Atari games. The
     Arcade Learning Environment is the canonical benchmark substrate.
 
 - A2. Variance & bias corrections (Double DQN, Dueling, prioritized replay)

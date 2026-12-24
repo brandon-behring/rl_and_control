@@ -36,8 +36,9 @@ based / dual-control methods.
 - A4. L1 adaptive control
   - Source types: ACC / CDC conference proceedings, journal (IEEE TAC),
     SIAM book
-  - Notes: Cao & Hovakimyan low-pass-filtered architecture decouples
-    fast adaptation from robustness. The L1 norm condition gives a
+  - Notes: Cao & Hovakimyan low-pass-filtered architecture, claimed by its
+    authors to decouple fast adaptation from robustness (disputed: Ioannou
+    et al. 2014, Ortega & Panteley 2016). The L1 norm condition gives a
     transient-performance bound predictable from design parameters
     rather than asymptotic-only. Hovakimyan & Cao 2010 SIAM book is the
     consolidated reference; flight-control applications (NASA AirSTAR,
@@ -46,9 +47,9 @@ based / dual-control methods.
 - A5. Dual control & active-learning bridge to modern stochastic MPC
   - Source types: journal (Avtomatika i Telemekhanika translations),
     Annual Reviews
-  - Notes: Fel'dbaum (1960-61) original dual-control papers establishing
-    the probing-vs-caution tradeoff for stochastic systems with unknown
-    parameters. Mesbah 2018 surveys modern descendants: stochastic MPC
+  - Notes: Fel'dbaum (1960-61) original dual-control papers: for stochastic
+    systems with unknown parameters, the input must both regulate the plant
+    and probe it. Mesbah 2018 surveys modern descendants: stochastic MPC
     with active uncertainty learning, certainty-equivalent vs cautious
     vs dual approximations. Provides the conceptual bridge to model-
     based RL exploration.
@@ -110,15 +111,15 @@ based / dual-control methods.
   (Prentice-Hall 1989). MRAC monograph with full Lyapunov stability
   proofs and persistence-of-excitation analysis.
 - `cao2008l1` — Cao & Hovakimyan "Design and analysis of a novel L1
-  adaptive controller" (ACC 2006-2008). L1 adaptive control architecture
-  decoupling adaptation rate from robustness.
+  adaptive controller" (ACC 2006-2008). L1 adaptive control architecture,
+  claimed to decouple adaptation rate from robustness.
 - `hovakimyan2010l1` — Hovakimyan & Cao "L1 Adaptive Control Theory:
   Guaranteed Robustness with Fast Adaptation" (SIAM 2010). Consolidated
   L1 reference monograph.
 - `feldbaum1961dual` — Fel'dbaum "Dual control theory I-IV" (Avtomatika
-  i Telemekhanika 1960-61). Origin of the dual-control framing —
-  probing-vs-caution tradeoff for stochastic optimal control with
-  unknown parameters.
+  i Telemekhanika 1960-61). Origin of the dual-control problem:
+  the input must both regulate the plant and probe it, for stochastic optimal
+  control with unknown parameters.
 - `mesbah2018stochastic` — Mesbah "Stochastic model predictive control
   with active uncertainty learning" (Annual Reviews in Control 2018).
   Modern dual-control descendant — bridges adaptive control to current

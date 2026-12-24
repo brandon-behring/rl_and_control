@@ -15,8 +15,8 @@ explicit-MPC toolbox (MPT3), and the QP solver benchmark harness.
 - **do-mpc** — Fiedler, Karg, Lüken, Brandner, Heinlein, Brabender & Lucia (Control Eng. Pract. 2023).
   - **Source:** https://doi.org/10.1016/j.conengprac.2023.105676
   - **Code:** https://github.com/do-mpc/do-mpc
-  - **Mechanism:** Python toolbox for nonlinear/robust MPC built on CasADi for symbolic modeling and IPOPT / qpOASES / acados as solver backends. Unified API for nominal, multi-stage robust, and stochastic-scenario MPC; integrated moving-horizon estimation.
-  - **Result:** First Python-native MPC library targeting reproducibility (FAIR principles — Findable, Accessible, Interoperable, Reusable). Actively maintained at TU Dortmund.
+  - **Mechanism:** Python toolbox for nonlinear/robust MPC built on CasADi for symbolic modeling, with IPOPT as the solver (BONMIN for mixed-integer problems). Unified API for nominal, multi-stage robust, and stochastic-scenario MPC; integrated moving-horizon estimation.
+  - **Result:** Applies the FAIR principles (Findable, Accessible, Interoperable, Reusable) to an MPC toolbox. Actively maintained at TU Dortmund.
   - **Status:** Unverified.
 
 ## C2. Explicit MPC toolbox

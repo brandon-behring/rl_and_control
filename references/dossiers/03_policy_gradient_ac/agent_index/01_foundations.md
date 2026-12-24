@@ -10,7 +10,7 @@ Modern deep-RL papers assume these results without re-deriving them.
   - **Code:** — (no widely-known canonical repo)
   - **Mechanism:** For a stochastic-output network, adjust each parameter in the direction of `(R − b) · ∇θ log p(a; θ)`, where R is the realized return and b is an optional baseline. This is shown to be an unbiased estimator of the gradient of expected reinforcement.
   - **Result:** Defines the score-function ("likelihood-ratio") estimator that underlies all on-policy PG methods; introduces the baseline-subtraction variance-reduction trick.
-  - **Status:** Unverified.
+  - **Status:** Verified.
 
 ## A2. Policy gradient theorem & actor-critic formalism
 
@@ -19,14 +19,14 @@ Modern deep-RL papers assume these results without re-deriving them.
   - **Code:** — (no widely-known canonical repo)
   - **Mechanism:** Parameterizes π_θ(a|s) directly, derives `∇θ J(θ) = E_{s∼d^π, a∼π}[∇θ log π(a|s) · Q^π(s,a)]`, and proves that a critic Q̂_w(s,a) preserves the unbiased gradient direction provided the critic's parameterization is "compatible" with the policy's (its gradient matches `∇θ log π`).
   - **Result:** Establishes the policy gradient theorem and the compatibility condition; foundational result every actor-critic paper builds on.
-  - **Status:** Unverified.
+  - **Status:** Verified.
 
 - **Actor-Critic Algorithms** — Konda & Tsitsiklis (NIPS 1999, published 2000).
   - **Source:** https://papers.nips.cc/paper/1786-actor-critic-algorithms
   - **Code:** — (no widely-known canonical repo)
   - **Mechanism:** Two-time-scale stochastic approximation: a fast TD-learning critic estimates the action-value function under the current policy while a slower actor adjusts policy parameters along the projected policy gradient.
-  - **Result:** First asymptotic-convergence proof for online actor-critic with linear function approximation; under two-time-scale conditions the algorithm converges to a stationary point of expected return.
-  - **Status:** Unverified.
+  - **Result:** Asymptotic result for the average cost of a finite MDP: with a linear TD(1) critic whose features contain the components of ∇θ log πθ(a|s), and a slower actor, liminf of the gradient norm is 0 with probability one (Theorem 2); for a TD(α) critic, the liminf is at most ε, for every ε > 0, once α is close enough to 1 (Theorem 3).
+  - **Status:** Verified.
 
 ## A3. Natural policy gradient
 
@@ -41,7 +41,7 @@ Modern deep-RL papers assume these results without re-deriving them.
   - **Source:** https://doi.org/10.1016/j.neucom.2007.11.026
   - **Code:** — (no widely-known canonical repo)
   - **Mechanism:** Computes Kakade's natural policy gradient online by fitting a compatible-features critic via LSTD-Q; the critic returns both the value function and the natural policy gradient in a single regression.
-  - **Result:** Unifies several prior actor-critics (original Actor-Critic, LSTD-Q learning) as instances of natural actor-critic; demonstrates strong sample efficiency on robotic-control benchmarks (cart-pole, mountain car, dexterous manipulation).
+  - **Result:** Shows that the original Actor-Critic and Bradtke's Linear Quadratic Q-Learning are natural actor-critic algorithms; compares with earlier methods and applies the method to an anthropomorphic robot arm.
   - **Status:** Unverified.
 
 ## A4. Deterministic policy gradient
@@ -51,4 +51,4 @@ Modern deep-RL papers assume these results without re-deriving them.
   - **Code:** — (no widely-known canonical repo)
   - **Mechanism:** For deterministic policies µ_θ(s), shows `∇θ J(θ) = E_{s∼d^µ}[∇θ µ(s) · ∇_a Q^µ(s,a)|_{a=µ(s)}]` — the gradient is the expected gradient of the Q-function w.r.t. the action, evaluated at the policy's action choice. Introduces an off-policy actor-critic that learns a deterministic target policy from an exploratory behavior policy.
   - **Result:** Defines the deterministic policy gradient theorem; shows DPG is the limit of the stochastic policy gradient as policy variance → 0 and that it can be estimated more sample-efficiently in high-dimensional action spaces (reported as outperforming stochastic counterparts on several benchmarks).
-  - **Status:** Unverified.
+  - **Status:** Verified.
