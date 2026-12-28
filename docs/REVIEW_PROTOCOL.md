@@ -48,10 +48,9 @@ deploy then serves the earlier text.
 - **Unit.** One chapter with its companion and tests, or one commit's diff with the complete files after the change
   beside it. Gemini takes at most 60,000 characters per file and 100,000 per call. A longer file is staged in parts,
   and a longer unit is split by file into as many calls as it needs. A call that holds the prose without the code
-  also gets a numbers file: the lines that a run of the companion and of its tests printed for the numbers the prose
-  quotes, at most 35,000 characters, so that a number in the text can be compared with its computation. A prose part
-  is at most 58,000 characters, so the two fit one call. A longer numbers file is cut along the prose parts, and each
-  part travels with the lines for the numbers it quotes.
+  also gets a numbers file, so that a number in the text can be compared with its computation: one line per number,
+  with its name, the value that the companion or a test printed, and the command that printed it. Prose and numbers
+  are cut together: a prose part is made smaller until it and the lines of the numbers it quotes fit one call.
 - **Independent** means: each model gets the files and the one fixed prompt of Section 4. It sees no summary, none of
   the author's findings and none of the other model's. When one model's findings are fixed before the other model
   reads the unit, the second model reads the corrected files and still sees no finding. The two calls of Section 5
