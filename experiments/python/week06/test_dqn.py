@@ -2,9 +2,12 @@
 
 Following the repo's deep-RL convention: fast, deterministic component tests for the
 pieces (replay buffer, target updates, the done-masked Bellman target, the Double-DQN
-selection/evaluation split, the max-overestimation of Prop. 6.1), plus one seeded
-simple-environment (CartPole) convergence check asserting the agent learns far above
-the random-return baseline. Heavy pixel envs are a deferred showcase, not graded.
+selection/evaluation split, the dueling value stream), numeric checks of the chapter's
+claims (the max-overestimation of Prop. 6.1 and when it is strict, what the Double split
+changes, what a target network can and cannot stabilize, the Huber minimizer, reward
+clipping), plus one seeded simple-environment (CartPole) convergence check asserting the
+agent learns far above the random-return baseline. Heavy pixel envs are a deferred
+showcase, not graded.
 
 Run::
 
@@ -21,7 +24,11 @@ import numpy as np
 import pytest
 import torch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week01"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week05"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dp  # noqa: E402
+from baird import baird_features, run_baird  # noqa: E402
 from dqn import (  # noqa: E402
     DuelingQNetwork,
     QNetwork,
@@ -35,6 +42,17 @@ from dqn import (  # noqa: E402
 pytestmark = pytest.mark.tier1
 
 
+class _TableNet(torch.nn.Module):
+    """A "network" that looks its action-values up by state index ``x[:, 0]``."""
+
+    def __init__(self, table: list[list[float]]) -> None:
+        super().__init__()
+        self.table = torch.tensor(table)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.table[x[:, 0].long()]
+
+
 def test_replay_buffer_circular_overwrite() -> None:
     buf = ReplayBuffer(capacity=3, obs_dim=2, rng=np.random.default_rng(0))
     for i in range(5):
@@ -44,14 +62,21 @@ def test_replay_buffer_circular_overwrite() -> None:
     assert stored_first == {2.0, 3.0, 4.0}  # the three most recent overwrote t0, t1
 
 
-def test_replay_buffer_sample_shapes() -> None:
-    buf = ReplayBuffer(capacity=100, obs_dim=4, rng=np.random.default_rng(0))
+def test_replay_buffer_samples_whole_transitions() -> None:
+    # Transition i is stored with s = (i, -i), a = i mod 4, r = i / 2, s' = s + 100 and
+    # done for odd i, so every sampled row shows whether its five fields belong together.
+    buf = ReplayBuffer(capacity=100, obs_dim=2, rng=np.random.default_rng(0))
     for i in range(50):
-        buf.add(np.zeros(4), 1, 1.0, np.ones(4), bool(i % 2))
-    s, a, r, s_next, d = buf.sample(16)
-    assert s.shape == (16, 4) and s_next.shape == (16, 4)
-    assert a.shape == (16,) and r.shape == (16,) and d.shape == (16,)
-    assert a.dtype == torch.int64
+        buf.add([i, -i], i % 4, i / 2, [i + 100, -i + 100], bool(i % 2))
+    s, a, r, s_next, d = buf.sample(400)
+    assert s.shape == (400, 2) and a.dtype == torch.int64
+    i = s[:, 0]
+    assert torch.equal(s[:, 1], -i)
+    assert torch.equal(a, i.long() % 4)
+    assert torch.equal(r, i / 2)
+    assert torch.equal(s_next, s + 100)
+    assert torch.equal(d, i % 2)
+    assert len(i.unique()) == 50  # only filled slots, and every one of them is reachable
 
 
 def test_hard_update_copies_weights() -> None:
@@ -101,18 +126,160 @@ def test_td_target_done_masking() -> None:
     assert torch.allclose(t_live, rewards + gamma * boot)
 
 
+def test_td_target_double_selects_online_and_evaluates_with_the_target_net() -> None:
+    # State 0: online prefers action 0, target action 1. State 1: the reverse. Row 2 is
+    # state 0 again but terminal, so it must not bootstrap.
+    target = _TableNet([[1.0, 5.0], [7.0, 2.0]])
+    online = _TableNet([[9.0, 2.0], [0.0, 3.0]])
+    next_states, rewards = torch.tensor([[0.0], [1.0], [0.0]]), torch.tensor([1.0, 2.0, 3.0])
+    dones = torch.tensor([0.0, 0.0, 1.0])
+    args = (rewards, next_states, dones, target, 0.5)
+    double = td_target(*args, online_net=online, double=True)
+    plain = td_target(*args, online_net=online, double=False)
+    assert torch.allclose(double, torch.tensor([1 + 0.5 * 1, 2 + 0.5 * 2, 3.0]))
+    assert torch.allclose(plain, torch.tensor([1 + 0.5 * 5, 2 + 0.5 * 7, 3.0]))
+
+
+def test_plain_minus_double_target_does_not_measure_overestimation() -> None:
+    # Exercise 5: the plain target is a maximum, so it is never below the Double target,
+    # whatever the true values are; right after a hard update the two coincide.
+    torch.manual_seed(0)
+    online, target = QNetwork(4, 3), QNetwork(4, 3)
+    args = (torch.zeros(256), torch.randn(256, 4), torch.zeros(256), target, 0.99)
+    gap = td_target(*args) - td_target(*args, online_net=online, double=True)
+    assert gap.min() >= 0.0
+    assert gap.max() > 0.01
+    hard_update(target, online)
+    assert torch.equal(td_target(*args), td_target(*args, online_net=online, double=True))
+
+
 def test_max_overestimation_bias() -> None:
-    # Prop 6.1: with unbiased noisy estimates of equal true values, E[max] exceeds the
-    # true max (here 0). E[max of 5 iid N(0,1)] ~ 1.16 > 0.
+    # Prop 6.1: five actions of true value 0 with independent N(0, 1) errors. The expected
+    # maximum of five standard normals is 1.16296.
     rng = np.random.default_rng(0)
-    estimates = rng.normal(size=(20_000, 5))  # true value 0 for every action
-    assert estimates.max(axis=1).mean() > 0.3
+    estimates = rng.normal(size=(20_000, 5))
+    assert abs(estimates.max(axis=1).mean() - 1.16296) < 0.03
 
 
-def test_dueling_output_shape() -> None:
+def test_when_the_overestimation_is_strict() -> None:
+    # Prop 6.1: the bias is zero exactly when a mean-maximizing action attains the maximum
+    # with probability one. Each row lists equally likely estimates of both action values.
+    one_noisy_action = np.array([[0.0, 1.0], [0.0, -1.0]])  # true values (0, 0)
+    assert np.array_equal(one_noisy_action.mean(axis=0), [0.0, 0.0])
+    assert one_noisy_action.max(axis=1).mean() == 0.5  # strict with noise in one action only
+    no_bias = (
+        # true values (0.5, 0), same error
+        [[1.5, 1.0], [-0.5, -1.0]],
+        # true values (0, 0, 5): two independent errors that never reach the best action
+        [[x, y, 5.0] for x in (-1.0, 1.0) for y in (-1.0, 1.0)],
+        # true values (0, -0.5): the second action ties with the best one half of the time
+        [[1.0, 1.0], [1.0, 0.0], [-1.0, -1.0], [-1.0, -2.0]],
+    )
+    for estimates in map(np.array, no_bias):
+        assert estimates.max(axis=1).mean() == estimates.mean(axis=0).max()
+
+
+def test_double_split_removes_the_bias_only_as_far_as_the_errors_are_independent() -> None:
+    # Exercise 2: select with one estimate, evaluate with another whose errors have
+    # correlation rho with the first. Five equal actions, then two unequal ones.
+    rng = np.random.default_rng(0)
+    rows = np.arange(40_000)
+    select, other = rng.normal(size=(2, len(rows), 5))
+    chosen = select.argmax(axis=1)
+    for rho, bias in ((0.0, 0.0), (0.9, 0.9 * 1.16296), (1.0, 1.16296)):
+        evaluate = rho * select + np.sqrt(1 - rho**2) * other
+        assert abs(evaluate[rows, chosen].mean() - bias) < 0.02
+    values = np.array([0.0, -0.5])
+    chosen = (values + select[:, :2]).argmax(axis=1)
+    assert (values + other[:, :2])[rows, chosen].mean() < -0.1  # independent: biased downward
+
+
+def test_dueling_value_stream_is_the_mean_action_value() -> None:
+    # The advantage mean is subtracted, so averaging Q over the actions leaves the value
+    # stream, and the advantages differ from Q only by a constant per state.
+    torch.manual_seed(0)
     net = DuelingQNetwork(4, 3)
-    q = net(torch.randn(7, 4))
+    x = torch.randn(7, 4)
+    q, hidden = net(x), net.trunk(x)
     assert q.shape == (7, 3)
+    assert torch.allclose(q.mean(dim=1, keepdim=True), net.value(hidden), atol=1e-6)
+    offset = q - net.advantage(hidden)
+    assert torch.allclose(offset, offset[:, :1].expand(-1, 3), atol=1e-6)
+    assert not torch.allclose(q.max(dim=1).values, net.value(hidden).squeeze(1), atol=1e-3)
+
+
+def _growth_per_copy(copy_every: int) -> float:
+    """Spectral radius, on the values, of one copy interval of Baird's iteration."""
+    basis = np.eye(8)
+    runs = [run_baird(n_iter=copy_every, theta0=e, target_update=copy_every) for e in basis]
+    interval = np.stack([thetas[-1] for thetas, _norms, _A in runs], axis=1)
+    phi = baird_features()
+    return float(np.abs(np.linalg.eigvals(phi @ interval @ np.linalg.pinv(phi))).max())
+
+
+def test_target_network_cures_bairds_counterexample() -> None:
+    # gamma = 0.99, alpha = 0.01: copying the weights every 11 sweeps or more often still
+    # diverges, every 12 sweeps converges. A long interval is one exact backup (rate gamma).
+    assert all(_growth_per_copy(c) > 1.0 for c in (1, 2, 5, 11))
+    assert all(_growth_per_copy(c) < 1.0 for c in (12, 20, 100))
+    assert abs(_growth_per_copy(1000) - 0.99) < 1e-4
+
+
+def test_target_network_cannot_cure_an_expanding_projected_backup() -> None:
+    # Sutton & Barto Example 11.1 at eps = 0: values theta and 2 theta, both states move to
+    # state 2. No copy interval gives a factor below 1, though every regression converges.
+    gamma, alpha, features = 0.99, 0.01, np.array([1.0, 2.0])
+    for copy_every in (1, 10, 100, 1000):
+        theta = frozen = 1.0
+        for _ in range(copy_every):
+            theta += alpha * features @ (gamma * 2.0 * frozen - features * theta)
+        assert theta > 1.0
+    assert abs(theta - gamma * 6 / 5) < 1e-12  # the exact projected backup
+
+
+def test_huber_minimizer_of_a_random_target_is_not_its_mean() -> None:
+    # Target 0 with probability 0.9 and 10 with probability 0.1: mean 1, Huber minimizer 1/9.
+    grid = torch.linspace(0.0, 2.0, 18_001, dtype=torch.float64)
+    weights = {0.0: 0.9, 10.0: 0.1}
+    for loss, minimizer in (
+        (torch.nn.functional.mse_loss, 1.0),
+        (torch.nn.functional.smooth_l1_loss, 1 / 9),
+    ):
+        risk = sum(
+            w * loss(grid, torch.full_like(grid, y), reduction="none") for y, w in weights.items()
+        )
+        assert abs(float(grid[risk.argmin()]) - minimizer) < 1e-3
+
+
+def test_reward_clipping_can_change_the_optimal_action() -> None:
+    # State 0: action 0 ends the episode with reward 1; action 1 moves on to state 1, which
+    # then pays 10. At gamma = 0.99 waiting is worth 9.9 > 1; with clipped rewards 0.99 < 1.
+    P = np.zeros((3, 2, 3))
+    P[0, 0, 2] = P[0, 1, 1] = 1.0
+    P[1, :, 2] = P[2, :, 2] = 1.0
+    R = np.array([[1.0, 0.0], [10.0, 10.0], [0.0, 0.0]])
+    for rewards, waiting, action in ((R, 9.9, 1), (np.clip(R, -1.0, 1.0), 0.99, 0)):
+        solution = dp.value_iteration(P, rewards, 0.99)
+        assert abs(0.99 * solution.values[1] - waiting) < 1e-8
+        assert solution.policy[0] == action
+
+
+@pytest.mark.tier2
+def test_random_policy_return_on_cartpole_is_about_22() -> None:
+    # The baseline quoted in the chapter and used by the learning check below.
+    import gymnasium as gym
+
+    env, rng, returns = gym.make("CartPole-v1"), np.random.default_rng(0), []
+    env.reset(seed=0)
+    for _ in range(500):
+        env.reset()
+        steps, done = 0, False
+        while not done:
+            _obs, _reward, terminated, truncated, _info = env.step(int(rng.integers(2)))
+            steps, done = steps + 1, terminated or truncated
+        returns.append(steps)
+    env.close()
+    assert abs(np.mean(returns) - 22.2) < 2.0  # standard error 0.5
 
 
 @pytest.mark.tier3  # 55s measured: 30k-step seeded CartPole training run

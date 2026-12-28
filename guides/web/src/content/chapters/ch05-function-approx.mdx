@@ -3,7 +3,7 @@ week: 5
 part: foundations
 title: 'Function Approximation and the Deadly Triad'
 status: implemented
-description: 'Replacing the value table with a parametric approximator: linear value functions, semi-gradient TD, and the projected Bellman operator. Why on-policy semi-gradient TD converges to a bounded-error fixed point, and why function approximation, bootstrapping, and off-policy training together can diverge — the deadly triad, witnessed by Baird''s counterexample.'
+description: 'Replacing the value table with a parametric approximator: linear value functions, semi-gradient TD, and the projected Bellman operator. Why on-policy semi-gradient TD with linear features converges to a bounded-error fixed point, and why function approximation, bootstrapping, and off-policy training together can diverge — the deadly triad, witnessed by Baird''s counterexample.'
 roadmap_lines: [283, 300]
 code_path: experiments/python/week05/fa.py
 tests_path: experiments/python/week05/test_fa.py
@@ -21,19 +21,20 @@ import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/Margin
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
     \policy \valuefn \optvaluefn \bellman \bellmanopt \discount \statespace
     \actionspace \reward \transition \defeq — plus preset base macros \E \R \N
-    \argmax \norm. Weights theta, features phi, projection \Pi, on-policy weighting
-    mu use stock symbols. See STYLE.md §2. No new macros this chapter. */}
+    \argmax \argmin \diag \norm. Weights theta, features phi, projection \Pi, on-policy
+    weighting mu use stock symbols. See STYLE.md §2. No new macros this chapter. */}
 
 **Where we are.** Every method so far stored one number per state in a table. That
 ends the moment the state space is large or continuous: we must **approximate** the
 value function with a parametric model $V_\theta$ and let it *generalize* across
 states. This chapter is the first where the clean contraction story of Chapters 1–4
-breaks. Two results frame it. On-policy, semi-gradient TD still converges — but to a
-*projected* fixed point whose error is the representation's projection error,
-amplified by $1/(1-\discount)$: **approximation changes the fixed point itself**.
-Off-policy, the same update can **diverge**. The combination that breaks is named the
-**deadly triad** — function approximation, bootstrapping, and off-policy training —
-and Baird's counterexample is its sharpest witness.
+breaks. Two results frame it, both for linear models. On-policy, semi-gradient TD still
+converges — but to a *projected* fixed point whose error is at most
+$1/\sqrt{1-\discount^2}$ times the representation's projection error: **approximation
+changes the fixed point itself**. Off-policy, the same update can **diverge**. The
+combination that breaks is named the **deadly triad** — function approximation,
+bootstrapping, and off-policy training — and Baird's counterexample is its sharpest
+witness.
 
 <NoteBox title="Chapter 5 — at a glance">
 **Goal.** Define linear value-function approximation and the semi-gradient TD update;
@@ -47,22 +48,24 @@ diverges, on Baird's counterexample.
 point of a $\discount$-contraction. With approximation it is replaced by the fixed
 point of $\Pi\bellman^\policy$ — the Bellman operator followed by a **projection**
 back onto the representable subspace. On-policy, that projection is nonexpansive in
-the right norm and the composition stays a contraction; off-policy, the projection is
-taken in the *wrong* norm and the composition can expand. The discount that
-guaranteed convergence in Chapter 1 is no longer enough on its own.
+the right norm, the composition stays a contraction, and the semi-gradient step is
+stable. Off-policy, the guarantee can fail in two ways: the composition can expand, or it
+is harmless and the semi-gradient step itself is unstable, as in Baird's counterexample.
+The discount that guaranteed convergence in Chapter 1 is no longer enough on its own.
 </NoteBox>
 
 ## Linear approximation and semi-gradient TD
 
 Replace the table $V \in \R^{\statespace}$ with a parametric $V_\theta$. We focus on
-the **linear** case, where a feature map $\phi:\statespace\to\R^d$ ($d \ll
-\lvert\statespace\rvert$) gives
+the **linear** case, where a feature map $\phi:\statespace\to\R^d$ (typically with
+$d \ll \lvert\statespace\rvert$) gives
 $$
 V_\theta(s) = \theta^\top \phi(s), \qquad \theta \in \R^d .
 $$
-The representable value functions form a $d$-dimensional subspace
+The representable value functions form the subspace
 $\{\Phi\theta : \theta\in\R^d\}$ of $\R^{\statespace}$, where $\Phi$ stacks the
-feature rows. Learning now adjusts $\theta$, and a value learned at one state
+feature rows. Its dimension is $d$ when the columns of $\Phi$ are linearly
+independent. Learning now adjusts $\theta$, and a value learned at one state
 *moves* the values of all states sharing features — generalization, the whole point.
 
 <Theorem kind="definition" n="5.1" name="Semi-gradient TD(0)" id="ch05:def:semigrad">
@@ -74,13 +77,14 @@ $$
 $$
 It is called **semi**-gradient because it treats the bootstrap target
 $\discount\,\theta^\top\phi(S_{t+1})$ as fixed — it does *not* differentiate the
-target with respect to $\theta$, so the update is not the true gradient of any fixed
-objective.
+target with respect to $\theta$, so in general the update is not the gradient of any
+fixed objective.
 </Theorem>
 
-That last point is the crux of the chapter.<MarginNote variant="warning" label="Not a gradient">$\phi(S_t)$ is the gradient of $V_\theta(S_t)$ only; the bootstrap target also depends on $\theta$. Semi-gradient TD drops that dependence, so it is not gradient descent on any fixed loss.</MarginNote> A true-gradient method on a fixed loss
-cannot diverge to infinity; semi-gradient TD can, because the "target" it descends
-toward moves with $\theta$.
+That last point is the crux of the chapter.<MarginNote variant="warning" label="Not a gradient">$\phi(S_t)$ is the gradient of $V_\theta(S_t)$ only; the bootstrap target also depends on $\theta$. Semi-gradient TD drops that dependence, so in general it is not gradient descent on any fixed loss.</MarginNote> Gradient descent on a fixed smooth
+loss, with small enough steps, never increases that loss. Semi-gradient TD has in general
+no such loss to hold it back, because the "target" it moves toward moves with $\theta$,
+and its weights can grow without bound.
 
 ## The projected Bellman operator
 
@@ -89,11 +93,12 @@ Where does semi-gradient TD converge, when it does? Not to $\bellman^\policy V_\
 $\theta$. The update implicitly **projects** it back.
 
 <Theorem kind="definition" n="5.2" name="Projection and the TD fixed point" id="ch05:def:projection">
-Let $\mu$ be a distribution over states and $\langle x,y\rangle_\mu = \sum_s
-\mu(s)x(s)y(s)$ the weighted inner product, with norm $\norm{\cdot}_\mu$. The
-**projection** $\Pi_\mu$ maps a value function to the nearest representable one,
-$\Pi_\mu x = \arg\min_{\theta}\norm{\Phi\theta - x}_\mu$. The **TD fixed point** is the
-$V_\theta$ satisfying
+Let $\mu$ be a distribution over states, positive at every state, and
+$\langle x,y\rangle_\mu = \sum_s \mu(s)x(s)y(s)$ the weighted inner product, with norm
+$\norm{\cdot}_\mu$. The **projection** $\Pi_\mu$ maps a value function to the nearest
+representable one,
+$\Pi_\mu x = \Phi\hat\theta$ with $\hat\theta \in \argmin_{\theta}\norm{\Phi\theta - x}_\mu$.
+The **TD fixed point** is the $V_\theta$ satisfying
 $$
 V_\theta = \Pi_\mu\,\bellman^\policy V_\theta ,
 $$
@@ -101,21 +106,44 @@ the fixed point of the composed **projected Bellman operator** $\Pi_\mu\bellman^
 </Theorem>
 
 Semi-gradient TD is a stochastic-approximation scheme (Chapter 4) for this fixed
-point: in expectation, under the state-visitation distribution $\mu$ its update
-drives $\theta$ toward $\Pi_\mu\bellman^\policy V_\theta$. Whether that iteration
-converges hinges entirely on whether $\Pi_\mu\bellman^\policy$ is a contraction —
-which depends on $\mu$.
+point. Let $P_\policy$ and $\reward_\policy$ be the transition matrix and the expected
+rewards under $\policy$ (Chapter 1), and let $D_\mu = \diag(\mu)$. When the updated states
+are drawn from $\mu$ and the actions from $\policy$, the averaged update is
+$$
+\begin{aligned}
+\theta &\;\leftarrow\; \theta + \alpha\,(b - A_\mu\theta), \\
+A_\mu &= \Phi^\top D_\mu (I - \discount P_\policy)\Phi, \\
+b &= \Phi^\top D_\mu\,\reward_\policy .
+\end{aligned}
+$$
+If the actions come from a behaviour policy instead, multiply each update by the importance
+ratio of Chapter 3, the probability of the chosen action under $\policy$ divided by its
+probability under the behaviour policy. Under the coverage assumption made there, the
+averaged update is then the same.
+
+The TD fixed point solves $A_\mu\theta = b$. Whether the iteration gets there is
+decided by the eigenvalues of $A_\mu$. Suppose that the columns of $\Phi$ are linearly
+independent. Then, for all small enough $\alpha$, the averaged iteration converges to one
+and the same limit from every start exactly when **every eigenvalue of $A_\mu$ has positive
+real part**. (With dependent columns some weight directions do not change $V_\theta$. Each
+of them adds a zero eigenvalue, which can be ignored.) The condition holds whenever
+$\Pi_\mu\bellman^\policy$ is a contraction in $\norm{\cdot}_\mu$ with some factor
+$\kappa < 1$, because then $x^\top A_\mu x \ge (1-\kappa)\norm{\Phi x}_\mu^2$ for every $x$. A
+contraction in another norm is not enough, as Baird's counterexample shows below. Both
+properties depend on $\mu$.
 
 ## When it works: on-policy convergence
 
 <Theorem kind="proposition" n="5.1" name="On-policy convergence and the projection-error bound" id="ch05:prop:onpolicy">
-Let $\mu$ be the **on-policy** stationary distribution of $\policy$ (so $\mu^\top
-P_\policy = \mu^\top$). Then $\bellman^\policy$ is a $\discount$-contraction in
-$\norm{\cdot}_\mu$, and $\Pi_\mu$ is nonexpansive in $\norm{\cdot}_\mu$, so
-$\Pi_\mu\bellman^\policy$ is a $\discount$-contraction with a unique fixed point
-$V_{\theta^\star}$. Its error is the projection error, amplified by the horizon:
+Let $\mu$ be the **on-policy** stationary distribution of $\policy$ (so
+$\mu^\top P_\policy = \mu^\top$), positive at every state. Then $\bellman^\policy$ is a
+$\discount$-contraction in $\norm{\cdot}_\mu$, and $\Pi_\mu$ is nonexpansive in
+$\norm{\cdot}_\mu$, so $\Pi_\mu\bellman^\policy$ is a $\discount$-contraction with a unique
+fixed point $V_{\theta^\star}$. If the columns of $\Phi$ are linearly independent, the
+averaged semi-gradient iteration converges to $\theta^\star$ from every start, for all
+small enough $\alpha$. The error of the fixed point is bounded by the projection error:
 $$
-\norm{V_{\theta^\star} - \valuefn_\policy}_\mu \;\le\; \frac{1}{1-\discount}\,
+\norm{V_{\theta^\star} - \valuefn_\policy}_\mu \;\le\; \frac{1}{\sqrt{1-\discount^2}}\,
 \norm{\Pi_\mu \valuefn_\policy - \valuefn_\policy}_\mu .
 $$
 </Theorem>
@@ -139,55 +167,99 @@ Since $\bellman^\policy x - \bellman^\policy y = \discount P_\policy(x-y)$, this
 $\norm{\bellman^\policy x - \bellman^\policy y}_\mu \le \discount\norm{x-y}_\mu$.
 **(ii)** $\Pi_\mu$ is an orthogonal projection in $\langle\cdot,\cdot\rangle_\mu$,
 hence nonexpansive. So $\Pi_\mu\bellman^\policy$ is a $\discount$-contraction and has a
-unique fixed point $V_{\theta^\star}$ (Banach, Ch. 1). For the bound, since
-$\bellman^\policy\valuefn_\policy = \valuefn_\policy$ we have $\Pi_\mu\valuefn_\policy =
-\Pi_\mu\bellman^\policy\valuefn_\policy$, so
+unique fixed point $V_{\theta^\star}$ (Banach, Ch. 1). It also follows that
+$x^\top A_\mu x \ge (1-\discount)\norm{\Phi x}_\mu^2 > 0$ for $x \neq 0$ when the columns of
+$\Phi$ are linearly independent. Every eigenvalue of $A_\mu$ then has positive real part,
+which is the convergence condition above. For the bound, since
+$\bellman^\policy\valuefn_\policy = \valuefn_\policy$ we have
+$\Pi_\mu\valuefn_\policy = \Pi_\mu\bellman^\policy\valuefn_\policy$, so
 $$
 \norm{V_{\theta^\star} - \Pi_\mu\valuefn_\policy}_\mu
 = \norm{\Pi_\mu\bellman^\policy V_{\theta^\star} - \Pi_\mu\bellman^\policy\valuefn_\policy}_\mu
 \le \discount\norm{V_{\theta^\star} - \valuefn_\policy}_\mu .
 $$
-With the triangle inequality $\norm{V_{\theta^\star}-\valuefn_\policy}_\mu \le
-\norm{V_{\theta^\star}-\Pi_\mu\valuefn_\policy}_\mu + \norm{\Pi_\mu\valuefn_\policy -
-\valuefn_\policy}_\mu$, substitute and solve to get the stated bound. $\qquad\blacksquare$
+The function $V_{\theta^\star} - \Pi_\mu\valuefn_\policy$ is representable, and the
+projection error $\Pi_\mu\valuefn_\policy - \valuefn_\policy$ is orthogonal to every
+representable function in $\langle\cdot,\cdot\rangle_\mu$. By the Pythagorean theorem
+$$
+\begin{aligned}
+\norm{V_{\theta^\star}-\valuefn_\policy}_\mu^2
+&= \norm{V_{\theta^\star}-\Pi_\mu\valuefn_\policy}_\mu^2 + \norm{\Pi_\mu\valuefn_\policy - \valuefn_\policy}_\mu^2 \\
+&\le \discount^2\norm{V_{\theta^\star}-\valuefn_\policy}_\mu^2 + \norm{\Pi_\mu\valuefn_\policy - \valuefn_\policy}_\mu^2 ,
+\end{aligned}
+$$
+and solving for the left-hand side gives the stated bound. $\qquad\blacksquare$
 </Theorem>
 
 Two readings. First, **convergence is conditional**: it rests on $\mu$ being the
-on-policy distribution, the one fact that makes $P_\policy$ nonexpansive.<MarginNote variant="note" label="The load-bearing assumption">Everything hangs on $\mu^\top P_\policy = \mu^\top$. Train on data drawn from any *other* distribution and step (i) fails — $P_\policy$ may expand, and the contraction is gone.</MarginNote> Second,
-**the fixed point moved**: even at convergence the error is the projection error
-$\norm{\Pi_\mu\valuefn_\policy - \valuefn_\policy}_\mu$ — what the feature space cannot
-represent — blown up by $1/(1-\discount)$. With a table the projection error is zero
-and we recover $\valuefn_\policy$ exactly; with a poor feature space the fixed point
-can be far from $\valuefn_\policy$. Tsitsiklis and Van Roy
-<Cite key="tsitsiklis1997analysis" /> established exactly this convergence and bound
-for on-policy linear TD.
+on-policy distribution, the one fact that makes $P_\policy$ nonexpansive.<MarginNote variant="note" label="The load-bearing assumption">Step (i) needs $\mu^\top P_\policy = \mu^\top$. For any other positive $\mu$, $\norm{P_\policy}_\mu > 1$, and far from on-policy the contraction can be lost.</MarginNote> Second,
+**the fixed point moved**: even at convergence an error can remain. It is at least the
+projection error $\norm{\Pi_\mu\valuefn_\policy - \valuefn_\policy}_\mu$ — what the feature
+space cannot represent — and at most $1/\sqrt{1-\discount^2}$ times as large. With a table
+the projection error is zero and we recover $\valuefn_\policy$ exactly; with a poor feature
+space the fixed point can be far from $\valuefn_\policy$.
+
+The proposition is about the averaged iteration.
+<Cite key="tsitsiklis1997analysis" /> proved that the sampled algorithm converges with
+probability one along a single trajectory. Their Theorem 1 assumes an irreducible,
+aperiodic chain, linearly independent features, and positive nonincreasing step sizes with
+$\sum_t \alpha_t = \infty$ and $\sum_t \alpha_t^2 < \infty$. It states the error bound with
+the larger constant $1/(1-\discount)$; a footnote of the paper gives the sharper one. In an
+episodic task, such as the companion's random walk, $\mu$ and $P_\policy$ are restricted to
+the non-terminal states. Then $\mu(s)$ is the share of visits to state $s$,
+$\mu^\top P_\policy \le \mu^\top$ in every component, and the proof goes through. The second
+line of step (i) holds because the row sums of $P_\policy$ are at most $1$ (set $x = 0$ at
+the terminal states), and the last line holds with $\le$.
 
 ## The deadly triad
 
-Proposition 5.1 needed all three of its ingredients to be benign. Drop the on-policy
-assumption and the guarantee collapses. The instability requires the **conjunction**
-of three elements, each harmless alone — the **deadly triad** <Cite key="sutton2018rl" />:
+Proposition 5.1 rests on the on-policy assumption. Drop it and the guarantee
+collapses. For linear models the instability requires the **conjunction** of three
+elements, each harmless alone — the **deadly triad** <Cite key="sutton2018rl" />:
 
-1. **Function approximation** — a value model with fewer parameters than states.
+1. **Function approximation** — a parametric value model in which an update at one state
+   changes the values of other states.
 2. **Bootstrapping** — TD/DP targets that reuse current estimates (vs. Monte Carlo's
    full returns).
 3. **Off-policy training** — updating from a distribution other than the policy's own.
 
-Any *two* are safe: tabular off-policy bootstrapping is Q-learning (Chapter 4,
-convergent); on-policy bootstrapping with approximation is Proposition 5.1; Monte
-Carlo with approximation and off-policy data is a genuine gradient method and is
-stable. All *three* together can make $\Pi_\mu\bellman^\policy$ — now with $\mu$ the
-*wrong* (off-policy) distribution — an expansion, and the parameters diverge to
-infinity. Baird <Cite key="baird1995residual" /> built the canonical witness.
+With a *linear* model any two are safe. Tabular off-policy bootstrapping is Q-learning
+(Chapter 4, convergent). On-policy bootstrapping with approximation is Proposition 5.1.
+Monte Carlo with approximation and off-policy data is stochastic gradient descent on a
+fixed loss. It is stable for small steps when the importance-weighted returns have finite
+variance. The restriction to linear models matters: with a nonlinear model even *on-policy*
+TD(0) can diverge. Section X of <Cite key="tsitsiklis1997analysis" /> constructs an example
+with three states and one parameter. The authors call its model somewhat contrived, and they
+leave open whether divergence can occur with neural networks.
+
+All *three* together can give $A_\mu$ — now with $\mu$ an off-policy distribution — an
+eigenvalue with negative real part, and the parameters diverge to infinity. This happens in
+two ways:
+
+- **The projected operator expands.** Take two states with values $\theta$ and $2\theta$ and
+  zero reward. State 1 always moves to state 2. State 2 returns to itself with probability
+  $1-\varepsilon$, and otherwise the episode ends. If both states are updated equally often,
+  one exact projected backup multiplies $\theta$ by $\discount(6-4\varepsilon)/5$. For
+  $\discount > 5/(6-4\varepsilon)$ even exact projected value iteration diverges (Tsitsiklis
+  and Van Roy's counterexample, Sutton &amp; Barto Example 11.1).
+- **The projected operator is harmless, but the semi-gradient step is unstable.**
+  <Cite key="baird1995residual" /> built the canonical witness.
 
 <Theorem kind="example" n="5.1" name="Baird's counterexample" id="ch05:ex:baird">
 Seven states, a linear feature map of dimension eight, and **zero reward
 everywhere** — so $\valuefn_\policy = 0$ is trivially representable ($\theta = 0$).
-The target policy always takes the "solid" action (to the seventh state); the
-behaviour policy explores all states (off-policy). Off-policy semi-gradient TD with
-uniform state weighting applies a linear update $\theta_{k+1} = (I + \alpha A)\theta_k$
-whose matrix $A$ has an eigenvalue with positive real part. The weights **diverge
-geometrically** even though a perfect, zero-error solution sits at the origin.
+State $i \le 6$ has the value $2\theta_i + \theta_8$, and state $7$ has the value
+$\theta_7 + 2\theta_8$. The target policy always takes the "solid" action (to the seventh
+state); the behaviour policy explores all states (off-policy). The seven feature vectors are
+linearly independent, so the features represent *every* value function, $\Pi_\mu$ is the
+identity, and $\Pi_\mu\bellman^\policy = \bellman^\policy$ is a $\discount$-contraction in the
+sup norm. The semi-gradient step is unstable all the same. With uniform state weighting and
+the successors of the target policy, one sweep over the states applies the linear update
+$\theta_{k+1} = (I + \alpha A)\theta_k$ with $A = -7A_\mu$ (a sum over the seven states
+instead of an average). This matrix has an eigenvalue with positive real part exactly when
+$\discount > 15/17 \approx 0.88$. At $\discount = 0.99$ the largest eigenvalue is $1.67$, and
+from almost every start the weights **diverge geometrically** even though a perfect,
+zero-error solution sits at the origin.
 </Theorem>
 
 <Figure
@@ -199,43 +271,50 @@ geometrically** even though a perfect, zero-error solution sits at the origin.
 />
 
 The lesson is not that approximation is hopeless but that the *interaction* is what
-bites: the projected operator's contraction was an on-policy privilege, and
-off-policy data revokes it. The next chapter's engineering — target networks and
-replay — exists precisely to tame this instability well enough to train deep
-off-policy value functions in practice.
+bites: the stability of the averaged update was an on-policy privilege, and off-policy
+data revokes it. The next chapter's engineering makes deep off-policy value functions
+trainable in practice. Of its two devices the target network acts on this instability,
+though it does not cure every case. Replay addresses a different problem, correlated data.
 
 ## Beyond semi-gradient: LSTD and true-gradient methods
 
 Two routes around the difficulty are worth naming. **Least-squares TD** (LSTD) solves
-the linear TD fixed-point equations directly: accumulate $A = \sum_t \phi(S_t)\big(
-\phi(S_t) - \discount\phi(S_{t+1})\big)^\top$ and $b = \sum_t \phi(S_t)R_{t+1}$, then
-set $\theta^\star = A^{-1}b$ — no step size, far more sample-efficient per datum,
-converging to the same on-policy fixed point as Proposition 5.1. **Gradient-TD**
-methods (GTD, TDC) instead descend a true objective (the projected Bellman error),
-restoring convergence *even off-policy* at the cost of a second set of weights. Both
-are the subject of the roadmap's extension; LSTD appears in the companion.
+the linear TD fixed-point equations directly: accumulate
+$A = \sum_t \phi(S_t)\big(\phi(S_t) - \discount\phi(S_{t+1})\big)^\top$ and
+$b = \sum_t \phi(S_t)R_{t+1}$, then set $\theta^\star = A^{-1}b$ — no step size, far more
+sample-efficient per datum, converging to the same on-policy fixed point as Proposition 5.1.
+**Gradient-TD** methods instead descend a true objective: GTD the squared norm of the expected TD update
+<Cite key="sutton2008convergent" />, GTD2 and TDC the projected Bellman error
+<Cite key="sutton2009fast" />. With linear features this restores convergence *even
+off-policy*, at the cost of a second set of weights. Both routes are the subject of the
+roadmap's extension; LSTD appears in the companion.
 
 ## The dynamic-programming bridge
 
 Function approximation is the first crack in the contraction spine. Chapters 1–4
 chased the unique fixed point of a $\discount$-contraction; here the object becomes
-$\Pi_\mu\bellman^\policy$, and its fixed point both *moves* (by the projection error)
-and, off-policy, may not *exist* as a stable limit at all. Two bridges forward:
+$\Pi_\mu\bellman^\policy$, and its fixed point both *moves* (Proposition 5.1 bounds how
+far) and, off-policy, may not *exist* as a stable limit at all. Two bridges forward:
 
-- **To control (LQR, Ch. 13).** The linear-quadratic regulator is the lucky case
-  where the optimal value is *exactly* quadratic — representable with zero projection
-  error — so the approximation never bites and the Riccati recursion converges
-  cleanly. Most of control's tractable cases are exactly this: a function class the
-  true value lives inside.
+- **To control (LQR, Ch. 13).** The linear-quadratic regulator is the lucky case: the
+  Bellman optimality operator maps quadratic functions to quadratic functions. Value
+  iteration can therefore be carried out exactly on a matrix, with no projection and no
+  semi-gradient step. This is the Riccati recursion, and it converges when the system is
+  stabilizable and the cost detects every unstable mode (Theorem 13.2). That the optimal
+  value is *exactly* quadratic would not be enough on its own: in Baird's counterexample
+  the true value is representable too. Most of control's tractable cases are like LQR: a
+  function class that the Bellman operator maps into itself, on which it can be applied
+  exactly.
 - **To deep RL (Week 6).** DQN keeps bootstrapping, off-policy data, and a (nonlinear)
-  approximator — the full triad — and survives by *engineering* the instability down:
-  a slowly-updated target network freezes the bootstrap target, and experience replay
-  decorrelates and re-weights the update distribution toward something tamer.
+  approximator — the full triad — and copes by *engineering*. A slowly-updated target
+  network holds the bootstrap target fixed for a while. Experience replay averages over
+  many past transitions and decorrelates them; it does not make the data on-policy, because
+  those transitions come from older policies.
 
 ## What's next
 
-- **Week 6** builds DQN: the replay buffer and target network as direct
-  countermeasures to the deadly triad, scaling approximate value learning to pixels.
+- **Week 6** builds DQN: a target network against the moving bootstrap target and a replay
+  buffer against correlated data, scaling approximate value learning to pixels.
 
 ## Exercises
 
@@ -259,11 +338,12 @@ and, off-policy, may not *exist* as a stable limit at all. Two bridges forward:
    <summary>Solution</summary>
 
    $\bellman^\policy$ is a $\discount$-contraction in $\norm{\cdot}_\mu$ because
-   $P_\policy$ is nonexpansive under the stationary $\mu$ (Jensen + $\mu^\top P_\policy
-   = \mu^\top$); $\Pi_\mu$ is nonexpansive as an orthogonal projection; the composition
-   is a $\discount$-contraction. The bound follows from $\Pi_\mu\valuefn_\policy =
-   \Pi_\mu\bellman^\policy\valuefn_\policy$ and the triangle inequality, as in the proof
-   above.
+   $P_\policy$ is nonexpansive under the stationary $\mu$ (Jensen +
+   $\mu^\top P_\policy = \mu^\top$); $\Pi_\mu$ is nonexpansive as an orthogonal projection;
+   the composition is a $\discount$-contraction. The bound follows from
+   $\Pi_\mu\valuefn_\policy = \Pi_\mu\bellman^\policy\valuefn_\policy$ and the Pythagorean
+   theorem in $\norm{\cdot}_\mu$, as in the proof above. The triangle inequality alone gives
+   only the weaker constant $1/(1-\discount)$.
    </details>
 
 3. **(Compute)** In Baird's setup the update is $\theta_{k+1} = (I + \alpha A)\theta_k$.
@@ -272,10 +352,13 @@ and, off-policy, may not *exist* as a stable limit at all. Two bridges forward:
    <details>
    <summary>Solution</summary>
 
-   Divergence occurs iff $I + \alpha A$ has spectral radius $> 1$, i.e. $A$ has an
-   eigenvalue with positive real part (for small $\alpha>0$, $\rho(I+\alpha A)>1$
-   exactly then). Shrinking $\alpha$ only slows the geometric blow-up; it cannot flip
-   the sign of the unstable eigenvalue. The companion computes $A$'s spectrum.
+   An eigenvalue $\lambda$ of $A$ gives the eigenvalue $1+\alpha\lambda$ of $I+\alpha A$,
+   and $\lvert 1+\alpha\lambda\rvert^2 = 1 + 2\alpha\,\mathrm{Re}\,\lambda + \alpha^2\lvert\lambda\rvert^2$.
+   If $\mathrm{Re}\,\lambda > 0$ this exceeds $1$ for every $\alpha > 0$, and the iteration
+   diverges from almost every start. The same holds for a non-zero $\lambda$ on the
+   imaginary axis. Shrinking $\alpha$ only slows the geometric blow-up; it cannot flip the
+   sign of $\mathrm{Re}\,\lambda$. The companion computes $A$'s spectrum: at
+   $\discount = 0.99$ the largest eigenvalue is $1.67$.
    </details>
 
 4. **(Implement)** Verify on the companion that on-policy semi-gradient TD converges
@@ -285,21 +368,24 @@ and, off-policy, may not *exist* as a stable limit at all. Two bridges forward:
    <summary>Solution</summary>
 
    See `experiments/python/week05/test_fa.py`: on-policy semi-gradient TD with
-   tabular-complete features matches `dp.policy_evaluation` within a sampling tolerance
-   and keeps bounded weights; Baird's off-policy update grows the weight norm without
-   bound (the divergence the figure plots).
+   tabular-complete features matches `dp.policy_evaluation` to within $0.05$ and keeps
+   bounded weights (its constant step leaves a small offset, which does not shrink with more
+   episodes); Baird's off-policy update grows the weight norm without bound (the divergence
+   the figure plots).
    </details>
 
 5. **(Extend)** Implement LSTD and confirm it recovers the same on-policy fixed point
-   as semi-gradient TD (and $\valuefn_\policy$ exactly when the features are
-   tabular-complete).
+   as semi-gradient TD. What does it return on finite data when the features are
+   tabular-complete?
    <details>
    <summary>Solution</summary>
 
    LSTD solves $A\theta = b$ with $A = \sum_t\phi(S_t)(\phi(S_t)-\discount\phi(S_{t+1}))^\top$,
-   $b=\sum_t\phi(S_t)R_{t+1}$; its solution is the TD fixed point. With tabular-complete
-   features the projection error is zero and $\theta^\star$ reproduces $\valuefn_\policy$,
-   which the companion's `lstd` asserts against the Week-1 linear solve.
+   $b=\sum_t\phi(S_t)R_{t+1}$; as the data grow, its solution converges to the TD fixed
+   point. With tabular-complete features and finite data it gives the exact values of the
+   *empirical* chain, whose transition probabilities and mean rewards are the observed ones.
+   These values tend to $\valuefn_\policy$ as the data grow. The companion checks both
+   statements.
    </details>
 
 ## Companion code
@@ -313,14 +399,18 @@ natural deferred showcase that lacks an exact oracle.)
 
 - **`fa.py`** — linear `semi_gradient_td` (constant step size with Polyak–Ruppert
   averaging) and `lstd` for a generic `(P, R, policy)` with an arbitrary feature
-  matrix $\Phi$. Pure NumPy.
+  matrix $\Phi$, plus `projection_matrix` and `expected_td_update`, which build $\Pi_\mu$,
+  $A_\mu$ and $b$ from a known chain. Pure NumPy.
 - **`baird.py`** — Baird's seven-state counterexample: builds the feature matrix and
   the off-policy expected-update matrix $A$, iterates to divergence, and (with
   `--plot`) renders the committed divergence figure.
-- **`test_fa.py`** — mathematical-correctness tests: on-policy semi-gradient TD
-  converges to the analytic $\valuefn_\policy$ (and stays bounded); LSTD recovers
-  $\valuefn_\policy$ with tabular-complete features; and Baird's off-policy update
-  diverges (the weight norm grows without bound while $A$ has an unstable eigenvalue).
+- **`test_fa.py`** — mathematical-correctness tests. On-policy: semi-gradient TD
+  comes close to the analytic $\valuefn_\policy$ with tabular-complete features (and stays
+  bounded); TD and LSTD come close to the projected fixed point with reduced features; the
+  bound of Proposition 5.1 holds and is attained. Off-policy: Baird's update diverges for
+  $\discount > 15/17$ although $\Pi_\mu = I$, transitions sampled from a behaviour policy
+  reproduce this only with the importance ratio, and the two-state projected operator expands.
+  On-policy TD also diverges for the nonlinear model of Tsitsiklis and Van Roy.
 
 ```bash
 # core algorithms + correctness tests (pure NumPy, no Gymnasium needed)

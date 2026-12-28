@@ -7,8 +7,9 @@
 # two implementations are parity-locked without runtime cross-calls (STYLE.md §8).
 # LQR is exact dynamic programming: the finite-horizon backward Riccati recursion is
 # Chapter 1's value iteration on a quadratic value function, and the infinite-horizon
-# gain solves an algebraic Riccati equation (`are`, ControlSystems). The module also
-# reproduces Doyle's 1978 example: LQG forfeits LQR's guaranteed gain margin.
+# gain solves an algebraic Riccati equation (`are`, ControlSystems). The module also gives
+# the guaranteed margins of the discrete-time LQR loop and reproduces Doyle's 1978
+# example: LQG forfeits LQR's guaranteed gain margin.
 #
 # References: Lewis, Vrabie & Syrmos, *Optimal Control*, 3rd ed.; Bertsekas, *Dynamic
 # Programming and Optimal Control*, Vol. I; Doyle (1978), "Guaranteed Margins for LQG
@@ -115,6 +116,22 @@ Max modulus of `eig(M)` — discrete-time stability iff < 1 (Schur).
 """
 spectral_radius(M::AbstractMatrix) = maximum(abs.(eigvals(M)))
 
+"""
+    discrete_lqr_margins(B, R, P) -> (beta_lo, beta_hi, phase)
+
+Guaranteed margins of a discrete LQR loop with one input. With
+`alpha^2 = R / (R + B^T P B)`, the loop `A - beta B K` is Schur for every
+`1/(1 + alpha) < beta < 1/(1 - alpha)` and for every phase shift `beta = exp(i theta)`
+with `|theta| < phase = 2 asin(alpha / 2)` radians (Prop. 13.1(ii)). These bounds hold for
+every plant with this `alpha`; the exact margins of one loop can be wider.
+"""
+function discrete_lqr_margins(B::AbstractMatrix, R::AbstractMatrix, P::AbstractMatrix)
+    size(B, 2) == 1 ||
+        throw(ArgumentError("the bound is for a single input, got $(size(B, 2)) inputs"))
+    alpha = sqrt(R[1, 1] / (R + B' * P * B)[1, 1])
+    return 1 / (1 + alpha), 1 / (1 - alpha), 2 * asin(alpha / 2)
+end
+
 # --- Doyle (1978): LQG has no guaranteed margins --------------------------------
 
 """
@@ -134,8 +151,9 @@ end
 
 LQR gain `K` and Kalman gain `L` for Doyle's example. Cost `Q = q [[1,1],[1,1]]`,
 `R = 1`; process noise `W = sigma [[1,1],[1,1]]`, measurement noise `V = 1`. Large
-`q` / `sigma` drive the LQG gain margin to zero, while the LQR loop keeps its
-guaranteed `[1/2, inf)` margin (Prop. 13.1).
+`q` / `sigma` drive the LQG gain margin to zero, while the LQR loop keeps the guaranteed
+`(1/2, inf)` margin of continuous time (Prop. 13.1(i)). In closed form `K = f [1, 1]` with
+`f = 2 + sqrt(4 + q)` and `L = d [1, 1]^T` with `d = 2 + sqrt(4 + sigma)`.
 """
 function doyle_gains(q::Float64=1e6, sigma::Float64=1e6)
     A, B, C = doyle_plant()
@@ -165,6 +183,22 @@ function lqg_closed_loop(beta::Float64, K::AbstractMatrix, L::AbstractMatrix)
     top = hcat(A, -beta * B * K)
     bot = hcat(L * C, A - B * K - L * C)
     return vcat(top, bot)
+end
+
+"""
+    lqg_gain_interval(K, L) -> (beta_lo, beta_hi)
+
+Exact interval of gain errors `beta` for which Doyle's LQG loop is Hurwitz. With
+`K = f [1, 1]` and `L = d [1, 1]^T` the closed loop has the characteristic polynomial
+`s^4 + a s^3 + (m + 2) s^2 + (a + 2(beta - 1) d f) s + 1 + (1 - beta) d f`, where
+`a = d + f - 4` and `m = (d - 2)(f - 2)`. For `q, sigma > 0` the Routh-Hurwitz test then
+gives the two ends. The upper end is where the constant term vanishes.
+"""
+function lqg_gain_interval(K::AbstractMatrix, L::AbstractMatrix)
+    f, d = K[1, 1], L[1, 1]
+    a, m = d + f - 4, (d - 2) * (f - 2)
+    root = sqrt((a + 2 * m)^2 + 16 * m)
+    return 1 - 2 * a * m / (d * f * (a + 2 * m + root)), 1 + 1 / (d * f)
 end
 
 """

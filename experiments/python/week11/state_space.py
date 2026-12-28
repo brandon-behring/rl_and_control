@@ -49,6 +49,21 @@ def discretize_zoh(A: np.ndarray, dt: float) -> np.ndarray:
     return expm(A * dt)
 
 
+def zoh_pair(A: np.ndarray, B: np.ndarray, dt: float) -> tuple[np.ndarray, np.ndarray]:
+    """Exact zero-order-hold pair ``(A_d, B_d)`` for an input held constant over ``dt``.
+
+    ``A_d = exp(A dt)`` and ``B_d = (int_0^dt exp(A tau) dtau) B`` are the top blocks of one
+    matrix exponential, ``exp([[A, B], [0, 0]] dt) = [[A_d, B_d], [0, I]]``. No inverse of
+    ``A`` is needed, so ``A`` may be singular (as for the double integrator).
+    """
+    n, m = B.shape
+    block = np.zeros((n + m, n + m))
+    block[:n, :n] = A
+    block[:n, n:] = B
+    top = expm(block * dt)[:n]
+    return top[:, :n], top[:, n:]
+
+
 def discretize_euler(A: np.ndarray, dt: float) -> np.ndarray:
     """Forward-Euler state-transition matrix ``A_d ~= I + A * dt`` (first-order ZOH)."""
     return np.eye(A.shape[0]) + A * dt

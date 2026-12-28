@@ -19,9 +19,12 @@ Original implementation (not ported); released with the guide.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Hashable, Sequence
+from typing import TypeVar
 
 import numpy as np
+
+Key = TypeVar("Key", bound=Hashable)
 
 
 def generate_episode(
@@ -43,15 +46,21 @@ def generate_episode(
         Forced start state; if ``None``, a non-terminal state is chosen uniformly.
     max_steps : int
         Safety cap; episodic MDPs terminate almost surely well within it.
+
+    Raises
+    ------
+    RuntimeError
+        If the episode has not reached a terminal state after ``max_steps`` steps: the
+        return of a cut episode is not a sample of ``G_t``.
     """
     n_states, n_actions = R.shape
     terminal_set = set(terminals)
     nonterminal = [s for s in range(n_states) if s not in terminal_set]
     s = int(rng.choice(nonterminal)) if start is None else int(start)
     episode: list[tuple[int, int, float]] = []
-    for _ in range(max_steps):
-        if s in terminal_set:
-            break
+    while s not in terminal_set:
+        if len(episode) == max_steps:
+            raise RuntimeError(f"episode did not terminate within {max_steps} steps")
         a = int(rng.choice(n_actions, p=policy[s]))
         reward = float(R[s, a])
         episode.append((s, a, reward))
@@ -59,13 +68,18 @@ def generate_episode(
     return episode
 
 
-def _discounted_returns(episode: list[tuple[int, int, float]], gamma: float) -> list[float]:
-    """Return ``G_t`` for each step, computed backward (``G_t = r_{t+1} + gamma G_{t+1}``)."""
-    returns = [0.0] * len(episode)
+def first_visit_returns(steps: Sequence[tuple[Key, float]], gamma: float) -> dict[Key, float]:
+    """Return ``G_t`` from the first visit to each key of an episode (Chapter 3, Def. 3.1).
+
+    ``steps`` lists ``(key, reward)`` in time order; a key is a state, or a state-action
+    pair for control. The returns are computed backward (``G_t = r_{t+1} + gamma G_{t+1}``),
+    so an earlier visit overwrites a later one and the first visit is what remains.
+    """
+    returns: dict[Key, float] = {}
     g = 0.0
-    for i in range(len(episode) - 1, -1, -1):
-        g = episode[i][2] + gamma * g
-        returns[i] = g
+    for key, reward in reversed(steps):
+        g = reward + gamma * g
+        returns[key] = g
     return returns
 
 
@@ -85,20 +99,17 @@ def first_visit_mc_prediction(
     -------
     (V, counts) : tuple of ndarray
         ``V[s]`` is the mean first-visit return; ``counts[s]`` the number of episodes
-        contributing to it (states never visited keep ``V = 0``).
+        contributing to it. A state that was never visited keeps ``V = 0``, which is a
+        placeholder and not an estimate: check ``counts``.
     """
     n_states = R.shape[0]
     returns_sum = np.zeros(n_states)
     counts = np.zeros(n_states, dtype=int)
     for _ in range(n_episodes):
         episode = generate_episode(P, R, policy, terminals, rng, start=start)
-        returns = _discounted_returns(episode, gamma)
-        seen: set[int] = set()
-        for i, (s, _a, _r) in enumerate(episode):
-            if s not in seen:  # first visit only
-                seen.add(s)
-                returns_sum[s] += returns[i]
-                counts[s] += 1
+        for s, g in first_visit_returns([(s, r) for s, _a, r in episode], gamma).items():
+            returns_sum[s] += g
+            counts[s] += 1
     V = np.zeros(n_states)
     nz = counts > 0
     V[nz] = returns_sum[nz] / counts[nz]
@@ -122,7 +133,8 @@ def off_policy_mc_value(
     Every episode is forced to begin at ``start``; the importance ratio is the
     product of ``target/behavior`` over the episode's action choices. With
     ``weighted=False`` this is the (unbiased) ordinary estimator; with
-    ``weighted=True`` the (biased, lower-variance, consistent) weighted estimator.
+    ``weighted=True`` the (biased, consistent) weighted estimator, whose value stays
+    within the range of the observed returns and is 0 if every ratio is 0.
     """
     rho_g = np.empty(n_episodes)
     rhos = np.empty(n_episodes)

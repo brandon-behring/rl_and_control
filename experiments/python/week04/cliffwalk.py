@@ -7,9 +7,14 @@ ends the episode. Built in the ``dp.py`` representation so the optimal policy an
 value come from ``dp.value_iteration`` — the exact oracle the learned SARSA/Q-learning
 policies in ``test_td.py`` are checked against.
 
-The optimal (greedy) route hugs the cliff edge; an epsilon-greedy on-policy learner
-(SARSA) prefers a safer route one row up, which is the whole point of the chapter's
-on-/off-policy comparison.
+The optimal (greedy) route hugs the cliff edge. An on-policy learner (SARSA) that keeps
+exploring with a fixed ``epsilon = 0.1`` prefers a safer route one row up, which is the
+whole point of the chapter's on-/off-policy comparison. The safer route belongs to the
+fixed ``epsilon``: below about 0.016 the route along the edge is best for SARSA too.
+
+Run::
+
+    PYTHONPATH=. python experiments/python/week04/cliffwalk.py
 
 Original implementation (not ported); released with the guide.
 """
@@ -80,6 +85,17 @@ def render_policy(policy: np.ndarray, rows: int, cols: int, start: int, goal: in
     return "\n".join(" ".join(cells[r * cols : (r + 1) * cols]) for r in range(rows))
 
 
+def greedy_path(
+    P: np.ndarray, Q: np.ndarray, start: int, goal: int, max_steps: int = 100
+) -> list[int]:
+    """States that the greedy policy of ``Q`` visits from ``start`` (moves are deterministic)."""
+    path = [start]
+    while path[-1] != goal and len(path) <= max_steps:
+        s = path[-1]
+        path.append(int(np.argmax(P[s, int(np.argmax(Q[s]))])))
+    return path
+
+
 def main() -> None:
     import argparse
     import sys
@@ -88,28 +104,36 @@ def main() -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week01"))
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import dp  # noqa: E402
-    from td import q_learning, sarsa  # noqa: E402
+    from td import epsilon_greedy_fixed_point, q_learning, sarsa  # noqa: E402
 
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="SARSA and Q-learning on the cliff.")
     parser.add_argument("--rows", type=int, default=4)
     parser.add_argument("--cols", type=int, default=6)
-    parser.add_argument("--episodes", type=int, default=20000)
+    parser.add_argument("--episodes", type=int, default=12_000)
     parser.add_argument("--gamma", type=float, default=0.95)
+    parser.add_argument("--alpha", type=float, default=0.05)
+    parser.add_argument("--epsilon", type=float, default=0.1)
     args = parser.parse_args()
 
     P, R, terminals, start, goal = cliff_mdp(args.rows, args.cols)
     vi = dp.value_iteration(P, R, args.gamma)
+    q_exact = epsilon_greedy_fixed_point(P, R, args.gamma, args.epsilon)
+    fixed = {"alpha": args.alpha, "epsilon": args.epsilon}
     q_q = q_learning(
-        P, R, args.gamma, terminals, args.episodes, np.random.default_rng(0), start, glie=True
+        P, R, args.gamma, terminals, args.episodes, np.random.default_rng(0), start, **fixed
     )
     q_s = sarsa(
-        P, R, args.gamma, terminals, args.episodes, np.random.default_rng(0), start, glie=True
+        P, R, args.gamma, terminals, args.episodes, np.random.default_rng(0), start, **fixed
     )
 
-    print(f"Cliff {args.rows}x{args.cols}, gamma={args.gamma}, {args.episodes} episodes (GLIE)")
-    print(f"  optimal v_*(start)         = {vi.values[start]:.2f}")
-    print(f"  Q-learning max_a Q(start)  = {q_q[start].max():.2f}")
-    print(f"  SARSA      max_a Q(start)  = {q_s[start].max():.2f}")
+    print(
+        f"Cliff {args.rows}x{args.cols}, gamma={args.gamma}, {args.episodes} episodes, "
+        f"fixed epsilon={args.epsilon}, alpha={args.alpha}"
+    )
+    print(f"  Q-learning max_a Q(start)  = {q_q[start].max():.2f}   exact: {vi.values[start]:.2f}")
+    print(
+        f"  SARSA      max_a Q(start)  = {q_s[start].max():.2f}   exact: {q_exact[start].max():.2f}"
+    )
     print("\noptimal policy (value iteration):")
     print(render_policy(vi.policy, args.rows, args.cols, start, goal))
     print("\nQ-learning greedy policy:")

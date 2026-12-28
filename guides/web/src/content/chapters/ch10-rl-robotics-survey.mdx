@@ -3,7 +3,7 @@ week: 10
 part: foundations
 title: 'Reinforcement Learning in the Real World: A Robotics Survey'
 status: prose_only
-description: 'Where reinforcement learning has actually worked on real hardware — dexterous manipulation, legged locomotion, champion drone racing, and tokamak plasma control — and the recipe behind those successes: abundant simulation, domain randomization, and RL reserved for where models are hard or adaptation is required. The empirical case for RL, and why it sets up Part II.'
+description: 'Where reinforcement learning has actually worked on real hardware — dexterous manipulation, legged locomotion, champion drone racing, and tokamak plasma control — and what those successes have in common: training in a simulator, a way across the reality gap, and a task that is hard to optimize through a model. The empirical case for RL, and why it sets up Part II.'
 roadmap_lines: [371, 390]
 ---
 
@@ -22,24 +22,24 @@ temporal difference, deep value learning, and policy-gradient and actor-critic m
 through continuous control. This capstone asks the empirical question those chapters
 deferred: **where has reinforcement learning actually worked on real hardware, and
 what conditions made it work?** The honest answer is both encouraging and narrowing —
-a handful of genuine, high-profile successes that share a remarkably consistent
-recipe, and which together explain *when* to reach for RL and when classical control
-still wins. This is a reading-and-synthesis week: no new algorithm, a small evidence
-table, and the argument it supports.
+a handful of genuine, high-profile successes that share much of one recipe, and
+which together suggest *when* to reach for RL and when classical control still wins.
+This is a reading-and-synthesis week: no new algorithm, a small evidence table, and
+the argument it supports.
 
 <NoteBox title="Chapter 10 — at a glance">
 **Goal.** Survey the landmark real-world RL deployments; extract the common enabling
-conditions (abundant simulation, domain randomization / sim-to-real, RL where modeling
-is hard); and assemble an evidence table that makes the pattern explicit.
+conditions (a task that is hard to optimize through a model, conditions that vary,
+affordable experience); and assemble an evidence table that makes the pattern explicit.
 
 **Reading time.** ~30 minutes.
 
-**Key insight — the DP bridge.** Every success here is *model-free* RL (Part I) — yet
-each one is trained inside a **model**: a simulator, deliberately randomized. "Model-free"
-learning conquers the real world by exploiting an abundant *approximate* model and
-bridging the reality gap. That paradox is exactly the seam Part II works: when a good
-model *is* available, control theory (LQR, MPC) uses it directly rather than learning
-around it.
+**Key insight — the DP bridge.** Every system in the table is *model-free* RL (Part I)
+— yet each one was trained inside a **model**: a simulator, in most cases deliberately
+randomized. "Model-free" learning reaches the real world by exploiting an abundant
+*approximate* model and bridging the reality gap. That paradox is exactly the seam
+Part II works: when a good model *is* available, control theory (LQR, MPC) uses it
+directly rather than learning around it.
 </NoteBox>
 
 ## The cases
@@ -47,94 +47,118 @@ around it.
 **Dexterous manipulation.** OpenAI's Rubik's-Cube hand <Cite key="akkaya2019rubik" />
 trained a Shadow Hand entirely in simulation and transferred to physical hardware via
 **automatic domain randomization** (ADR) — progressively widening the distribution of
-simulated physics (friction, masses, latencies) until the real robot looked like just
-another sample. The policy solved a Rubik's cube one-handed despite never touching a
-real cube during training.
+simulated physics (friction, masses, latencies) so that the real robot would look like
+just another sample. No policy touched a real cube during training. The best one completed
+a full scramble in 2 of 10 trials when the cube reported its own face angles, and in none
+when vision had to supply them.
 
-**Legged locomotion.** The most mature success story. Lee et&nbsp;al.
+**Legged locomotion.** The most mature success story.
 <Cite key="lee2020quadruped" /> trained a blind quadruped to traverse challenging
 terrain by **teacher–student distillation**: a privileged teacher with full state
-trains a proprioception-only student deployable on hardware. Miki et&nbsp;al.
+trains a proprioception-only student deployable on hardware.
 <Cite key="miki2022locomotion" /> added exteroception, producing robust *perceptive*
-locomotion over stairs, gaps, and obstacles outdoors. Radosavovic et&nbsp;al.
+locomotion over stairs, gaps, and obstacles outdoors.
 <Cite key="radosavovic2024humanoid" /> carried the same sim-to-real recipe to a
-full-size **humanoid**, walking zero-shot in outdoor environments.<MarginNote variant="note" label="Why legs?">Contact-rich legged dynamics are exactly where analytic models are weakest and where abundant simulation is cheapest — the sweet spot for RL. It is no accident that locomotion is the densest cluster of successes.</MarginNote>
+full-size **humanoid**, walking zero-shot in outdoor environments.<MarginNote variant="note" label="Why legs?">Contact makes legged motion hard to optimize online, yet it is cheap to simulate in parallel, and a dense reward is easy to write. Locomotion is the densest cluster of successes.</MarginNote>
 
-**Agile flight.** Kaufmann et&nbsp;al. <Cite key="kaufmann2023drone" /> trained an
-RL policy that beat human world champions at physical first-person-view **drone
-racing** — a regime where split-second control at the edge of the dynamics envelope
-defeats hand-tuned controllers.
+**Agile flight.** <Cite key="kaufmann2023drone" /> trained an RL policy that beat human
+world champions at physical first-person-view **drone racing** — a regime near the limits of
+the motors, where a small deviation can end in a crash. The simulated dynamics were not
+randomized. Residual models fitted to about 50 seconds of real flight corrected them, and
+the policy was fine-tuned on the result.
 
-**Scientific and industrial control.** The standout non-locomotion case: Degrave
-et&nbsp;al. <Cite key="degrave2022tokamak" /> used deep RL to **magnetically control
-the plasma shape in a real tokamak**, coordinating dozens of control coils against
-many simultaneous constraints — a problem where accurate first-principles control is
-genuinely hard and the payoff of learned control is large.
+**Scientific and industrial control.** The standout non-locomotion case:
+<Cite key="degrave2022tokamak" /> used deep RL to **magnetically control
+the plasma shape in a real tokamak**, commanding all 19 control coils directly from one
+network. Conventional controllers are usually effective here, but they take substantial
+design effort whenever the target plasma configuration changes; the claim for RL is that
+it needs less of that effort.
 
 Human-in-the-loop methods (collecting corrective feedback during training) are an
 active frontier for precise manipulation: HIL-SERL <Cite key="luo2025precise" /> folds
 demonstrations and online human corrections into real-robot RL and reaches near-perfect
-success on precision-assembly and dual-arm tasks within 1 to 2.5 hours of training; the
-cross-cutting survey of deployed systems by Tang et&nbsp;al.
-<Cite key="tang2025survey" /> catalogues these and the recurring sim-to-real patterns.
+success on precision-assembly and dual-arm tasks, within 1 to 2.5 hours of training on
+nearly all of them. <Cite key="tang2025survey" /> survey the real-world successes of deep RL
+in robotics and describe the recurring sim-to-real patterns.
 
 ## An evidence table
 
 The roadmap's deliverable for this week is an evidence table, not code — laying the
-cases side by side exposes the shared recipe.
+cases side by side shows what they share and where they differ.
 
-| System | Task | Trained in | Real hardware | Sim-to-real / adaptation | Control baseline beaten |
+| System | Task | Trained in | Real hardware | Sim-to-real / adaptation | Compared with |
 |---|---|---|---|---|---|
-| Rubik's hand <Cite key="akkaya2019rubik" /> | dexterous manipulation | MuJoCo sim | Shadow Hand | automatic domain randomization | no prior model-based in-hand dexterity controller |
-| Quadruped <Cite key="lee2020quadruped" /> | blind rough-terrain locomotion | rigid-body sim | ANYmal | teacher–student distillation | model-based gait controllers |
-| Quadruped (wild) <Cite key="miki2022locomotion" /> | perceptive locomotion | rigid-body sim | ANYmal | proprio + exteroception, randomization | model-based perceptive control |
-| Humanoid <Cite key="radosavovic2024humanoid" /> | bipedal walking | sim | full-size humanoid | zero-shot sim-to-real | model-based whole-body control |
-| Drone racing <Cite key="kaufmann2023drone" /> | agile FPV flight | sim + identified dynamics | racing quadrotor | system identification + randomization | human world champions (and prior autonomous baselines) |
-| Tokamak <Cite key="degrave2022tokamak" /> | plasma magnetic control | physics simulator | TCV tokamak | sim-to-real on a calibrated model | conventional multi-loop controllers |
+| Rubik's hand <Cite key="akkaya2019rubik" /> | dexterous manipulation | MuJoCo sim | Shadow Hand | automatic domain randomization | manual randomization; no model-based controller was run |
+| Quadruped <Cite key="lee2020quadruped" /> | blind rough-terrain locomotion | rigid-body sim | ANYmal | randomization, teacher–student distillation | model-based gait controllers |
+| Quadruped (wild) <Cite key="miki2022locomotion" /> | perceptive locomotion | rigid-body sim | ANYmal | proprio + exteroception, randomization | the blind learned controller of Lee et al. (row above) |
+| Humanoid <Cite key="radosavovic2024humanoid" /> | bipedal walking | sim | full-size humanoid | randomization, zero-shot transfer | the manufacturer's model-based controller, mostly in simulation |
+| Drone racing <Cite key="kaufmann2023drone" /> | agile FPV flight | sim, corrected with flight data | racing quadrotor | residual dynamics and perception models from about 50 s of real flight; no dynamics randomization | human world champions; in simulation, MPC tracking, zero-shot RL and RL with domain randomization |
+| Tokamak <Cite key="degrave2022tokamak" /> | plasma magnetic control | physics simulator | TCV tokamak | targeted randomization of a calibrated simulator | none reported; the claim is less design effort |
 
 ## The empirical case for RL
 
-Read down the table and the same three conditions recur — the conditions under which
-RL is the right tool <Cite key="tang2025survey" />:
+Read down the table and three conditions recur. They are this chapter's own reading of
+the table, and they describe where RL has worked, not where it must win:
 
-1. **Model accuracy is hard.** Contact-rich locomotion, dexterous manipulation, and
-   plasma dynamics resist accurate first-principles models. RL learns from interaction
-   what is painful to derive.
-2. **Adaptation is required.** Terrain, disturbances, and hardware variation demand a
-   policy robust across conditions; **domain randomization** turns that need into a
-   training distribution the policy generalizes over.
-3. **Simulation is abundant.** Every case generates its training data in a fast,
-   parallel simulator — the millions of samples RL needs are free there and ruinously
-   expensive on hardware.
+1. **The task is hard to optimize through a model.** Each of these systems has a simulator
+   good enough to train on (for the drone, after the corrections from real flight). What is
+   hard is to use such a model *online*, because contact is non-smooth, because part of the
+   state is hidden, or because the objective spans a long horizon. Which reason applies
+   differs from system to system.
+2. **Conditions vary.** Terrain, disturbances, and hardware variation demand a policy that
+   works across conditions; **domain randomization** turns that need into a training
+   distribution. By itself this buys *robustness*, one behaviour that is good enough
+   everywhere in the range. *Adaptation* — inferring the hidden condition from recent
+   experience and changing the behaviour — needs a policy with memory.
+   <Cite key="peng2018simtoreal" /> measured the difference on a real arm that pushes a
+   puck. A memoryless policy trained without randomization failed all 10 trials. With
+   randomization it succeeded in 67% of 12, a window of the last eight steps as extra input
+   gave 70% of 20, and a recurrent policy gave 89% of 28 (small samples). In the table, the
+   hand and the three walking policies have memory; the drone and tokamak policies do not.
+3. **Experience is affordable.** For the six systems in the table this means a simulator
+   that runs in parallel, although the tokamak simulator is slow enough that its authors
+   chose a data-efficient algorithm. HIL-SERL, which is not in the table, shows the other
+   route: with demonstrations and human corrections it trained on the real robot in 1 to
+   2.5 hours for 11 of 12 tasks, and in 6 hours for a timing-belt assembly.
 
-Where these fail to hold — no faithful simulator, safety-critical systems with no
-simulation budget, or problems with good analytic models — classical and optimal
-control remain the better choice. The successes are real but *conditional*, and naming
-the conditions is the point of the survey.
+A good model does not settle the choice by itself. If the task is a tracking or regulation
+cost and the model is accurate, LQR and MPC usually optimize it at least as well as RL. If
+the real objective spans a long horizon and is split into a planner and a tracker, RL
+trained on the same nominal model can be more robust to model mismatch, because it
+optimizes the task objective directly. <Cite key="song2023reaching" /> raced one drone
+both ways: RL succeeded in 85% of the real flights, contouring control in 50%, and MPC
+tracking of a time-optimal trajectory at full thrust in none. They also cite an earlier
+study on the same track, in which tracking with a lower thrust limit succeeded in every
+reported flight but was slower, at 6.12 s per lap against 5.35 s for RL. RL's advantage is
+not a law. A later contouring controller with safety constraints and automatic tuning
+<Cite key="krinner2024mpccpp" /> reached about the same lap times and succeeded in every
+real flight, with considerable engineering effort. Nor does the lack of a faithful
+simulator rule RL out, as HIL-SERL shows. The successes are real but *conditional*, and
+naming the conditions is the point of the survey.
 
 ## The simulation paradox, and the bridge to Part II
 
 The deepest lesson is a paradox. These are triumphs of **model-free** *policy* learning
-— the deployed policy plans through no learned dynamics model — yet not one of them
-learned on hardware from scratch. Each trained inside a
-**simulator** (a model) and randomized it to cross the reality gap. Model-free RL
-conquers the physical world precisely by leaning on an abundant, deliberately imperfect
-*model*. Stated that way, the question Part II answers comes into focus: **when you
-already have a good model, why learn around it?** Control theory — Lyapunov stability,
-the LQR's closed-form optimal feedback, model predictive control's online
-re-optimization — exploits the model directly, with guarantees RL cannot offer. Part
-III then fuses the two: MPC that learns its model or cost, and RL warm-started or
-constrained by a controller. The robotics successes are where the model-free spine of
-Part I meets reality; the model-based spine of Part II is the other half of the same
-fixed point.
+— the deployed policy plans through no learned dynamics model — yet none of the six in the
+table learned on hardware. Each trained inside a **simulator** (a model). Five of the six
+randomized it to cross the reality gap, and the drone's was corrected with real flight
+data instead. In these cases model-free RL reaches the physical world by leaning on an
+abundant, approximate *model*. Stated that way, the question that Part II takes up comes
+into focus: **when you already have a good model, why learn around it?** Control theory —
+Lyapunov stability, the LQR's closed-form optimal feedback, model predictive control's
+online re-optimization — exploits the model directly, with guarantees that deep RL does
+not offer. Part III then fuses the two: MPC that learns its model or cost, and RL
+warm-started or constrained by a controller. The robotics successes are where the
+model-free spine of Part I meets reality; the model-based spine of Part II is the other
+half of the same fixed point.
 
 ## What's next
 
 - **Part II (Week 11+)** changes register from learning to **control theory**: dynamical
   systems and Lyapunov stability, the linear-quadratic regulator as the exactly-solvable
   optimal control problem (the Bellman fixed point in closed form), and model predictive
-  control as online approximate dynamic programming. The discount-contraction spine of
-  Part I reappears as the Riccati equation and the receding horizon.
+  control as online approximate dynamic programming. The Bellman fixed point of Part I
+  reappears there as the Riccati equation, without the discount that made it a contraction.
 
 ## Exercises
 
@@ -144,22 +168,26 @@ fixed point.
    <details>
    <summary>Solution</summary>
 
-   Most deployed cases satisfy all three (hard model, adaptation, abundant sim);
-   data-center cooling is the interesting partial case — a learned model substitutes for
-   a hard-to-build simulator, stretching condition 3. The exercise is to make the
-   classification explicit and defend it from the paper's methods section.
+   Data-center cooling is an instructive partial case.
+   <Cite key="lazic2018datacenter" /> call their system RL, and it had no simulator: a few
+   hours of cautious exploration on the real plant fitted a linear model, and MPC optimized
+   through that model. So experience was affordable on the plant itself (condition 3) and
+   conditions did vary (condition 2), but condition 1 failed, because the learned model
+   turned out to be easy to optimize through. The exercise is to make such a classification
+   explicit and defend it from the paper's methods section.
    </details>
 
 2. **(Derive)** From the six cases, state the three enabling conditions precisely, and
-   give a concrete robotics task that fails at least one — predicting that classical
-   control should win there.
+   give a concrete robotics task that fails at least one. What would you use there?
    <details>
    <summary>Solution</summary>
 
-   A safety-critical task with no faithful simulator and a tight real-data budget (e.g.
-   a one-off surgical manipulator) fails conditions 1 and 3: RL's sample appetite cannot
-   be met and the reality gap cannot be closed, so model-based / optimal control with
-   formal guarantees is the appropriate tool.
+   A stiff industrial arm that follows a given trajectory fails condition 1: its model is
+   accurate and the task is a tracking cost, so model-based control should win. A one-off
+   surgical manipulator with no faithful simulator and a tight real-data budget fails
+   condition 3. That rules out RL trained in a simulator, but it does not make model-based
+   control safe, because its guarantees hold for a model, and this task lacks one. The
+   first job there is to identify a model.
    </details>
 
 3. **(Extend)** Implement a tiny **domain-randomization** toy: train a policy (e.g. the
@@ -169,10 +197,25 @@ fixed point.
    <details>
    <summary>Solution</summary>
 
-   Randomizing a physics parameter each reset trains a policy over a distribution of
-   dynamics; on a held-out setting it should degrade far less than the non-randomized
-   policy, reproducing in miniature the sim-to-real mechanism every case above relies on.
-   This is the one optional code task of an otherwise reading-only week.
+   Randomizing a physics parameter each reset trains one policy for a distribution of
+   dynamics. What to expect depends on the width of that distribution, and a scalar plant
+   shows how. Take $x_{k+1} = 2x_k + b\,u_k$ with $b = 1-\delta$ or $b = 1+\delta$ equally
+   likely, the linear policy $u_k = -\lqrgain x_k$, and stage cost $x_k^2 + u_k^2$.
+
+   - *Narrow.* The gain tuned for $b = 1$ alone is $\lqrgain = (1+\sqrt5)/2 \approx 1.618$.
+     At $\delta = 0.1$, tuning the gain for the average over both plants saves only 0.2% of
+     the average cost.
+   - *Moderate.* At $\delta = 0.3$ it saves 23%. Beyond $\delta \approx 0.382$ the gain tuned
+     for $b = 1$ no longer stabilizes the weaker plant, while the randomized gain still does.
+   - *Wide.* A gain stabilizes both plants iff $1/(1-\delta) < \lqrgain < 3/(1+\delta)$. This
+     window is empty for $\delta \ge \tfrac12$, so no linear gain works, randomized or not.
+
+   So we expect a clear advantage for the randomized policy only in the middle regime. The
+   limit at $\delta = \tfrac12$ is for linear gains. A neural policy is nonlinear and not
+   bound by it, so sweep the width, let the experiment decide, and report the width with the
+   result. This is the one optional code task of an otherwise reading-only week;
+   `test_one_gain_for_two_plants_chapter_10_exercise_3` in the Week-12 companion checks the
+   scalar numbers.
    </details>
 
 4. **(Extend)** Pick one case and argue where a Part-II model-based controller (LQR or
@@ -181,8 +224,13 @@ fixed point.
    <summary>Solution</summary>
 
    The tokamak is the natural candidate: a calibrated plasma model already exists, so an
-   MPC could in principle re-optimize the coil currents online — at the cost of solving a
-   constrained optimization every control step, which is exactly what RL amortizes into a
-   fast policy. The trade is online compute and model fidelity (MPC) versus training cost
-   and the reality gap (RL) — the Part III hybrid uses both.
+   MPC can re-optimize online. For one loop this has since been done.
+   <Cite key="mele2025tcv" /> ran, on the same machine, what they report as the first
+   plasma-shape MPC on a real tokamak. It keeps the existing inner magnetic controller and
+   adjusts only the references that the shape loop sends to it. Its quadratic program has
+   48 variables and 480 constraints; on random problems of that size the solver took at
+   most 0.48 ms, against a control period of 2 ms. The cost is a constrained optimization
+   at every control step, which is exactly what RL amortizes into a fast policy. The trade
+   is online compute and model fidelity (MPC) versus training cost and the reality gap (RL)
+   — the Part III hybrid uses both.
    </details>

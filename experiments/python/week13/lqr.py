@@ -4,7 +4,8 @@ Companion to Chapter 13 (Week 13). LQR is exact dynamic programming: the finite-
 backward Riccati recursion is Chapter 1's value iteration on a quadratic value function,
 and the infinite-horizon gain solves an algebraic Riccati equation. This module builds the
 recursion, the discrete/continuous ARE gains (scipy + python-control cross-check), a
-closed-loop cost simulator, and Doyle's example showing LQG forfeits LQR's gain margin.
+closed-loop cost simulator, the guaranteed margins of the discrete-time LQR loop, and Doyle's
+example showing LQG forfeits LQR's gain margin.
 
 Run::
 
@@ -96,6 +97,21 @@ def spectral_radius(M: np.ndarray) -> float:
     return float(np.max(np.abs(np.linalg.eigvals(M))))
 
 
+def discrete_lqr_margins(B: np.ndarray, R: np.ndarray, P: np.ndarray) -> tuple[float, float, float]:
+    """Guaranteed margins ``(beta_lo, beta_hi, phase)`` of a discrete LQR loop with one input.
+
+    With ``alpha**2 = R / (R + B^T P B)``, the loop ``A - beta B K`` is Schur for every
+    ``1/(1 + alpha) < beta < 1/(1 - alpha)`` and for every phase shift ``beta = exp(i theta)``
+    with ``|theta| < phase = 2 arcsin(alpha / 2)`` radians (Prop. 13.1(ii)). These bounds hold
+    for every plant with this ``alpha``; the exact margins of one loop can be wider.
+    """
+    if B.shape[1] != 1:
+        raise ValueError(f"the bound is for a single input, got {B.shape[1]} inputs")
+    alpha = float(np.sqrt(R[0, 0] / (R + B.T @ P @ B)[0, 0]))
+    beta_hi = 1.0 / (1.0 - alpha) if alpha < 1.0 else float("inf")
+    return 1.0 / (1.0 + alpha), beta_hi, 2.0 * float(np.arcsin(alpha / 2.0))
+
+
 # --- Doyle (1978): LQG has no guaranteed margins --------------------------------
 
 
@@ -112,7 +128,9 @@ def doyle_gains(q: float = 1e6, sigma: float = 1e6) -> tuple[np.ndarray, np.ndar
 
     Cost ``Q = q [[1,1],[1,1]]``, ``R = 1``; process noise ``W = sigma [[1,1],[1,1]]``,
     measurement noise ``V = 1``. Large ``q``/``sigma`` drive the LQG gain margin to zero,
-    while the LQR loop keeps its guaranteed ``[1/2, inf)`` margin (Prop. 13.1).
+    while the LQR loop keeps the guaranteed ``(1/2, inf)`` margin of continuous time
+    (Prop. 13.1(i)). In closed form ``K = f [1, 1]`` with ``f = 2 + sqrt(4 + q)`` and
+    ``L = d [1, 1]^T`` with ``d = 2 + sqrt(4 + sigma)``.
     """
     A, B, C = doyle_plant()
     M = np.array([[1.0, 1.0], [1.0, 1.0]])
@@ -136,6 +154,20 @@ def lqg_closed_loop(beta: float, K: np.ndarray, L: np.ndarray) -> np.ndarray:
     """
     A, B, C = doyle_plant()
     return np.block([[A, -beta * B @ K], [L @ C, A - B @ K - L @ C]])
+
+
+def lqg_gain_interval(K: np.ndarray, L: np.ndarray) -> tuple[float, float]:
+    """Exact interval of gain errors ``beta`` for which Doyle's LQG loop is Hurwitz.
+
+    With ``K = f [1, 1]`` and ``L = d [1, 1]^T`` the closed loop has the characteristic polynomial
+    ``s^4 + a s^3 + (m + 2) s^2 + (a + 2(beta - 1) df) s + 1 + (1 - beta) df``, where
+    ``a = d + f - 4`` and ``m = (d - 2)(f - 2)``. For ``q, sigma > 0`` the Routh-Hurwitz test
+    then gives the two ends below. The upper end is where the constant term vanishes.
+    """
+    f, d = float(K[0, 0]), float(L[0, 0])
+    a, m = d + f - 4.0, (d - 2.0) * (f - 2.0)
+    root = float(np.sqrt((a + 2.0 * m) ** 2 + 16.0 * m))
+    return 1.0 - 2.0 * a * m / (d * f * (a + 2.0 * m + root)), 1.0 + 1.0 / (d * f)
 
 
 def gain_margin_scan(betas) -> list[tuple[float, float, float]]:
@@ -165,12 +197,19 @@ def main() -> None:
     print("discrete LQR (double integrator):")
     print(f"  gain K = {K.ravel()}")
     print(f"  closed-loop spectral radius = {spectral_radius(A - B @ K):.4f}  (Schur if < 1)")
+    beta_lo, beta_hi, phase = discrete_lqr_margins(B, R, P)
+    print(
+        f"  guaranteed margins: {beta_lo:.4f} < beta < {beta_hi:.4f}, "
+        f"phase >= {np.degrees(phase):.1f} deg (discrete time, one input)"
+    )
 
     if args.doyle:
-        print("\nDoyle (1978): LQR keeps a [1/2, inf) gain margin; LQG loses it.")
+        print("\nDoyle (1978), continuous time: LQR tolerates every beta > 1/2; LQG does not.")
         print(f"{'beta':>8}  {'LQR abscissa':>14}  {'LQG abscissa':>14}")
-        for beta, lqr, lqg in gain_margin_scan([0.5, 0.9, 1.0, 1.1, 1.5, 2.0]):
-            print(f"{beta:>8.2f}  {lqr:>14.4f}  {lqg:>14.4f}")
+        for beta, lqr, lqg in gain_margin_scan([0.5, 0.998, 0.9995, 1.0, 1.0001, 2.0]):
+            print(f"{beta:>8.4f}  {lqr:>14.4f}  {lqg:>14.4f}")
+        lqg_lo, lqg_hi = lqg_gain_interval(*doyle_gains())
+        print(f"LQG loop stable for {lqg_lo:.6f} < beta < {lqg_hi:.9f}")
 
 
 if __name__ == "__main__":

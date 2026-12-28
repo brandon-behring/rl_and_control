@@ -3,7 +3,7 @@ week: 8
 part: foundations
 title: 'Actor-Critic, GAE, PPO, and TRPO'
 status: implemented
-description: 'Turning REINFORCE into a stable, sample-reusing optimizer: actor-critic with a learned baseline, generalized advantage estimation as a bias–variance dial, and trust regions (TRPO/PPO) as step-size control in policy space. Why the clipped surrogate works, and why implementation details decide the score.'
+description: 'Turning REINFORCE into a stable, sample-reusing optimizer: actor-critic with a learned baseline, generalized advantage estimation as a bias–variance dial, and step-size control in policy space, by a trust region (TRPO) or a clipped objective (PPO). What the clip does and does not do, and why implementation details decide the score.'
 roadmap_lines: [336, 351]
 code_path: experiments/python/week08/ppo.py
 tests_path: experiments/python/week08/test_ppo.py
@@ -18,55 +18,65 @@ import MarginNote from '@brandon_m_behring/book-scaffold-astro/components/Margin
 <PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used (declared in guides/web/astro.config.mjs katexMacros):
-    \policy \valuefn \advantage \return \discount \defeq — plus preset base macros
-    \E \argmax. Critic params phi, actor params theta, TD residual delta, ratio rho,
-    clip eps, GAE lambda use stock symbols. See STYLE.md §2. No new macros. */}
+    \policy \valuefn \qfn \advantage \return \discount \defeq — plus preset base macros
+    \E \argmax. The learned critic is uppercase, V_phi (case convention, Chapter 1). Critic
+    params phi, actor params theta, TD residual delta, ratio rho, clip eps, GAE lambda use
+    stock symbols. See STYLE.md §2. No new macros. */}
 
 **Where we are.** REINFORCE (Chapter 7) was unbiased but high-variance and strictly
 on-policy: one noisy gradient step per batch of fresh trajectories, then throw the
 data away. This chapter turns it into the workhorse of modern on-policy RL by adding
 three things: a learned **critic** as the baseline (actor-critic), **generalized
-advantage estimation** to tune the advantage's bias–variance, and a **trust region**
-(TRPO/PPO) that bounds how far each update moves the policy — which is what finally
-lets a batch be reused for several epochs. The roadmap's framing is the through-line:
-**trust regions are step-size control in policy space.**
+advantage estimation** to tune the advantage's bias–variance, and a **control on the size
+of each policy step**. TRPO constrains the average KL divergence from the old policy. PPO
+clips its objective instead, which in practice lets a batch be reused for several epochs.
+The roadmap's framing is the through-line: **trust regions are step-size control in policy
+space.**
 
 <NoteBox title="Chapter 8 — at a glance">
 **Goal.** Build actor-critic from Chapter 7's advantage; derive the GAE recursion and
 its bias–variance dial; understand TRPO's constrained step and PPO's clipped surrogate
-as two ways to bound the policy update; and see why implementation details dominate
-reported performance.
+as two ways to control the size of a policy step, the first by a bound and the second by
+incentive only; and see why implementation details dominate reported performance.
 
 **Reading time.** ~35 minutes; ~55 with the proof and exercises.
 
 **Key insight — the DP bridge.** Actor-critic *is* generalized policy iteration
 (Chapter 1) with approximation: the critic is approximate policy *evaluation*, the
 gradient actor is approximate *improvement*. Policy iteration took the full greedy
-jump; here improvement is a small, **trust-region-controlled** step, because the
-advantage estimate is only trustworthy near the policy that produced the data. GAE's
+jump; here improvement is a small, **controlled** step, because the data come from the
+states that the old policy visits, and the advantages are only estimates. GAE's
 $\lambda$ is the same bias–variance dial as $n$-step TD (Chapter 4).
 </NoteBox>
 
 ## Actor-critic
 
 Chapter 7 ended with the advantage form of the policy gradient,
-$\nabla_\theta J = \E[\sum_t \nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\advantage(S_t,A_t)]$.
+$\nabla_\theta J = \E[\sum_{t<T} \discount^t\,\nabla_\theta\log\policy_\theta(A_t\mid S_t)\,\advantage(S_t,A_t)]$.
+The algorithms of this chapter usually drop the factor $\discount^t$, and so does the companion.
 **Actor-critic** makes the baseline a *learned* function: an **actor** $\policy_\theta$
-and a **critic** $\valuefn_\phi$ trained to predict returns, with the advantage
+and a **critic** $V_\phi$ trained to predict returns, with the advantage
 estimated from the critic.<MarginNote variant="note" label="GPI, learned">Actor-critic is generalized policy iteration (Ch. 1) with both halves approximated: the critic is approximate evaluation, the gradient actor approximate improvement.</MarginNote> Advantage actor-critic (A2C) updates both together — the critic by regressing
-$\valuefn_\phi$ toward the returns, the actor by ascending the score weighted by the
-critic's advantage. Konda and Tsitsiklis <Cite key="konda2000actor" /> established the
-two-timescale convergence of actor-critic with a linear critic; the critic plays the
-role of approximate policy evaluation in a sampled, function-approximated generalized
-policy iteration.
+$V_\phi$ toward the returns, the actor by ascending the score weighted by the
+critic's advantage. The critic plays the role of approximate policy evaluation in a
+sampled, function-approximated generalized policy iteration.
+
+<Cite key="konda2000actor" /> proved convergence for a related algorithm, for average cost on
+a finite MDP. Its critic learns by TD(1) and is linear in features whose span contains the
+scores of the policy, and the actor's step sizes vanish relative to the critic's. Under
+standard ergodicity and step-size conditions, the norm of the policy gradient then tends to
+zero with probability one along a subsequence, and along the whole sequence if the actor's
+parameters stay bounded. A2C with a neural critic is not covered.
 
 ## Generalized advantage estimation
 
 How should the advantage be estimated? The one-step **TD residual**
-$\delta_t = R_{t+1} + \discount\valuefn_\phi(S_{t+1}) - \valuefn_\phi(S_t)$ is itself a
-low-variance, high-bias advantage estimate; the full Monte Carlo advantage
-$\return_t - \valuefn_\phi(S_t)$ is the reverse. **Generalized advantage estimation**
-<Cite key="schulman2016gae" /> interpolates with an exponential weighting.
+$\delta_t = R_{t+1} + \discount V_\phi(S_{t+1}) - V_\phi(S_t)$ is itself an
+advantage estimate. Its variance is low, and the critic's errors bias it. The full Monte Carlo
+advantage $\return_t - V_\phi(S_t)$ has high variance, but the policy gradient that it
+gives is unbiased whatever the critic, because $V_\phi$ enters only as a baseline.
+**Generalized advantage estimation** <Cite key="schulman2016gae" /> interpolates with an
+exponential weighting.
 
 <Theorem kind="proposition" n="8.1" name="The GAE recursion" id="ch08:prop:gae">
 The generalized advantage estimator
@@ -77,9 +87,10 @@ satisfies the backward recursion
 $$
 \advantage^{\text{GAE}}_t = \delta_t + \discount\lambda\,\advantage^{\text{GAE}}_{t+1}.
 $$
-Its endpoints are $\lambda=0$, giving $\advantage_t=\delta_t$ (low variance, high bias),
-and $\lambda=1$, giving $\advantage_t=\sum_{l\ge0}\discount^l\delta_{t+l}=\return_t-\valuefn_\phi(S_t)$
-(the Monte Carlo advantage: high variance, low bias).
+Its endpoints are $\lambda=0$, giving $\advantage_t=\delta_t$, and $\lambda=1$, giving
+$\advantage_t=\sum_{l\ge0}\discount^l\delta_{t+l}=\return_t-V_\phi(S_t)$, the Monte Carlo
+advantage. The second needs an episode that runs to a terminal state, where $V_\phi=0$,
+or a task without end, with $\discount<1$ and a bounded $V_\phi$.
 </Theorem>
 
 <Theorem kind="proof">
@@ -90,11 +101,18 @@ $$
 = \delta_t + \discount\lambda\sum_{l\ge 0}(\discount\lambda)^l\delta_{t+1+l}
 = \delta_t + \discount\lambda\,\advantage^{\text{GAE}}_{t+1}.
 $$
-For $\lambda=1$, $\sum_{l\ge0}\discount^l\delta_{t+l}$ telescopes: writing
-$\delta_{t+l} = R_{t+l+1}+\discount\valuefn_\phi(S_{t+l+1})-\valuefn_\phi(S_{t+l})$, the
+For $\lambda=1$, $\sum_{l<L}\discount^l\delta_{t+l}$ telescopes: writing
+$\delta_{t+l} = R_{t+l+1}+\discount V_\phi(S_{t+l+1})-V_\phi(S_{t+l})$, the
 value terms cancel in pairs, leaving
-$\sum_{l\ge0}\discount^l R_{t+l+1} - \valuefn_\phi(S_t) = \return_t-\valuefn_\phi(S_t)$. $\qquad\blacksquare$
+$\sum_{l<L}\discount^l R_{t+l+1} + \discount^L V_\phi(S_{t+L}) - V_\phi(S_t)$.
+The middle term is zero at a terminal state, and it tends to zero as $L\to\infty$ when
+$\discount<1$ and $V_\phi$ is bounded. What remains is $\return_t-V_\phi(S_t)$. $\qquad\blacksquare$
 </Theorem>
+
+At $\lambda=1$, with returns to the end of the episode, the estimator adds no bias to the
+policy gradient, whatever the critic. At $\lambda<1$, or when the rollout is cut after $L$
+steps and the middle term of the proof stays, a bias enters, and only through the errors of
+the critic: with an exact critic there is none at any $\lambda$.
 
 The recursion is what the companion computes in one backward pass.<MarginNote variant="note" label="The same dial">$\lambda$ trades bias for variance exactly as $n$-step TD did (Chapter 4): small $\lambda$ leans on the (biased) critic, large $\lambda$ on the (noisy) sampled return. $\lambda\approx0.95$ is the common compromise.</MarginNote> Intermediate
 $\lambda$ (commonly $\approx 0.95$) usually beats both endpoints — the same lesson as
@@ -102,10 +120,14 @@ $n$-step TD, now applied to the advantage that weights the policy gradient.
 
 ## Trust regions: TRPO and PPO
 
-REINFORCE and A2C take one gradient step per batch because the advantage estimate is
-only valid *near* the policy that generated the data; a large step can collapse
-performance. The fix is to **bound the update** — to control the step size in policy
-space rather than parameter space.
+REINFORCE and A2C take one gradient step per batch, because their gradient is an average
+under the current policy, and after one step the batch belongs to an older one. Weighting
+each sample by the ratio of the new to the old action probability corrects for the actions.
+It does not correct for the states, which the batch still visits as often as the old policy
+does. The reweighted objective therefore matches $J$ only to first order around the old
+policy, and the errors of the estimated advantages come on top; a large step can collapse
+performance. The fix is to **control the step size** in policy space rather than parameter
+space.
 
 **TRPO** <Cite key="schulman2015trpo" /> makes this literal: maximize the
 importance-weighted surrogate $\E[\rho_t\,\advantage_t]$, with ratio
@@ -121,39 +143,60 @@ $$
 The $\min$ makes $L^{\text{CLIP}}$ a **pessimistic lower bound** on the unclipped
 surrogate: when an advantage is positive, the objective stops rewarding increases in
 $\rho_t$ once $\rho_t > 1+\epsilon$ (its gradient there is zero); when negative, it
-stops once $\rho_t < 1-\epsilon$.<MarginNote variant="tip" label="What the clip buys">Zeroing the gradient outside the clip range removes the incentive to step far in one update — a soft trust region, so one batch can safely drive several epochs (sample reuse).</MarginNote> Either way there is no incentive to push the
-policy far from $\policy_{\text{old}}$ in a single update, so PPO can safely take
-**several epochs of minibatch updates per batch** — the sample reuse REINFORCE lacked.
+stops rewarding decreases once $\rho_t < 1-\epsilon$.<MarginNote variant="tip" label="What the clip buys">Past the edge on the side that raises the objective, a sample no longer pushes its own ratio. On the other side its full gradient stays and pulls the ratio back.</MarginNote>
+
+The clip removes an incentive. It is not a bound on the step: neither the ratios nor the KL
+divergence are limited. Other samples, the momentum of the optimizer and parameters that
+states share can carry a ratio further out. Take one state with two actions,
+$\policy_{\text{old}}=(\tfrac12,\tfrac12)$, advantages $+1$ and $-1$, and $\epsilon=0.2$. The
+objective reaches its maximum $0.2$ when the first action has probability $0.6$. It keeps
+that value up to probability $1$, while
+$\mathrm{KL}(\policy_{\text{old}}\,\|\,\policy_\theta)$ grows from $0.02$ without limit. In
+training runs the largest ratios do leave the clip range <Cite key="engstrom2020implementation" />.
+In practice the clip keeps most updates short enough for **several epochs of minibatch updates
+per batch**, the sample reuse REINFORCE lacked. It does not keep all of them short: in longer runs
+of the companion some updates reach a KL divergence above $1$ (Exercise 5).
 
 ## Implementation matters
 
-A sobering empirical fact closes the family. Engstrom et&nbsp;al.
+A sobering empirical fact closes the family.
 <Cite key="engstrom2020implementation" /> showed that much of PPO's advantage over TRPO
-comes not from the clipped objective but from **code-level details** — advantage
-normalization, value-function clipping, reward scaling, learning-rate annealing,
-orthogonal initialization — applied alongside it. Together with the broader
-reproducibility findings of Henderson et&nbsp;al. <Cite key="henderson2018deeprl" />,
+comes not from the clipped objective but from **code-level details** — value-function
+clipping, reward scaling, learning-rate annealing, orthogonal initialization and others —
+applied alongside it. Together with the broader
+reproducibility findings of <Cite key="henderson2018deeprl" />,
 the lesson is that on-policy deep RL results must be read with the implementation, not
-just the algorithm, in view. The companion therefore tests the *components* (the GAE
-recursion, advantage normalization, the clip) and checks learning on a simple task,
-rather than chasing a benchmark number.
+just the algorithm, in view.
+
+The companion shows the effect of one such detail, the scale of the value target. Its actor
+and critic share two hidden layers. CartPole pays $1$ per step, so with $\discount=0.99$ a
+return can approach $1/(1-\discount)=100$. If the critic regresses on these raw returns, the
+value loss has a gradient on the shared layers about a hundred times that of the policy
+objective on the first batch, and the critic's errors then move the policy. The companion
+multiplies the value target by $1-\discount$ and divides the critic's output by $1-\discount$
+where it is used. The two gradients are then comparable. In eight seeded runs of $40$ updates,
+the mean return over the last $20$ episodes is about $470$ with this scaling and about $175$
+on raw returns.
+
+The companion therefore tests the *components* (the GAE recursion, advantage normalization,
+the clip) and checks learning on a simple task, rather than chasing a benchmark number.
 
 ## The dynamic-programming bridge
 
 Actor-critic completes the generalized-policy-iteration picture under approximation.
 The critic is **approximate policy evaluation** (Chapter 1's $\valuefn_\policy$, learned
 from samples); the gradient actor is **approximate improvement**. Where policy
-iteration took the full greedy jump to $\argmax_a \qfn$, the actor takes a small step,
-and the trust region (TRPO's KL ball, PPO's clip) is exactly the *step-size control*
-that keeps improvement reliable when evaluation is noisy and local. Two bridges:
+iteration took the full greedy jump to $\argmax_a \qfn$, the actor takes a small step.
+The *step-size control* is there to keep improvement reliable when evaluation is noisy and
+the data come from the old policy: TRPO's KL ball does it by a constraint, PPO's clip by
+incentive only. Two bridges:
 
 - **To continuous control (Week 9).** Everything here is on-policy and stochastic;
-  Week 9 turns to *off-policy* continuous control (DDPG, TD3, SAC), trading sample
-  reuse-by-replay for the on-policy stability bought here by trust regions.
+  Week 9 turns to *off-policy* continuous control (DDPG, TD3, SAC), which gains sample
+  reuse through replay and gives up the stability of on-policy data.
 - **To optimal control (Part II).** A trust region on the update is a *regularized
   step* — the policy-space analogue of a line search or a Levenberg–Marquardt damping
-  in optimization, and a cousin of MPC's receding horizon as a bound on how far ahead
-  a single decision commits.
+  in optimization.
 
 ## What's next
 
@@ -167,7 +210,7 @@ that keeps improvement reliable when evaluation is noisy and local. Two bridges:
    <details>
    <summary>Solution</summary>
 
-   Split the sum at $l=0$: $\sum_{l\ge0}(\discount\lambda)^l\delta_{t+l} = \delta_t + \discount\lambda\sum_{l\ge0}(\discount\lambda)^l\delta_{t+1+l} = \delta_t + \discount\lambda\advantage^{\text{GAE}}_{t+1}$. At $\lambda=1$ the value terms in $\sum_l\discount^l\delta_{t+l}$ telescope to $\return_t-\valuefn_\phi(S_t)$.
+   Split the sum at $l=0$: $\sum_{l\ge0}(\discount\lambda)^l\delta_{t+l} = \delta_t + \discount\lambda\sum_{l\ge0}(\discount\lambda)^l\delta_{t+1+l} = \delta_t + \discount\lambda\advantage^{\text{GAE}}_{t+1}$. At $\lambda=1$ the value terms in $\sum_{l<L}\discount^l\delta_{t+l}$ telescope to $\discount^L V_\phi(S_{t+L})-V_\phi(S_t)$. The first of the two vanishes at the end of the episode, or as $L\to\infty$ for $\discount<1$ and a bounded $V_\phi$, which leaves $\return_t-V_\phi(S_t)$.
    </details>
 
 2. **(Prove)** Show $L^{\text{CLIP}}$ is a lower bound on the unclipped surrogate
@@ -179,9 +222,10 @@ that keeps improvement reliable when evaluation is noisy and local. Two bridges:
    $\min(\rho\advantage, \mathrm{clip}(\rho)\advantage) \le \rho\advantage$ pointwise, so
    the expectation is a lower bound. For $\advantage>0$ the clip caps the term at
    $(1+\epsilon)\advantage$ once $\rho>1+\epsilon$, where $\partial/\partial\rho = 0$;
-   for $\advantage<0$ it floors at $(1-\epsilon)\advantage$ once $\rho<1-\epsilon$,
-   again with zero gradient. Inside $[1-\epsilon,1+\epsilon]$ the gradient is
-   $\advantage$.
+   for $\advantage<0$ it caps the term at $(1-\epsilon)\advantage$ once $\rho<1-\epsilon$,
+   again with zero gradient. Everywhere else the gradient is $\advantage$. That includes the
+   other side of the range: $\rho<1-\epsilon$ for $\advantage>0$, and $\rho>1+\epsilon$ for
+   $\advantage<0$.
    </details>
 
 3. **(Compute)** With $\discount=0.99$, $\lambda=0.95$, and TD residuals $\delta = (1.0, 0.5, -0.2)$ at the end of an episode (bootstrap zero), compute $\advantage^{\text{GAE}}$.
@@ -195,14 +239,17 @@ that keeps improvement reliable when evaluation is noisy and local. Two bridges:
 4. **(Implement)** In the companion, verify the GAE recursion matches the exponential
    sum and that $\lambda=1$ equals returns minus values; that advantage normalization
    produces mean-0/unit-variance advantages; that the PPO clip flattens the objective
-   outside $[1-\epsilon,1+\epsilon]$; and that PPO learns CartPole above the random baseline.
+   outside $[1-\epsilon,1+\epsilon]$ only on the side that would raise it; that a time limit is
+   not treated as a terminal state; and that PPO learns CartPole above the return of a random
+   policy.
    <details>
    <summary>Solution</summary>
 
    See `experiments/python/week08/test_ppo.py`: `compute_gae` vs the brute-force
    $\sum(\discount\lambda)^l\delta$; the $\lambda=1$ telescoping identity; the
-   normalization statistics; the clip's value/gradient outside the range; and a seeded
-   PPO CartPole run clearing the ~22 random baseline.
+   normalization statistics; the clip's value and gradient on both sides of the range; a small
+   environment with a time limit, on which an exact critic must give zero advantages; and a
+   seeded PPO CartPole run clearing the ~22 of a random policy.
    </details>
 
 5. **(Extend)** Sweep the PPO clip range $\epsilon$ and add KL early stopping; compare
@@ -210,11 +257,22 @@ that keeps improvement reliable when evaluation is noisy and local. Two bridges:
    <details>
    <summary>Solution</summary>
 
-   Smaller $\epsilon$ tightens the trust region (more stable, slower); larger loosens
-   it (faster, riskier). KL early stopping halts the epoch loop once the policy has
-   moved a target KL from $\policy_{\text{old}}$, a direct enforcement of the trust
-   region the clip only approximates — the companion's `--clip`/`--target-kl` flags
-   expose both.
+   Smaller $\epsilon$ removes the incentive earlier, so each update moves the policy less;
+   larger $\epsilon$ allows longer and riskier updates. KL early stopping halts the epoch loop
+   once the policy has moved further than a target KL from $\policy_{\text{old}}$. It reacts to
+   the distance itself, which the clip does not, but it checks only after each epoch, so it too
+   can overshoot. The companion's `--clip` and `--target-kl` flags expose both, and the program
+   prints the KL divergence of its updates. In seeded runs of $40$ updates its median is about
+   $0.001$ at $\epsilon=0.05$, $0.01$ at $\epsilon=0.2$ and $0.025$ at $\epsilon=0.4$. A very large
+   $\epsilon$ switches the clip off. In eight such runs the largest KL divergence of an update is
+   above $1$ every time, and at least three runs end at about the return of a random policy. With
+   $\epsilon=0.2$ it stays below $0.3$ in all eight.
+
+   Longer runs show that the clip gives no guarantee. Of eight runs of $150$ updates at
+   $\epsilon=0.2$, between two and five contain an update with a KL divergence above $1$, depending
+   on the seeds and the processor. One such update can destroy a policy that had solved the task.
+   The learning rate matters too: at $3\cdot10^{-4}$ instead of the companion's $3\cdot10^{-3}$ the
+   largest value in four such runs stays below $0.05$.
    </details>
 
 ## Companion code
@@ -223,16 +281,24 @@ The Week-8 companion lives at `experiments/python/week08/` and is **PyTorch** A2
 PPO on `CartPole-v1`, sharing one actor-critic network.
 
 - **`ppo.py`** — `compute_gae` (the backward recursion), an `ActorCritic` network, the
-  `ppo_clip_objective`, and a PPO/A2C training loop with advantage normalization and a
-  configurable clip range and epoch count.
+  `ppo_clip_objective`, and a PPO/A2C training loop with advantage normalization, a
+  configurable clip range and epoch count, KL early stopping (`--target-kl`) and the scaled
+  critic (`--raw-values` switches the scaling off). CartPole ends an episode after 500 steps.
+  That is a time limit and not a terminal state, so `collect_rollout` adds the discounted value
+  of the final state to the last reward of such an episode.
 - **`test_ppo.py`** — component-correctness tests (`compute_gae` vs the closed-form
-  exponential sum; the $\lambda=1$ = returns − values identity; advantage normalization;
-  the PPO clip's value and zero gradient outside $[1-\epsilon,1+\epsilon]$) plus a
-  seeded PPO CartPole run learning above the random baseline.
+  exponential sum; the $\lambda=1$ = returns − values identity; the bias that enters only
+  through the critic; advantage normalization; the PPO clip's value, its gradient on both
+  sides of the range, and the example above, in which it does not bound the KL divergence;
+  the time limit) plus seeded PPO and A2C CartPole runs learning above the return of a random
+  policy.
 
 ```bash
-# component tests + a seeded CartPole learning check (PyTorch; ~1-2 min on CPU)
-PYTHONPATH=. pytest experiments/python/week08/test_ppo.py -q
+# component tests + seeded CartPole learning checks (PyTorch; ~1-2 min on CPU)
+PYTHONPATH=. pytest experiments/python/week08/test_ppo.py -q -m "not tier4"
+
+# the multi-seed comparisons quoted in the chapter (~10 min)
+PYTHONPATH=. pytest experiments/python/week08/test_ppo.py -q -m tier4
 
 # worked PPO training run on CartPole
 PYTHONPATH=. python experiments/python/week08/ppo.py --updates 150

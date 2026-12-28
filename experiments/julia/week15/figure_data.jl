@@ -27,13 +27,14 @@ P, K = Week13base.dare_gain(A_D, B_D, Q_D, R_D)
 u_max = 1.0
 c = Week15.terminal_region(P, K, u_max)
 
-x0 = [-4.0, 2.0]
+x0 = [5.0, 2.0]                                # the first four inputs are at the bound
 N, steps = 20, 40
 sim = Week15.receding_horizon(A_D, B_D, Q_D, R_D, P, x0, steps, N; u_max=u_max)
 
 println("P ", P[1, 1], " ", P[1, 2], " ", P[2, 1], " ", P[2, 2])
 println("c ", c)
-println("V ", join(sim.V, " "))
+println("V ", join(sim.V, " "))                # V[t] is the MPC value at the state X[:, t]
+println("U ", join(sim.U, " "))
 for t in 1:size(sim.X, 2)
     x = sim.X[:, t]
     println("X ", t - 1, " ", x[1], " ", x[2], " ", dot(x, P * x))

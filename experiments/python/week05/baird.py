@@ -1,18 +1,24 @@
 """Baird's counterexample: the deadly triad made to diverge.
 
-Companion to Chapter 5 (Week 5). Reproduces Sutton & Barto Example 11.1: seven
-states, an eight-dimensional linear feature map, zero reward everywhere (so the exact
-solution ``theta = 0`` has zero error), a target policy that always takes the "solid"
-action (to the seventh state), and off-policy semi-gradient updates with uniform state
-weighting. The expected update is the linear map ``theta <- (I + alpha A) theta`` whose
-matrix ``A`` has an eigenvalue with positive real part, so the weights diverge.
+Companion to Chapter 5 (Week 5). Reproduces Baird's counterexample as Sutton & Barto
+present it (Section 11.2, Figures 11.1 and 11.2): seven states, an eight-dimensional linear
+feature map, zero reward everywhere (so the exact solution ``theta = 0`` has zero error), a
+target policy that always takes the "solid" action (to the seventh state), and off-policy
+semi-gradient updates with uniform state weighting. The update of one sweep is the linear
+map ``theta <- (I + alpha A) theta``. For ``gamma > 15/17`` the matrix ``A`` has an
+eigenvalue with positive real part, so the weights diverge. The features can represent
+every value function, so the projection plays no part: the step itself is unstable.
+
+One sweep adds up the updates of the seven states. With step size ``alpha`` it is therefore
+7 times as large as the averaged update ``theta <- theta + alpha (b - A_mu theta)`` of the
+chapter, and ``A = -7 A_mu`` (here ``b = 0``).
 
 Run::
 
     PYTHONPATH=. python experiments/python/week05/baird.py
     PYTHONPATH=. python experiments/python/week05/baird.py --plot   # regenerate the figure
 
-Reference: Sutton & Barto, *Reinforcement Learning*, 2nd ed., Example 11.1 / Fig 11.2;
+Reference: Sutton & Barto, *Reinforcement Learning*, 2nd ed., Section 11.2, Figs 11.1-11.2;
 Baird (1995), "Residual Algorithms." Original implementation (not ported).
 """
 
@@ -56,8 +62,13 @@ def run_baird(
     alpha: float = 0.01,
     n_iter: int = 1000,
     theta0: np.ndarray | None = None,
+    target_update: int = 1,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Iterate the expected off-policy semi-gradient update to divergence.
+    """Iterate the expected off-policy semi-gradient update (it diverges at the defaults).
+
+    ``target_update = C`` computes the bootstrap target from a copy of the weights that is
+    refreshed every ``C`` sweeps, as the target network of Chapter 6 does. ``C = 1`` is
+    plain semi-gradient TD.
 
     Returns
     -------
@@ -70,10 +81,13 @@ def run_baird(
     if theta0 is None:
         theta0 = np.ones(N_FEATURES)
         theta0[LOWER] = 10.0  # the standard Sutton & Barto starting weights
+    B = gamma * np.outer(Phi.sum(axis=0), Phi[LOWER])  # the bootstrap part of A
     theta = theta0.astype(float)
     thetas = [theta.copy()]
-    for _ in range(n_iter):
-        theta = theta + alpha * (A @ theta)
+    for k in range(n_iter):
+        if k % target_update == 0:
+            frozen = theta
+        theta = theta + alpha * (A @ theta + B @ (frozen - theta))
         thetas.append(theta.copy())
     thetas = np.array(thetas)
     norms = np.linalg.norm(thetas, axis=1)

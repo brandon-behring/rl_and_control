@@ -42,17 +42,37 @@ Solve the continuous Lyapunov equation `A^T P + P A = -Q` for `P`. ControlSystem
 `lyap(M, N)` solves `M X + X M^T = -N`, so `lyap(A^T, Q)` is exactly this equation.
 For Hurwitz `A` and `Q > 0` the unique solution `P` is symmetric positive definite
 (Theorem 12.2).
+
+Throws an `ArgumentError` if two eigenvalues of `A` sum to zero, because the solution is
+then not unique or does not exist. Rounding can hide such a pair, above all when `A` is
+defective, so the result is checked too: a `P` that misses the equation by more than 1e-6
+relative to `Q` is rejected. If LAPACK finds the pair during the solve, the exception is a
+`LAPACKException`.
 """
-lyapunov_solve(A::AbstractMatrix, Q::AbstractMatrix) = lyap(Matrix(A'), Q)
+function lyapunov_solve(A::AbstractMatrix, Q::AbstractMatrix)
+    eigenvalues = eigvals(A)
+    smallest_sum = minimum(abs.(eigenvalues .+ transpose(eigenvalues)))
+    if smallest_sum <= 1e-14 * maximum(abs.(eigenvalues))
+        throw(ArgumentError("two eigenvalues of A sum to zero: no unique solution"))
+    end
+    P = lyap(Matrix(A'), Q)
+    if norm(A' * P + P * A + Q) > 1e-6 * norm(Q)
+        throw(ArgumentError("no accurate solution: the equation is (nearly) singular"))
+    end
+    return P
+end
 
 """
     is_positive_definite(P; tol=1e-9) -> Bool
 
 Return `true` if `P` is symmetric positive definite. Symmetrizes `P` (guarding against
-round-off asymmetry) and checks that its smallest eigenvalue exceeds `tol`.
+round-off asymmetry) and checks that its smallest eigenvalue exceeds `tol` times its
+largest absolute eigenvalue. The threshold is relative, so rescaling `P` does not change
+the verdict.
 """
 function is_positive_definite(P::AbstractMatrix; tol::Float64=1e-9)
-    return minimum(eigvals(Symmetric(0.5 * (P + P')))) > tol
+    eigenvalues = eigvals(Symmetric(0.5 * (P + P')))
+    return minimum(eigenvalues) > tol * maximum(abs.(eigenvalues))
 end
 
 # --- controllability / observability --------------------------------------------
@@ -80,7 +100,9 @@ end
 """
     is_controllable(A, B) -> Bool
 
-Return `true` iff `(A, B)` is controllable (controllability matrix has rank `n`).
+Return `true` iff `(A, B)` is controllable (controllability matrix has rank `n`). The rank
+uses Julia's default tolerance. For a nearly rank-deficient matrix rounding can turn the
+verdict either way, so look at its singular values too (Exercise 6).
 """
 function is_controllable(A::AbstractMatrix, B::AbstractMatrix)
     return rank(controllability_matrix(A, B)) == size(A, 1)
@@ -89,7 +111,8 @@ end
 """
     is_observable(A, C) -> Bool
 
-Return `true` iff `(A, C)` is observable (observability matrix has rank `n`).
+Return `true` iff `(A, C)` is observable (observability matrix has rank `n`). The caution
+about rounding in `is_controllable` applies here too.
 """
 function is_observable(A::AbstractMatrix, C::AbstractMatrix)
     return rank(observability_matrix(A, C)) == size(A, 1)
@@ -150,7 +173,6 @@ end
 """
     unstable_system() -> Matrix
 
-A non-Hurwitz `A` (eigenvalues 1, 2) for which the Lyapunov `P` is not positive
-definite.
+A non-Hurwitz `A` (eigenvalues 1, 2); its Lyapunov `P` is negative definite.
 """
 unstable_system() = [1.0 0.0; 0.0 2.0]

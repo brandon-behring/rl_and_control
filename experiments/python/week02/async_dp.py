@@ -46,8 +46,9 @@ def gauss_seidel_value_iteration(
     """Gauss--Seidel (in-place) value iteration (Chapter 2, Def. 2.1).
 
     Sweeps states in index order, overwriting ``V[s] = (T* V)(s)`` immediately so
-    later states in the same sweep see the updated value. Stops on the same
-    certified residual threshold as synchronous VI (``tol * (1 - gamma) / gamma``).
+    later states in the same sweep see the updated value. Stops when the largest
+    change in a sweep falls below ``tol * (1 - gamma) / gamma``, the threshold of
+    synchronous VI; the same argument certifies ``||V - v_*||_inf < tol``.
 
     Returns
     -------
@@ -62,7 +63,7 @@ def gauss_seidel_value_iteration(
     """
     n_states, _ = dp.validate_mdp(P, R, gamma)
     V = np.zeros(n_states) if v_init is None else np.array(v_init, dtype=float)
-    threshold = tol * (1.0 - gamma) / gamma
+    threshold = tol * (1.0 - gamma) / gamma if gamma > 0.0 else np.inf
     backups = 0
     for sweep in range(1, max_iter + 1):
         delta = 0.0
@@ -96,51 +97,67 @@ def prioritized_sweeping(
     theta: float = 1e-10,
     max_backups: int = 10_000_000,
     v_init: np.ndarray | None = None,
-) -> tuple[np.ndarray, int]:
+) -> tuple[np.ndarray, int, int]:
     """Model-based prioritized sweeping (Moore & Atkeson, 1993; Chapter 2).
 
     Maintains a max-priority queue keyed by each state's Bellman residual
     ``|(T* V)(s) - V(s)|``. Pops the largest-residual state, backs it up, then
     re-evaluates and re-queues only that state's *predecessors* (the states whose
-    backup depends on it). Stale queue entries are filtered lazily by recomputing
-    the residual on pop. Terminates when every residual is below ``theta``.
+    backup depends on it). Only the latest entry of a state counts: older ones carry
+    an out-of-date residual and are skipped on pop (lazy deletion). Terminates when
+    every residual is at most ``theta``, which gives
+    ``||V - v_*||_inf <= theta / (1 - gamma)`` (Chapter 2): for sup-norm accuracy
+    ``eps``, pass ``theta = eps * (1 - gamma)``.
 
     Returns
     -------
-    (V, backups) : tuple
-        Converged values and the number of state backups performed (the work
-        measure compared against synchronous sweeps).
+    (V, updates, evaluations) : tuple
+        Converged values, the number of value updates, and the number of residual
+        evaluations. An evaluation computes one full backup ``(T* V)(s)``, so it
+        costs as much as a state backup of synchronous VI. The method makes one for
+        every state at the start and one for every predecessor of an updated state.
+
+    Raises
+    ------
+    RuntimeError
+        If ``max_backups`` updates leave a residual above ``theta``.
     """
     n_states, _ = dp.validate_mdp(P, R, gamma)
     V = np.zeros(n_states) if v_init is None else np.array(v_init, dtype=float)
     preds = _predecessors(P)
+    evaluations = 0
+    latest = [0] * n_states  # number of the latest evaluation of each state
+    # (-residual, evaluation number, state, backed-up value); ties go first come, first served
+    heap: list[tuple[float, int, int, float]] = []
 
-    def residual(s: int) -> tuple[float, float]:
+    def evaluate(s: int) -> None:
+        """Queue ``s`` at its current residual; every older entry of ``s`` goes stale."""
+        nonlocal evaluations
+        evaluations += 1
+        latest[s] = evaluations
         q_max = float((R[s] + gamma * (P[s] @ V)).max())
-        return abs(q_max - V[s]), q_max
+        residual = abs(q_max - V[s])
+        if residual > theta:
+            heapq.heappush(heap, (-residual, evaluations, s, q_max))
 
-    heap: list[tuple[float, int, int]] = []
-    counter = 0  # tie-breaker so heap never compares state indices
     for s in range(n_states):
-        res, _ = residual(s)
-        if res > theta:
-            heapq.heappush(heap, (-res, counter, s))
-            counter += 1
+        evaluate(s)
 
-    backups = 0
-    while heap and backups < max_backups:
-        _, _, s = heapq.heappop(heap)
-        res, q_max = residual(s)
-        if res <= theta:
-            continue  # stale entry: residual already resolved by a later backup
+    updates = 0
+    while heap:
+        neg_residual, number, s, q_max = heapq.heappop(heap)
+        if number != latest[s]:
+            continue  # stale entry: the residual of s has been re-evaluated since
+        if updates == max_backups:
+            raise RuntimeError(
+                f"prioritized sweeping did not converge in {max_backups} updates "
+                f"(residual {-neg_residual:.2e} above theta {theta:.2e})"
+            )
         V[s] = q_max
-        backups += 1
+        updates += 1
         for s_pred in preds[s]:
-            res_pred, _ = residual(s_pred)
-            if res_pred > theta:
-                heapq.heappush(heap, (-res_pred, counter, s_pred))
-                counter += 1
-    return V, backups
+            evaluate(s_pred)
+    return V, updates, evaluations
 
 
 def save_value_heatmap(values: np.ndarray, n_rows: int, n_cols: int, path: Path) -> None:
@@ -181,7 +198,7 @@ def main() -> None:
     pi = dp.policy_iteration(P, R, args.gamma)
     vi = dp.value_iteration(P, R, args.gamma, tol=1e-10)
     gs_values, gs_sweeps, _ = gauss_seidel_value_iteration(P, R, args.gamma, tol=1e-10)
-    ps_values, _ = prioritized_sweeping(P, R, args.gamma, theta=1e-10)
+    ps_values, _, _ = prioritized_sweeping(P, R, args.gamma, theta=1e-10)
     agree = (
         np.allclose(vi.values, gs_values, atol=1e-6)
         and np.allclose(vi.values, ps_values, atol=1e-6)
@@ -194,17 +211,21 @@ def main() -> None:
     )
     print(f"  all methods agree on v_* (tight): {agree}")
 
-    # Efficiency: backups to reach a target accuracy. Prioritized sweeping wins at
-    # useful accuracies and the gap grows with |S|; near machine precision the queue
-    # thrashes and the constant-factor edge can vanish on mid-size grids.
-    print("\n  backups to reach target accuracy (synchronous sweep vs prioritized):")
-    for eps in (1e-2, 1e-3, 1e-6):
+    # Work to reach a target accuracy. On this grid prioritized sweeping makes fewer value
+    # updates, but it evaluates the residual of every predecessor after each update, and one
+    # such evaluation costs as much as one synchronous backup.
+    print("\n  work to reach target accuracy (synchronous backups vs prioritized sweeping):")
+    for eps in (1e-1, 1e-2, 1e-3, 1e-6):
         vi_e = dp.value_iteration(P, R, args.gamma, tol=eps)
-        _, ps_b = prioritized_sweeping(
-            P, R, args.gamma, theta=eps * (1.0 - args.gamma) / args.gamma
+        _, ps_u, ps_e = prioritized_sweeping(P, R, args.gamma, theta=eps * (1.0 - args.gamma))
+        print(
+            f"    eps={eps:.0e}:  sync {vi_e.n_iter * n_states:>7}   "
+            f"prioritized {ps_u:>7} updates, {ps_e:>7} evaluations"
         )
-        print(f"    eps={eps:.0e}:  sync {vi_e.n_iter * n_states:>7}   prioritized {ps_b:>7}")
 
+    v_grid = vi.values.reshape(args.rows, args.cols)
+    print("\noptimal value v_* (grid):")
+    print(np.array2string(v_grid, precision=3, suppress_small=True))
     print("\ngreedy policy (arrows, * = goal):")
     print(render_policy(vi.policy, args.rows, args.cols, goal))
 

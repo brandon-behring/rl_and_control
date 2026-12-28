@@ -1,14 +1,13 @@
 name: Nightly
 
-# Heavy lanes (dml pattern): tier3 training runs daily; the full suite (the
-# future tier4 replication lane) weekly. Both manual-dispatchable. Expressions
-# mirror the Makefile (TIER123_EXPR); see .github/workflows/tests.yml for the
-# per-push lanes.
+# Heavy lanes (dml pattern): tier3 training runs daily; the full suite with the
+# tier4 multi-seed runs weekly. Both manual-dispatchable. Expressions mirror the
+# Makefile (TIER123_EXPR); see .github/workflows/tests.yml for the per-push lanes.
 
 on:
   schedule:
     - cron: '0 6 * * *'   # daily 06:00 UTC — tier1+2+3
-    - cron: '0 8 * * 0'   # Sunday 08:00 UTC — full suite (incl. future tier4)
+    - cron: '0 8 * * 0'   # Sunday 08:00 UTC — full suite (incl. tier4)
   workflow_dispatch:
 
 permissions:
@@ -17,7 +16,8 @@ permissions:
 jobs:
   python-nightly:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # The three tier4 tests of Week 8 take about 20 minutes on one desktop core.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2

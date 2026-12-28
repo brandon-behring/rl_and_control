@@ -3,7 +3,7 @@ week: 11
 part: control
 title: 'State-Space Models and Transfer Functions'
 status: implemented
-description: 'The entry to control theory: the linear state-space model, the transfer function, and their equivalence. Two views of one dynamical system, the state-similarity invariance that makes the transfer function the coordinate-free object, and the discrete-time model that is exactly the MDP dynamics control assumes known.'
+description: 'The entry to control theory: the linear state-space model, the transfer function, and what each of them shows. Two views of one dynamical system, the state-similarity invariance that makes the transfer function the coordinate-free object, and the discrete-time model that is exactly the MDP dynamics control assumes known.'
 roadmap_lines: [394, 410]
 code_path: experiments/python/week11/state_space.py
 tests_path: experiments/python/week11/test_state_space.py
@@ -19,17 +19,18 @@ import Figure from '@brandon_m_behring/book-scaffold-astro/components/Figure.ast
 <PreReleaseBanner state="alpha" message="Pre-release draft: chapters are published as they are authored, and the chapter list shows which exist. Numeric claims are pinned by companion tests under experiments/." />
 
 {/* Macros used: preset base state-space macros \statevec (x) \statemat (A) \inputmat (B)
-    \outputmat (C) \feedmat (D) \stepsize (Δ) \discA (A_d) \discB (B_d), plus \R \defeq.
+    \outputmat (C) \feedmat (D) \stepsize (Δ) \discA (A_d) \discB (B_d) \diag, plus \R \defeq.
     See STYLE.md §2. No new macros this chapter (Part II opens by reusing the base
     state-space set; LQR macros arrive at W13). */}
 
-**Where we are.** Part I learned policies and values from *interaction*, with the
-dynamics unknown or only sampled. Part II turns to **control theory**, which starts
-from the opposite end — an explicit *model* of the dynamics — and asks what optimal
-feedback that model permits. The foundational object is the **linear state-space
-model** $\dot{\statevec} = \statemat\statevec + \inputmat u$, $y = \outputmat\statevec
-+ \feedmat u$, and its frequency-domain twin, the **transfer function** $H(s) =
-\outputmat(s I - \statemat)^{-1}\inputmat + \feedmat$. They are two views of *one*
+**Where we are.** Part I solved small problems from a known model (Chapters 1 and 2) and
+then learned policies and values from *interaction*, with the dynamics unknown or only
+sampled. Part II turns to **control theory**, which starts from an explicit *model* of the
+dynamics, now with a continuous state, and asks what optimal feedback that model permits.
+The foundational object is the **linear state-space model**
+$\dot{\statevec} = \statemat\statevec + \inputmat u$, $y = \outputmat\statevec + \feedmat u$,
+and its frequency-domain twin, the **transfer function**
+$H(s) = \outputmat(s I - \statemat)^{-1}\inputmat + \feedmat$. They are two views of *one*
 system. This chapter sets up that object — and shows its discrete-time form is exactly
 the known MDP dynamics that LQR (Week 13) will solve in closed form.
 
@@ -43,11 +44,11 @@ continuous model into the MDP-style step map.
 
 **Key insight — the DP bridge.** A discrete state-space model
 $\statevec_{k+1} = \discA\statevec_k + \discB u_k$ *is* a Markov decision process's
-transition dynamics — deterministic, linear, and **known**. Where Part I sampled an
-unknown kernel, Part II is handed the model and exploits it. The same $(\statemat,
-\inputmat, \outputmat, \feedmat)$ skeleton is the Kalman filter's plant and the
-structured-state-space (S4/Mamba) neural layer — the notation bridge to the SSM
-companion repo at Week 24.
+transition dynamics — deterministic, linear, and **known**. Where most of Part I sampled
+an unknown kernel, Part II is handed the model and exploits it. The same
+$(\statemat, \inputmat, \outputmat, \feedmat)$ skeleton is the Kalman filter's plant and
+the starting point of the structured-state-space neural layers (S4, Mamba) — the notation
+bridge to the SSM companion repo at Week 24.
 </NoteBox>
 
 ## The linear state-space model
@@ -62,17 +63,17 @@ y = \outputmat\statevec + \feedmat u,
 $$
 with $\statemat\in\R^{n\times n}$, $\inputmat\in\R^{n\times m}$, $\outputmat\in\R^{p\times n}$,
 $\feedmat\in\R^{p\times m}$. Its **discrete-time** counterpart, sampled at step
-$\stepsize$, is $\statevec_{k+1} = \discA\statevec_k + \discB u_k$, $y_k =
-\outputmat\statevec_k + \feedmat u_k$.
+$\stepsize$, is $\statevec_{k+1} = \discA\statevec_k + \discB u_k$,
+$y_k = \outputmat\statevec_k + \feedmat u_k$.
 </Theorem>
 
 The running example is the **mass–spring–damper** $m\ddot{q} + c\dot{q} + kq = u$:
 taking the state $\statevec = (q, \dot q)$ gives
 $\statemat = \begin{pmatrix} 0 & 1 \\ -k/m & -c/m \end{pmatrix}$,
-$\inputmat = \begin{pmatrix} 0 \\ 1/m \end{pmatrix}$, and $\outputmat =
-\begin{pmatrix} 1 & 0 \end{pmatrix}$ if we measure position. A second-order
+$\inputmat = \begin{pmatrix} 0 \\ 1/m \end{pmatrix}$, and
+$\outputmat = \begin{pmatrix} 1 & 0 \end{pmatrix}$ if we measure position. A second-order
 mechanical law has become a first-order vector ODE — the form every method in Part II
-acts on.<MarginNote variant="note" label="Why first-order">Any order-$n$ scalar ODE becomes a first-order system in $\R^n$ by stacking derivatives into the state. The state is "enough of the past to predict the future" — the Markov property of Chapter 1, now in continuous time.</MarginNote>
+acts on.<MarginNote variant="note" label="Why first-order">A scalar ODE of order $n$ that can be solved for its highest derivative becomes a first-order system in $\R^n$ by stacking the lower derivatives into the state (if no derivative of the input appears). The state is "enough of the past to predict the future" — the Markov property of Chapter 1, now in continuous time.</MarginNote>
 
 ## The transfer function
 
@@ -86,18 +87,20 @@ $$
 H(s) = \outputmat\,(s I - \statemat)^{-1}\inputmat + \feedmat,
 $$
 mapping input to output in the Laplace domain, $Y(s) = H(s)\,U(s)$. Its **poles** are
-the eigenvalues of $\statemat$ (those not cancelled by zeros), and its **zeros** are
-the frequencies it blocks.
+eigenvalues of $\statemat$, all of them unless some mode cancels (below). For one input and
+one output, its **zeros** are the $s$ with $H(s) = 0$, the exponentials $e^{st}$ it blocks.
 </Theorem>
 
 For the mass–spring–damper the single-input single-output transfer function is
 $H(s) = \tfrac{1}{m s^2 + c s + k}$ — the poles are the roots of the characteristic
-polynomial, i.e. the eigenvalues of $\statemat$, exactly the natural frequencies of
-the oscillator. Åström and Murray <Cite key="astrom2021feedback" /> develop both views
-and their interplay; the state-space form carries the internal dynamics, the transfer
-function the external behaviour.
+polynomial, i.e. the eigenvalues of $\statemat$. For $m = 1$, $c = 0.4$, $k = 2$ they are
+$-0.2 \pm 1.4i$. Minus the real part is the decay rate, 0.2; the imaginary part is the
+frequency of the decaying oscillation, 1.4; and the modulus $\sqrt{k/m} \approx 1.41$ is
+the natural frequency, at which the undamped oscillator would swing.
+<Cite key="astrom2021feedback" /> develop both views and their interplay; the state-space
+form carries the internal dynamics, the transfer function the external behaviour.
 
-Both views predict the same unit-step response. For $m = 1$, $c = 0.4$, $k = 2$ the damping
+Both views predict the same unit-step response. For the same parameters the damping
 ratio is $\zeta = c / (2\sqrt{mk}) \approx 0.14$, so the response overshoots and rings, and
 it settles where the final-value theorem puts it, at the DC gain $H(0) = 1/k = 0.5$.
 
@@ -111,20 +114,23 @@ it settles where the final-value theorem puts it, at the DC gain $H(0) = 1/k = 0
 
 ## Two views, one system
 
-The two representations are equivalent, with one asymmetry worth making precise: the
-transfer function is **unique**, but the state-space realization is **not** — any
-invertible change of state coordinates leaves the input–output behaviour untouched.
+The two representations agree on input–output behaviour, with one asymmetry worth making
+precise: the transfer function is **unique**, but the state-space realization is **not**,
+for two reasons. Any invertible change of state coordinates leaves the input–output
+behaviour untouched, and so does adding a mode that the input cannot reach or the output
+cannot see, even an unstable one.
 
 <Theorem kind="proposition" n="11.1" name="State-similarity invariance" id="ch11:prop:similarity">
 For any invertible $T\in\R^{n\times n}$, the coordinate change $\statevec = T z$
-produces the system $(\,T^{-1}\statemat T,\; T^{-1}\inputmat,\; \outputmat T,\;
-\feedmat\,)$ with the **same** transfer function $H(s)$.
+produces the system
+$(\,T^{-1}\statemat T,\; T^{-1}\inputmat,\; \outputmat T,\; \feedmat\,)$
+with the **same** transfer function $H(s)$.
 </Theorem>
 
 <Theorem kind="proof">
-Substitute $\statevec = Tz$ into Definition 11.1: $\dot z = T^{-1}\statemat T z +
-T^{-1}\inputmat u$ and $y = \outputmat T z + \feedmat u$, so the transformed matrices
-are as stated. Its transfer function is
+Substitute $\statevec = Tz$ into Definition 11.1:
+$\dot z = T^{-1}\statemat T z + T^{-1}\inputmat u$ and $y = \outputmat T z + \feedmat u$,
+so the transformed matrices are as stated. Its transfer function is
 $$
 \begin{aligned}
 \tilde H(s)
@@ -140,10 +146,19 @@ $$
 The similarity transform cancels, leaving $H$ unchanged. $\qquad\blacksquare$
 </Theorem>
 
-So the state-space model is a *coordinate choice* on the same dynamics, and the
-transfer function is the coordinate-free invariant.<MarginNote variant="tip" label="Realizations">Conversely a proper rational $H(s)$ has infinitely many state-space realizations (controllable, observable, modal canonical forms among them). Minimal realizations have the smallest state dimension — the subject of Week 12's controllability/observability.</MarginNote> The reverse direction —
-building a state-space model from a transfer function — is **realization**, and its
-non-uniqueness (canonical forms) is the companion's round-trip check.
+So the transfer function is the coordinate-free invariant. It is not a complete description
+of the system, though. The one-state system $\statemat = -1$, $\inputmat = \outputmat = 1$
+and the two-state system $\statemat = \diag(-1, 2)$, $\inputmat = (1, 0)^\top$,
+$\outputmat = (1, 1)$ both have $H(s) = 1/(s+1)$, yet the second contains the growing mode
+$e^{2t}$, which the input never excites. A realization with the smallest possible state
+dimension is called **minimal**. It has no such hidden modes, and two minimal realizations
+of the same $H$ differ *only* by a change of coordinates
+<Cite key="sontag1998mathematical" />. Week 12 turns minimality into a test.<MarginNote variant="tip" label="Realizations">Every proper rational $H(s)$ has infinitely many state-space realizations (controllable, observable, modal canonical forms among them).</MarginNote>
+
+The reverse direction — building a state-space model from a transfer function — is
+**realization**. The companion's round trip shows its non-uniqueness: the model that comes
+back has the same $H$ and different matrices, related to the first ones by a change of
+coordinates because this plant is minimal.
 
 ## Discretization: the bridge to a step map
 
@@ -162,11 +177,13 @@ $\statevec_{k+1} = \discA\statevec_k + \discB u_k$ is a deterministic step map.
 
 ## The dynamic-programming bridge
 
-That step map closes the loop with Part I. $\statevec_{k+1} = \discA\statevec_k +
-\discB u_k$ is precisely a Markov decision process's transition — **deterministic,
-linear, and known** — where Chapters 1–10 had a stochastic kernel learned from
-samples. Control theory's premise is that the model is in hand, so the Bellman
-recursion can be solved *exactly* rather than approximated from experience. Three
+That step map closes the loop with Part I.
+$\statevec_{k+1} = \discA\statevec_k + \discB u_k$ is precisely a Markov decision
+process's transition — **deterministic, linear, and known** — where Chapters 1 and 2 had
+a *finite* kernel, also known, and Chapters 3 to 9 had none and learned values or policies
+from samples. Control theory's premise is that the model is in hand, so the Bellman
+recursion can be solved from the model — *exactly*, when the dynamics are linear, the cost
+is quadratic and there are no constraints — rather than approximated from experience. Three
 threads run forward from here:
 
 - **To stability and structure (Week 12).** Before designing any controller, ask what
@@ -175,16 +192,19 @@ threads run forward from here:
 - **To LQR (Week 13).** Put a quadratic cost on this linear model and the Bellman
   equation has a closed-form solution — the Riccati equation — the exact
   dynamic-programming fixed point Chapter 1's HJB aside promised.
-- **To SSMs (Week 24).** The very same $(\statemat,\inputmat,\outputmat,\feedmat)$ and
-  its ZOH discretization are a structured-state-space neural layer (S4, Mamba); the
-  control plant and the sequence model share one skeleton.
+- **To SSMs (Week 24).** The same $(\statemat,\inputmat,\outputmat,\feedmat)$ skeleton,
+  discretized with a step size, is a structured-state-space neural layer. The rule differs:
+  the original S4 <Cite key="gu2022s4" /> uses the bilinear rule instead of ZOH. Mamba
+  <Cite key="gu2023mamba" /> uses ZOH for $\statemat$ and lets the step size and the input
+  and output maps depend on the input, so its recurrence is linear in the state but varies
+  with time.
 
 ## What's next
 
 - **Week 12** asks what can be known about a state-space model *before* designing a
   controller: stability (eigenvalue locations, Lyapunov), and the structural
-  properties of controllability and observability that decide whether control and
-  estimation are even possible.
+  properties of controllability and observability that decide which states an input can
+  reach and which states the outputs reveal.
 
 ## Exercises
 
@@ -194,10 +214,11 @@ threads run forward from here:
    <details>
    <summary>Solution</summary>
 
-   $\dot q_1 = q_2$ and $\dot q_2 = (u - c q_2 - k q_1)/m$ give the stated $\statemat,
-   \inputmat$; measuring position gives $\outputmat = (1\ 0)$. Then $H(s) =
-   \outputmat(sI-\statemat)^{-1}\inputmat = \tfrac{1}{\det(sI-\statemat)}\cdot\tfrac1m =
-   \tfrac{1}{m s^2 + c s + k}$, since $\det(sI-\statemat) = s^2 + (c/m)s + k/m$.
+   Write $q_1 = q$ and $q_2 = \dot q$. Then $\dot q_1 = q_2$ and
+   $\dot q_2 = (u - c q_2 - k q_1)/m$ give the stated $\statemat$ and $\inputmat$, and
+   measuring position gives $\outputmat = (1\ 0)$. Since
+   $\det(sI-\statemat) = s^2 + (c/m)s + k/m$, the transfer function is
+   $H(s) = \outputmat(sI-\statemat)^{-1}\inputmat = \tfrac{1}{\det(sI-\statemat)}\cdot\tfrac1m = \tfrac{1}{m s^2 + c s + k}$.
    </details>
 
 2. **(Prove)** Show the transfer function is invariant under a state-similarity
@@ -205,8 +226,9 @@ threads run forward from here:
    <details>
    <summary>Solution</summary>
 
-   The transformed system is $(T^{-1}\statemat T, T^{-1}\inputmat, \outputmat T,
-   \feedmat)$; using $sI - T^{-1}\statemat T = T^{-1}(sI-\statemat)T$ and inverting,
+   The transformed system is
+   $(T^{-1}\statemat T, T^{-1}\inputmat, \outputmat T, \feedmat)$;
+   using $sI - T^{-1}\statemat T = T^{-1}(sI-\statemat)T$ and inverting,
    the $T$ and $T^{-1}$ on either side of $(sI-\statemat)^{-1}$ cancel against
    $\outputmat T$ and $T^{-1}\inputmat$, returning $H(s)$.
    </details>
@@ -229,9 +251,10 @@ threads run forward from here:
    <summary>Solution</summary>
 
    See `experiments/python/week11/test_state_space.py`: `python-control` converts SS↔TF
-   (round-trip preserves the rational function up to a state similarity); the
-   mass–spring–damper TF coefficients match the analytic form; and the unit-step final
-   value equals the final-value-theorem prediction $H(0)=1/k$.
+   (the round trip returns the same rational function and, because this plant is minimal,
+   the same system in other coordinates); the mass–spring–damper TF matches the analytic
+   form at several frequencies; and the unit-step final value equals the
+   final-value-theorem prediction $H(0)=1/k$.
    </details>
 
 5. **(Extend)** Compare exact ZOH ($\discA = e^{\statemat\stepsize}$) against forward
@@ -242,8 +265,15 @@ threads run forward from here:
 
    ZOH is exact for piecewise-constant input; Euler is its first-order truncation, with
    error $O(\stepsize^2)$ per step (it drops the $\tfrac12\statemat^2\stepsize^2$ and
-   higher terms of the exponential). The companion shows the gap vanishing as
-   $\stepsize\to0$ and growing — eventually destabilizing Euler — for large $\stepsize$.
+   higher terms of the exponential). In the companion, halving a small $\stepsize$ divides
+   the gap by about four.
+
+   Euler can also turn a stable plant into an unstable map. A pole $\lambda$ becomes
+   $1 + \lambda\stepsize$, and for a complex pair such as this plant's
+   $|1 + \lambda\stepsize|^2 = 1 - \tfrac{c}{m}\stepsize + \tfrac{k}{m}\stepsize^2$, which is
+   below 1 only for $\stepsize < c/k = 0.2$. So Euler needs more than 22 steps per
+   oscillation just to stay stable. ZOH sends $\lambda$ to $e^{\lambda\stepsize}$, whose
+   modulus is below 1 at every step because $\operatorname{Re}\lambda < 0$.
    </details>
 
 ## Companion code
@@ -253,17 +283,20 @@ companion (Python, on `scipy` + the `python-control` library).
 
 - **`state_space.py`** — builds the mass–spring–damper state-space model, converts
   SS↔TF (`python-control`), simulates the step response, and discretizes
-  via exact ZOH (`scipy.linalg.expm`) and forward Euler.
+  via exact ZOH (both $\discA$ and $\discB$, from one `scipy.linalg.expm`) and forward Euler.
 - **`test_state_space.py`** — mathematical-correctness tests: the SS→TF→SS round-trip
-  preserves the transfer function; the mass–spring–damper TF equals $1/(ms^2+cs+k)$;
-  the step response settles to the DC gain $H(0)=1/k$; ZOH equals $e^{\statemat\stepsize}$
-  while Euler is its first-order truncation; and the transfer function is invariant under
-  a random state-similarity transform (Prop. 11.1).
+  preserves the transfer function and returns the plant in other coordinates; the
+  mass–spring–damper TF equals $1/(ms^2+cs+k)$ for two sets of parameters; the poles, the
+  damping ratio and the step peak have their closed-form values; a hidden growing mode
+  leaves $H$ unchanged; the step response settles to the DC gain $H(0)=1/k$; the ZOH pair
+  equals its closed form while Euler is the first-order truncation and is stable only below
+  $c/k$; and the transfer function is invariant under a random state-similarity transform
+  (Prop. 11.1).
 
 A Julia twin at `experiments/julia/week11/` (`state_space.jl`, on `ControlSystems.jl`) pins the
 same literal constants as the Python suite: the frequency response and DC gain to $10^{-9}$, the
-poles against the eigenvalues and exact ZOH against $e^{\statemat\stepsize}$ to $10^{-12}$, and
-Euler as the first-order truncation of ZOH.
+poles against the eigenvalues, the hidden mode and the exact ZOH pair against its closed form to
+$10^{-12}$, and Euler as the first-order truncation of ZOH with the same stability limit.
 
 ```bash
 # core algorithms + correctness tests (scipy + python-control)

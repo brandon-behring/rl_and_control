@@ -3,7 +3,7 @@ week: 15
 part: control
 title: 'Model Predictive Control: Receding-Horizon Optimization as Implicit Feedback'
 status: implemented
-description: 'Model predictive control as online approximate dynamic programming: the constrained finite-horizon optimal-control problem solved as a quadratic program at every state, the first move applied and the problem re-solved (receding horizon). With the LQR cost-to-go as terminal cost the finite horizon recovers LQR exactly; terminal ingredients (a terminal cost and an invariant terminal region) make the MPC value function a Lyapunov function, delivering closed-loop stability and recursive feasibility — Chapter 1''s Bellman equation run online over a horizon, with constraints as first-class citizens.'
+description: 'Model predictive control as online approximate dynamic programming: the constrained finite-horizon optimal-control problem solved as a quadratic program at every state, the first move applied and the problem re-solved (receding horizon). With the LQR cost-to-go as terminal cost and no active constraint the finite horizon recovers LQR exactly; terminal ingredients (a terminal cost and an invariant terminal region) make the MPC value function a Lyapunov function, delivering closed-loop stability and recursive feasibility — Chapter 1''s Bellman equation run online over a horizon, with constraints as first-class citizens.'
 roadmap_lines: [468, 484]
 code_path: experiments/julia/week15/mpc.jl
 tests_path: experiments/julia/week15/runtests.jl
@@ -28,9 +28,10 @@ import Figure from '@brandon_m_behring/book-scaffold-astro/components/Figure.ast
 
 **Where we are.** Chapter 13 solved the *unconstrained* linear-quadratic problem in closed
 form: one algebraic Riccati equation gives a single feedback gain $\lqrgain$ good for all
-time. But real actuators saturate, real states have limits, and the moment a constraint is
-present the Riccati equation has nothing to say — there is no closed form. Model predictive
-control (MPC) answers with a different idea: *do not* precompute one feedback law. Instead, at
+time. But real actuators saturate and real states have limits, and with such constraints that
+gain is optimal only near the origin. The exact law is then piecewise affine, and it can have
+too many pieces to compute and store in advance <Cite key="rawlings2017mpc" />. Model predictive
+control (MPC) answers with a different idea: *do not* precompute the feedback law. Instead, at
 the current state, solve a finite-horizon optimal-control problem **numerically**, apply only
 its first move, and at the next state solve it again. The optimization *is* the controller —
 feedback by re-solving. This is the most widely deployed advanced control method in industry
@@ -40,10 +41,10 @@ estimate.
 
 <NoteBox title="Chapter 15 — at a glance">
 **Goal.** Define the constrained finite-horizon MPC problem as a quadratic program; show that
-with the LQR terminal cost the finite horizon reproduces LQR exactly; and prove the
-terminal-ingredient theorem — a terminal cost plus an invariant terminal region make the MPC
-value function $\mpcvalue$ a Lyapunov function, giving closed-loop stability and recursive
-feasibility.
+with the LQR terminal cost the finite horizon reproduces LQR exactly while no constraint is
+active; and prove the terminal-ingredient theorem — a terminal cost plus an invariant terminal
+region make the MPC value function $\mpcvalue$ a Lyapunov function, giving closed-loop stability
+and recursive feasibility.
 
 **Reading time.** ~60 minutes; ~100 with the proofs and exercises.
 
@@ -51,13 +52,15 @@ feasibility.
 the deterministic, undiscounted, cost-minimizing form ($\discount=1$, a deterministic kernel,
 stage cost $\ell$ in place of reward),
 $\optvaluefn(\statevec)=\min_u[\,\ell(\statevec,u)+\optvaluefn(\statemat\statevec+\inputmat u)\,]$,
-is intractable with constraints — there is no closed-form $\optvaluefn$. MPC approximates it by
-truncating to $\horizon$ steps and capping the tail with a terminal cost $F$ that *estimates*
-the true cost-to-go; the first optimized move is one Bellman step taken online at the current
-state. When $F$ is the exact LQR cost-to-go $\statevec^\top\riccati\statevec$ and no constraint
-binds, the truncation is lossless for every $\horizon$ (Proposition 15.1). The Lyapunov
-certificate of Chapter 14 returns as the terminal cost; the value function of Chapter 1 returns
-as the object being approximated. This is the seam Part III sews shut.
+is hard to solve with constraints — $\optvaluefn$ is then piecewise quadratic, possibly with very
+many pieces. MPC approximates it by truncating to $\horizon$ steps and capping the tail with a
+terminal cost $F$ that *estimates* the true cost-to-go; the first optimized move is one Bellman
+step taken online at the current state. When $F$ is the LQR cost-to-go
+$\statevec^\top\riccati\statevec$ and the LQR trajectory from the current state satisfies the
+constraints at every later step, the truncation is lossless for every $\horizon$
+(Proposition 15.1). The Lyapunov certificate of Chapter 14 returns as the terminal cost; the value
+function of Chapter 1 returns as the object being approximated. This is the seam Part III sews
+shut.
 </NoteBox>
 
 ## From one gain to a horizon of decisions
@@ -66,9 +69,9 @@ Chapter 13 minimized a quadratic cost over an *infinite* horizon and got a *stat
 MPC keeps the quadratic cost but makes three moves: it (i) truncates the horizon to a finite
 $\horizon$, (ii) adds hard **constraints** $\statevec_k\in\xset$, $u_k\in\uset$, and (iii)
 re-solves at every state rather than precomputing. The price of constraints is the loss of a
-closed form; the payment is a numerical optimization at each step — for linear dynamics and a
-quadratic cost, a **quadratic program** (QP), which modern solvers dispatch in microseconds
-<Cite key="stellato2020osqp" />.
+single gain; the payment is a numerical optimization at each step — for linear dynamics and a
+quadratic cost, a **quadratic program** (QP), which modern solvers handle fast enough to repeat
+at every step <Cite key="stellato2020osqp" />.
 
 <Theorem kind="definition" n="15.1" name="Constrained finite-horizon MPC" id="ch15:def:mpc">
 For the system $\statevec_{k+1}=\statemat\statevec_k+\inputmat u_k$ with stage cost
@@ -81,7 +84,7 @@ $$
 subject to $\statevec_0=\statevec$, the dynamics $\statevec_{k+1}=\statemat\statevec_k+\inputmat u_k$, and the constraints $\statevec_k\in\xset$, $u_k\in\uset$, $\statevec_\horizon\in\termset$ (the terminal set, made precise in Definition 15.2). The **MPC control law** is the first optimal move, $\policy_\horizon(\statevec)=u_0^\star(\statevec)$, applied to give the closed loop $\statevec^+=\statemat\statevec+\inputmat\,\policy_\horizon(\statevec)$.
 </Theorem>
 
-With $\xset,\uset,\termset$ polyhedral (box bounds, here), the problem is a convex QP: a
+With $\xset,\uset,\termset$ polyhedral (box bounds, for example), the problem is a convex QP: a
 quadratic objective in the stacked decision variables subject to linear equality (dynamics) and
 inequality (constraints) constraints.<MarginNote variant="note" label="Condensed or sparse">Eliminating the states $\statevec_k$ via the dynamics gives a dense QP in the inputs alone (the *condensed* form); keeping them gives a larger but banded sparse QP. The companion's analytic rail uses the condensed form; OSQP exploits the sparse one.</MarginNote> The companion builds it with `JuMP` and solves it with `OSQP`, a
 first-order operator-splitting solver <Cite key="stellato2020osqp" />.
@@ -96,14 +99,15 @@ answer — *for any horizon length*.
 Let $\riccati$ be the stabilizing solution of the discrete algebraic Riccati equation (Chapter
 13, under stabilizability of $(\statemat,\inputmat)$ and detectability of $(\statemat,Q^{1/2})$)
 with gain $\lqrgain=(R+\inputmat^\top\riccati\inputmat)^{-1}\inputmat^\top\riccati\statemat$.
-If the terminal cost uses $\riccati_f=\riccati$ and no inequality constraint is active at the
-optimum, then for **every** horizon $\horizon\geq1$ the MPC law is the LQR law,
+If the terminal cost uses $\riccati_f=\riccati$, then for **every** horizon $\horizon\geq1$ at which
+no inequality constraint is active at the optimum, the MPC law is the LQR law,
 $\policy_\horizon(\statevec)=-\lqrgain\statevec$.
 </Theorem>
 
 <Theorem kind="proof">
-Without active inequalities the problem of Definition 15.1 is the unconstrained finite-horizon
-LQR of Chapter 13, whose solution is the backward Riccati recursion
+The problem of Definition 15.1 is convex, so inequalities that are not active at the optimum can
+be dropped. What remains is the unconstrained finite-horizon LQR of Chapter 13, whose solution is
+the backward Riccati recursion
 $\riccati_\horizon=\riccati_f$, $\riccati_{k}=Q+\statemat^\top\riccati_{k+1}\statemat-\statemat^\top\riccati_{k+1}\inputmat(R+\inputmat^\top\riccati_{k+1}\inputmat)^{-1}\inputmat^\top\riccati_{k+1}\statemat$.
 Initialize it at $\riccati_f=\riccati$. Because $\riccati$ solves the DARE, it is a *fixed point*
 of the Riccati map, so $\riccati_{k}=\riccati$ for all $k$ — the recursion never moves. The
@@ -112,11 +116,11 @@ $\horizon$. $\qquad\blacksquare$
 </Theorem>
 
 The terminal cost is doing the work: setting it to the *exact* optimal cost-to-go makes one step
-of lookahead see the entire infinite future, so the horizon length stops mattering.<MarginNote variant="tip" label="Why two rails">The condensed normal-equations solve is exact to $10^{-9}$; OSQP, being first-order ADMM, agrees only to $\sim10^{-6}$ with polishing — never claim $10^{-9}$ from an iterative solver.</MarginNote> This is the first
+of lookahead see the entire infinite future, so the horizon length stops mattering.<MarginNote variant="tip" label="Why two rails">The condensed solve is exact up to rounding, and the tests ask it for $10^{-9}$. OSQP is iterative (ADMM). When its final polishing step succeeds it is accurate to rounding too, but polishing can fail, so the tests ask it only for $10^{-6}$.</MarginNote> This is the first
 appearance of the chapter's thesis: a good terminal cost is a *value-function estimate*, and the
 better the estimate, the shorter the horizon you need. With constraints the exact cost-to-go is
-unavailable in closed form, so we keep $\riccati$ as a *local* terminal estimate and lean on the
-horizon to handle the rest.
+often too complicated to compute, so we keep $\riccati$ as a terminal estimate that is exact
+near the origin and lean on the horizon to handle the rest.
 
 ## Terminal ingredients
 
@@ -126,8 +130,9 @@ end — is exactly what stability needs. <Cite key="mayne2000constrained" /> dis
 (the textbook synthesis is <Cite key="rawlings2017mpc" />).
 
 <Theorem kind="definition" n="15.2" name="Admissible terminal ingredients" id="ch15:def:terminal">
-A terminal cost $F(\statevec)=\statevec^\top\riccati\statevec$ and terminal set $\termset$ are
-**admissible** for a local controller $\kappa_f$ if, for all $\statevec\in\termset$:
+A terminal cost $F(\statevec)=\statevec^\top\riccati\statevec$ and terminal set $\termset$, closed
+and with the origin in its interior, are **admissible** for a local controller $\kappa_f$ if, for
+all $\statevec\in\termset$:
 (i) **constraint compatibility** — $\termset\subseteq\xset$ and $\kappa_f(\statevec)\in\uset$;
 (ii) **invariance** — $\statemat\statevec+\inputmat\kappa_f(\statevec)\in\termset$;
 (iii) **cost decrease** — $F(\statemat\statevec+\inputmat\kappa_f(\statevec))-F(\statevec)\leq-\ell(\statevec,\kappa_f(\statevec))$.
@@ -139,12 +144,17 @@ which $-\lqrgain\statevec$ respects the constraints. Condition (iii) then holds 
 rearranges to $(\statemat-\inputmat\lqrgain)^\top\riccati(\statemat-\inputmat\lqrgain)-\riccati=-(Q+\lqrgain^\top R\lqrgain)$, which is exactly $F(\statevec^+)-F(\statevec)=-\ell(\statevec,-\lqrgain\statevec)$ along the local closed loop — the same Lyapunov identity proved in Chapter 13.
 **Invariance** follows from that identity: on $\termset$ the local closed loop gives $F(\statevec^+)\leq F(\statevec)\leq c$, so $\statevec^+\in\termset$; and **constraint compatibility** holds because $c$ is chosen small enough that $-\lqrgain\statevec$ stays within the input box — and, if a state box is present, $\termset$ within it — everywhere on $\termset$ (the companion's `terminal_region` computes the largest such $c$, taking both bounds into account).
 
-One caveat the companion makes concrete. The set $\termset=\{\statevec:\statevec^\top\riccati\statevec\leq c\}$ is *quadratic*, so imposing the terminal constraint $\statevec_\horizon\in\termset$ of Definition 15.1 literally would make the program a QCQP — which the QP solver OSQP cannot take. The companion therefore imposes the terminal *cost* (and, for the feasibility study, a linear terminal box as a concrete admissible surrogate for $\termset$) and *verifies* $\termset$-invariance of the realized closed loop rather than encoding it as a constraint. This suffices for the MPC$\equiv$LQR and stability demonstrations, which need only the terminal cost; the terminal-set constraint is what the general recursive-feasibility theorem below requires.
+One caveat the companion makes concrete. The set $\termset=\{\statevec:\statevec^\top\riccati\statevec\leq c\}$ is *quadratic*, so imposing the terminal constraint $\statevec_\horizon\in\termset$ of Definition 15.1 literally would make the program a QCQP — which the QP solver OSQP cannot take. The companion therefore imposes the terminal *cost* in every run and *verifies* $\termset$-invariance of the realized closed loop rather than encoding it as a constraint. For the feasibility study it adds one of two *linear* terminal sets for the double integrator with $\abs{u}\leq1$:
+
+- **A polytope**, $\abs{\lqrgain\statevec}\leq1$ and $\abs{\lqrgain(\statemat-\inputmat\lqrgain)\statevec}\leq1$. The LQR law respects the input bound on it and keeps the state in it, so it satisfies Definition 15.2.
+- **A box**, $\abs{x_i}\leq0.5$. It satisfies Definition 15.2 for no local controller. Completing the square, with the DARE, gives $\ell(\statevec,u)+F(\statemat\statevec+\inputmat u)-F(\statevec)=(u+\lqrgain\statevec)^\top(R+\inputmat^\top\riccati\inputmat)(u+\lqrgain\statevec)$, so condition (iii) forces $\kappa_f(\statevec)=-\lqrgain\statevec$, and this law takes the corner $(0.5,0.5)$ to $(0.634,-0.231)$, outside the box. The box is only **control invariant**: at each of its points *some* allowed input keeps the state in it, for example $u=-(x_1+3x_2)/2$. That is conditions (i) and (ii) without (iii).
+
+The claims of this chapter need different ingredients. The MPC$\equiv$LQR identity needs only the terminal cost, and so does stability *near the origin*, where the bounds are not active. The descent lemma on the whole feasible set, and the region of attraction in Theorem 15.1, also need the terminal set, or a horizon so long that $\statevec_\horizon$ lands in $\termset$ without being forced. The second case is what happens in the stability runs of the companion. Recursive feasibility needs (i) and (ii) but not (iii).
 
 ## Stability: the value function is a Lyapunov function
 
-With admissible terminal ingredients the descent argument of Chapter 14 transfers wholesale, but
-now the certificate is the *optimization value* $\mpcvalue$ itself. The engine is a single
+With admissible terminal ingredients the discrete-time Lyapunov theorem of Chapter 14 (Theorem 14.3)
+applies, and the certificate is the *optimization value* $\mpcvalue$ itself. The engine is a single
 feasible candidate built by shifting the previous solution.
 
 <Theorem kind="lemma" n="15.1" name="Value descent" id="ch15:lemma:descent">
@@ -176,30 +186,52 @@ $\mpcvalue(\statevec^+)\leq\mpcvalue(\statevec)-\ell(\statevec,\policy_\horizon(
 Under admissible terminal ingredients and $Q\succ0$, the origin is asymptotically stable for the
 MPC closed loop, with region of attraction the feasible set $\xset_\horizon$ (the states from
 which the $\horizon$-step problem is feasible). For merely $Q\succeq0$ the same conclusion holds
-when $(\statemat,Q^{1/2})$ is detectable, through a LaSalle argument as in Chapter 14.
+when $(\statemat,Q^{1/2})$ is detectable.
 </Theorem>
 
 <Theorem kind="proof">
-$\mpcvalue$ is a Lyapunov function on $\xset_\horizon$. It is positive definite:
-$\mpcvalue(\statevec)\geq\ell(\statevec,\policy_\horizon(\statevec))\geq\lambda_{\min}(Q)\norm{\statevec}^2$, and on $\termset$ it is bounded above by $F(\statevec)=\statevec^\top\riccati\statevec\leq\lambda_{\max}(\riccati)\norm{\statevec}^2$. Lemma 15.1 gives
-$\mpcvalue(\statevec^+)-\mpcvalue(\statevec)\leq-\ell(\statevec,\policy_\horizon(\statevec))\leq-\lambda_{\min}(Q)\norm{\statevec}^2<0$ for $\statevec\neq0$. Positive-definiteness, the local
-upper bound on $\termset$, and this strict descent are the hypotheses of the discrete Lyapunov
-theorem (Chapter 14), so the origin is asymptotically stable. Because $\xset_\horizon$ is
-positively invariant (Theorem 15.2) and the value strictly descends on it, every feasible
-trajectory enters $\termset$ and converges — the region of attraction is all of $\xset_\horizon$. $\qquad\blacksquare$
+Let $Q\succ0$. We check the hypotheses of Theorem 14.3 for $\lyap=\mpcvalue$ on
+$\mathcal{D}=\xset_\horizon$. This set is positively invariant (Theorem 15.2). It contains $\termset$,
+because from a point of $\termset$ the controller $\kappa_f$ gives a feasible plan, so it is a
+neighborhood of the origin. The origin is a fixed point, because $u=0$ costs nothing there. On all
+of $\xset_\horizon$ the value is bounded below,
+$\mpcvalue(\statevec)\geq\ell(\statevec,\policy_\horizon(\statevec))\geq\lambda_{\min}(Q)\norm{\statevec}^2$,
+and Lemma 15.1 gives the decrease
+$\mpcvalue(\statevec^+)-\mpcvalue(\statevec)\leq-\ell(\statevec,\policy_\horizon(\statevec))\leq-\lambda_{\min}(Q)\norm{\statevec}^2$.
+On $\termset$ the plan that applies $\kappa_f$ for all $\horizon$ steps costs at most $F(\statevec)$,
+by adding up (iii), so
+$\mpcvalue(\statevec)\leq F(\statevec)\leq\lambda_{\max}(\riccati)\norm{\statevec}^2$ there. Theorem 14.3
+now says that the origin is asymptotically stable and that every trajectory from $\xset_\horizon$
+converges to it.
+
+If only $Q\succeq0$, the value can be zero away from the origin, and a direct argument replaces
+Theorem 14.3. Adding up Lemma 15.1 along the closed loop gives
+$\sum_k\ell(\statevec_k,u_k)\leq\mpcvalue(\statevec_0)$, so $u_k$ and $Q^{1/2}\statevec_k$ are
+square-summable. By detectability there is a matrix $L$ with $\statemat-LQ^{1/2}$ Schur, and
+$$
+\statevec_{k+1}=(\statemat-LQ^{1/2})\,\statevec_k+LQ^{1/2}\statevec_k+\inputmat u_k
+$$
+is a stable linear system with a square-summable input. Hence $\statevec_k\to0$, and
+$\norm{\statevec_k}\leq C\big(\norm{\statevec_0}+\mpcvalue(\statevec_0)^{1/2}\big)$ for all $k$ with a
+constant $C$. Since $\mpcvalue\leq F$ on $\termset$, the right side is small when $\statevec_0$ is
+small — stability. $\qquad\blacksquare$
 </Theorem>
 
-The proof is Chapter 14's Lyapunov argument with $\lyap=\mpcvalue$, and the descent quantity is
-the stage cost — the same accounting as the LQR Lyapunov identity, now carried by the
+For $Q\succ0$ the proof is Chapter 14's Lyapunov argument with $\lyap=\mpcvalue$, and the descent
+quantity is the stage cost — the same accounting as the LQR Lyapunov identity, now carried by the
 optimization rather than a fixed gain. The companion runs the closed loop on the double
-integrator and samples exactly this: the realized state goes to zero, $\mpcvalue$ is
-non-increasing step to step, the quadratic $\statevec^\top\riccati\statevec$ strictly decreases,
-and once the trajectory enters $\termset$ it never leaves.
+integrator from $\statevec_0=(5,2)$ with $\abs{u}\leq1$ and samples exactly this. The first four
+inputs are at the bound, the state goes to zero, and once the trajectory enters $\termset$, at step
+7, it never leaves. The value $\mpcvalue$ falls at every step, here by exactly the stage cost,
+because $\horizon=20$ is long enough for $\mpcvalue$ to equal the infinite-horizon optimal cost
+(Exercise 6). The quadratic $\statevec^\top\riccati\statevec$ is not a certificate for this loop: it
+rises from $91.9$ to $117.1$ at the first step, while the input is saturated, and it is guaranteed to
+fall only once the LQR law stays within the bound.
 
 <Figure
   src="/figures/ch15/mpc-trajectory.png"
-  alt="Left: a phase-plane trajectory curving inward from the start state to the origin, entering an ellipse that marks the terminal region. Right: two monotonically decreasing curves on a log scale, the MPC value and the terminal-cost quadratic, versus step."
-  caption="Constrained MPC on the discrete double integrator (terminal cost = DARE solution P, input bound |u| ≤ 1). Left: the closed-loop trajectory converges to the origin and enters the terminal region Ω = {x : xᵀP x ≤ c} (ellipse), which the realized closed loop never leaves — illustrating the invariance of Definition 15.2(ii). Right: the MPC value V_N and the terminal-cost Lyapunov function xᵀP x both decrease monotonically along the closed loop (Lemma 15.1, Theorem 15.1). Every property stated here is pinned for this exact run (x0 = (-4, 2), N = 20, 40 steps) by the testset “ch15 figure run” in experiments/julia/week15/runtests.jl. Produced by experiments/python/week15/make_fig.py from the Julia companion's exported trajectory."
+  alt="Left: a phase-plane trajectory that starts at (5, 2), moves right to (7, 0), turns back through negative velocity and ends at the origin, inside a small ellipse that marks the terminal region. Right: two curves against the step number, with the first four steps shaded because the input is at its bound. The MPC value starts at 216 and falls at every step. The terminal-cost quadratic starts at 92, rises to 117 at step 1, then falls, and coincides with the MPC value from step 4 on."
+  caption="Constrained MPC on the discrete double integrator (terminal cost = DARE solution P, input bound |u| ≤ 1). Left: the closed-loop trajectory converges to the origin and enters the terminal region Ω = {x : xᵀP x ≤ c} (ellipse), which the realized closed loop never leaves — illustrating the invariance of Definition 15.2(ii). Right, first 10 steps: the input is at its bound during the first four steps (shaded). The MPC value V_N falls at every step, here by exactly the stage cost (Lemma 15.1). The quadratic xᵀP x rises at the first step, while the input is saturated; it is guaranteed to fall only once the LQR law stays within the bound. Every property stated here is pinned for this exact run (x0 = (5, 2), N = 20, 40 steps) by the testset “ch15 figure run” in experiments/julia/week15/runtests.jl. Produced by experiments/python/week15/make_fig.py from the Julia companion's exported trajectory."
   id="ch15:fig:trajectory"
   width="100%"
 />
@@ -226,23 +258,29 @@ plan extends to a feasible $(\horizon{+}1)$-step plan by appending $\kappa_f$ at
 terminal state, so $\xset_\horizon\subseteq\xset_{\horizon+1}$. $\qquad\blacksquare$
 </Theorem>
 
-The growth of $\xset_\horizon$ with $\horizon$ is the practical knob: a state too far from the
-origin to be steered into the terminal region within a short horizon becomes reachable as the
-horizon lengthens. The companion demonstrates both directions — a tight terminal box with a far
+The proof uses only conditions (i) and (ii), so a control-invariant terminal set such as the box is
+enough here. The growth of $\xset_\horizon$ with $\horizon$ is the practical knob: a state too far from
+the origin to be steered into the terminal region within a short horizon can become feasible as the
+horizon lengthens. This helps only if the bounded input can bring the state back at all: for
+$x^+=2x+u$ with $\abs{u}\leq1$, no input reduces $\abs{x}$ from a state with $\abs{x}\geq1$, so no
+horizon is long enough. The companion demonstrates both directions — a tight terminal set with a far
 initial state is infeasible at a short horizon (the solver reports infeasibility and the code
-*raises*, never silently returning a bad move) and feasible once the horizon is long enough.<MarginNote variant="warning" label="Optimal is not robust">As in Chapter 13's Doyle warning <Cite key="doyle1978lqg" />, nominal optimality is not robustness: MPC's guarantees are for the *exact* model. A disturbance or model error can violate the constraints the nominal plan respects — the gap that robust control (Week 18), tube MPC included, exists to close.</MarginNote>
+*raises*, never silently returning a bad move) and feasible once the horizon is long enough — and
+then runs the closed loop at the shortest feasible horizon to check that every later problem is
+feasible too.<MarginNote variant="warning" label="Optimal is not robust">As <Cite key="doyle1978lqg" /> warns for LQG (Chapter 13), nominal optimality is not robustness: MPC's guarantees are for the *exact* model. A disturbance or model error can violate the constraints the nominal plan respects — the gap that robust control (Week 18), tube MPC included, exists to close.</MarginNote>
 
 ## MPC as online approximate dynamic programming
 
 This is the chapter the title promised. Set the two computations side by side.
 
-- **Chapter 1 (exact DP).** The optimal cost-to-go solves the Bellman equation $\optvaluefn(\statevec)=\min_u[\,\ell(\statevec,u)+\optvaluefn(\statemat\statevec+\inputmat u)\,]$ (the deterministic, undiscounted cost form of Chapter 1's $\optvaluefn=\bellmanopt\optvaluefn$), and the optimal policy is its one-step greedy minimizer. With constraints, $\optvaluefn$ has no closed form and the state space is continuous — exact DP is intractable.
+- **Chapter 1 (exact DP).** The optimal cost-to-go solves the Bellman equation $\optvaluefn(\statevec)=\min_u[\,\ell(\statevec,u)+\optvaluefn(\statemat\statevec+\inputmat u)\,]$ (the deterministic, undiscounted cost form of Chapter 1's $\optvaluefn=\bellmanopt\optvaluefn$), and the optimal policy is its one-step greedy minimizer. With constraints, $\optvaluefn$ can have too many quadratic pieces to compute and the state space is continuous — exact DP is rarely tractable.
 - **Chapter 15 (MPC).** Replace the unknown tail $\optvaluefn$ by a *finite* unrolling plus a terminal estimate $F$: $\mpcvalue(\statevec)=\min[\sum_{k=0}^{\horizon-1}\ell(\statevec_k,u_k)+F(\statevec_\horizon)]$, and apply the one-step minimizer $\policy_\horizon(\statevec)=u_0^\star$.
 
 MPC is therefore **one Bellman step taken online**, with the genuinely-optimal tail approximated
 by $\horizon-1$ exact steps and a terminal cost-to-go *estimate*. The horizon and the terminal
 estimate trade off: a perfect estimate needs no horizon (Proposition 15.1, where $F=\optvaluefn$
-makes $\horizon=1$ exact), and a longer horizon forgives a cruder estimate. This is precisely
+makes $\horizon=1$ exact), and a long enough horizon forgives a cruder estimate, though the error
+need not shrink at every added step (Exercise 6). This is precisely
 "approximation in value space" — lookahead minimization over a terminal value approximation — the
 unifying view of Bertsekas's reinforcement-learning-and-optimal-control program, which the
 convergence weeks take up directly (Week 19 reads MPC, rollout, and approximate policy iteration
@@ -267,8 +305,8 @@ online minimization. Three chapters, one equation, now solved with constraints.
 ## Exercises
 
 1. **(Derive)** Show that initializing the backward Riccati recursion at $\riccati_f=\riccati$
-   (the DARE solution) leaves every iterate equal to $\riccati$, and conclude the MPC law equals
-   $-\lqrgain\statevec$ for all $\horizon$.
+   (the DARE solution) leaves every iterate equal to $\riccati$, and conclude that the MPC law equals
+   $-\lqrgain\statevec$ for all $\horizon$ while no constraint is active.
    <details>
    <summary>Solution</summary>
 
@@ -293,7 +331,7 @@ online minimization. Three chapters, one equation, now solved with constraints.
    *minimum*, it is $\leq$ this candidate cost, giving the inequality.
    </details>
 
-3. **(Compute)** For a single-input system with DARE solution $\riccati$ and gain $\lqrgain$,
+3. **(Compute)** For a single-input system with DARE solution $\riccati\succ0$ and gain $\lqrgain$,
    find the largest $c$ such that $|{-}\lqrgain\statevec|\leq u_{\max}$ on the sublevel set
    $\{\statevec:\statevec^\top\riccati\statevec\leq c\}$.
    <details>
@@ -319,16 +357,21 @@ online minimization. Three chapters, one equation, now solved with constraints.
    </details>
 
 5. **(Extend)** Demonstrate recursive feasibility numerically: pick a tight terminal box and a far
-   initial state, show the short-horizon problem is infeasible and a long-horizon one feasible, and
-   relate this to $\xset_\horizon\subseteq\xset_{\horizon+1}$.
+   initial state, show the short-horizon problem is infeasible and a long-horizon one feasible,
+   relate this to $\xset_\horizon\subseteq\xset_{\horizon+1}$, and check that the closed loop stays
+   feasible.
    <details>
    <summary>Solution</summary>
 
-   See the companion's feasibility test: from $\statevec_0=(10,0)$ with $|u|\leq1$ and terminal box
+   See the companion's feasibility tests: from $\statevec_0=(10,0)$ with $|u|\leq1$ and terminal box
    $|\statevec_\horizon|\leq0.5$, `solve_mpc` *raises* at $\horizon=5$ (OSQP reports infeasible) and
-   succeeds at $\horizon=40$, with the terminal box met. The far state is outside $\xset_5$ but
-   inside $\xset_{40}$; since the feasible set grows with the horizon, lengthening it admits states a
-   short horizon cannot steer into $\termset$ in time.
+   succeeds at $\horizon=6$ and $\horizon=40$, with the terminal box met. The far state is outside
+   $\xset_5$ but inside $\xset_6$ and $\xset_{40}$; since the feasible set grows with the horizon,
+   lengthening it admits states a short horizon cannot steer into the terminal set in time. With
+   $\horizon=6$ every later problem along the closed loop is feasible, as Theorem 15.2 says. With the
+   polytope instead of the box, $\horizon=2$ is infeasible and $\horizon=3$ is enough. The polytope
+   satisfies all of Definition 15.2, so along that loop the companion also checks the descent
+   inequality of Lemma 15.1.
    </details>
 
 6. **(Extend)** Read MPC as one step of value iteration with an inexact terminal value. When is the
@@ -339,10 +382,27 @@ online minimization. Three chapters, one equation, now solved with constraints.
 
    MPC applies the greedy minimizer of $\sum_{k<\horizon}\ell+F(\statevec_\horizon)$, which is the
    $\horizon$-step Bellman lookahead with tail estimate $F$. If $F=\optvaluefn$ the lookahead is
-   exact at $\horizon=1$ (Proposition 15.1 is the unconstrained instance, $F=\statevec^\top\riccati\statevec$). When $F\neq\optvaluefn$ — the generic constrained case — the first move is
-   suboptimal for the infinite horizon by an amount that shrinks as $\horizon$ grows (more exact
-   steps before the estimate is used) or as $F$ better approximates $\optvaluefn$. This is the
-   approximation-in-value-space tradeoff Part III exploits by *learning* $F$.
+   exact at $\horizon=1$ (Proposition 15.1 is the unconstrained instance, $F=\statevec^\top\riccati\statevec$).
+
+   With constraints, $F=\statevec^\top\riccati\statevec$ is the optimal cost *without* the
+   constraints, so $F\leq\optvaluefn$, and without a terminal set $\mpcvalue\leq\optvaluefn$. Suppose
+   the LQR law respects the constraints for ever from the predicted $\statevec_\horizon$. Then the
+   plan followed by the LQR law is feasible for the infinite horizon and costs $\mpcvalue$, so
+   $\mpcvalue=\optvaluefn$ and the first move is exactly optimal. Let the origin be an interior point
+   of the constraint sets. Then, for each state with a finite optimal cost, there is a finite horizon
+   from which on this happens, and that horizon depends on the state
+   <Cite key="scokaert1998constrained" />. From $(10,0)$ with $|u|\leq1$ it is $\horizon=5$:
+   $\mpcvalue$ rises from $295.98$ at $\horizon=1$ to $320.28$ at $\horizon=5$ and then stays there.
+   A shorter horizon can give a wrong first move: from $(10,-4)$ the move is $-0.23$ at
+   $\horizon=1$, with no bound active in that program, and $0.44$, which is optimal, from
+   $\horizon=4$ on. It need not: from $(10,0)$ the move is $-1$ at every $\horizon$.
+
+   With another $F$ there is in general an error at every $\horizon$. Without constraints it tends to
+   zero as $\horizon$ grows, because the Riccati iterates converge to $\riccati$ (Theorem 13.2), but
+   not monotonically: with $F=\statevec^\top(\riccati+I)\statevec$ the first move from $(1,0.5)$ is off
+   by $0.010$, $0.102$, $0.035$ and $0.007$ for $\horizon=1,2,3,4$. The error also shrinks as $F$
+   better approximates $\optvaluefn$. This is the approximation-in-value-space tradeoff Part III
+   exploits by *learning* $F$.
    </details>
 
 ## Companion code
@@ -352,15 +412,16 @@ from here (`JuMP` for modeling, `OSQP` for the QP), building on the tested `dare
 `experiments/julia/week13/`. It pins the same discrete double-integrator literals as the Week-13
 LQR suite, so the MPC results are parity-locked to the already-verified LQR/DARE base.
 
-- **`mpc.jl`** — `build_mpc_qp` / `solve_mpc` (the OSQP rail; `solve_mpc` raises on any non-optimal
-  termination); `receding_horizon` (closed-loop simulation recording the MPC value $\mpcvalue$);
-  `kkt_solve_unconstrained` (the condensed dense solve — the $10^{-9}$ analytic rail); and
+- **`mpc.jl`** — `build_mpc_qp` / `solve_mpc` (the OSQP rail, with optional input and state bounds and
+  a terminal box or polytope; `solve_mpc` raises on any non-optimal termination); `receding_horizon`
+  (closed-loop simulation recording the MPC value $\mpcvalue$); `kkt_solve_unconstrained` (the condensed dense solve — the $10^{-9}$ analytic rail); and
   `terminal_region` (the largest admissible sublevel-set $c$).
 - **`runtests.jl`** — mathematical-correctness tests: the MPC$\equiv$LQR identity on both rails
-  (Proposition 15.1); constraints binding with cost $\leq$ the saturated-LQR rollout; closed-loop
-  stability with $\mpcvalue$ non-increasing, $\statevec^\top\riccati\statevec$ decreasing, and
-  $\termset$ invariant (Lemma 15.1, Theorem 15.1); and recursive feasibility — infeasible at a short
-  horizon, feasible at a long one (Theorem 15.2).
+  (Proposition 15.1); constraints binding with cost $\leq$ the saturated-LQR rollout; which terminal
+  sets are admissible (Definition 15.2); closed-loop stability with $\mpcvalue$ falling by at least
+  the stage cost and $\termset$ invariant (Lemma 15.1, Theorem 15.1); recursive feasibility —
+  infeasible at a short horizon, feasible at a longer one, and then feasible at every step of the
+  closed loop (Theorem 15.2); and the horizon from which $\mpcvalue$ is exact (Exercise 6).
 
 ```bash
 # linear-MPC companion: QP build/solve, two-rail parity, stability, feasibility

@@ -2,9 +2,9 @@
 
 Companion to Chapter 3 (Week 3). On-policy first-visit Monte Carlo control with an
 epsilon-soft policy, learning an action-value table from sampled Blackjack episodes
-with no model of the dealer's dynamics. Gymnasium is an *optional* extra: the core
-Monte Carlo correctness suite (``test_mc.py``) runs on the random-walk MDP with an
-exact oracle and has no environment dependency — only this showcase needs Gymnasium.
+with no model of the dealer's dynamics. Gymnasium is a core dependency of the
+companion environment, but only this showcase and its test use it: the other tests in
+``test_mc.py`` run on the random-walk MDP with an exact oracle.
 
 Run::
 
@@ -18,9 +18,15 @@ their running MC example). Original implementation (not ported).
 from __future__ import annotations
 
 import argparse
+import sys
 from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
+
+# Same-directory import of the companion core, robust to how the script is launched.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mc import first_visit_returns  # noqa: E402
 
 
 def mc_control(
@@ -71,15 +77,10 @@ def mc_control(
             done = terminated or truncated
             episode.append((state, action, float(reward)))
 
-        g = 0.0
-        seen: set[tuple] = set()
-        for i in range(len(episode) - 1, -1, -1):
-            state, action, reward = episode[i]
-            g = reward + gamma * g
-            if (state, action) not in seen:  # first-visit
-                seen.add((state, action))
-                counts[state][action] += 1
-                Q[state][action] += (g - Q[state][action]) / counts[state][action]
+        steps = [((state, action), reward) for state, action, reward in episode]
+        for (state, action), g in first_visit_returns(steps, gamma).items():
+            counts[state][action] += 1
+            Q[state][action] += (g - Q[state][action]) / counts[state][action]
     env.close()
 
     policy = {state: int(np.argmax(q)) for state, q in Q.items()}

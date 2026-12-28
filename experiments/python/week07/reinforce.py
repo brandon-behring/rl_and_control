@@ -1,10 +1,16 @@
-"""REINFORCE (Monte Carlo policy gradient) on CartPole-v1, with an optional baseline.
+"""REINFORCE (Monte Carlo policy gradient) on CartPole-v1, with an optional learned baseline.
 
-Companion to Chapter 7 (Week 7). Implements the policy gradient theorem's Monte Carlo
-estimator: roll out episodes under the current policy, weight each step's score
-``grad log pi(a|s)`` by the return-to-go (minus a baseline), and ascend. The pieces
-(``compute_returns``, the softmax ``PolicyNetwork``) are exposed so the correctness
-suite can check them without training; only the loop needs Gymnasium.
+Companion to Chapter 7 (Week 7). ``reinforce_loss`` weights each step's score
+``grad log pi(a|s)`` by the return-to-go minus a baseline; with ``gamma`` set to the
+discount of the return, its negative gradient is the Monte Carlo estimator of the policy
+gradient theorem. The training loop makes two common changes to it: it drops the factor
+``gamma^t``, and it standardizes the weights within each episode. The weights of an episode
+then sum to zero, so a good episode is not reinforced as a whole. The loop is a normalized
+heuristic, not the theorem's estimator.
+
+The pieces (``compute_returns``, ``reinforce_loss``, the softmax ``PolicyNetwork``) are
+exposed so the correctness suite can check them without training; only the loop needs
+Gymnasium.
 
 Run::
 
@@ -64,6 +70,28 @@ def compute_returns(rewards: list[float], gamma: float) -> list[float]:
     return returns
 
 
+def reinforce_loss(
+    log_probs: torch.Tensor,
+    returns: torch.Tensor,
+    baseline: torch.Tensor | None = None,
+    gamma: float = 1.0,
+    standardize: bool = False,
+) -> torch.Tensor:
+    """Loss whose negative gradient is ``sum_t gamma^t grad log pi(A_t|S_t) (G_t - b_t)``.
+
+    The policy gradient theorem needs ``gamma`` equal to the discount inside ``returns``
+    (Theorem 7.1); the default 1 drops the factor. ``standardize`` shifts and scales the
+    weights ``G_t - b_t`` of an episode to mean 0 and standard deviation 1. That subtracts
+    the episode's mean weight even when no ``baseline`` is given. The weight of a one-step
+    episode is left as it is.
+    """
+    weights = returns if baseline is None else returns - baseline
+    if standardize and weights.numel() > 1:
+        weights = (weights - weights.mean()) / (weights.std() + 1e-8)
+    discounts = gamma ** torch.arange(len(weights), dtype=log_probs.dtype)
+    return -(discounts * log_probs * weights).sum()
+
+
 def train(
     env_name: str = "CartPole-v1",
     total_episodes: int = 800,
@@ -76,8 +104,8 @@ def train(
     """REINFORCE on a discrete-action env. Returns ``(policy_net, episode_returns)``.
 
     With ``baseline=True`` a learned value network supplies the per-state baseline
-    (advantage = return - V_phi); advantages are standardized each episode for stable
-    ascent.
+    (weight = return - V_phi). With or without it, the weights are standardized within each
+    episode and the factor ``gamma^t`` is dropped (see ``reinforce_loss``).
     """
     import gymnasium as gym
 
@@ -112,16 +140,13 @@ def train(
         log_probs_t = torch.stack(log_probs)
 
         value_loss = torch.zeros(())
+        state_baseline = None
         if value is not None:
             values = value(states_t)
-            advantages = returns_t - values.detach()
+            state_baseline = values.detach()
             value_loss = F.mse_loss(values, returns_t)
-        else:
-            advantages = returns_t
-        if advantages.numel() > 1:
-            advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
 
-        policy_loss = -(log_probs_t * advantages).sum()
+        policy_loss = reinforce_loss(log_probs_t, returns_t, state_baseline, standardize=True)
         optimizer.zero_grad()
         (policy_loss + value_loss).backward()
         optimizer.step()

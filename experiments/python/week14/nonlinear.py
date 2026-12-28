@@ -12,8 +12,9 @@ assert (not merely "the code runs"):
    gravity and damping nonlinearities, so the nonlinear closed loop *equals* a chosen
    linear system ``theta_ddot = -k1*theta - k2*omega``.
 3. **Sliding-mode control** — a sliding surface ``s = omega + lam*theta`` reached in
-   finite time (bounded by ``|s0| / eta``) and then maintained inside a boundary layer,
-   driving the state to the origin and robust to matched parameter error.
+   finite time (bounded by ``|s0| / eta`` for an exact model, and by
+   ``|s0| / (eta - sup|delta|)`` when a matched error adds ``delta`` to ``s_dot``) and then
+   maintained inside a boundary layer, driving the state to the origin.
 
 Two angle conventions are used, each documented at its function:
 
@@ -115,10 +116,12 @@ def energy_rate_numeric(phi: float, omega: float, pend: Pendulum) -> float:
 
 
 def lyapunov_certifies_stability(pend: Pendulum, n_samples: int = 400) -> bool:
-    """Return ``True`` iff ``V_dot <= 0`` on a grid of states (the Lyapunov certificate).
+    """Return ``True`` iff ``V_dot = -d omega^2 <= 0`` on a grid of states.
 
-    A valid certificate requires ``V_dot <= 0`` everywhere on the sampled set; the damped
-    pendulum (``d > 0``) passes, the anti-damped one (``d < 0``) fails.
+    This checks only the sign of ``V_dot``; Theorem 14.1 also needs ``V`` positive definite
+    about the hanging origin. The damped pendulum (``d > 0``) passes, the anti-damped one
+    (``d < 0``) fails. ``True`` certifies that the hanging origin is stable. It says nothing
+    about the unstable upright equilibrium ``phi = pi``, which lies on the grid too.
     """
     grid = np.linspace(-np.pi, np.pi, n_samples)
     return all(energy_rate(phi, omega, pend.a, pend.d) <= 1e-12 for phi in grid for omega in grid)
@@ -164,7 +167,10 @@ def sliding_mode_control(
 
     On the surface ``s = 0`` the reduced dynamics ``omega = -lam theta`` drive the state
     to the origin; off the surface, ``|s|`` shrinks at rate ``eta`` until it enters the
-    boundary layer, so the reaching time is bounded by ``|s(0)| / eta``.
+    boundary layer, so the reaching time is bounded by ``|s(0)| / eta`` if ``pend`` is the
+    true plant. Inside the layer ``s`` decays exponentially at rate ``eta / boundary``. A
+    matched error that adds ``delta`` to ``s_dot`` changes the bound to
+    ``|s(0)| / (eta - sup|delta|)``, for ``eta > sup|delta|``.
     """
     theta, omega = float(x[0]), float(x[1])
     s = omega + lam * theta

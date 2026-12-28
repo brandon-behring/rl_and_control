@@ -90,14 +90,14 @@
 }
 
 @article{azar2013sample,
-  title   = {On the Sample Complexity of Reinforcement Learning with a Generative Model},
+  title   = {Minimax {PAC} Bounds on the Sample Complexity of Reinforcement Learning with a Generative Model},
   author  = {Azar, Mohammad Gheshlaghi and Munos, R{\'e}mi and Kappen, Hilbert J.},
   year    = {2013},
   journal = {Machine Learning},
   volume  = {91},
   number  = {3},
   pages   = {325--349},
-  url     = {https://arxiv.org/abs/1206.6461}
+  doi     = {10.1007/s10994-013-5368-1}
 }
 
 @inproceedings{sidford2018near,
@@ -174,7 +174,7 @@
 
 @inproceedings{vanhasselt2016double,
   title     = {Deep Reinforcement Learning with Double Q-Learning},
-  author    = {van Hasselt, Hado and Guez, Arthur and Silver, David},
+  author    = {{van Hasselt}, Hado and Guez, Arthur and Silver, David},
   year      = {2016},
   booktitle = {AAAI Conference on Artificial Intelligence},
   url       = {https://arxiv.org/abs/1509.06461}
@@ -182,7 +182,7 @@
 
 @inproceedings{wang2016dueling,
   title     = {Dueling Network Architectures for Deep Reinforcement Learning},
-  author    = {Wang, Ziyu and Schaul, Tom and Hessel, Matteo and van Hasselt, Hado and Lanctot, Marc and de Freitas, Nando},
+  author    = {Wang, Ziyu and Schaul, Tom and Hessel, Matteo and {van Hasselt}, Hado and Lanctot, Marc and {de Freitas}, Nando},
   year      = {2016},
   booktitle = {International Conference on Machine Learning (ICML)},
   url       = {https://arxiv.org/abs/1511.06581}
@@ -198,7 +198,7 @@
 
 @inproceedings{hessel2018rainbow,
   title     = {Rainbow: Combining Improvements in Deep Reinforcement Learning},
-  author    = {Hessel, Matteo and Modayil, Joseph and van Hasselt, Hado and Schaul, Tom and Ostrovski, Georg and Dabney, Will and Horgan, Dan and Piot, Bilal and Azar, Mohammad and Silver, David},
+  author    = {Hessel, Matteo and Modayil, Joseph and {van Hasselt}, Hado and Schaul, Tom and Ostrovski, Georg and Dabney, Will and Horgan, Dan and Piot, Bilal and Azar, Mohammad and Silver, David},
   year      = {2018},
   booktitle = {AAAI Conference on Artificial Intelligence},
   url       = {https://arxiv.org/abs/1710.02298}
@@ -322,7 +322,7 @@
 
 @inproceedings{fujimoto2018td3,
   title     = {Addressing Function Approximation Error in Actor-Critic Methods},
-  author    = {Fujimoto, Scott and van Hoof, Herke and Meger, David},
+  author    = {Fujimoto, Scott and {van Hoof}, Herke and Meger, David},
   year      = {2018},
   booktitle = {International Conference on Machine Learning (ICML)},
   url       = {https://arxiv.org/abs/1802.09477}
@@ -410,10 +410,13 @@
 
 @article{tang2025survey,
   title   = {Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes},
-  author  = {Tang, Chen and Abbeel, Pieter and others},
+  author  = {Tang, Chen and Abbatematteo, Ben and Hu, Jiaheng and Chandra, Rohan and Mart{\'i}n-Mart{\'i}n, Roberto and Stone, Peter},
   year    = {2025},
-  journal = {arXiv preprint arXiv:2408.03539},
-  url     = {https://arxiv.org/abs/2408.03539}
+  journal = {Annual Review of Control, Robotics, and Autonomous Systems},
+  volume  = {8},
+  number  = {1},
+  pages   = {153--188},
+  doi     = {10.1146/annurev-control-030323-022510}
 }
 
 @article{luo2025precise,
@@ -435,7 +438,7 @@
 
 @book{astrom2021feedback,
   title     = {Feedback Systems: An Introduction for Scientists and Engineers},
-  author    = {{\AA}str{\"o}m, Karl Johan and Murray, Richard M.},
+  author    = {Åström, Karl Johan and Murray, Richard M.},
   year      = {2021},
   edition   = {2nd},
   publisher = {Princeton University Press},
@@ -602,4 +605,282 @@
   pages   = {637--672},
   doi     = {10.1007/s12532-020-00179-2},
   url     = {https://doi.org/10.1007/s12532-020-00179-2}
+}
+
+% --- Robotics survey: evidence on when RL wins, and what randomization buys (Week 10) ---
+% Direct add; verified at primary source: Crossref record of 10.1126/scirobotics.adg1462 and
+% the full text (arXiv 2310.10943v2), whose Fig. 2 holds the success rates chapter 10 quotes.
+@article{song2023reaching,
+  title   = {Reaching the Limit in Autonomous Racing: Optimal Control versus Reinforcement Learning},
+  author  = {Song, Yunlong and Romero, Angel and M{\"u}ller, Matthias and Koltun, Vladlen and Scaramuzza, Davide},
+  year    = {2023},
+  journal = {Science Robotics},
+  volume  = {8},
+  number  = {82},
+  pages   = {eadg1462},
+  doi     = {10.1126/scirobotics.adg1462},
+  url     = {https://arxiv.org/abs/2310.10943}
+}
+
+% Direct add; verified at primary source: Crossref record of 10.15607/rss.2024.xx.109 and the
+% full text (arXiv 2403.17551), Table I.
+@inproceedings{krinner2024mpccpp,
+  title     = {{MPCC++}: Model Predictive Contouring Control for Time-Optimal Flight with Safety Constraints},
+  author    = {Krinner, Maria and Romero, Angel and Bauersfeld, Leonard and Zeilinger, Melanie and Carron, Andrea and Scaramuzza, Davide},
+  year      = {2024},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  doi       = {10.15607/RSS.2024.XX.109},
+  url       = {https://arxiv.org/abs/2403.17551}
+}
+
+% Direct add; verified at primary source: Crossref record of 10.1109/ICRA.2018.8460528 and the
+% full text (arXiv 1710.06537), Table II.
+@inproceedings{peng2018simtoreal,
+  title     = {Sim-to-Real Transfer of Robotic Control with Dynamics Randomization},
+  author    = {Peng, Xue Bin and Andrychowicz, Marcin and Zaremba, Wojciech and Abbeel, Pieter},
+  year      = {2018},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {3803--3810},
+  doi       = {10.1109/ICRA.2018.8460528},
+  url       = {https://arxiv.org/abs/1710.06537}
+}
+
+% Direct add; verified at primary source: Crossref record of 10.1109/CCTA53793.2025.11151358 and
+% the full text (arXiv 2506.20096).
+@inproceedings{mele2025tcv,
+  title     = {First Experimental Demonstration of Plasma Shape Control in a Tokamak Through Model Predictive Control},
+  author    = {Mele, Adriano and Topalova, Maria A. and Galperti, Cristian and Coda, Stefano},
+  year      = {2025},
+  booktitle = {IEEE Conference on Control Technology and Applications (CCTA)},
+  pages     = {820--825},
+  doi       = {10.1109/CCTA53793.2025.11151358},
+  url       = {https://arxiv.org/abs/2506.20096}
+}
+
+% Direct add; verified at primary source: the paper's page in the NeurIPS 2018 proceedings
+% (title and author list) and its full text.
+@inproceedings{lazic2018datacenter,
+  title     = {Data Center Cooling Using Model-Predictive Control},
+  author    = {Lazic, Nevena and Boutilier, Craig and Lu, Tyler and Wong, Eehern and Roy, Binz and Ryu, MK and Imwalle, Greg},
+  year      = {2018},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {31},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2018/hash/059fdcd96baeb75112f09fa1dcc740cc-Abstract.html}
+}
+
+% --- State-space neural layers named in the Week 11 bridge ---
+% Direct add; verified at primary source: arXiv record (comment "ICLR 2022 (Outstanding Paper
+% HM)") and full text, equation (3).
+@inproceedings{gu2022s4,
+  title     = {Efficiently Modeling Long Sequences with Structured State Spaces},
+  author    = {Gu, Albert and Goel, Karan and R{\'e}, Christopher},
+  year      = {2022},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  url       = {https://arxiv.org/abs/2111.00396}
+}
+
+% Direct add; verified at primary source: arXiv record and full text (v2), equation (4) and
+% section 3.2.
+@article{gu2023mamba,
+  title   = {Mamba: Linear-Time Sequence Modeling with Selective State Spaces},
+  author  = {Gu, Albert and Dao, Tri},
+  year    = {2023},
+  journal = {arXiv preprint arXiv:2312.00752},
+  url     = {https://arxiv.org/abs/2312.00752}
+}
+
+% --- LQR margins in discrete time; the finite horizon of constrained LQR (Weeks 13 and 15) ---
+% Direct add; verified at primary source: Crossref record of 10.1109/TAC.1986.1104222 and the
+% abstract, which says that phase and gain margins are obtained for the discrete-time regulator
+% and compared with their continuous-time counterparts.
+@article{shaked1986guaranteed,
+  title   = {Guaranteed Stability Margins for the Discrete-Time Linear Quadratic Optimal Regulator},
+  author  = {Shaked, U.},
+  year    = {1986},
+  journal = {IEEE Transactions on Automatic Control},
+  volume  = {31},
+  number  = {2},
+  pages   = {162--165},
+  doi     = {10.1109/TAC.1986.1104222},
+  url     = {https://doi.org/10.1109/TAC.1986.1104222}
+}
+
+% Direct add; verified at primary source: Crossref record of 10.1109/9.704994 and the full text,
+% Theorem 3 (a finite horizon N(x) from which the N-step problem gives the infinite-horizon
+% value and control).
+@article{scokaert1998constrained,
+  title   = {Constrained Linear Quadratic Regulation},
+  author  = {Scokaert, Pierre O. M. and Rawlings, James B.},
+  year    = {1998},
+  journal = {IEEE Transactions on Automatic Control},
+  volume  = {43},
+  number  = {8},
+  pages   = {1163--1169},
+  doi     = {10.1109/9.704994},
+  url     = {https://doi.org/10.1109/9.704994}
+}
+
+% --- Convergence results behind Weeks 4-6 ---
+% Direct add; verified at primary source: Crossref record of 10.1007/BF00993306 and the full
+% text (Assumption 3: the step-size sums hold for every component; Theorem 3).
+@article{tsitsiklis1994asynchronous,
+  title   = {Asynchronous Stochastic Approximation and {Q}-Learning},
+  author  = {Tsitsiklis, John N.},
+  year    = {1994},
+  journal = {Machine Learning},
+  volume  = {16},
+  number  = {3},
+  pages   = {185--202},
+  doi     = {10.1007/BF00993306}
+}
+
+% Direct add; verified at primary source: Crossref record of 10.1162/neco.1994.6.6.1185.
+@article{jaakkola1994convergence,
+  title   = {On the Convergence of Stochastic Iterative Dynamic Programming Algorithms},
+  author  = {Jaakkola, Tommi and Jordan, Michael I. and Singh, Satinder P.},
+  year    = {1994},
+  journal = {Neural Computation},
+  volume  = {6},
+  number  = {6},
+  pages   = {1185--1201},
+  doi     = {10.1162/neco.1994.6.6.1185}
+}
+
+% Direct add; verified at primary source: Crossref record of 10.1023/A:1007678930559 and the
+% full text (Theorem 1 for GLIE policies, Theorems 2 and 3 for a fixed exploration rate).
+@article{singh2000convergence,
+  title   = {Convergence Results for Single-Step On-Policy Reinforcement-Learning Algorithms},
+  author  = {Singh, Satinder and Jaakkola, Tommi and Littman, Michael L. and Szepesv{\'a}ri, Csaba},
+  year    = {2000},
+  journal = {Machine Learning},
+  volume  = {38},
+  number  = {3},
+  pages   = {287--308},
+  doi     = {10.1023/A:1007678930559}
+}
+
+% Direct add; verified at primary source: the paper's page in the NeurIPS 2008 proceedings
+% and its full text (equation 5, the objective).
+@inproceedings{sutton2008convergent,
+  title     = {A Convergent {O(n)} Temporal-Difference Algorithm for Off-policy Learning with Linear Function Approximation},
+  author    = {Sutton, Richard S. and Szepesv{\'a}ri, Csaba and Maei, Hamid Reza},
+  year      = {2008},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {21},
+  url       = {https://proceedings.neurips.cc/paper/2008/hash/e0c641195b27425bb056ac56f8953d24-Abstract.html}
+}
+
+% Direct add; verified at primary source: Crossref record of 10.1145/1553374.1553501 and the
+% full text (equation 5, the projected Bellman error).
+@inproceedings{sutton2009fast,
+  title     = {Fast Gradient-Descent Methods for Temporal-Difference Learning with Linear Function Approximation},
+  author    = {Sutton, Richard S. and Maei, Hamid Reza and Precup, Doina and Bhatnagar, Shalabh and Silver, David and Szepesv{\'a}ri, Csaba and Wiewiora, Eric},
+  year      = {2009},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  pages     = {993--1000},
+  doi       = {10.1145/1553374.1553501}
+}
+
+% Direct add; verified at primary source: Crossref record of 10.1007/BF00992699.
+@article{lin1992self,
+  title   = {Self-Improving Reactive Agents Based on Reinforcement Learning, Planning and Teaching},
+  author  = {Lin, Long-Ji},
+  year    = {1992},
+  journal = {Machine Learning},
+  volume  = {8},
+  number  = {3--4},
+  pages   = {293--321},
+  doi     = {10.1007/BF00992699}
+}
+
+% Direct add; verified at primary source: the paper's page in the NeurIPS 2010 proceedings
+% and its full text (Lemma 1).
+@inproceedings{vanhasselt2010double,
+  title     = {Double {Q}-learning},
+  author    = {{van Hasselt}, Hado},
+  year      = {2010},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {23},
+  url       = {https://proceedings.neurips.cc/paper/2010/hash/091d584fced301b442654dd8c23b3fc9-Abstract.html}
+}
+
+% Direct add; verified at primary source: the paper's page in PMLR volume 139 and its full
+% text (Theorem 2).
+@inproceedings{zhang2021breaking,
+  title     = {Breaking the Deadly Triad with a Target Network},
+  author    = {Zhang, Shangtong and Yao, Hengshuai and Whiteson, Shimon},
+  year      = {2021},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  pages     = {12621--12631},
+  url       = {https://proceedings.mlr.press/v139/zhang21y.html}
+}
+
+% Direct add; verified at primary source: Crossref record of 10.1137/22M1499261 and the full
+% text of arXiv:2203.02628 (Theorem 3.1, Proposition 4.1, Example 4.1).
+@article{chen2023target,
+  title   = {Target Network and Truncation Overcome the Deadly Triad in {Q}-Learning},
+  author  = {Chen, Zaiwei and Clarke, John-Paul and Maguluri, Siva Theja},
+  year    = {2023},
+  journal = {SIAM Journal on Mathematics of Data Science},
+  volume  = {5},
+  number  = {4},
+  pages   = {1078--1101},
+  doi     = {10.1137/22M1499261}
+}
+
+% --- The missing discount factor, optimal baselines, linearly solvable MDPs (Weeks 7 and 9) ---
+% Direct add; verified at primary source: arXiv record 1906.07073 and the full text, whose
+% reference block names the AAMAS 2020 proceedings; Theorem 4.4.
+@inproceedings{nota2020policy,
+  title     = {Is the Policy Gradient a Gradient?},
+  author    = {Nota, Chris and Thomas, Philip S.},
+  year      = {2020},
+  booktitle = {International Conference on Autonomous Agents and Multiagent Systems (AAMAS)},
+  url       = {https://arxiv.org/abs/1906.07073}
+}
+
+% Direct add; verified at primary source: the paper's page at JMLR (volume 5, pages 1471--1530)
+% and the full text, Theorem 13 and Corollary 15.
+@article{greensmith2004variance,
+  title   = {Variance Reduction Techniques for Gradient Estimates in Reinforcement Learning},
+  author  = {Greensmith, Evan and Bartlett, Peter L. and Baxter, Jonathan},
+  year    = {2004},
+  journal = {Journal of Machine Learning Research},
+  volume  = {5},
+  pages   = {1471--1530},
+  url     = {https://www.jmlr.org/papers/v5/greensmith04a.html}
+}
+
+% Direct add; verified at primary source: the paper's page in the NIPS 2006 proceedings and the
+% full text, equations (2)--(4), (18) and (25).
+@inproceedings{todorov2006linearly,
+  title     = {Linearly-Solvable {Markov} Decision Problems},
+  author    = {Todorov, Emanuel},
+  year      = {2006},
+  booktitle = {Advances in Neural Information Processing Systems (NIPS)},
+  volume    = {19},
+  url       = {https://proceedings.neurips.cc/paper/2006/hash/d806ca13ca3449af72a1ea5aedbed26a-Abstract.html}
+}
+
+% --- Asynchronous and interleaved dynamic programming (Weeks 1-2) ---
+% Direct add; verified at primary source: title page and Theorems 4.2.2 and 4.2.6 of the report,
+% in the second author's copy (leemon.com/papers/1993wb.pdf).
+@techreport{williams1993analysis,
+  title       = {Analysis of Some Incremental Variants of Policy Iteration: First Steps Toward Understanding Actor-Critic Learning Systems},
+  author      = {Williams, Ronald J. and Baird, Leemon C.},
+  year        = {1993},
+  institution = {Northeastern University, College of Computer Science},
+  number      = {NU-CCS-93-11},
+  url         = {http://leemon.com/papers/1993wb.pdf}
+}
+
+% Direct add; verified at primary source: the publisher's page (edition, ISBN 978-1-886529-47-2)
+% and the text of Section 2.6.1 (Proposition 2.6.2) in the author's copy.
+@book{bertsekas2022abstract,
+  title     = {Abstract Dynamic Programming},
+  author    = {Bertsekas, Dimitri P.},
+  year      = {2022},
+  edition   = {3rd},
+  publisher = {Athena Scientific},
+  url       = {http://www.athenasc.com/abstractdp.html}
 }

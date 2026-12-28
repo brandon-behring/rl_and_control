@@ -93,7 +93,8 @@ each sits inline under its exercise (§7), which also fixes the exercise count.
 
 ## 2. Math notation (KaTeX macros)
 
-The academic preset ships a base macro library — **reuse it, do not redefine.**
+The academic preset ships a base macro library — **reuse it, do not redefine** (one
+exception, `\statevec`: §13).
 Already available (verified in the installed package):
 
 | Available macro | Meaning |
@@ -193,6 +194,10 @@ byte-identical with the dossier `bib_ledger.yml` entry they trace to (see
 **Workflow:** add to `bibliography.bib` → `npm run build:bib` → cite with
 `<Cite key="<bibkey>" />`. Enforced by `scripts/check-bibkeys.mjs` (format regex
 + `<Cite>` resolution).
+
+`Cite` prints the authors and the year: `<Cite key="lee2020quadruped" />` becomes
+"Lee et al. (2020)". Do not type the name before it, or the reader sees it twice. Make
+the citation itself the subject of the sentence.
 
 ---
 
@@ -345,6 +350,10 @@ See the drift rule at the top. New deliberate deviations get an entry in §13.
   companion (e.g. Week 10's robotics survey, `ch10`) may use analysis/extension tags
   — (Compute) / (Derive) / (Extend) — instead; the absence of (Prove)/(Implement)
   there is intentional, not a defect.
+- **`\statevec` is overridden.** The base library expands it to a bold *h*, the hidden
+  state of an SSM layer. In this book the state is *x*, so `katexMacros` in
+  `astro.config.mjs` sets it to `\boldsymbol{x}`. When a chapter needs the internal state
+  of a recurrence (Week 24), it writes `\boldsymbol{h}` literally.
 - **Inline math on one source line.** Every inline `$…$` must open and close on the
   same source line (display `$$…$$` blocks may span lines). A wrapped inline span whose
   continuation line carries `{…}` is parsed as a JSX expression by MDX/acorn and fails

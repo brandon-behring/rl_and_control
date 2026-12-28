@@ -1,9 +1,9 @@
 """Canonical FrozenLake showcase for the Week-1 dynamic-programming companion.
 
 Builds a generic ``(P, R, gamma)`` MDP from Gymnasium's ``FrozenLake-v1`` and runs
-value iteration and policy iteration from ``dp.py`` on it. Gymnasium is an
-*optional* extra: the core algorithms and the correctness suite (``test_dp.py``)
-have no environment dependency — only this showcase does.
+value iteration and policy iteration from ``dp.py`` on it. Gymnasium is a core
+dependency of the companion environment, but the algorithms in ``dp.py`` do not use
+it: only this showcase and its tests do.
 
 Run::
 
