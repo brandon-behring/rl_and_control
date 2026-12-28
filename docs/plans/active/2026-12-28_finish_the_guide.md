@@ -75,8 +75,8 @@ the fault is repaired at once or the merge is reverted.
 4. **GPT-6.3 Astra and Gemini Carbon** have each finished with status `ok`. A run that ended `partial`, `timeout`,
    `quota` or `error`, or that reports a cut or skipped file, does not count. No other model stands in silently.
 5. **Every finding is closed** by a fix, or by a computation or source that refutes it, written into the pull request.
-6. **After the merge:** Deploy green, and each changed page and each changed figure or script, fetched from the live
-   site, equals the file that the merged commit builds on this machine.
+6. **After the merge:** Deploy green, and each changed page and each changed figure or script answers 200 on the
+   live site and equals the file that the merged commit builds on this machine.
 
 Items 1, 2, 4 and 5 hold for every pull request, the ones that change only documents included. Items 3 and 6 hold
 where a chapter or its companion changes. Before each push the diff is read for private content. Commit messages and
@@ -114,8 +114,8 @@ To undo a publication: a pull request that reverts the merged commits, which red
    research-kb answers (`research_kb_health`).
 2. **#12.** In its worktree run the local gate. Then, in parallel and blind to each other:
    - my re-check of the 28 high findings: read the audit entry, re-derive the statement or re-run the named
-     computation, and for the three tests that could not fail (F54, F197, F226) replace the value that the code under
-     test computes by a different finite value, in a scratch copy, and see the test fail on its assertion;
+     computation, and for the three tests that could not fail (F54, F197, F226) apply to a scratch copy the wrong
+     implementations that the finding names, and see the test fail on its assertion;
    - Astra and Carbon on each of the 17 commits.
    Fix on the branch with new commits, re-run the gate, `gh pr merge 12 --rebase`, watch the deploy.
 3. **#15.** Run every oracle script. Both models read all of it, file by file. The eleven briefs with their oracle
@@ -140,7 +140,7 @@ To undo a publication: a pull request that reverts the merged commits, which red
 | Style (D7 = C) | An id on every proof block in Chapters 1–15 and a lint for it; the annotation and margin-note rules as lint warnings for new chapters; the synthesis note defined as the chapter's bridge section |
 | Scaffold 5.3.1 | From 5.2.0, for math in figure captions. Check theorem numbering and the bibliography page in the build |
 | Code the published chapters owe (#8) | W9 SB3 baseline on Pendulum, W3 Blackjack prediction and off-policy evaluation, W4 learning curves, W8 value-loss diagnostics, W11 impulse and forced response, W12 observability Gramian, W14 phase portraits. Each: a tier-marked test of the mathematics, a `--plot` figure registered in `make figures`, a caption that names its test, the chapter's companion section |
-| Additions to Part I | About 100 lines: for tabular softmax policies, the natural gradient as a multiplicative step toward the greedy policy, and a protocol for comparing seeds (Ch. 8); the policy-gradient step that is a Newton step (Ch. 13); why a large enough ridge term with a small enough step stabilizes off-policy TD, and what it costs (Ch. 5) |
+| Additions to Part I | About 100 lines: the natural policy gradient for tabular softmax policies in its multiplicative form, with the coverage condition under which the two agree at every state, and a protocol for comparing seeds (Ch. 8); the policy-gradient step that is a Newton step (Ch. 13); why a large enough ridge term with a small enough step stabilizes off-policy TD, and what it costs (Ch. 5) |
 
 ## Phase 2 — the spine
 
@@ -184,14 +184,20 @@ from a companion note into the chapter. The longest chain is 16 → 18 → 19 �
 
 ### Interactive figures
 
-| Chapter | The reader moves | And sees, in the brief's example | Fixed by the brief's oracle |
+| Chapter | The reader moves | The figure shows | The brief's statement and oracle checks that fix it |
 |---|---|---|---|
-| 16 | the plant parameter a | the MPC loop rests at 0 for a ≥ ½ and settles on a cycle below (Proposition 16.4) | O14, O15 |
-| 18 | the attenuation level | for the game that the Week 18 brief states on P1, from the terminal cost zero: the Riccati iteration converges above the smallest level and becomes inadmissible after finitely many steps below it | O1, O4, O7 |
-| 19 | the discount, and the start | the optimal loop is stable only above γ = 1/3 (Theorem 19.5); on the nonlinear plant of Theorem 19.6 the start decides the end between 1/3 and 0.383 | O13, and the threshold of Theorem 19.5 |
-| 21 | the model's input gain | the regimes that the brief's table establishes for its map: rest, cycle, chaos (by a conjugacy, not by one orbit's exponent), escape | O10 and the brief's table of regimes, which gives the map and its Lyapunov exponent |
-| 28 | the delay, predicted or ignored | the price when predicted (the golden ratio plus the delay, on P1 from x₀ = 1 with no input pending); when ignored, a loop that is stable at one step, marginal at two and unstable at three | O1, O3 |
-| 32 | how hard the checker is optimized | for the brief's example checker, which has three score levels chosen so that the covariance changes sign: the true goal rises, peaks where checker and goal stop being correlated, and falls. A two-valued checker cannot show this, because the derivative keeps its sign; three levels allow it and do not force it | the new brief's oracle |
+| 16 | the plant parameter a | the closed loop of the brief's example under MPC: the trajectory and where it ends | Proposition 16.4; O14, O15 |
+| 18 | the attenuation level | the iterates of the brief's Riccati recursion for its game on P1, and the step at which an iterate stops being admissible, if one does | the brief's theorem on the smallest level; O1, O4, O7 |
+| 19 | the discount, and the start | the multiplier of the optimal loop on the linear plant; on the brief's nonlinear plant, where each start ends | Theorems 19.5 and 19.6; O11, O13 |
+| 21 | the model's input gain | the orbit of the true loop, and the regime that the brief's table assigns to that gain | the brief's table of regimes; O10 |
+| 28 | the delay, predicted or ignored | the cost of a predicted delay, and the spectral radius of the loop that ignores the delay | O1, O3 |
+| 32 | how hard the checker is optimized | the true goal as a function of the pressure, for the example checker that the brief constructs | the new brief's oracle |
+
+The table says what each figure displays. What the reader then sees (a threshold, a cycle, a peak) is the brief's
+statement, and the demo is tested against the brief's oracle; the table asserts no result. One requirement for the
+brief of Chapter 32 is known already: its example needs a checker with at least three score levels, built so that
+the covariance of checker and goal changes from positive to negative as the pressure grows. With a two-valued
+checker the sign of that covariance does not depend on the pressure, so the true goal cannot rise and then fall.
 
 - **Kit** (one pull request stacked on Chapter 16, with the first demo): pure numeric kernels in `guides/web/src/lib/`
   (scalar recursions of a few lines each; the scalar Riccati map is shared), Preact islands in
@@ -200,8 +206,9 @@ from a companion note into the chapter. The longest chain is 16 → 18 → 19 �
 - **Tests:** each kernel against a reference file that the chapter's companion writes, to 1e-9, run by `node --test`
   inside `make check` (Node 22 runs TypeScript as it is, here and in CI; no new package). A tier 1 test keeps the
   committed reference equal to what the companion computes. A demo decides a regime by the theorem's closed-form
-  threshold, never by comparing a computed radius with 1. Its test lists inputs at the threshold and on both sides with
-  the expected regime written by hand, so that a rounding error at the boundary fails the test.
+  threshold, never by comparing a computed radius with 1. Its test lists inputs with the expected regime
+  written by hand: values on each side of the threshold and, where the theorem gives the threshold in closed form,
+  the exact threshold as a literal (gain 1 at delay 1), not as a value that the code under test computes.
   One Playwright file drives every slider on the built site (`make test-demos`, its own CI job).
 - **Rules, into `STYLE.md`:** the chapter reads without JavaScript, because every demo has a static figure beside it;
   the slider marks the theorem's thresholds; the figure has an accessible name; motion respects the reader's setting.
@@ -231,8 +238,8 @@ that sees only the statement. Both models read the briefs. It can start after Ph
 
 - None of these results counts until its brief states it with hypotheses and the brief's oracle reproduces it.
   One number is fixed already: at the gain 1/φ = 0.618…, which is the critical gain of d = 2, the recurrence of
-  Chapter 33 has the spectral radii 0.786151, 1 and 1.070177 for d = 1, 2, 3 (the roots of z^(d+1) − z^d + k). These
-  are the three radii of Chapter 28's brief.
+  Chapter 33 has the spectral radii 0.786151, 1 and 1.070177 for d = 1, 2, 3 (the largest modulus among the roots
+  of z^(d+1) − z^d + k). These are the three radii of Chapter 28's brief.
 - **Sources read on 2026-12-28** (arXiv): 2604.09459, 2609.35082, 2610.15840, 2511.03527, 2503.20783, 2607.00152,
   2511.18397, 2605.02964, 2605.21384, 2603.07084, 2605.03034, 2609.16599, and OpenEnv 1.0. Most are preprints. The
   chapters prove what they state and cite preprints as context. Classical sources (shaping, the delayed difference
