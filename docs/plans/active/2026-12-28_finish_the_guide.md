@@ -75,8 +75,8 @@ the fault is repaired at once or the merge is reverted.
 4. **GPT-6.3 Astra and Gemini Carbon** have each finished with status `ok`. A run that ended `partial`, `timeout`,
    `quota` or `error`, or that reports a cut or skipped file, does not count. No other model stands in silently.
 5. **Every finding is closed** by a fix, or by a computation or source that refutes it, written into the pull request.
-6. **After the merge:** Deploy green, and the live page answers 200 and shows the chapter's title and a sentence
-   that only the merged version contains.
+6. **After the merge:** Deploy green, and each changed page and each changed figure or script, fetched from the live
+   site, equals the file that the merged commit builds on this machine.
 
 Items 1, 2, 4 and 5 hold for every pull request, the ones that change only documents included. Items 3 and 6 hold
 where a chapter or its companion changes. Before each push the diff is read for private content. Commit messages and
@@ -114,8 +114,8 @@ To undo a publication: a pull request that reverts the merged commits, which red
    research-kb answers (`research_kb_health`).
 2. **#12.** In its worktree run the local gate. Then, in parallel and blind to each other:
    - my re-check of the 28 high findings: read the audit entry, re-derive the statement or re-run the named
-     computation, and for the three tests that could not fail (F54, F197, F226) change the value that the code under
-     test computes, in a scratch copy, and see the test fail on its assertion;
+     computation, and for the three tests that could not fail (F54, F197, F226) replace the value that the code under
+     test computes by a different finite value, in a scratch copy, and see the test fail on its assertion;
    - Astra and Carbon on each of the 17 commits.
    Fix on the branch with new commits, re-run the gate, `gh pr merge 12 --rebase`, watch the deploy.
 3. **#15.** Run every oracle script. Both models read all of it, file by file. The eleven briefs with their oracle
@@ -140,7 +140,7 @@ To undo a publication: a pull request that reverts the merged commits, which red
 | Style (D7 = C) | An id on every proof block in Chapters 1–15 and a lint for it; the annotation and margin-note rules as lint warnings for new chapters; the synthesis note defined as the chapter's bridge section |
 | Scaffold 5.3.1 | From 5.2.0, for math in figure captions. Check theorem numbering and the bibliography page in the build |
 | Code the published chapters owe (#8) | W9 SB3 baseline on Pendulum, W3 Blackjack prediction and off-policy evaluation, W4 learning curves, W8 value-loss diagnostics, W11 impulse and forced response, W12 observability Gramian, W14 phase portraits. Each: a tier-marked test of the mathematics, a `--plot` figure registered in `make figures`, a caption that names its test, the chapter's companion section |
-| Additions to Part I | About 100 lines: for softmax policies, the natural gradient as a multiplicative step toward the greedy policy, and a protocol for comparing seeds (Ch. 8); the policy-gradient step that is a Newton step (Ch. 13); why a large enough ridge term stabilizes off-policy TD, and what it costs (Ch. 5) |
+| Additions to Part I | About 100 lines: for tabular softmax policies, the natural gradient as a multiplicative step toward the greedy policy, and a protocol for comparing seeds (Ch. 8); the policy-gradient step that is a Newton step (Ch. 13); why a large enough ridge term with a small enough step stabilizes off-policy TD, and what it costs (Ch. 5) |
 
 ## Phase 2 — the spine
 
@@ -149,8 +149,9 @@ green, then the chapter, citations verified when cited, the five agents, the gat
 reproduce the brief's oracle numbers; the two models read the result; a chapter with a demo ships it in the same pull
 request, except Chapter 16, whose demo comes with the kit in a pull request stacked on it.
 
-Each claim in the table below is a headline. It holds under the hypotheses that the chapter's brief states, not in
-general, and the chapter proves the full statement.
+The table names each chapter's subject and the brief's statement that carries it. It asserts nothing itself: the
+statement, with its hypotheses and its proof, is in the brief (`references/briefs/`, added by #15 and reviewed
+there), and the chapter proves it.
 
 - **Chapter 16 goes first and alone.** It tests the whole process once (writer, gate, two models, merge, deploy) and
   gives the first measured times. After it, at most three writers work at a time.
@@ -165,17 +166,17 @@ general, and the chapter proves the full statement.
 - A chapter refers to a later week in words and to an earlier statement by id, so a writer starts when the chapters it
   cites are merged.
 
-| Ch. | Brief's claim, short | Size | Companion | Demo | Starts after |
+| Ch. | Subject; the claim is the brief's theorem named here | Size | Companion | Demo | Starts after |
 |---|---|---|---|---|---|
-| 16 | Economic MPC settles under strict dissipativity; otherwise a cycle can win | core | Julia `week16/{nmpc,economic,runtests,figure_data}.jl`, `python/week16/make_fig.py`; Ipopt added to the Julia project | yes | Phase 0 |
-| 17 | Learning the plant has a price that DP on the belief sets | core | Julia `week17/{mrac,two_gain,turnoff,switching,lockin,figure_data}.jl` | | 16 |
-| 18 | H-infinity is DP against an adversary who pays | core | Julia `week18/robust.jl`, `python/week18/make_fig.py` | yes | 16 |
-| 19 | The value of the one-step lookahead policy is a Newton step from the terminal cost; then the gate memo | **full** | Python `week19/{lookahead,discount_loop,make_fig}.py` | yes | 16, 18 |
-| 20 | Some stage and terminal cost make any model's MPC optimal | core | Python `week20/wrong_model_mpc.py` | | 19 |
-| 21 (Weeks 21–22) | A model enters DP only through the values it gives | **full** | Python `week21/{model_error,dyna,value_aware,loop_type}.py` | yes | 20 |
-| 23 | The lookahead's value has a gradient, its plan need not | core | Python `week23/lookahead.py`, JAX `week23/lookahead_jax.py` | | 21 |
-| 24 | A linear state-space layer is a Kalman predictor only when data drive it | core | Python `week24/kalman_recurrence.py`, JAX `week24/duffing_world_model.py` | | 17, 21 |
-| 25 | A guarantee is a one-step inequality for a monotone operator | core | Python `week25/{safe_set,offline,make_fig}.py` | | 21 |
+| 16 | Economic MPC: when the loop settles at the best steady state (Theorem 16.1) and when a cycle wins (Proposition 16.4) | core | Julia `week16/{nmpc,economic,runtests,figure_data}.jl`, `python/week16/make_fig.py`; Ipopt added to the Julia project | yes | Phase 0 |
+| 17 | The price of learning the plant, computed by DP on the belief | core | Julia `week17/{mrac,two_gain,turnoff,switching,lockin,figure_data}.jl` | | 16 |
+| 18 | H-infinity control as DP against an adversary who pays | core | Julia `week18/robust.jl`, `python/week18/make_fig.py` | yes | 16 |
+| 19 | One-step lookahead and Newton's method (the brief's statement treats ties); then the gate memo | **full** | Python `week19/{lookahead,discount_loop,make_fig}.py` | yes | 16, 18 |
+| 20 | Which stage and terminal costs make the MPC of a wrong model optimal, and when none can | core | Python `week20/wrong_model_mpc.py` | | 19 |
+| 21 (Weeks 21–22) | What DP needs from a model: the values it gives, action by action | **full** | Python `week21/{model_error,dyna,value_aware,loop_type}.py` | yes | 20 |
+| 23 | Where the lookahead's value and its plan have gradients | core | Python `week23/lookahead.py`, JAX `week23/lookahead_jax.py` | | 21 |
+| 24 | When a linear state-space layer is a Kalman predictor | core | Python `week24/kalman_recurrence.py`, JAX `week24/duffing_world_model.py` | | 17, 21 |
+| 25 | Guarantees as one-step inequalities for a monotone operator, with the condition that ties them to the value | core | Python `week25/{safe_set,offline,make_fig}.py` | | 21 |
 | 28 (with Week 26) | Latency has a price that DP computes | core | Julia `week28/{latency,bench}.jl`, Python `week28/{bench_policy,modes}.py` | yes | 24, capstone |
 
 "Full" adds the parts that the brief marks *only if there is room*: in Chapter 19 the proof of Theorem 19.6 moves
@@ -183,14 +184,14 @@ from a companion note into the chapter. The longest chain is 16 → 18 → 19 �
 
 ### Interactive figures
 
-| Chapter | The reader moves | And sees | Fixed by the brief's oracle |
+| Chapter | The reader moves | And sees, in the brief's example | Fixed by the brief's oracle |
 |---|---|---|---|
 | 16 | the plant parameter a | the MPC loop rests at 0 for a ≥ ½ and settles on a cycle below (Proposition 16.4) | O14, O15 |
-| 18 | the attenuation level | on the scalar plant P1, from the terminal cost zero: the Riccati iteration converges above the smallest level and becomes inadmissible after finitely many steps below it | O1, O4, O7 |
+| 18 | the attenuation level | for the game that the Week 18 brief states on P1, from the terminal cost zero: the Riccati iteration converges above the smallest level and becomes inadmissible after finitely many steps below it | O1, O4, O7 |
 | 19 | the discount, and the start | the optimal loop is stable only above γ = 1/3 (Theorem 19.5); on the nonlinear plant of Theorem 19.6 the start decides the end between 1/3 and 0.383 | O13, and the threshold of Theorem 19.5 |
-| 21 | the model's input gain | the true loop rests, cycles, becomes chaotic or escapes | O10 and the brief's table of regimes, which gives the map and its Lyapunov exponent |
-| 28 | the delay, predicted or ignored | the price when predicted (the golden ratio plus the delay, on P1); when ignored, a loop that is stable at one step, marginal at two and unstable at three | O1, O3 |
-| 32 | how hard the checker is optimized | for a checker with at least three score levels: the true goal rises, peaks where checker and goal stop being correlated, and falls. A two-valued checker cannot show this, because the derivative keeps its sign | the new brief's oracle |
+| 21 | the model's input gain | the regimes that the brief's table establishes for its map: rest, cycle, chaos (by a conjugacy, not by one orbit's exponent), escape | O10 and the brief's table of regimes, which gives the map and its Lyapunov exponent |
+| 28 | the delay, predicted or ignored | the price when predicted (the golden ratio plus the delay, on P1 from x₀ = 1 with no input pending); when ignored, a loop that is stable at one step, marginal at two and unstable at three | O1, O3 |
+| 32 | how hard the checker is optimized | for the brief's example checker, which has three score levels chosen so that the covariance changes sign: the true goal rises, peaks where checker and goal stop being correlated, and falls. A two-valued checker cannot show this, because the derivative keeps its sign; three levels allow it and do not force it | the new brief's oracle |
 
 - **Kit** (one pull request stacked on Chapter 16, with the first demo): pure numeric kernels in `guides/web/src/lib/`
   (scalar recursions of a few lines each; the scalar Riccati map is shared), Preact islands in
@@ -199,15 +200,17 @@ from a companion note into the chapter. The longest chain is 16 → 18 → 19 �
 - **Tests:** each kernel against a reference file that the chapter's companion writes, to 1e-9, run by `node --test`
   inside `make check` (Node 22 runs TypeScript as it is, here and in CI; no new package). A tier 1 test keeps the
   committed reference equal to what the companion computes. A demo decides a regime by the theorem's closed-form
-  threshold, never by comparing a computed radius with 1, and its test checks the threshold and both sides of it.
+  threshold, never by comparing a computed radius with 1. Its test lists inputs at the threshold and on both sides with
+  the expected regime written by hand, so that a rounding error at the boundary fails the test.
   One Playwright file drives every slider on the built site (`make test-demos`, its own CI job).
 - **Rules, into `STYLE.md`:** the chapter reads without JavaScript, because every demo has a static figure beside it;
   the slider marks the theorem's thresholds; the figure has an accessible name; motion respects the reader's setting.
 
 ## Phase 3 — the capstone (the one planned stop)
 
-After Chapters 17 and 19 are merged I write the gate memo: the four restated options with their measured costs
-(from the table of options in the brief of Weeks 27–28: option 4, the price of not knowing the plant: 120–190
+After Chapters 17 and 19 are merged I write the gate memo: the four restated options with their costs
+(estimates from the table of options in the brief of Weeks 27–28, to be replaced in the memo by throughput measured
+on Chapters 17 and 19: option 4, the price of not knowing the plant: 120–190
 core-hours and 320 runs; option 1: 4–8 core-hours per plant; option 3: about 5 core-hours; option 2 needs the
 graphics card for its second stage), the amended matrix, and a
 recommendation (the brief's: option 4 first, then option 1). **You choose.** The runs then go in the background on
@@ -220,16 +223,16 @@ this machine, with the type of the closed loop as an outcome measure. Chapters 2
 each source read at the source, every number recomputed by the oracle, each statement re-derived by a second agent
 that sees only the statement. Both models read the briefs. It can start after Phase 0, beside the spine.
 
-| Ch. | Claim | Exact results | Companion (Python, NumPy) | Starts after |
+| Ch. | Subject | Results to state with all hypotheses and to prove in the brief (sketches, not claims) | Companion (Python, NumPy) | Starts after |
 |---|---|---|---|---|
-| 31, training | A group of attempts replaces the critic; how the group's rewards are normalized fixes what is optimized; a critic for many turns is Chapter 1's Bellman equation on the group's own rollouts | For G ≥ 2 independent attempts, the group mean shrinks the expected gradient by 1 − 1/G, and leaving one's own reward out removes the shrinkage. With rewards 0 or 1, division by the group's population standard deviation, and no update from a group whose rewards are all equal, the goal moves from the success rate p (exact at G = 2) to 2·arcsin √p as G grows. To check in the brief: with three or more reward levels the expected update need not be the gradient of any goal. With one reward at the end, the surprise splits into credits per turn, and they are uncorrelated when each credit is a difference of conditional expectations given the whole history; a critic that merges histories can lose this. To derive in the brief: the critic on the group's transition graph as Chapter 4's batch TD | `week31/{group_baseline,turn_credit,graph_critic}.py`; exact enumeration for bias, seeded sampling for variance. Room: critic against no critic on classical control with `experiments/python/week08/ppo.py` | its brief; cites Ch. 1, 4, 7, 8 |
-| 32, environments and checkers | The reward is a checker's verdict; a little more optimization helps the true goal exactly while checker and goal are positively correlated under the current policy | For the policy tilted by exp(β·checker), the derivative of the true reward in β is the covariance of checker and goal under the tilted policy. The sign holds for a small step; a finite step can lose although the covariance is positive at its start. Potential-based shaping leaves the best policy unchanged when the potential is zero at every terminal state, or when the horizon is infinite, the discount is below 1 and the potential is bounded. Rules a grader must pass, as tests: doing nothing earns nothing, known-wrong answers are rejected, a known-right answer is accepted | `week32/{checker,pressure,shaping}.py`; the demo | 25, 31 |
-| 33, the agent as a feedback loop | Whether a deployed agent settles is a property of the loop (agent, tools, checker, delay), not of the agent alone. For explicit models of the loop the guide's theorems give exact answers; for real agents nothing comparable is proved, and the chapter says so | With independent fresh attempts and a positive chance of acceptance, retrying until a checker accepts raises the acceptance rate and leaves the precision at p·a_c / (p·a_c + (1−p)·a_w). For the correction x(t+1) = x(t) − k·x(t−d), which acts on feedback that is d steps old, the loop is stable exactly for 0 < k < 2·sin(π/(2(2d+1))): 2, 1, 0.618 for d = 0, 1, 2. A guard that admits only actions which lower a potential V ≥ 0 by at least δ > 0 admits at most V(x₀)/δ actions; the rejected attempts need a bound of their own | `week33/{retry_chain,stale_feedback,guarded_loop}.py`; the delay code of Chapter 28 | 25, 28 |
+| 31, training | A group of attempts replaces the critic; how the group's rewards are normalized fixes what is optimized; a critic for many turns is Chapter 1's Bellman equation on the group's own rollouts | For G ≥ 2 independent attempts, the group mean shrinks the expected gradient by 1 − 1/G, and leaving one's own reward out removes the shrinkage. With rewards 0 or 1, division by the group's population standard deviation, and no update from a group whose rewards are all equal, the goal moves from the success rate p (exact at G = 2) to 2·arcsin √p as G grows. To check in the brief: with three or more reward levels the expected update need not be the gradient of any goal. With one reward at the end, the surprise splits into credits per turn, and for a bounded reward they are uncorrelated when each credit is a difference of conditional expectations given the whole history; a critic that merges histories can lose this. To derive in the brief: the critic on the group's transition graph as Chapter 4's batch TD | `week31/{group_baseline,turn_credit,graph_critic}.py`; exact enumeration for bias, seeded sampling for variance. Room: critic against no critic on classical control with `experiments/python/week08/ppo.py` | its brief; cites Ch. 1, 4, 7, 8 |
+| 32, environments and checkers | The reward is a checker's verdict; whether a little more optimization helps the true goal is decided, to first order, by the covariance of checker and goal under the current policy | For the policy tilted by exp(β·checker), the derivative of the true reward in β is the covariance of checker and goal under the tilted policy. A positive covariance means gain for a small enough step; at zero covariance the first order decides nothing, and a finite step can lose although the covariance is positive at its start. Potential-based shaping leaves the best policy unchanged when every episode ends and the potential is zero at every terminal state, or when the horizon is infinite, the discount is below 1 and the potential is bounded. Rules a grader must pass, as tests: doing nothing earns nothing, known-wrong answers are rejected, a known-right answer is accepted | `week32/{checker,pressure,shaping}.py`; the demo | 25, 31 |
+| 33, the agent as a feedback loop | Whether a deployed agent settles is a property of the loop (agent, tools, checker, delay), not of the agent alone. For explicit models of the loop the guide's theorems give exact answers; for real agents nothing comparable is proved, and the chapter says so | With independent, identically distributed attempts, each accepted with a probability strictly between 0 and 1, retrying until a checker accepts raises the acceptance rate and leaves the precision at p·a_c / (p·a_c + (1−p)·a_w). For the correction x(t+1) = x(t) − k·x(t−d), which acts on feedback that is d steps old, the loop is stable exactly for 0 < k < 2·sin(π/(2(2d+1))): 2, 1, 0.618 for d = 0, 1, 2. A guard that admits only actions which lower a potential V ≥ 0 by at least δ > 0 admits at most V(x₀)/δ actions; the rejected attempts need a bound of their own | `week33/{retry_chain,stale_feedback,guarded_loop}.py`; the delay code of Chapter 28 | 25, 28 |
 
-- All numbered results except the graph critic and the guard held in numerical checks of 2026-12-28. Those checks are
-  not in the repository; the oracle scripts of step 1 replace them. At the gain 1/φ = 0.618…, which is the critical
-  gain of d = 2, the recurrence has the spectral radii 0.786151, 1 and 1.070177 for d = 1, 2, 3. These are the three
-  radii of Chapter 28's brief.
+- None of these results counts until its brief states it with hypotheses and the brief's oracle reproduces it.
+  One number is fixed already: at the gain 1/φ = 0.618…, which is the critical gain of d = 2, the recurrence of
+  Chapter 33 has the spectral radii 0.786151, 1 and 1.070177 for d = 1, 2, 3 (the roots of z^(d+1) − z^d + k). These
+  are the three radii of Chapter 28's brief.
 - **Sources read on 2026-12-28** (arXiv): 2604.09459, 2609.35082, 2610.15840, 2511.03527, 2503.20783, 2607.00152,
   2511.18397, 2605.02964, 2605.21384, 2603.07084, 2605.03034, 2609.16599, and OpenEnv 1.0. Most are preprints. The
   chapters prove what they state and cite preprints as context. Classical sources (shaping, the delayed difference
