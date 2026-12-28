@@ -33,8 +33,8 @@ the fault is repaired at once or the merge is reverted.
    `quota` or `error`, or that reports a cut or skipped file, does not count. No other model stands in silently.
 5. **Every finding is closed** by a fix, or by a computation or a source that refutes it, written into the pull
    request.
-6. **After the merge:** Deploy green, and each changed page and each changed figure or script, fetched from the live
-   site, equals the file that the merged commit builds on this machine.
+6. **After the merge:** Deploy green, and each changed page and each changed figure or script answers 200 on the
+   live site and equals the file that the merged commit builds on this machine.
 
 Items 1, 2, 4 and 5 hold for every pull request, the ones that change only documents included. Items 3 and 6 hold
 where a chapter or its companion changes. To undo a publication, a pull request reverts the merged commits; the
@@ -48,8 +48,10 @@ deploy then serves the earlier text.
 - **Unit.** One chapter with its companion and tests, or one commit's diff with the complete files after the change
   beside it. Gemini takes at most 60,000 characters per file and 100,000 per call. A longer file is staged in parts,
   and a longer unit is split by file into as many calls as it needs. A call that holds the prose without the code
-  also gets a short file with what a run of the companion and of its tests printed for the chapter's numbers, so that
-  a number in the text can be compared with its computation.
+  also gets a numbers file: the lines that a run of the companion and of its tests printed for the numbers the prose
+  quotes, at most 35,000 characters, so that a number in the text can be compared with its computation. A prose part
+  is at most 58,000 characters, so the two fit one call. A longer numbers file is cut along the prose parts, and each
+  part travels with the lines for the numbers it quotes.
 - **Independent** means: each model gets the files and the one fixed prompt of Section 4. It sees no summary, none of
   the author's findings and none of the other model's. When one model's findings are fixed before the other model
   reads the unit, the second model reads the corrected files and still sees no finding. The two calls of Section 5
@@ -107,9 +109,10 @@ Every independent reading uses this text, after one sentence that says what the 
 4. A fix to a statement or to a proof gets a second look by the model that raised the finding.
 5. A reviewer cannot open links. `citation-link-auditor` opens them, and a finding about a citation is closed only at
    the source.
-6. A test that is said to be able to fail is shown to fail: the value that the code under test computes is replaced
-   by a different finite value in a scratch copy, and the test fails on its assertion. A crash of the changed code
-   does not count.
+6. A test that is said to be able to fail is shown to fail on the wrong implementations that its claim excludes (a
+   wrong formula, a dropped term, a wrong sign, a wrong index). Each is applied to a scratch copy, and the test must
+   fail on its assertion; a crash of the changed code does not count. The record names the mutations. This shows
+   that the test rejects those errors. It does not certify the test against every error.
 
 ## 6. The record
 
