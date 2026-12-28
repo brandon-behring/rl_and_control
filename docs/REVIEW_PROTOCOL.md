@@ -21,18 +21,20 @@ chapter correct; they make it less likely that a false statement goes live unsee
 
 ## 2. The gate
 
-A pull request merges when all of this holds, and not before.
+A pull request merges when items 1 to 5 hold, and not before. Item 6 is checked right after the merge; if it fails,
+the fault is repaired at once or the merge is reverted.
 
-1. **Local:** `make check`, `make test-unit`, `make test-integration`, the week's tier 3 tests run alone,
-   `make test-julia` where Julia changed, `make script-test`, the brief's oracle script, and `make figures` running
-   without error.
+1. **Local:** `make check`, `make test-unit`, `make test-integration`, `make script-test`, and `make figures` running
+   without error. Where the pull request has a week: that week's tier 3 tests run alone, and the brief's oracle
+   script. Where Julia changed: `make test-julia`.
 2. **CI on the pull request:** Validate and Tests green.
 3. **The five repository agents** have nothing open; `claim-skeptic` has passed before `status: implemented`.
 4. **GPT-6.3 Astra and Gemini Carbon** have each finished with status `ok`. A run that ended `partial`, `timeout`,
    `quota` or `error`, or that reports a cut or skipped file, does not count. No other model stands in silently.
 5. **Every finding is closed** by a fix, or by a computation or a source that refutes it, written into the pull
    request.
-6. **After the merge:** Deploy green, and the live page answers 200 and shows the chapter's title.
+6. **After the merge:** Deploy green, and the live page answers 200 and shows the chapter's title and a sentence
+   that only the merged version contains.
 
 Items 1, 2, 4 and 5 hold for every pull request, the ones that change only documents included. Items 3 and 6 hold
 where a chapter or its companion changes. To undo a publication, a pull request reverts the merged commits; the
@@ -44,17 +46,20 @@ deploy then serves the earlier text.
   read-only, logs the call, and reports a failed or shortened answer as such. Codex runs `gpt-6.3-astra`; the
   Gemini voice runs `Gemini Carbon (High)`. The timeout is 1,800 s per call.
 - **Unit.** One chapter with its companion and tests, or one commit's diff with the complete files after the change
-  beside it. Gemini takes at most 60,000 characters per file and 100,000 per call, so a longer unit is split by file
-  into two calls (prose; code and tests), and a longer file is staged in parts.
+  beside it. Gemini takes at most 60,000 characters per file and 100,000 per call. A longer file is staged in parts,
+  and a longer unit is split by file into as many calls as it needs. A call that holds the prose without the code
+  also gets the test file that pins the chapter's numbers, or what the companion prints, so that a number in the
+  text can be compared with its computation.
 - **Independent** means: each model gets the files and the one fixed prompt of Section 4. It sees no summary, none of
   the author's findings and none of the other model's. When one model's findings are fixed before the other model
-  reads the unit, the second model reads the corrected files and still sees no finding.
+  reads the unit, the second model reads the corrected files and still sees no finding. The two calls of Section 5
+  (a request to refute a finding, a second look at a fix) are not independent readings: they name the finding.
 - **What counts.** A call counts when the wrapper exits clean with status `ok`, no file was cut or skipped, and the
   answer begins `PACKET: complete` and ends `REVIEW COMPLETE`.
 
 ## 4. The prompt
 
-Every call uses this text, after one sentence that says what the files of the unit are.
+Every independent reading uses this text, after one sentence that says what the files of the unit are.
 
 > You are an independent reviewer of a public mathematics guide on reinforcement learning and control theory: an MDX
 > book with companion code in Python, JAX and Julia. Its readers are applied mathematicians. You have the files of
@@ -102,6 +107,8 @@ Every call uses this text, after one sentence that says what the files of the un
 4. A fix to a statement or to a proof gets a second look by the model that raised the finding.
 5. A reviewer cannot open links. `citation-link-auditor` opens them, and a finding about a citation is closed only at
    the source.
+6. A test that is said to be able to fail is shown to fail: the value that the code under test computes is changed
+   in a scratch copy, and the test fails on its assertion. A crash of the changed code does not count.
 
 ## 6. The record
 
