@@ -199,11 +199,11 @@ from a companion note into the chapter. The longest chain is 16 → 18 → 19 �
 
 The table says what each figure displays. What the reader then sees (a threshold, a cycle, a peak) is the brief's
 statement, and the demo is tested against the brief's oracle; the table asserts no result. One requirement for the
-brief of Chapter 32 is known already: its example needs a checker with at least three score levels, built so that
-the covariance of checker and goal changes from positive to negative as the pressure grows. With a two-valued
-checker and a single prompt the sign of that covariance does not depend on the pressure, so the true goal cannot rise
-and then fall. With several prompts it can: the derivative is then the mean of the covariances within each prompt,
-and an example with two prompts and a two-valued checker rises and falls. The brief may use either example.
+brief of Chapter 32 is known already: in its example the true goal must rise and then fall as the pressure grows.
+With a single prompt this takes a checker with at least three score levels, because with a two-valued checker the
+sign of the covariance of checker and goal does not depend on the pressure. With several prompts a two-valued checker
+is enough: the derivative of the goal is the mean of the covariances within the prompts, and this mean can change its
+sign while each of them keeps its own. The brief may use either example.
 
 - **Kit** (one pull request stacked on Chapter 16, with the first demo): pure numeric kernels in `guides/web/src/lib/`
   (scalar recursions of a few lines each; the scalar Riccati map is shared), Preact islands in
