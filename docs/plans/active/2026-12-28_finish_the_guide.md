@@ -207,8 +207,10 @@ checker the sign of that covariance does not depend on the pressure, so the true
   inside `make check` (Node 22 runs TypeScript as it is, here and in CI; no new package). A tier 1 test keeps the
   committed reference equal to what the companion computes. A demo decides a regime by the theorem's closed-form
   threshold, never by comparing a computed radius with 1. Its test lists inputs with the expected regime
-  written by hand: values on each side of the threshold and, where the theorem gives the threshold in closed form,
-  the exact threshold as a literal (gain 1 at delay 1), not as a value that the code under test computes.
+  written by hand: values on each side of the threshold and, where floating point represents the threshold exactly
+  (gain 1 at delay 1), the threshold as a literal, not as a value that the code under test computes. An irrational
+  threshold has no such literal: there the demo calls a stated band around it marginal, and the test takes one value
+  in the band and one on each side of it.
   One Playwright file drives every slider on the built site (`make test-demos`, its own CI job).
 - **Rules, into `STYLE.md`:** the chapter reads without JavaScript, because every demo has a static figure beside it;
   the slider marks the theorem's thresholds; the figure has an accessible name; motion respects the reader's setting.
