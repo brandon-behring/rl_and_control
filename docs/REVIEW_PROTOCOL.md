@@ -33,8 +33,8 @@ the fault is repaired at once or the merge is reverted.
    `quota` or `error`, or that reports a cut or skipped file, does not count. No other model stands in silently.
 5. **Every finding is closed** by a fix, or by a computation or a source that refutes it, written into the pull
    request.
-6. **After the merge:** Deploy green, and the live page answers 200 and shows the chapter's title and a sentence
-   that only the merged version contains.
+6. **After the merge:** Deploy green, and each changed page and each changed figure or script, fetched from the live
+   site, equals the file that the merged commit builds on this machine.
 
 Items 1, 2, 4 and 5 hold for every pull request, the ones that change only documents included. Items 3 and 6 hold
 where a chapter or its companion changes. To undo a publication, a pull request reverts the merged commits; the
@@ -48,14 +48,14 @@ deploy then serves the earlier text.
 - **Unit.** One chapter with its companion and tests, or one commit's diff with the complete files after the change
   beside it. Gemini takes at most 60,000 characters per file and 100,000 per call. A longer file is staged in parts,
   and a longer unit is split by file into as many calls as it needs. A call that holds the prose without the code
-  also gets the test file that pins the chapter's numbers, or what the companion prints, so that a number in the
-  text can be compared with its computation.
+  also gets a short file with what a run of the companion and of its tests printed for the chapter's numbers, so that
+  a number in the text can be compared with its computation.
 - **Independent** means: each model gets the files and the one fixed prompt of Section 4. It sees no summary, none of
   the author's findings and none of the other model's. When one model's findings are fixed before the other model
   reads the unit, the second model reads the corrected files and still sees no finding. The two calls of Section 5
   (a request to refute a finding, a second look at a fix) are not independent readings: they name the finding.
 - **What counts.** A call counts when the wrapper exits clean with status `ok`, no file was cut or skipped, and the
-  answer begins `PACKET: complete` and ends `REVIEW COMPLETE`.
+  answer begins `PACKET: complete` and ends `REVIEW COMPLETE` (a second look ends `SECOND LOOK COMPLETE`).
 
 ## 4. The prompt
 
@@ -107,8 +107,9 @@ Every independent reading uses this text, after one sentence that says what the 
 4. A fix to a statement or to a proof gets a second look by the model that raised the finding.
 5. A reviewer cannot open links. `citation-link-auditor` opens them, and a finding about a citation is closed only at
    the source.
-6. A test that is said to be able to fail is shown to fail: the value that the code under test computes is changed
-   in a scratch copy, and the test fails on its assertion. A crash of the changed code does not count.
+6. A test that is said to be able to fail is shown to fail: the value that the code under test computes is replaced
+   by a different finite value in a scratch copy, and the test fails on its assertion. A crash of the changed code
+   does not count.
 
 ## 6. The record
 
