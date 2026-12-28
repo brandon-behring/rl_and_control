@@ -18,7 +18,7 @@ planning architectures, value-aware loss functions, value-equivalence
 theory, MuZero family, objective-mismatch analysis).
 **Coverage:** 18 entries across 5 topic files; structured 5-bullet
 entries (Source / Code / Mechanism / Result / Status).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## Scope boundary
 
@@ -60,7 +60,7 @@ these anchors.
 | File | Topic | When to read |
 |---|---|---|
 | `01_abstract_planning_architectures.md` | VPN, Predictron, TreeQN/ATreeC (anchors A1./A2.) | Conceptual predecessors of MuZero — networks shaped as differentiable planners |
-| `02_value_aware_loss_functions.md` | VAML, IterVAML, VaGraM, λ-models (anchors B1./B2.) | The VAML lineage — value-weighted transition-model losses |
+| `02_value_aware_loss_functions.md` | VAML, IterVAML, VaGraM, λ-models (anchors B1./B2.) | The VAML lineage — transition-model losses that measure the error (P̂ − P)V |
 | `03_value_equivalence_theory.md` | VE, proper-VE, approximate-VE (anchors C1.) | The Grimm-Barreto-Singh-Silver theoretical framework |
 | `04_muzero_family.md` | MuZero, EfficientZero, Sampled/Stochastic/Unplugged (anchors D1./D2.) | MCTS + learned latent model — empirical apex of decision-aware MBRL |
 | `05_objective_mismatch_analysis.md` | Talvitie, Lambert, Wei (anchors E1./E2.) | The MLE-vs-decision-aware motivation literature |
@@ -69,17 +69,17 @@ these anchors.
 
 Routes by question type. Each points to a specific file and section anchor.
 
-- **"What's the founding paper for value-aware loss?"** → `02_value_aware_loss_functions.md` § B1 (Farahmand, Barreto & Nikovski 2017, *Value-Aware Loss Function for Model-based RL*).
+- **"Which paper introduced the value-aware loss?"** → `02_value_aware_loss_functions.md` § B1 (Farahmand, Barreto & Nikovski 2017, *Value-Aware Loss Function for Model-based RL*).
 - **"What does VAML stand for / how does it differ from MLE?"** → `02_value_aware_loss_functions.md` § B1; glossary entry **VAML**.
-- **"How is VaGraM different from VAML?"** → `02_value_aware_loss_functions.md` § B2 (Voelcker et al. 2022 weights the loss by the value-function *gradient* rather than the value function itself; deep-RL substrate).
+- **"How is VaGraM different from VAML?"** → `02_value_aware_loss_functions.md` § B2 (Voelcker et al. 2022 weights each state dimension's squared error by the squared value gradient, where VAML measures the error of the expected value; deep-RL substrate).
 - **"What's the canonical MuZero paper?"** → `04_muzero_family.md` § D1 (Schrittwieser et al. 2020, Nature).
 - **"How does MuZero handle stochastic environments?"** → `04_muzero_family.md` § D2 (Antonoglou et al. 2022, Stochastic MuZero — afterstate factorization).
 - **"How does MuZero scale to continuous actions?"** → `04_muzero_family.md` § D2 (Hubert et al. 2021, Sampled MuZero).
 - **"How does MuZero do offline RL?"** → `04_muzero_family.md` § D2 (Schrittwieser et al. 2021, MuZero Unplugged + Reanalyse).
-- **"What's EfficientZero?"** → `04_muzero_family.md` § D2 (Ye et al. 2021 — MuZero variant with 100K-frame Atari sample efficiency).
+- **"What's EfficientZero?"** → `04_muzero_family.md` § D2 (Ye et al. 2021 — MuZero variant for 100k agent steps of Atari).
 - **"What's value equivalence?"** → `03_value_equivalence_theory.md` § C1; glossary entry **Value Equivalence (VE)**.
 - **"Why can MuZero's learned model differ from the true dynamics?"** → `03_value_equivalence_theory.md` § C1 (Grimm et al. 2020 — the value-equivalent model class is large).
-- **"What's proper value equivalence?"** → `03_value_equivalence_theory.md` § C1 (Grimm et al. 2021 — VE for all value functions, not just a chosen class).
+- **"What's proper value equivalence?"** → `03_value_equivalence_theory.md` § C1 (Grimm et al. 2021 — each policy keeps its value function in the model).
 - **"What's 'objective mismatch'?"** → `05_objective_mismatch_analysis.md` § E2 (Lambert et al. 2020); glossary entry **Objective Mismatch**.
 - **"What's a survey-style overview of decision-aware MBRL?"** → `05_objective_mismatch_analysis.md` § E2 (Wei et al. 2023, *A Unified View on Solving Objective Mismatch*).
 - **"What's the conceptual ancestor of MuZero?"** → `01_abstract_planning_architectures.md` § A1 (Oh et al. 2017, Value Prediction Network; Silver et al. 2017, Predictron).
@@ -92,23 +92,21 @@ Routes by question type. Each points to a specific file and section anchor.
 
 Canonical term + aliases + one-line definition + primary citation.
 
-- **VAML** (Value-Aware Model Learning): a transition-model loss that weights prediction errors by their effect on the Bellman backup of a chosen value-function class; introduced by Farahmand, Barreto & Nikovski (2017).
-- **IterVAML** (Iterative Value-Aware Model Learning): VAML coupled to approximate value iteration; weights model fitting by the previous-iteration value function. Farahmand (2018).
-- **VaGraM** (Value-Gradient weighted Model): VAML's deep-RL descendant; reweights MSE loss by the local gradient norm of the current value function. Voelcker et al. (2022).
+- **VAML** (Value-Aware Model Learning): a transition-model loss that measures the error (P̂ − P)V over a chosen class of value functions V; introduced by Farahmand, Barreto & Nikovski (2017).
+- **IterVAML** (Iterative Value-Aware Model Learning): VAML coupled to approximate value iteration; fits the model so that its expected next value under the previous value function matches the data. Farahmand (2018).
+- **VaGraM** (Value-Gradient weighted Model): VAML's deep-RL descendant; weights each state dimension's squared error by the squared partial derivative of the current value function. Voelcker et al. (2022).
 - **Value Equivalence (VE)**: two models are VE w.r.t. a set of policies and value functions iff they produce identical Bellman backups for every (policy, value) pair in the set. Grimm et al. (2020).
-- **Proper Value Equivalence**: VE that holds for *all* value functions, not just a restricted class. Grimm et al. (2021).
+- **Proper Value Equivalence**: every policy in a chosen set has the same value function in the model as in the environment (the limit of order-k equivalence as k → ∞). Grimm et al. (2021).
 - **MuZero**: an agent that performs MCTS over a learned latent dynamics model trained on reward + value + policy targets jointly; no observation reconstruction. Schrittwieser et al. (2020).
 - **Latent model** (in this context): a learned dynamics function whose state space is an internal embedding with no enforced correspondence to environment observations; the MuZero / Predictron design choice.
-- **Objective mismatch**: the empirical pathology that decreasing dynamics-model prediction error is uncorrelated (sometimes anti-correlated) with downstream control performance. Lambert et al. (2020).
+- **Objective mismatch**: the empirical finding that dynamics-model prediction error is only weakly and inconsistently correlated with downstream control performance. Lambert et al. (2020).
 - **Hallucinated replay**: training the dynamics model on its own multi-step rollouts so it learns to recover from its own errors; Talvitie's regularization technique.
 - **Reanalyse**: MuZero's model-based policy/value improvement operator that recomputes training targets on stored data using the current learned model. Schrittwieser et al. (2021).
 
 ## Verification & limits
 
 - Citations resolved as of 2026-05-17.
-- All entries are currently `status: unverified` — the toolkit's
-  `/dossier-audit` skill upgrades to `verified` after WebFetch
-  confirmation of title + first-author + venue.
+- The current status of each entry is the `status:` field of `../bib_ledger.yml`; `/dossier-audit` upgrades an entry to `verified` after confirmation against the primary source.
 - The MuZero family is post-2020 and active; later DeepMind work (Gumbel
   MuZero, UniZero) is intentionally excluded — would expand scope beyond
   the 18-entry budget for this method family.

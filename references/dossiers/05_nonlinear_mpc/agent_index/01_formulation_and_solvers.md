@@ -19,8 +19,8 @@ BLASFEO).
 - **IPOPT** — Wächter & Biegler (Mathematical Programming 2006).
   - **Source:** https://doi.org/10.1007/s10107-004-0559-y
   - **Code:** https://github.com/coin-or/Ipopt
-  - **Mechanism:** Primal-dual interior-point algorithm with a filter line-search globalization, feasibility restoration phase, second-order corrections, and inertia correction of the KKT system. Evaluated on the CUTEr test set with HSL / MA27 / MUMPS sparse linear solvers.
-  - **Result:** Defines the IPOPT algorithm. IPOPT is the canonical large-scale NLP solver embedded inside virtually all modern NMPC pipelines (CasADi, acados via HPIPM fallback, do-mpc, OpenOCL, the Rawlings-Mayne-Diehl textbook examples).
+  - **Mechanism:** Primal-dual interior-point algorithm with a filter line-search globalization, feasibility restoration phase, second-order corrections, and inertia correction of the KKT system. Evaluated on 954 problems of the CUTEr test set with the sparse linear solver MA27 (Harwell library).
+  - **Result:** Defines the IPOPT algorithm. IPOPT is the large-scale NLP solver behind most NMPC modeling tools (CasADi, do-mpc, OpenOCL, the Rawlings-Mayne-Diehl textbook examples). acados does not embed it: acados uses SQP or the real-time iteration with a QP solver such as HPIPM.
   - **Status:** Unverified.
 
 - **Nonlinear Programming (textbook)** — Biegler (MOS-SIAM 2010).
@@ -43,5 +43,5 @@ BLASFEO).
   - **Source:** https://arxiv.org/abs/1704.02457
   - **Code:** https://github.com/giaf/blasfeo
   - **Mechanism:** Custom dense BLAS / LAPACK-style kernels written in hand-tuned assembly for several CPU architectures, optimized for matrix sizes that fit in L1/L2 cache (~100×100 and smaller).
-  - **Result:** Outperforms reference BLAS / LAPACK and is competitive with proprietary tuned BLAS on the small-matrix regime that arises inside embedded NMPC (unverified body claim: ~20-30% faster than level-3 BLAS, 2-3× faster than LAPACK on the target sizes). Provides the linear-algebra layer underneath HPIPM and acados.
+  - **Result:** Outperforms reference BLAS / LAPACK and is competitive with proprietary tuned BLAS on the small-matrix regime that arises inside embedded NMPC (~20-30% faster than level-3 BLAS, 2-3× faster than LAPACK on the target sizes). Provides the linear-algebra layer underneath HPIPM and acados.
   - **Status:** Unverified.

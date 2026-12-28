@@ -8,7 +8,7 @@ Indirect-adaptive line: estimate plant parameters online (recursive least-square
   - **Source:** https://doi.org/10.1016/0005-1098%2873%2990073-3
   - **Code:** — (no widely-known repo)
   - **Mechanism:** Recursive least-squares estimates plant parameters online; the estimate is plugged into the closed-form minimum-variance certainty-equivalent controller as if it were the true plant. The composite scheme is the self-tuning regulator (STR).
-  - **Result:** Defines the STR and the certainty-equivalence principle that anchors indirect adaptive control; pairs with MRAC as the two canonical adaptive-control architectures.
+  - **Result:** Analyzes the self-tuning regulator: if the parameter estimates converge, the control law is the minimum-variance law of the true system, although the least-squares estimate is biased. It applies certainty equivalence, a principle known since Simon (1956) and Theil (1957); pairs with MRAC as the two canonical adaptive-control architectures.
   - **Status:** Unverified.
 
 ## B2. Indirect-adaptive textbooks

@@ -10,14 +10,14 @@ piecewise-affine result, and the modern textbook trio.
   - **Code:** — (no widely-known repo)
   - **Mechanism:** Surveys industrial MPC variants (DMC, IDCOM, QDMC) as of 1989, defining MPC as the family of controllers that uses an explicit identifiable model, a finite prediction horizon, and a receding-horizon implementation.
   - **Result:** The first widely-cited academic MPC survey; established the practitioner framing that all later academic MPC theory builds on. Frequently cited as the canonical entry point for MPC's history.
-  - **Status:** Unverified.
+  - **Status:** Verified.
 
 ## A2. Explicit MPC & the LQR-to-MPC bridge
 
 - **Explicit LQR for constrained systems** — Bemporad, Morari, Dua & Pistikopoulos (Automatica 2002).
   - **Source:** https://doi.org/10.1016/S0005-1098%2801%2900174-1
   - **Code:** — (no widely-known repo; reference implementation in MPT3, see C2)
-  - **Mechanism:** Recasts the constrained finite-horizon LQR QP as a multi-parametric QP (mp-QP) parameterized by the current state x; solves the mp-QP offline using vertex enumeration over the polyhedral parameter regions.
+  - **Mechanism:** Recasts the constrained finite-horizon LQR QP as a multi-parametric QP (mp-QP) parameterized by the current state x; solves the mp-QP offline: the Karush-Kuhn-Tucker conditions at one parameter give the polyhedral region with the same active constraints, and the rest of the parameter space is explored recursively.
   - **Result:** Proves the optimal state-feedback law is piecewise affine and continuous over polyhedral regions of the state space. Eliminates online QP solution in favor of region lookup + affine evaluation for small problems.
   - **Status:** Unverified.
 
@@ -28,7 +28,7 @@ piecewise-affine result, and the modern textbook trio.
   - **Code:** — (no widely-known repo)
   - **Mechanism:** Retrospective survey of MPC's first ~40 years and a forward-look at open theoretical and computational questions, organized around stability/feasibility, robust, stochastic, distributed, and economic MPC.
   - **Result:** Synthesizes the stability/feasibility canon (terminal cost + terminal set) and identifies robust, stochastic, distributed, and economic MPC as the active research frontiers as of 2014. Frequently cited as the standard mid-2010s MPC survey.
-  - **Status:** Unverified.
+  - **Status:** Verified.
 
 ## A4. Modern textbook canon
 
@@ -37,7 +37,7 @@ piecewise-affine result, and the modern textbook trio.
   - **Code:** — (no widely-known repo; companion code at the book's author site)
   - **Mechanism:** Comprehensive textbook covering MPC stability/recursive-feasibility theory (Mayne / Rawlings part) and the numerical methods that solve the online QP/NLP (Diehl part) in a single integrated treatment.
   - **Result:** The canonical modern graduate MPC textbook. First textbook to give equal weight to theory and computation.
-  - **Status:** Unverified.
+  - **Status:** Verified.
 
 - **Borrelli-Bemporad-Morari Predictive Control textbook** — Borrelli, Bemporad & Morari (Cambridge UP 2017).
   - **Source:** http://www.mpc.berkeley.edu/mpc-course-material

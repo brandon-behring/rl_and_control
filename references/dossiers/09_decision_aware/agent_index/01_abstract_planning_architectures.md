@@ -11,7 +11,7 @@ are values and rewards rather than observation reconstructions.
   - **Source:** https://arxiv.org/abs/1707.03497
   - **Code:** —
   - **Mechanism:** Network whose forward pass simulates k-step rollouts in a learned abstract latent state, producing reward and value predictions at each step; no observation-prediction loss.
-  - **Result:** First demonstration that an end-to-end value-prediction architecture (no observation reconstruction) can outperform model-free baselines on stochastic and partially-observed environments.
+  - **Result:** Outperforms model-free and model-based baselines in a stochastic environment where an accurate observation model is hard to learn, and DQN on several Atari games.
   - **Status:** Unverified.
 
 - **The Predictron** — Silver, van Hasselt, Hessel, Schaul et al. (ICML 2017).

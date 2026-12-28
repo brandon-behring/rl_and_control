@@ -16,6 +16,11 @@ Workflow:
        the full curated list, not just what's ingested.
     6. Write to ``exports/rl_citation_graph.json``.
 
+``--refresh-overlay`` skips step 2: it re-applies the current paper index to the
+committed JSON and drops nodes whose paper has left the index. Nodes and edges
+stay those of the last full export, so papers added since then are listed on
+stderr and not drawn.
+
 Per the planning doc:
     D4 — merge in rl_and_control (this script).
     D5 — research-kb stays primary-sources-only; this script overlays
@@ -210,6 +215,58 @@ def merge_overlay(raw_graph: dict, overlay_by_arxiv: dict[str, dict]) -> dict:
     return raw_graph
 
 
+def refresh_overlay(graph: dict, rows: list[dict]) -> tuple[int, list[str], list[str]]:
+    """Re-apply the paper index to an existing graph, in place, without research-kb.
+
+    A curated node (one that carries ``paper_index_status``) takes section, finding,
+    status and year from its current row. The row is found by arXiv id, or by title
+    for a node without one (an override clears the id of a paper that is not on
+    arXiv). A curated node without a row is dropped with its edges: the index no
+    longer lists that paper. Nodes that never came from the index stay untouched.
+
+    Returns ``(refreshed, dropped_ids, missing_ids)``; ``missing_ids`` are arXiv ids of
+    ``[in-kb]`` rows that have no node, which only a full export can add.
+    """
+    by_arxiv = {r["arxiv_id"]: r for r in rows if r["arxiv_id"]}
+    refreshed = 0
+    dropped: list[str] = []
+    for node in graph["nodes"]:
+        data = node["data"]
+        if "paper_index_status" not in data:
+            continue
+        row = by_arxiv.get(data.get("arxiv_id"))
+        if row is None and not data.get("arxiv_id") and data.get("title"):
+            title = _norm_ws(data["title"]).lower()
+            row = next((r for r in rows if _norm_ws(r["paper"]).lower().startswith(title)), None)
+        if row is None:
+            dropped.append(node["id"])
+            continue
+        data["section"] = row["section"]
+        data["key_finding"] = row["key_finding"]
+        data["paper_index_status"] = row["status"]
+        data["paper_index_year"] = row["year"]
+        refreshed += 1
+
+    gone = set(dropped)
+    graph["nodes"] = [n for n in graph["nodes"] if n["id"] not in gone]
+    graph["edges"] = [
+        e for e in graph["edges"] if e["source"] not in gone and e["target"] not in gone
+    ]
+    kept = {n["data"].get("arxiv_id") for n in graph["nodes"]}
+    missing = sorted(a for a, r in by_arxiv.items() if r["status"] == "in-kb" and a not in kept)
+
+    metadata = graph["metadata"]
+    curated = [n["data"] for n in graph["nodes"] if "paper_index_status" in n["data"]]
+    ingested = sum(n["data"].get("kb_status") == "ingested" for n in graph["nodes"])
+    metadata["node_count"] = len(graph["nodes"])
+    metadata["edge_count"] = len(graph["edges"])
+    metadata["ingested_count"] = ingested
+    metadata["not_ingested_count"] = len(graph["nodes"]) - ingested
+    metadata["overlay_node_count"] = len(curated)
+    metadata["sections"] = sorted({d["section"] for d in curated if d["section"]})
+    return refreshed, dropped, missing
+
+
 def load_overrides(path: Path = OVERRIDES_PATH) -> dict[str, dict]:
     """Load node-id-keyed curation overrides (see references/graph_overrides.json).
 
@@ -400,12 +457,34 @@ def main() -> None:
         default=["in-kb", "ingested", "in-kb+kg", "downloaded"],
         help="Statuses to include in the graph (default: in-kb ingested in-kb+kg downloaded).",
     )
+    parser.add_argument(
+        "--refresh-overlay",
+        action="store_true",
+        help="Re-apply paper_index.md to the existing output file; research-kb is not called.",
+    )
     args = parser.parse_args()
 
     if not PAPER_INDEX.exists():
         sys.exit(f"paper_index.md not found: {PAPER_INDEX}")
 
     rows = parse_paper_index_with_sections(PAPER_INDEX.read_text())
+
+    if args.refresh_overlay:
+        graph = json.loads(args.output.read_text())
+        refreshed, dropped, missing = refresh_overlay(graph, rows)
+        args.output.write_text(json.dumps(graph, indent=2, ensure_ascii=False) + "\n")
+        print(
+            f"✓ Refreshed {refreshed} curated node(s) in {args.output}: "
+            f"{len(graph['nodes'])} nodes, {len(graph['edges'])} edges"
+        )
+        if dropped:
+            print(f"  Dropped, no longer in the index: {dropped}", file=sys.stderr)
+        if missing:
+            print(
+                f"  In the index, not in the graph (needs a full export): {missing}",
+                file=sys.stderr,
+            )
+        return
 
     # Build overlay: arxiv_id → overlay dict, for rows we want included.
     included_statuses = set(args.include_status)

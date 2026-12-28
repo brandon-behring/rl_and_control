@@ -11,7 +11,7 @@ coursework or experiment design.
 outside this folder.
 **Scope:** 7 entries spanning interactive simulators and one fixed
 offline-data benchmark.
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
@@ -21,7 +21,7 @@ This folder catalogs data artifacts and environment substrates for **PG
 this same topic folder.
 
 Out of scope:
-- **Atari-class discrete-action benchmarks** — see `../02_dqn_family/dataset_index/`. ALE shows up in D4RL's subset (catalogued here as part of D4RL) but the primary discrete-action evaluations live with DQN.
+- **Atari-class discrete-action benchmarks** — see `../02_dqn_family/dataset_index/`. D4RL has no Atari data. RL Unplugged, catalogued here, has an Atari part, but the primary discrete-action evaluations live with DQN.
 - **Model-based RL benchmarks** — DM Control / D4RL appear there too with model-based-specific cuts; primary location for V-D4RL / RoboNet / MetaWorld is `../07_model_based_rl/dataset_index/`.
 - **Real-world robotics datasets** — Robomimic, BridgeData, RoboNet covered under `../07_model_based_rl/dataset_index/`.
 
@@ -34,20 +34,20 @@ Out of scope:
 ## Lookup recipes
 
 - **"Canonical continuous-control benchmark for PG / AC?"** → `01_simulators_and_datasets.md` § A1 (DM Control Suite, MuJoCo).
-- **"JAX-native, fast-parallel continuous control?"** → `01_simulators_and_datasets.md` § A1 (Brax).
+- **"JAX-native, fast-parallel continuous control?"** → MuJoCo MJX (https://github.com/google-deepmind/mujoco); Brax (`01_simulators_and_datasets.md` § A1) is unmaintained since 2026-12-05.
 - **"Offline RL for continuous control?"** → `01_simulators_and_datasets.md` § A1 (D4RL).
 - **"Generalization benchmark (procedural levels)?"** → `01_simulators_and_datasets.md` § A1 (Procgen).
 - **"Standard RL env API?"** → `01_simulators_and_datasets.md` § A1 (Gymnasium).
-- **"How is MuJoCo licensed today (2026)?"** → `01_simulators_and_datasets.md` § A1 — Apache-2.0 since DeepMind 2021 open-source release.
+- **"How is MuJoCo licensed today (2026)?"** → `01_simulators_and_datasets.md` § A1 — Apache-2.0 and open source since May 2022 (version 2.2.0).
 - **"Where does MuJoCo end and DM Control Suite begin?"** → § A1: MuJoCo is the physics engine; DM Control is a curated task suite ON TOP of MuJoCo with standardized observation / action / reward conventions.
 - **"What's the offline-RL benchmark for DM Control Suite tasks?"** → § A1 (RL Unplugged) or § A1 (V-D4RL, which lives under `../07_model_based_rl/`).
 
 ## Glossary
 
-- **MuJoCo** (Multi-Joint dynamics with Contact): the physics engine used by most continuous-control RL benchmarks. Open-sourced under Apache-2.0 by DeepMind in 2021. Todorov et al. (2012).
+- **MuJoCo** (Multi-Joint dynamics with Contact): the physics engine used by most continuous-control RL benchmarks. Open source under Apache-2.0 since May 2022 (version 2.2.0). Todorov et al. (2012).
 - **DM Control Suite**: standardized continuous-control task collection on top of MuJoCo. Tassa et al. (2018, arXiv).
-- **Brax**: JAX-native rigid-body physics; orders-of-magnitude speedup vs MuJoCo for batched training. Freeman et al. (2021).
-- **D4RL**: most-cited offline RL benchmark; mix of MuJoCo locomotion + Adroit manipulation + kitchen + CARLA + Atari subset. Fu et al. (2020).
+- **Brax**: JAX-native rigid-body physics; orders-of-magnitude speedup vs MuJoCo for batched training. Unmaintained since 2026-12-05. Freeman et al. (2021).
+- **D4RL**: most-cited offline RL benchmark; MuJoCo locomotion, AntMaze, Adroit manipulation, kitchen, Flow and CARLA; no Atari. Fu et al. (2020).
 - **Gymnasium**: maintained fork of OpenAI Gym after Gym deprecation in 2022. Farama Foundation.
 - **Procgen**: 16 procedurally-generated game environments; canonical RL generalization benchmark. Cobbe et al. (2020, ICML).
 - **RL Unplugged**: DeepMind's offline-RL benchmark suite across Atari / DM Control / DM Locomotion / RWRL. Gulcehre et al. (2020).

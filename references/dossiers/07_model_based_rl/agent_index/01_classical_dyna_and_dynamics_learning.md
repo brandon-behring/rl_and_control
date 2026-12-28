@@ -18,8 +18,8 @@ the ensemble-probabilistic PETS reference.
 - **MB-MF / NN-Dynamics-MPC** — Nagabandi, Kahn, Fearing & Levine (ICRA 2018).
   - **Source:** https://arxiv.org/abs/1708.02596
   - **Code:** https://github.com/anagabandi/nn_dynamics
-  - **Mechanism:** Trains a deterministic feed-forward NN to predict state deltas s_{t+1} − s_t given (s_t, a_t); plans using random-shooting MPC over short horizons; optionally distils the MPC controller into a model-free PPO/TRPO learner for fine-tuning.
-  - **Result:** Reports 3-5× sample-efficiency gains over PPO on MuJoCo swimmer/cheetah/hopper/ant locomotion using a small deterministic NN dynamics model + trajectory shooting; serves as the simplest reference baseline for deep-MBRL with NN dynamics.
+  - **Mechanism:** Trains a deterministic feed-forward NN to predict state deltas s_{t+1} − s_t given (s_t, a_t); plans using random-shooting MPC over short horizons; optionally distils the MPC controller into a model-free TRPO learner for fine-tuning.
+  - **Result:** Reports 3-5× sample-efficiency gains over purely model-free learning on MuJoCo swimmer/cheetah/hopper/ant for the hybrid, in which the model-based controller initializes a model-free learner; serves as the simplest reference baseline for deep-MBRL with NN dynamics.
   - **Status:** Unverified.
 
 ## A3. Probabilistic and ensemble dynamics models
@@ -34,8 +34,8 @@ the ensemble-probabilistic PETS reference.
 - **Deep-PILCO** — Gal, McAllister & Rasmussen (ICML 2016 Data-Efficient ML Workshop).
   - **Source:** https://www.cs.ox.ac.uk/people/yarin.gal/website/PDFs/DeepPILCO.pdf
   - **Code:** — (no widely-known canonical repo)
-  - **Mechanism:** Replaces PILCO's GP with a Bayesian neural network whose approximate posterior is given by Monte-Carlo dropout; propagates uncertainty via particle-based rollouts rather than analytic moment matching; matches gradient flow through dropout-as-variational-inference.
-  - **Result:** Scales the PILCO posture to higher-dimensional state spaces and larger trial counts by replacing the GP's O(N³) cost with NN training; preserves uncertainty-aware planning while supporting GPU acceleration.
+  - **Mechanism:** Replaces PILCO's GP with a Bayesian neural network whose approximate posterior is given by Monte-Carlo dropout; sends particles through the network and, at every step, fits a Gaussian to them and samples new particles from it (moment matching, which the paper calls crucial); matches gradient flow through dropout-as-variational-inference.
+  - **Result:** Its cost grows linearly with the number of trials and the observation dimension; results are reported for the cart-pole swing-up only.
   - **Status:** Unverified.
 
 - **PETS** — Chua, Calandra, McAllister & Levine (NeurIPS 2018).

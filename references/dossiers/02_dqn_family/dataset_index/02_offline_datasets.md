@@ -10,10 +10,10 @@ across runs.
 
 - **D4RL: Datasets for Deep Data-Driven Reinforcement Learning** — Fu, Kumar, Nachum, Tucker & Levine (Berkeley, 2020).
   - **Source:** https://github.com/Farama-Foundation/D4RL
-  - **Access:** direct via `env.get_dataset()`; HuggingFace mirror also available; auth_required: N
-  - **Schema:** dict per task with `observations`, `actions`, `rewards`, `terminals`, `infos` arrays. Domains: MuJoCo locomotion (HalfCheetah, Walker, Hopper, Ant), Adroit (manipulation), Franka kitchen, FrankaKitchen, Flow (traffic), CARLA (driving), and an Atari subset.
+  - **Access:** Minari (`D4RL/...` for AntMaze, PointMaze, MiniGrid FourRooms, Adroit and kitchen; `mujoco/...` for newly generated MuJoCo locomotion data); the original package is unmaintained; auth_required: N
+  - **Schema:** dict per task with `observations`, `actions`, `rewards`, `terminals`, `infos` arrays. Domains: MuJoCo locomotion (HalfCheetah, Walker, Hopper, Ant), AntMaze, PointMaze, MiniGrid FourRooms, Adroit (manipulation), Franka kitchen, Flow (traffic) and CARLA (driving). No Atari: for offline Atari data see RL Unplugged below.
   - **Size+License:** Multi-domain; CC-BY-4.0 (datasets) + Apache-2.0 (code).
-  - **Tasks:** offline RL benchmark — evaluate algorithms that learn from a fixed batch of transitions without environment interaction. Standard substrate for CQL, BCQ, IQL, AWR, and offline DQN variants.
+  - **Tasks:** offline RL benchmark — evaluate algorithms that learn from a fixed batch of transitions without environment interaction. Standard substrate for CQL, BCQ, IQL and AWR.
   - **Status:** Unverified.
 
 ## B2. RL Unplugged — DeepMind's offline-RL benchmark suite
@@ -23,7 +23,7 @@ across runs.
   - **Access:** direct via TF Records on GCS; per-domain installation required; auth_required: N
   - **Schema:** dataset format varies by domain — TF Records with episode-level observation/action/reward fields. Domains: Atari 2600 (46 games), DM Control Suite (continuous control), DM Locomotion, Real-World RL Suite (RWRL).
   - **Size+License:** large multi-domain corpus; Apache-2.0 (code) + custom restrictions: dataset license varies per domain (Atari ROM caveats apply).
-  - **Tasks:** offline RL benchmark with unified API across discrete (Atari) and continuous (DM Control) action spaces. Less widely used than D4RL but more comprehensive for Atari.
+  - **Tasks:** offline RL benchmark with unified API across discrete (Atari) and continuous (DM Control) action spaces. Less widely used than D4RL, which has no Atari data.
   - **Status:** Unverified.
 
 ## B3. Atari Grand Challenge — crowd-sourced human replays

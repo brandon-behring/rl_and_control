@@ -13,7 +13,7 @@ without breaking; only sibling-link is to `../agent_index/` for
 methodology.
 **Scope:** 2 entries — Gymnasium Toy Text envs + DeepMind bsuite.
 **Coverage:** intentionally sparse, see scope-boundary callout.
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary — why this dossier is sparse
 
@@ -54,7 +54,7 @@ be overkill.
 ## Lookup recipes
 
 - **"Standard FrozenLake / Taxi / CliffWalking implementation?"** → `01_environment_suites.md` § A1 (Gymnasium Toy Text).
-- **"Which env suite ships a Blackjack MDP for tabular DP exercises?"** → `01_environment_suites.md` § A1 (Gymnasium Toy Text, env `Blackjack-v1`).
+- **"Which env suite ships Blackjack for Monte Carlo exercises?"** → `01_environment_suites.md` § A1 (Gymnasium Toy Text, env `Blackjack-v1`).
 - **"Discrete-action env suite designed to stress-test core RL capabilities?"** → `01_environment_suites.md` § A1 (DeepMind bsuite).
 - **"Where can I find a tabular MDP that's NOT a gridworld?"** → `01_environment_suites.md` § A1 (bsuite includes MNIST-bandit, deep-sea-exploration, etc.).
 - **"License for the Toy Text envs?"** → `01_environment_suites.md` § A1 (Gymnasium: MIT).

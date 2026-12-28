@@ -14,9 +14,17 @@ This audit is the current truth source: older claims in `roadmap.md`, `CLAUDE.md
 or `notes/` are not current status unless this audit or `docs/CURRENT_STATUS.md`
 revalidates them.
 
+## Audits of one part
+
+**[`2026-12-24_math_audit_ch01-15.md`](2026-12-24_math_audit_ch01-15.md)**: the
+mathematics of Chapters 1 to 15 and the way the site prints it; F1–F242. It covers
+nothing else, so it does not replace the canonical audit, although it is newer.
+
 ## Rotation protocol
 
-- **One canonical audit** lives at the top of `audits/` (most recent dated file).
+- **One canonical audit** lives at the top of `audits/`: the most recent one that covers
+  the whole repo. An audit of one part is listed above and moves to `archive/` when its
+  last finding is closed.
 - **Naming:** `YYYY-MM-DD_<short-scope>.md` (e.g. `2026-07-01_repo_health.md`).
 - **Findings format:** F-numbered (`F1`, `F2`, …), each with severity
   (High/Important/Moderate), a `file:line` evidence trail, and a Track:

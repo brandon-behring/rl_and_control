@@ -236,6 +236,88 @@ class TestMergeOverlay:
 
 
 # ---------------------------------------------------------------------------
+# build_graph_export.refresh_overlay
+# ---------------------------------------------------------------------------
+
+
+class TestRefreshOverlay:
+    @staticmethod
+    def _node(node_id, **data):
+        return {"id": node_id, "type": "source", "label": "", "data": data}
+
+    @staticmethod
+    def _row(arxiv_id, paper, status="in-kb"):
+        return {
+            "arxiv_id": arxiv_id,
+            "paper": paper,
+            "section": "2. New",
+            "key_finding": "new finding",
+            "status": status,
+            "year": 2018,
+        }
+
+    def _graph(self):
+        old = {"section": "1. Old", "key_finding": "old finding", "paper_index_status": "in-kb"}
+        return {
+            "metadata": {},
+            "nodes": [
+                self._node("kept", arxiv_id="1111.11111", kb_status="ingested", **old),
+                self._node(
+                    "no-arxiv",
+                    title="Deterministic  Policy &amp; Gradient",
+                    kb_status="ingested",
+                    **old,
+                ),
+                self._node("wrong-paper", arxiv_id="2222.22222", kb_status="ingested", **old),
+                self._node("anchor", arxiv_id="3333.33333", kb_status="ingested"),
+            ],
+            "edges": [
+                {"id": "e:1", "source": "kept", "target": "wrong-paper"},
+                {"id": "e:2", "source": "kept", "target": "anchor"},
+            ],
+        }
+
+    def _rows(self):
+        return [
+            self._row("1111.11111", "Kept (A et al.)"),
+            self._row(None, "Deterministic Policy & Gradient (B et al.)"),
+            self._row("4444.44444", "Added later (C et al.)"),
+            self._row("5555.55555", "Not held (D et al.)", status="needed"),
+        ]
+
+    def test_updates_curated_nodes_by_arxiv_id_or_title(self):
+        graph = self._graph()
+        refreshed, _, _ = build_graph_export.refresh_overlay(graph, self._rows())
+        by_id = {n["id"]: n["data"] for n in graph["nodes"]}
+        assert refreshed == 2
+        for node_id in ("kept", "no-arxiv"):
+            assert by_id[node_id]["key_finding"] == "new finding"
+            assert by_id[node_id]["section"] == "2. New"
+            assert by_id[node_id]["paper_index_year"] == 2018
+
+    def test_drops_a_curated_node_that_left_the_index_with_its_edges(self):
+        graph = self._graph()
+        _, dropped, _ = build_graph_export.refresh_overlay(graph, self._rows())
+        assert dropped == ["wrong-paper"]
+        assert [n["id"] for n in graph["nodes"]] == ["kept", "no-arxiv", "anchor"]
+        assert [e["id"] for e in graph["edges"]] == ["e:2"]
+        assert graph["metadata"]["node_count"] == 3
+        assert graph["metadata"]["edge_count"] == 1
+        assert graph["metadata"]["overlay_node_count"] == 2
+        assert graph["metadata"]["sections"] == ["2. New"]
+
+    def test_leaves_nodes_that_never_came_from_the_index(self):
+        graph = self._graph()
+        build_graph_export.refresh_overlay(graph, self._rows())
+        anchor = next(n for n in graph["nodes"] if n["id"] == "anchor")
+        assert anchor["data"] == {"arxiv_id": "3333.33333", "kb_status": "ingested"}
+
+    def test_reports_held_papers_without_a_node(self):
+        _, _, missing = build_graph_export.refresh_overlay(self._graph(), self._rows())
+        assert missing == ["4444.44444"]
+
+
+# ---------------------------------------------------------------------------
 # build_graph_export.short_label  (ported from enrich-citation-graph.mjs)
 # ---------------------------------------------------------------------------
 

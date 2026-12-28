@@ -3,9 +3,11 @@
 The 2017-2022 wave of papers reframing LQR with unknown dynamics as the
 canonical benchmark for reinforcement learning, sample complexity, and
 policy gradient. The unifying claim: LQR is simple enough to admit
-closed-form optimal control, yet rich enough to expose every essential
-difficulty of learning-to-control (exploration, model error, non-convex
-landscape).
+closed-form optimal control, and it still shows several difficulties of
+learning to control: model error, stability of the true closed loop, and a
+cost that is not convex in the gain. Exploration is easier than in general
+reinforcement learning, because the dynamics can be learned from anywhere in
+the state space (Dean et al.).
 
 ## C1. Survey and framing
 
@@ -17,8 +19,8 @@ landscape).
 
 | Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
 |-------|----------------|-------|-----------|--------|----------------------|------------------|
-| On the Sample Complexity of the Linear Quadratic Regulator | Dean, Mania, Matni, Recht & Tu (2020) | Foundations of Computational Mathematics 20, 633-679 | arXiv:1710.01688 | — | Coarse-ID control: estimate dynamics by least-squares system identification, characterize the error via random-matrix tools, then design a robust controller via system level synthesis. | First end-to-end finite-sample suboptimality bound for learning LQR from a single trajectory; provides the architectural template for sample-complexity analyses of learning-to-control. |
-| Certainty Equivalence is Efficient for Linear Quadratic Control | Mania, Tu & Recht (2019) | NeurIPS 2019 | arXiv:1902.07826 | — | Analyzes the certainty-equivalent controller (plug an LSE-fit model into LQR) on the true system and proves the suboptimality gap scales as the square of the parameter error. | Demonstrates that certainty equivalence achieves a fast rate matching the (known-system) lower bound, removing the conservatism of explicit robust synthesis for LQ control. |
+| On the Sample Complexity of the Linear Quadratic Regulator | Dean, Mania, Matni, Recht & Tu (2020) | Foundations of Computational Mathematics 20, 633-679 | arXiv:1710.01688 | — | Coarse-ID control: estimate dynamics by least-squares system identification, characterize the error via random-matrix tools, then design a robust controller via system level synthesis. | Finite-sample suboptimality bound for LQR with unknown dynamics from independent rollouts; provides the architectural template for sample-complexity analyses of learning-to-control. |
+| Certainty Equivalence is Efficient for Linear Quadratic Control | Mania, Tu & Recht (2019) | NeurIPS 2019 | arXiv:1902.07826 | — | Analyzes the certainty-equivalent controller (plug an LSE-fit model into LQR) on the true system and proves the suboptimality gap scales as the square of the parameter error. | Demonstrates that certainty equivalence achieves a fast rate: the cost gap is quadratic in the model error, against linear for the robust design of Dean et al., which tolerates larger model errors. |
 
 ## C3. Policy gradient on LQR
 

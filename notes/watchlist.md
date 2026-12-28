@@ -18,6 +18,11 @@ the changelog and re-scan the sources below.
   the `dev`+`jax` env the gates use), acados v0.6.1 (2026-11-19), CasADi 3.8.2 (2026-10-27), TD-MPC2 no tagged
   release (last push 2026-10-20), CleanRL unchanged since v1.0.0 (2022). Not re-scanned:
   arXiv, venues, authors — deferred to the first Part III week, when they matter again.
+- 2026-12-24 — refresh during the research sweep (`CORRECTIONS.md`, `notes/2026-12-24_research_sweep.md`).
+  **Brax is unmaintained**: its README says so since 2026-12-05, and its last release is v0.14.2. MuJoCo
+  Playground 1.x runs on PyTorch and Warp, not JAX. PureJaxRL (last push 2024-09-09) and Rejax need
+  gymnax 0.0.9. acados is at 0.6.2 (2026-12-16). `mbrl-lib` and the DrQ-v2 repository are archived.
+  arXiv and venues were searched for every week from W16 to W28.
 
 ## Sources & cadence
 
@@ -26,13 +31,15 @@ the changelog and re-scan the sources below.
 | arXiv `cs.LG`, `eess.SY`, `math.OC` | RL/control convergence, MPC/RL hybrids, model-based RL, safe RL | monthly skim |
 | Venues: NeurIPS, ICML, ICLR, L4DC, CDC, IFAC WC | accepted papers in the method families | per deadline |
 | Authors: Bertsekas; Gros & Zanon; Recht; Levine; Hafner (Dreamer); Rawlings/Mayne; Sutton/Barto | new drafts / talks | quarterly |
-| GitHub: CleanRL, Stable-Baselines3, Brax, acados, CasADi, TD-MPC2, `mpc-reinforcement-learning` | releases, API shifts that affect experiments/ | quarterly (releases) |
+| GitHub: CleanRL, Stable-Baselines3, MuJoCo/MJX, gymnax, JAX, acados, CasADi, TD-MPC2, `mpc-reinforcement-learning` | releases, API shifts that affect experiments/ | quarterly (releases) |
 
 ## Topical gaps to monitor (priority)
 
-- **P1** — differentiable-MPC / TD-MPC line (W23): fast-moving; track TD-MPC2 + successors.
+- **P1** — differentiable-MPC / TD-MPC line (W23): fast-moving; track TD-MPC2 and its
+  successors (GEAR, arXiv:2612.04799; MBDPO, arXiv:2605.26282), and the solvers TurboMPC, WarpMPC, qpax and leap-c.
 - **P1** — Gros-Zanon RL-tuned-MPC line (W20): the convergence thesis's load-bearing evidence.
-- **P2** — SSM world models for control (W24 bridge to `post_transformers`): Drama, R2I, S4WM updates.
+- **P2** — SSM world models for control (W24 bridge to `post_transformers`): follow-ups to
+  HaM-World (arXiv:2605.05951), Koopman Dreamer (arXiv:2607.19719) and Mamba-MPC (arXiv:2604.13857); closed-loop theorems for SSM surrogates; audits of world models.
 - **P2** — offline/safe RL (W25): CBF/predictive-safety-filter advances.
 
 ## Action triggers

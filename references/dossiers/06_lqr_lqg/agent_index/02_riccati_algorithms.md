@@ -20,5 +20,5 @@ distributed settings.
   - **Source:** https://arxiv.org/abs/1904.01634
   - **Code:** — (no canonical single repo; reference implementations live across multiple author groups)
   - **Mechanism:** Reframe controller synthesis as a design of the closed-loop response (Φ_x, Φ_u) — the system level parameterization (SLP) — rather than designing the controller K directly; the parameterization is convex and generalizes Youla / state-space parameterizations.
-  - **Result:** Provides the convex parameterization that underlies the robust-LQR / Coarse-ID work in topic 03; enables localized control of large-scale linear systems and clean handling of structural constraints. (vendor blog) is not applicable — this is a survey in a refereed journal.
+  - **Result:** Provides the convex parameterization that underlies the robust-LQR / Coarse-ID work in topic 03; enables localized control of large-scale linear systems and clean handling of structural constraints.
   - **Status:** Unverified.

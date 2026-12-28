@@ -23,7 +23,7 @@ and pedagogical canon (Sutton & Barto, Silver).
 
 | Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
 |-------|----------------|-------|-----------|--------|----------------------|------------------|
-| Dynamic Programming and Optimal Control, Vol. I (4th Edition) | Bertsekas (2017) | Athena Scientific | (no arXiv) | — | Graduate-level treatment of finite/infinite-horizon DP, including asynchronous DP and abstract DP operators. | Develops DP as fixed-point iteration of monotone contraction operators; sets up the framework reused in Bertsekas RL+OC (Vol. II). |
+| Dynamic Programming and Optimal Control, Vol. I (4th Edition) | Bertsekas (2017) | Athena Scientific | (no arXiv) | — | Graduate text on modelling and finite-horizon DP, with an introduction to infinite-horizon problems. | The DP algorithm, linear-quadratic problems, imperfect state information, rollout and model predictive control. The analysis with contraction mappings and the asynchronous algorithms are in Vol. II (4th edition, 2012), Chapters 1 and 2. |
 
 ## A4. Pedagogical canon — textbook & lecture series
 

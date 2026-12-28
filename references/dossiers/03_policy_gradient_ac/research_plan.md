@@ -60,8 +60,8 @@ ground the deep-RL portion of the curriculum (Weeks 5-9).
   rainbow. Covered in `02_dqn_family/`. Mentioned only when an actor-critic
   paper inherits a Q-learning trick (e.g., target networks, double Q).
 - **Tabular / exact-MDP methods** — Bellman, VI, PI in finite state spaces.
-  Covered in `01_tabular_dp/`. Policy gradient assumes function
-  approximation; tabular is a different regime.
+  Covered in `01_tabular_dp/`. The papers here use function
+  approximation; tabular policy-gradient theory exists and is out of scope.
 - **Pure model-based RL** — World-model methods (PETS, Dreamer, MBPO).
   Covered in `07_model_based_rl/`. Some actor-critic methods use a learned
   model (e.g., MBPO uses SAC), but the model-learning machinery itself is

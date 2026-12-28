@@ -4,9 +4,9 @@
 # MPC+RL hybrids (TD-MPC, Gros-Zanon, differentiable MPC) are evaluated
 # mostly on continuous-control benchmarks where MPC is naturally applied:
 # DM Control Suite, MuJoCo locomotion + manipulation. Process-control
-# benchmarks (Tennessee Eastman, do-mpc examples) appear in
-# Gros-Zanon-style economic MPC work but lack standardized public
-# datasets. All entries unverified.
+# examples (an evaporation process, a stirred tank reactor) appear in the
+# economic MPC work of Gros and Zanon, without a standardized public
+# dataset. All entries unverified.
 
 entries:
 
@@ -17,7 +17,7 @@ entries:
   status: unverified
   task_family: other
   license: 'Apache-2.0'
-  size: '~30 continuous-control tasks across ~10 domains; TD-MPC primary benchmark'
+  size: '28 benchmarking tasks in 14 domains; TD-MPC primary benchmark'
   access_method: 'direct (pip install dm_control)'
   auth_required: false
   citation: 'Tassa et al. (2018), arXiv:1801.00690'

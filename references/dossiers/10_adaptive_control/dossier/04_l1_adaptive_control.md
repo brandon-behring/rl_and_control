@@ -1,12 +1,16 @@
 # Adaptive Control — L1 Adaptive Control
 
-The L1 adaptive architecture (Cao & Hovakimyan, mid-2000s) decouples
-adaptation rate from robustness by inserting a low-pass filter between
-the adaptive law and the control input. This yields transient-
-performance bounds predictable from design parameters (rather than
-asymptotic-only) and tolerates very fast adaptation gains without the
-high-frequency oscillations that plague classical MRAC. NASA AirSTAR
-flight tests demonstrated the architecture on a subscale jet transport.
+The L1 adaptive architecture (Cao & Hovakimyan, mid-2000s) inserts a
+low-pass filter between the adaptive law and the control input. Its
+authors claim that the filter decouples the adaptation rate from
+robustness, gives transient-performance bounds that follow from design
+parameters, and allows very fast adaptation. This claim is disputed:
+Ioannou et al. (2014) find, for a simple plant with measured state, that the
+filter lowers performance and the robust-stability margin compared with
+standard MRAC, and that very high gains make the adaptive law stiff and the
+scheme less robust to unmodeled dynamics; Ortega & Panteley (2016) argue that the
+adaptation is unnecessary in this scheme. NASA AirSTAR flight tests ran the
+architecture on a subscale jet transport.
 
 ## D1. L1 adaptive control architecture
 
@@ -25,4 +29,11 @@ flight tests demonstrated the architecture on a subscale jet transport.
 | Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
 |-------|----------------|-------|-----------|--------|----------------------|------------------|
 | L1 Adaptive Control Design for NASA AirSTAR Flight Test Vehicle | Gregory, Cao, Xargay, Hovakimyan & Zou (2009) | AIAA GNC 2009 | (no arXiv) | — | Designs an L1 adaptive flight control law for the AirSTAR subscale jet transport with multivariable inner-loop architecture and adaptation gains targeted at upset-recovery regimes. | The first detailed L1 controller design for a flight-grade subscale jet transport; sets up the 2010 flight-test campaign. |
-| Flight Test of an L1 Adaptive Controller on the NASA AirSTAR Flight Test Vehicle | Gregory, Xargay, Cao & Hovakimyan (2010) | AIAA GNC 2010 | (no arXiv) | — | Reports flight-test results from the AirSTAR-mounted L1 controller, including pilot-in-the-loop evaluation under simulated component failures and dynamic envelope changes. | First reported successful flight test of a direct all-adaptive controller with pilot in the loop on a subscale jet transport. |
+| Flight Test of an L1 Adaptive Controller on the NASA AirSTAR Flight Test Vehicle | Gregory, Xargay, Cao & Hovakimyan (2010) | AIAA GNC 2010 | (no arXiv) | — | Reports flight-test results from the AirSTAR-mounted L1 controller, including pilot-in-the-loop evaluation under simulated component failures and dynamic envelope changes. | Reports a successful flight test of a direct all-adaptive controller with pilot in the loop on a subscale jet transport. |
+
+## D4. Critique
+
+| Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
+|-------|----------------|-------|-----------|--------|----------------------|------------------|
+| L1-Adaptive Control: Stability, Robustness, and Interpretations | Ioannou, Annaswamy, Narendra, Jafari, Rudd, Ortega & Boskovic (2014) | IEEE Transactions on Automatic Control 59(11), 3075-3080 | doi:10.1109/TAC.2014.2318871 | — | Compares the L1 architecture with standard MRAC. | For a simple plant with measured state, the input filter "deteriorates the performance and robust stability margin bounds compared to standard MRAC"; very high adaptive gains make the adaptive law stiff and the scheme less robust to unmodeled dynamics, against the claim that adaptation rate and robustness are decoupled (abstract). |
+| Adaptation Is Unnecessary in L1-Adaptive Control: What Makes an Adaptive Controller "Adaptive"? | Ortega & Panteley (2016) | IEEE Control Systems 36(1), 47-52 | doi:10.1109/MCS.2015.2495023 (preprint arXiv:1409.2389) | — | Asks what the adaptation contributes to the L1 scheme. | Argues that it is unnecessary there. |

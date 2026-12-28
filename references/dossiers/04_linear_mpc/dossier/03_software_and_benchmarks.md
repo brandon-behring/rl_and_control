@@ -12,7 +12,7 @@ QP solver benchmark.
 | Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
 |-------|----------------|-------|-----------|--------|----------------------|------------------|
 | acados—a modular open-source framework for fast embedded optimal control | Verschueren et al. (2022) | Mathematical Programming Computation 14(1), 147-183 | arXiv:1910.13753 | acados/acados | A C library of optimal-control solvers (SQP, RTI, condensing) that delegates the inner QP to HPIPM / qpOASES / OSQP via a uniform interface. | First widely-adopted embedded-OCP framework with high-level (MATLAB/Python/CasADi) modeling AND a swappable inner-QP solver layer; the canonical bridge from MPC algorithm research to deployable code. |
-| do-mpc: Towards FAIR nonlinear and robust model predictive control | Fiedler et al. (2023) | Control Engineering Practice 140, 105676 | doi:10.1016/j.conengprac.2023.105676 | do-mpc/do-mpc | A Python toolbox for modeling and solving nonlinear/robust MPC problems with CasADi-based symbolic backends. | First Python-native MPC library targeting reproducibility (FAIR principles) with a unified API for nominal, robust-multi-stage, and stochastic-scenario MPC. |
+| do-mpc: Towards FAIR nonlinear and robust model predictive control | Fiedler et al. (2023) | Control Engineering Practice 140, 105676 | doi:10.1016/j.conengprac.2023.105676 | do-mpc/do-mpc | A Python toolbox for modeling and solving nonlinear/robust MPC problems with CasADi-based symbolic backends. | Applies the FAIR principles (Findable, Accessible, Interoperable, Reusable) to an MPC toolbox with a unified API for nominal, robust-multi-stage, and stochastic-scenario MPC. |
 
 ## C2. Explicit MPC toolbox
 

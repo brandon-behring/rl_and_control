@@ -17,7 +17,7 @@ the `E` anchor prefix per the per-file letter-prefix convention.
 - **Objective Mismatch in Model-based Reinforcement Learning** — Lambert, Amos, Yadan & Calandra (L4DC 2020 / PMLR vol. 120).
   - **Source:** https://arxiv.org/abs/2002.04523
   - **Code:** —
-  - **Mechanism:** Empirically demonstrates that decreasing model prediction error (NLL of next-state) does not correlate with — and can anticorrelate with — improvement in downstream control return.
+  - **Mechanism:** Shows that lower model prediction error (NLL of next state) correlates only weakly and inconsistently with return (correlations of likelihood and reward from −0.06 to 0.59). The two can move in opposite directions: during training on cartpole grid data, reward peaks early and then falls while the validation loss still improves, and a model whose last layer was searched for low reward, with a penalty on any drop of the likelihood, gets reward 98 instead of 176 at a slightly higher likelihood (4.85 against 4.83).
   - **Result:** Names and characterizes "objective mismatch" as the central pathology of MLE-trained MBRL: model accuracy is the wrong objective when the goal is control performance.
   - **Status:** Unverified; (no widely-known repo).
 

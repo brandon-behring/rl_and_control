@@ -7,7 +7,7 @@
 **Self-containedness guarantee:** this folder has no hard dependence on sibling files outside itself. Move it elsewhere and it still works.
 **Scope:** 2005-2025; covers the five sub-areas declared in `../research_plan.md` (RL-tuned MPC, TD-MPC family, differentiable MPC, safe-RL-via-MPC, theory bridges).
 **Coverage:** 19 entries across 5 topic files; structured 5-bullet entries (Source / Code / Mechanism / Result / Status).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
@@ -15,7 +15,7 @@ This folder is the **MPC+RL hybrid** method family — methods that explicitly c
 
 - **Pure model-free RL** (DQN, PPO, SAC, REINFORCE) — see `../02_dqn_family/` and `../03_policy_gradient_ac/`.
 - **Pure online MPC with no learning** (linear/nonlinear MPC, OSQP/qpOASES/IPOPT/acados/HPIPM) — see `../04_linear_mpc/` and `../05_nonlinear_mpc/`.
-- **Model-based RL without MPC at inference** (Dyna, PETS, MBPO, Dreamer) — see `../07_model_based_rl/`. The dividing line: this dossier requires *online optimization at decision time*. TD-MPC is included because it runs MPPI at every control step; Dreamer is not, because it executes via a stateless actor policy.
+- **Model-based RL whose main subject is the learned model** (Dyna, PETS, MBPO, Dreamer) — see `../07_model_based_rl/`. Dyna, MBPO and Dreamer have no online optimization at decision time; PETS runs MPC with the cross-entropy method at every step and is kept there because its contribution is the probabilistic ensemble model. TD-MPC is included here because it runs MPPI at every control step.
 - **Decision-aware model learning theory** (MuZero, VAML, VaGraM, value equivalence) — see `../09_decision_aware/`. TD-MPC is cited there too as a decision-aware example; the formal value-equivalence proofs live there.
 - **Adaptive control** (MRAC, self-tuning regulators, dual control) — see `../10_adaptive_control/`.
 
@@ -29,7 +29,7 @@ Sub-section anchors use a per-file letter prefix (`## A1.` in file 01, `## B1.` 
 |---|---|---|
 | `01_rl_tuned_mpc.md` | RL-tuned parametric MPC, Gros-Zanon line (anchors A1./A2./A3.) | Looking for "tune MPC parameters with RL signal" papers; closed-loop policy optimization through MPC. |
 | `02_td_mpc_family.md` | TD-MPC, LOOP, POLO, MPPI (anchors B1./B2./B3.) | Looking for "MPC with learned terminal value" papers; continuous-control SOTA via planning + value learning. |
-| `03_differentiable_mpc.md` | Differentiable MPC, OptNet, cvxpylayers (anchors C1./C2.) | Looking for "backprop through MPC" papers; end-to-end imitation or cost learning through optimization. |
+| `03_differentiable_mpc.md` | Differentiable MPC, OptNet, cvxpylayers (anchors C1./C2./C3.) | Looking for "backprop through MPC" papers; end-to-end imitation or cost learning through optimization. |
 | `04_safe_rl_via_mpc.md` | Robust-MPC safe RL, predictive safety filters (anchors D1./D2.) | Looking for "MPC as safety projection for RL" papers; constraint-guaranteed learning. |
 | `05_theory_bridges.md` | Bertsekas Newton method, MPC-MDP equivalence, surveys (anchors E1./E2.) | Looking for theoretical framing of how MPC and RL relate; surveys of the whole family. |
 
@@ -50,8 +50,9 @@ Routes by question type. Each points to a specific file and section anchor.
 - **"Where's the modern survey of MPC+RL combinations?"** → `05_theory_bridges.md` § E2 (Reiter et al. 2025).
 - **"Was anyone bridging MPC and RL before deep RL?"** → `05_theory_bridges.md` § E2 (Negenborn et al. 2005).
 - **"What's MPCritic?"** → `01_rl_tuned_mpc.md` § A3 (Lawrence, Banker & Mesbah 2025).
-- **"What's BP-MPC?"** → `01_rl_tuned_mpc.md` § A2 (Zuliani, Balta & Lygeros 2023).
-- **"What's the difference between TD-MPC and LOOP?"** → `02_td_mpc_family.md` § B1-B2 (LOOP introduces Actor Regularized Control; TD-MPC scales the architecture with implicit world models and a TOLD encoder).
+- **"What's BP-MPC?"** → `01_rl_tuned_mpc.md` § A2 (Zuliani, Balta & Lygeros 2025; arXiv 2023).
+- **"Which differentiable-MPC solver can I use today?"** → `03_differentiable_mpc.md` § C3 (status of 2026-12-24).
+- **"What's the difference between TD-MPC and LOOP?"** → `02_td_mpc_family.md` § B1-B2 (LOOP introduces Actor Regularized Control; TD-MPC plans in the latent space of its decoder-free TOLD model).
 
 ## Glossary
 
@@ -60,21 +61,21 @@ Canonical term + aliases + one-line definition. Resolves ambiguous lookups witho
 - **MPC** (Model Predictive Control, also Receding Horizon Control): at each timestep, solve an open-loop optimal control problem over a finite horizon, apply only the first control, then re-solve at the next timestep.
 - **NMPC** / **EMPC**: nonlinear MPC / economic MPC (cost is a general performance objective, not just tracking error). EMPC is structurally aligned with RL's cumulative-reward objective.
 - **TD-MPC**: Hansen-Wang-Su 2022 algorithm; jointly trains latent dynamics, reward, value, and policy by TD targets and plans by MPPI at inference. See `02_td_mpc_family.md` § B1.
-- **TOLD** (Task-Oriented Latent Dynamics): TD-MPC's encoder; learns a latent representation optimized for value prediction rather than reconstruction. See `02_td_mpc_family.md` § B1.
+- **TOLD** (Task-Oriented Latent Dynamics): TD-MPC's whole learned model, with five parts (encoder, latent dynamics, reward, value, policy) and no decoder. See `02_td_mpc_family.md` § B1.
 - **MPPI** (Model Predictive Path Integral): sampling-based MPC using importance-weighted noisy rollouts on GPU. See `02_td_mpc_family.md` § B3 (Williams et al. 2015).
 - **Differentiable MPC**: backpropagating through the KKT conditions of the MPC's optimization fixed point to train cost / dynamics / policy end-to-end. See `03_differentiable_mpc.md` § C1.
-- **Predictive Safety Filter (PSF)**: a small MPC that projects an RL policy's action onto the closest action with a recursively feasible safe terminal set. See `04_safe_rl_via_mpc.md` § D2.
-- **Robust MPC safe-RL**: MPC with bounded-uncertainty constraints provides robust positive invariance throughout RL training. See `04_safe_rl_via_mpc.md` § D1 (Zanon & Gros 2021).
-- **Bellman residual**: the difference between the value function on both sides of the Bellman optimality equation. RL-tuned MPC minimizes this over MPC parameters.
-- **Newton step on Bellman**: Bertsekas's 2022/2024 framing — one-step lookahead at value function J̃ produces an updated value that is one Newton-method step toward the Bellman fixed point J*. Superlinear convergence proven for LQR.
+- **Predictive Safety Filter (PSF)**: a small MPC that changes an RL action as little as possible, so that a predicted backup plan into a verified terminal safe set exists; if no plan is found, the problem is solved again with a shorter horizon, and in the end the terminal safety controller takes over. See `04_safe_rl_via_mpc.md` § D2.
+- **Robust MPC safe-RL**: robust linear MPC keeps the closed loop inside its constraints during learning, as long as every new disturbance lies in the estimated uncertainty set. See `04_safe_rl_via_mpc.md` § D1 (Zanon & Gros 2021).
+- **Bellman residual**: the difference between the value function on both sides of the Bellman optimality equation. RL-tuned MPC uses it as a learning signal; a small residual does not guarantee a good policy.
+- **Newton step on Bellman**: Bertsekas's 2022/2024 framing — one-step lookahead at value function J̃ produces an updated value that is one Newton-method step toward the Bellman fixed point J*. Superlinear convergence is proven in the 2022 book for the one-dimensional linear-quadratic problem and, locally, for finitely many states and controls (Appendix A).
 - **Off-line training + on-line play**: Bertsekas's unifying architecture; off-line learns a base policy / cost-to-go, on-line refines it by lookahead. Matches AlphaZero, TD-Gammon, and MPC.
 
 ## Verification & limits
 
-- Citations resolved as of 2026-05-17. All 19 entries currently `status: unverified` — the audit phase (`/dossier-audit`) will promote after WebFetch confirmation.
+- Citations resolved as of 2026-05-17. The current status of each entry is the `status:` field of `../bib_ledger.yml`.
 - The Bertsekas 2022 monograph and the 2024 IFAC paper share substantial content; both are listed because each is the canonical citation in its own venue (book vs. conference proceedings).
 - TD-MPC2 (ICLR 2024) is a fast-moving system; check `tdmpc2.com` for the latest checkpoint and benchmark numbers — quantitative claims here track the arXiv v2 (March 2024).
-- The Reiter et al. 2025 survey is `(post-2025; recheck)` — it was an arXiv preprint at compile time and the final Annual Reviews in Control version may differ.
+- The Reiter et al. survey is published: Annual Reviews in Control 61, 101045 (2026). The notes here were made from the arXiv version of 2025.
 - This synthesis is a snapshot. The MPC+RL hybrid field is highly active in 2024-2026; new methods every quarter.
 
 **Independent audit, round 1 (2026-05-17):** A complementary-scope review pass focused on primary-source URLs + venue accuracy. Prior rounds covered none. Findings: 0 dropped, 2 corrected, 4 flagged. CORRECTs: (1) MPCritic venue "AAMAS 2025" → "CDC 2025" (clear factual fix); (2) Bertsekas arXiv 2108.10315 was withdrawn 2023 — entry retains arXiv URL with this audit-trail noting the withdrawal (canonical reference is the 2022 Athena Scientific book). FLAGs deferred to R2: BP-MPC "IEEE TAC 2025" not confirmed on arXiv; LOOP "Best Paper Finalist" not on arXiv; Reiter 2025 ARC acceptance forward-looking; MPPI JGCD vs IJRR journal version. 12/19 entries SPOT-CHECK PASSED on arXiv primaries.

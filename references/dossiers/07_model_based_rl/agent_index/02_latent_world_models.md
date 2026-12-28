@@ -27,7 +27,7 @@ anchor prefix per the per-file letter-prefix convention.
   - **Source:** https://arxiv.org/abs/1912.01603
   - **Code:** https://github.com/danijar/dreamer
   - **Mechanism:** Replaces PlaNet's online CEM planning with a learned actor-critic trained on imagined trajectories rolled out in the RSSM's latent space; backpropagates value gradients through learned dynamics.
-  - **Result:** Shifts world-model RL from planning-at-test-time (PlaNet) to a learned-policy regime, achieving SOTA on visual DMControl with one-tenth the wall-clock training time of comparable model-free methods. (unverified body claim — the wall-clock ratio is in the methods section.)
+  - **Result:** Shifts world-model RL from planning-at-test-time (PlaNet) to a learned-policy regime, reaching a mean score of 823 on 20 visual DMControl tasks after 5×10⁶ environment steps, against 786 for the model-free D4PG after 10⁸ steps. Training takes about 3 hours per 10⁶ steps on one GPU (PlaNet: 11 hours); D4PG needs 24 hours to reach similar performance.
   - **Status:** Unverified.
 
 ## B4. Dreamer v2: discrete latents for Atari
@@ -53,6 +53,6 @@ anchor prefix per the per-file letter-prefix convention.
 - **Temporal Difference Learning for Model Predictive Control** — Hansen, Wang & Su (ICML 2022).
   - **Source:** https://arxiv.org/abs/2203.04955
   - **Code:** https://github.com/nicklashansen/tdmpc
-  - **Mechanism:** Learns a task-oriented latent dynamics model and uses it for short-horizon CEM trajectory optimization while a TD-learned terminal value function estimates long-horizon return; all networks are trained jointly.
+  - **Mechanism:** Learns a task-oriented latent dynamics model and uses it for short-horizon sampling-based planning (MPPI adapted with CEM-style top-k elites) while a TD-learned terminal value function estimates long-horizon return; all networks are trained jointly.
   - **Result:** Combines the short-horizon planning of PETS-style MPC with the long-horizon bootstrapping of TD learning, achieving strong sample efficiency on state- and pixel-based DMControl and Meta-World benchmarks.
   - **Status:** Unverified.

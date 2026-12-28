@@ -19,20 +19,20 @@ uses the `D` anchor prefix per the per-file letter-prefix convention.
   - **Code:** —
   - **Mechanism:** Replicates DDPG, TRPO, PPO, and ACKTR across multiple seeds, hyperparameter settings, network architectures, and reward-scale choices on MuJoCo benchmarks, documenting the resulting variance in reported scores.
   - **Result:** Documents that reported deep-RL improvements often vanish or reverse under different seeds or hyperparameters; calls for significance testing and standardized reporting in the community.
-  - **Status:** Unverified; (no widely-known repo).
+  - **Status:** Verified; (no widely-known repo).
 
 - **Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO** — Engstrom, Ilyas, Santurkar, Tsipras, Janoos, Rudolph & Madry (ICLR 2020).
   - **Source:** https://arxiv.org/abs/2005.12729
   - **Code:** —
-  - **Mechanism:** Isolates and ablates the "code-level" optimizations bundled into PPO implementations (value-function clipping, observation normalization, orthogonal init, Adam learning-rate annealing) separate from the surrogate-objective clipping itself.
+  - **Mechanism:** Lists nine "code-level" optimizations bundled into PPO implementations and ablates four of them (value-function clipping, reward scaling, orthogonal init, Adam learning-rate annealing) separate from the surrogate-objective clipping itself.
   - **Result:** Shows that the code-level tricks, not the clipped-surrogate objective, account for most of PPO's reported edge over TRPO; reframes PPO-vs-TRPO comparisons as confounded by implementation choices rather than algorithmic differences.
-  - **Status:** Unverified; (no widely-known repo).
+  - **Status:** Verified; (no widely-known repo).
 
 ## D3. Large-scale deployment & emergent behaviour
 
 - **Emergence of Locomotion Behaviours in Rich Environments** — Heess et al. (arXiv 2017).
   - **Source:** https://arxiv.org/abs/1707.02286
   - **Code:** —
-  - **Mechanism:** Trains simulated bipeds and quadrupeds across diverse procedurally-generated obstacle terrains using a distributed PPO (DPPO) implementation with thousands of parallel environment workers, with a simple forward-progress reward.
+  - **Mechanism:** Trains simulated bipeds and quadrupeds across diverse procedurally-generated obstacle terrains using a distributed PPO (DPPO) implementation with up to 64 parallel workers in the reported comparison (Figure 1), with a simple forward-progress reward.
   - **Result:** Demonstrates that scaling on-policy PG to large distributed actor pools, combined with environment diversity, yields qualitatively rich locomotion (running, jumping, crouching, turning) from a minimal reward signal — a flagship demonstration of PPO at scale.
   - **Status:** Unverified; (no widely-known repo).

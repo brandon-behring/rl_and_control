@@ -43,9 +43,9 @@ Status vocabulary: `DEFERRED` (re-entry condition named) ·
 ## Infrastructure
 
 - **research-kb domain `control_theory`**
-  - **Why deferred**: the `reinforcement_learning` domain already holds this curriculum's
-    control texts and papers (49 sources on 2026-12-05), and hybrid FTS + vector search is
-    live; a separate domain would split one reading list in two.
+  - **Why deferred**: a further domain would split the reading list again. It is already split:
+    the textbooks are under `reinforcement_learning`, and most of the arXiv papers are under
+    another domain. Until that is corrected, search without a domain filter.
   - **Status**: DEFERRED. (The former "embed daemon" deferral is closed: vector scores
     are returned as of 2026-12-05.)
 - **`provenance:` frontmatter backfill for ch01-ch14**

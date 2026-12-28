@@ -5,16 +5,16 @@
 **Purpose:** index the continuous-control simulators and toolboxes used
 by MPC+RL hybrid algorithms.
 **Coverage:** 4 entries.
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
 MPC+RL hybrids inherit substrates from both sides of the family:
 **continuous-control simulators** (MuJoCo, DM Control, Meta-World) for
 the RL side, **MPC toolboxes** (do-mpc) for the MPC side. Process-
-control benchmarks (Tennessee Eastman, Otter mixing reactor) appear in
-Gros-Zanon-style economic MPC work but lack public standardized
-datasets.
+control examples (an evaporation process, a continuously stirred tank
+reactor) appear in the economic MPC work of Gros and Zanon, but without a
+public standardized dataset.
 
 For paper synthesis, see [`../agent_index/`](../agent_index/) and
 [`../dossier/`](../dossier/).

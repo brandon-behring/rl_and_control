@@ -10,7 +10,7 @@ convention.
 - **Gymnasium Toy Text environments** — Farama Foundation (2023).
   - **Source:** https://gymnasium.farama.org/environments/toy_text/
   - **Access:** direct (`pip install gymnasium`); auth_required: N
-  - **Schema:** 4 environments shipped: FrozenLake (discrete 4x4/8x8 gridworld), Taxi (5x5 grid, 500 states), CliffWalking (4x12 grid), Blackjack (player-sum × dealer-card × usable-ace tuple). Each env exposes its transition kernel `P` as a Python dict, enabling direct VI/PI without sampling.
+  - **Schema:** 4 environments shipped: FrozenLake (discrete 4x4/8x8 gridworld), Taxi (5x5 grid, 500 states), CliffWalking (4x12 grid), Blackjack (player-sum × dealer-card × usable-ace tuple). FrozenLake, Taxi and CliffWalking expose their transition kernel `P` as a Python dict, so value and policy iteration need no sampling; Blackjack does not, and suits sampling methods.
   - **Size+License:** N/A in rows (simulator, not data); MIT license.
   - **Tasks:** Canonical pedagogical testbeds for tabular DP algorithms (value iteration, policy iteration, modified PI). FrozenLake is the most-used. Cited in nearly all introductory RL course materials and in Sutton & Barto's exercise solutions.
   - **Status:** Unverified.

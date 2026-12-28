@@ -22,7 +22,7 @@ latent-space MPC hybrid TD-MPC.
 
 | Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
 |-------|----------------|-------|-----------|--------|----------------------|------------------|
-| Dream to Control: Learning Behaviors by Latent Imagination | Hafner, Lillicrap, Ba & Norouzi (2020) | ICLR 2020 | arXiv:1912.01603 | danijar/dreamer | Replaces PlaNet's online CEM planning with a learned actor-critic trained on imagined trajectories rolled out in the RSSM's latent space; backpropagates value gradients through learned dynamics. | Shifts world-model RL from planning-at-test-time (PlaNet) to a learned-policy regime, achieving SOTA on visual DMControl with one-tenth the wall-clock training time of comparable model-free methods. |
+| Dream to Control: Learning Behaviors by Latent Imagination | Hafner, Lillicrap, Ba & Norouzi (2020) | ICLR 2020 | arXiv:1912.01603 | danijar/dreamer | Replaces PlaNet's online CEM planning with a learned actor-critic trained on imagined trajectories rolled out in the RSSM's latent space; backpropagates value gradients through learned dynamics. | Shifts world-model RL from planning-at-test-time (PlaNet) to a learned-policy regime, reaching a mean score of 823 on 20 visual DMControl tasks after 5×10⁶ environment steps, against 786 for the model-free D4PG after 10⁸ steps. Training takes about 3 hours per 10⁶ steps on one GPU (PlaNet: 11 hours); D4PG needs 24 hours to reach similar performance. |
 
 ## B4. Dreamer v2: discrete latents for Atari
 
@@ -40,4 +40,4 @@ latent-space MPC hybrid TD-MPC.
 
 | Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
 |-------|----------------|-------|-----------|--------|----------------------|------------------|
-| Temporal Difference Learning for Model Predictive Control | Hansen, Wang & Su (2022) | ICML 2022 | arXiv:2203.04955 | nicklashansen/tdmpc | Learns a task-oriented latent dynamics model and uses it for short-horizon CEM trajectory optimization while a TD-learned terminal value function estimates long-horizon return; all networks are trained jointly. | Combines the short-horizon planning of PETS-style MPC with the long-horizon bootstrapping of TD learning, achieving strong sample efficiency on state- and pixel-based DMControl and Meta-World benchmarks. |
+| Temporal Difference Learning for Model Predictive Control | Hansen, Wang & Su (2022) | ICML 2022 | arXiv:2203.04955 | nicklashansen/tdmpc | Learns a task-oriented latent dynamics model and uses it for short-horizon sampling-based planning (MPPI adapted with CEM-style top-k elites) while a TD-learned terminal value function estimates long-horizon return; all networks are trained jointly. | Combines the short-horizon planning of PETS-style MPC with the long-horizon bootstrapping of TD learning, achieving strong sample efficiency on state- and pixel-based DMControl and Meta-World benchmarks. |

@@ -1,7 +1,7 @@
 # Bibliography ledger — Adaptive Control (MRAC, STR, L1, Dual)
 # Topic 10 of the rl_and_control method-family dossier set.
-# Generated 2026-05-17 by manual research-gather. All entries unverified;
-# /dossier-audit promotes to verified after WebFetch confirmation.
+# Generated 2026-05-17. The `status:` field of each entry is current; an entry is
+# `verified` once title, first author and year match the primary source.
 
 entries:
 
@@ -60,9 +60,11 @@ entries:
 # --- A3. Robustness modifications (sigma-mod, e-mod, projection) ---
 
 - bibkey: rohrs1985robustness
-  primary_url: https://doi.org/10.1109/TAC.1985.1104032
+  primary_url: https://doi.org/10.1109/TAC.1985.1104070
   title: 'Robustness of Continuous-Time Adaptive Control Algorithms in the Presence of Unmodeled Dynamics'
-  status: unverified
+  status: verified
+  verified: 2026-12-24
+  verified_note: 'Crossref: title, authors, journal, volume, issue and pages match.'
   claim_family: robustness
   authors: Rohrs, Valavani, Athans & Stein (1985)
   venue: IEEE Transactions on Automatic Control 30(9), 881-889
@@ -125,15 +127,47 @@ entries:
   authors: Gregory, Xargay, Cao & Hovakimyan (2010)
   venue: AIAA Guidance, Navigation, and Control Conference 2010
 
+- bibkey: ioannou2014l1
+  primary_url: https://doi.org/10.1109/TAC.2014.2318871
+  title: 'L1-Adaptive Control: Stability, Robustness, and Interpretations'
+  status: verified
+  verified: 2026-12-24
+  verified_note: 'Crossref: title, authors, journal, volume, issue and pages match. Read as an abstract only.'
+  claim_family: robustness
+  authors: Ioannou, Annaswamy, Narendra, Jafari, Rudd, Ortega & Boskovic (2014)
+  venue: IEEE Transactions on Automatic Control 59(11), 3075-3080
+
+- bibkey: ortega2016adaptation
+  primary_url: https://doi.org/10.1109/MCS.2015.2495023
+  title: 'Adaptation Is Unnecessary in L1-Adaptive Control: What Makes an Adaptive Controller "Adaptive"?'
+  status: verified
+  verified: 2026-12-24
+  verified_note: 'Crossref: title, journal, volume, issue and pages match (Crossref lists no authors; authors from the preprint arXiv:1409.2389).'
+  claim_family: robustness
+  authors: Ortega & Panteley (2016)
+  venue: IEEE Control Systems 36(1), 47-52
+
 # --- A5. Dual control & active-learning bridge ---
 
 - bibkey: feldbaum1961dual
-  primary_url: https://www.mathnet.ru/php/archive.phtml?wshow=paper&jrnid=at&paperid=11617
+  primary_url: https://www.mathnet.ru/eng/at12624
   title: 'Dual Control Theory, I'
-  status: unverified
+  status: verified
+  verified: 2026-12-24
+  verified_note: 'Math-Net record: author, title, volume, issue, year and pages match. Part I introduces the idea and formulates the problem.'
   claim_family: foundation
   authors: Fel'dbaum (1960)
   venue: Avtomatika i Telemekhanika 21(9), 1240-1249 (1960) / Automation and Remote Control transl. 1961
+
+- bibkey: feldbaum1960dual2
+  primary_url: https://www.mathnet.ru/eng/at12665
+  title: 'Dual Control Theory, II'
+  status: verified
+  verified: 2026-12-24
+  verified_note: 'Math-Net record: author, title, volume, issue, year and pages match. By its abstract, Part II gives the general algorithm.'
+  claim_family: foundation
+  authors: Fel'dbaum (1960)
+  venue: Avtomatika i Telemekhanika 21(11), 1453-1464 (1960)
 
 - bibkey: mesbah2018stochastic
   primary_url: https://doi.org/10.1016/j.arcontrol.2017.11.001

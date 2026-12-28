@@ -9,7 +9,7 @@ Mirror of dossier file `04_theory_and_offline_mbrl.md`. File 04 uses the
   - **Source:** https://arxiv.org/abs/1906.08253
   - **Code:** https://github.com/jannerm/mbpo
   - **Mechanism:** Mixes short k-step model rollouts that branch from states in the real replay buffer with longer-horizon SAC updates; analyzes how the rollout length k trades off model bias against the on-policy mismatch of the off-policy critic.
-  - **Result:** Provides a monotonic-improvement bound that scales linearly with k rather than quadratically with the effective horizon, justifying the branched-rollout heuristic and giving "when to trust your model" a formal handle.
+  - **Result:** Gives lower bounds on the true return in terms of model error and policy shift; each keeps a 1/(1-γ)² term. With worst-case constants the best k is 0, and a second bound, with the error measured under the current policy, has its best k above 0 when that error is small enough. The branched-rollout heuristic rests on measured model generalization, not on the bound.
   - **Status:** Unverified.
 
 ## D2. Offline model-based RL
@@ -25,7 +25,7 @@ Mirror of dossier file `04_theory_and_offline_mbrl.md`. File 04 uses the
   - **Source:** https://arxiv.org/abs/2005.05951
   - **Code:** —
   - **Mechanism:** Constructs a Pessimistic MDP (P-MDP) by terminating into a low-reward absorbing state whenever the learned model's uncertainty exceeds a hard threshold, then runs a planning algorithm inside the P-MDP.
-  - **Result:** Proves the P-MDP lower-bounds the true MDP return for every policy, giving a minimax-optimal (up to log factors) offline-RL guarantee and motivating hard-threshold uncertainty handling as an alternative to MOPO's soft penalty.
+  - **Result:** Proves that the return in the P-MDP is approximately a lower bound of the return in the real environment, for every policy, giving a minimax-optimal (up to log factors) offline-RL guarantee and motivating hard-threshold uncertainty handling as an alternative to MOPO's soft penalty.
   - **Status:** Unverified; (no widely-known repo).
 
 ## D3. Survey

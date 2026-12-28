@@ -10,7 +10,7 @@ by Goodwin & Sin's 1984 textbook.
 
 | Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
 |-------|----------------|-------|-----------|--------|----------------------|------------------|
-| On Self-Tuning Regulators | Åström & Wittenmark (1973) | Automatica 9(2), 185-199 | doi:10.1016/0005-1098%2873%2990062-8 | — | Combines recursive least-squares plant identification with minimum-variance certainty-equivalent control: estimate the plant online, then plug the parameter estimate into the closed-form minimum-variance controller as if it were the true plant. | Defines the self-tuning regulator (STR) and the certainty-equivalence principle that anchors indirect adaptive control. |
+| On Self-Tuning Regulators | Åström & Wittenmark (1973) | Automatica 9(2), 185-199 | doi:10.1016/0005-1098(73)90073-3 | — | Combines recursive least-squares plant identification with minimum-variance certainty-equivalent control: estimate the plant online, then plug the parameter estimate into the closed-form minimum-variance controller as if it were the true plant. | Analyzes the self-tuning regulator (STR): if the parameter estimates converge, the control law is the minimum-variance law of the true system. It applies certainty equivalence, a principle known since Simon (1956) and Theil (1957). |
 
 ## B2. Indirect-adaptive textbooks
 

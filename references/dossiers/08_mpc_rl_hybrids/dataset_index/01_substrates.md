@@ -8,12 +8,12 @@ uses the `A` anchor prefix.
 - **DeepMind Control Suite** — Google DeepMind (2018).
   - **Source:** https://github.com/google-deepmind/dm_control
   - **Access:** direct (`pip install dm_control`); auth_required: N
-  - **Schema:** ~30 continuous-control tasks across ~10 domains on MuJoCo.
+  - **Schema:** 28 benchmarking tasks in 14 domains on MuJoCo.
   - **Size+License:** Apache-2.0.
   - **Tasks:** TD-MPC and TD-MPC2 primary benchmark; also used in differentiable MPC + actor-critic hybrid work.
   - **Status:** Unverified.
 
-- **MuJoCo (Multi-Joint dynamics with Contact)** — Todorov et al. (2012); DeepMind (open-sourced 2021).
+- **MuJoCo (Multi-Joint dynamics with Contact)** — Todorov et al. (2012); DeepMind (open source since May 2022).
   - **Source:** https://github.com/google-deepmind/mujoco
   - **Access:** direct (`pip install mujoco`); auth_required: N
   - **Schema:** physics engine; ships standard locomotion / manipulation models.
@@ -34,5 +34,5 @@ uses the `A` anchor prefix.
   - **Access:** direct (`pip install do-mpc`); auth_required: N
   - **Schema:** Python NMPC toolbox built on CasADi. Examples: CSTR, batch reactor, double inverted pendulum, oscillating masses, robust MPC of CSTR.
   - **Size+License:** small; LGPL-3.0.
-  - **Tasks:** Reference implementation for Gros-Zanon-style economic MPC; RL-tunable MPC backbone.
+  - **Tasks:** Nonlinear and multi-stage robust MPC with moving-horizon estimation; the module `do_mpc.differentiator` gives the derivatives of the solution with respect to its parameters.
   - **Status:** Unverified.

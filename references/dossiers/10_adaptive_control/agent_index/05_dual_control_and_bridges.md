@@ -5,12 +5,12 @@ the `E` anchor prefix per the per-file letter-prefix convention.
 
 ## E1. Dual control origin
 
-- **Dual Control Theory, I** — Fel'dbaum (Avtomatika i Telemekhanika 21(9), 1240-1249, 1960; Automation and Remote Control translation 1961).
-  - **Source:** https://en.wikipedia.org/wiki/Dual_control_theory
+- **Dual Control Theory, I and II** — Fel'dbaum (Avtomatika i Telemekhanika 21(9), 1240-1249 and 21(11), 1453-1464, 1960; Automation and Remote Control translation 1961).
+  - **Source:** https://www.mathnet.ru/eng/at12624 (Part I); https://www.mathnet.ru/eng/at12665 (Part II)
   - **Code:** —
-  - **Mechanism:** Formulates stochastic optimal control with unknown parameters as a dynamic program over information states, exposing the inherent tradeoff: optimal control inputs both regulate the plant and generate information that reduces parameter uncertainty.
-  - **Result:** Originates the dual-control problem and the probing-vs-caution tradeoff; predates and conceptually contains MRAC / STR as approximations that drop the probing component.
-  - **Status:** Unverified; (no widely-known repo); (uncertain venue).
+  - **Mechanism:** Part I introduces the idea and formulates the problem; Part II gives the general algorithm, a dynamic program over information states. The tradeoff: optimal control inputs both regulate the plant and generate information that reduces parameter uncertainty.
+  - **Result:** Originates the dual-control problem: the input must both regulate the plant and probe it; contemporary with the first MRAC work and earlier than the STR; both can be read as approximations that drop the probing component.
+  - **Status:** Verified (bibliographic record); (no widely-known repo).
 
 ## E2. Modern dual control / stochastic MPC bridge
 

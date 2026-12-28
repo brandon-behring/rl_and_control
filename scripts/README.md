@@ -20,8 +20,15 @@ JSON consumed at `brandon-behring.dev/lab/research-graph/`.
 make sync-to-kb            # Run sync; will MODIFY paper_index.md statuses
 make sync-to-kb-dry-run    # Show what would change without writing
 make graph-export          # Regenerate exports/rl_citation_graph.json
+make graph-refresh         # Re-apply paper_index.md to the committed graph
 make script-test           # Run unit tests on the parsers
 ```
+
+`make graph-export` does not run at present, because research-kb no longer has
+the command that it calls. Until it has one, run `make graph-refresh` after the
+index changes. It updates section, finding, status and year of the curated nodes, drops a node
+whose paper has left the index, and prints the held papers that have no node.
+The nodes and edges themselves date from the export of 2026-06-10.
 
 ## End-to-end pipeline (when you've curated new papers)
 
@@ -46,9 +53,9 @@ uv run python scripts/extract_citations.py --type paper
 # 4. Match citations to source rows + build the graph:
 uv run python scripts/build_citation_graph.py --skip-pagerank
 
-# 5. Regenerate the merged graph JSON for the website:
+# 5. Refresh the merged graph JSON for the website:
 cd ~/Claude/rl_and_control
-make graph-export
+make graph-refresh         # `make graph-export` does not run at present, see above
 
 # 6. Refresh the website's copy:
 cp exports/rl_citation_graph.json ~/Claude/brandon-behring.dev/src/data/

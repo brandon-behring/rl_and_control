@@ -7,7 +7,7 @@
 **Self-containedness guarantee:** this folder has no hard dependence on sibling files outside itself. Move it elsewhere and it still works.
 **Scope:** 2012-2021 primary publications + canonical reference implementations. Discrete-action deep value learning only.
 **Coverage:** 18 entries across 3 topic files; structured 5-bullet entries (Source / Code / Mechanism / Result / Status).
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
@@ -37,7 +37,7 @@ Sub-section anchors use a per-file letter prefix (`## A1.` in file 01, `## B1.` 
 Routes by question type. Each points to a specific file and section anchor.
 
 - **"What's the original DQN paper?"** → `01_origin_and_corrections.md` § A1 (Mnih et al. 2013 *Playing Atari with Deep Reinforcement Learning*; arXiv:1312.5602). For the scaled Nature version, same § A1 (Mnih et al. 2015).
-- **"Where did experience replay + target network come from?"** → `01_origin_and_corrections.md` § A1 — both tricks were introduced in Mnih 2013, formalized in Mnih 2015.
+- **"Where did experience replay + target network come from?"** → `01_origin_and_corrections.md` § A1 — experience replay in deep Q-learning comes from Mnih 2013, the separate target network from Mnih 2015.
 - **"How do I correct Q-overestimation in DQN?"** → `01_origin_and_corrections.md` § A2 (Double DQN, van Hasselt et al. 2016). Decouples action selection from action evaluation in the bootstrap target.
 - **"What's the dueling architecture?"** → `01_origin_and_corrections.md` § A3 (Wang et al. 2016). Factors Q into V(s) + A(s,a).
 - **"How does prioritized replay work?"** → `01_origin_and_corrections.md` § A4 (Schaul et al. 2016). Samples transitions by TD-error magnitude with importance-sampling correction.
@@ -57,12 +57,12 @@ Routes by question type. Each points to a specific file and section anchor.
 
 ## Glossary
 
-- **ALE** (Arcade Learning Environment): Stella-emulator-based RL interface to ~57 Atari 2600 games. Canonical eval substrate. Bellemare et al. (2013, JAIR).
-- **Atari-57**: the conventional 57-game subset of ALE used in DQN-family benchmarking after Rainbow.
+- **ALE** (Arcade Learning Environment): Stella-emulator-based RL interface to hundreds of Atari 2600 games, of which 57 are the usual benchmark set. Bellemare et al. (2013, JAIR).
+- **Atari-57**: the conventional 57-game subset of ALE, used since 2015 (for example in the Dueling paper).
 - **C51**: the original distributional DQN, predicting a categorical distribution over 51 atoms. Bellemare et al. (2017). Name from the atom count.
 - **Deadly triad**: function approximation + off-policy + bootstrapping. The configuration in which value-based RL is known to potentially diverge. Sutton & Barto Ch 11.
 - **Double DQN**: DQN variant that uses the online network for action selection but the target network for action evaluation in the bootstrap target. Reduces maximization bias. van Hasselt et al. (2016).
-- **DQN**: Deep Q-Network. The 2013/2015 Mnih architecture using a CNN + experience replay + target network for off-policy Q-learning from pixels.
+- **DQN**: Deep Q-Network. The Mnih architecture for off-policy Q-learning from pixels: a CNN with experience replay (2013), to which the 2015 version adds a target network.
 - **Dueling DQN**: architectural variant that factors Q(s,a) = V(s) + A(s,a). Wang et al. (2016).
 - **Experience replay**: storing past transitions in a buffer and sampling minibatches for gradient updates. Decorrelates updates, makes off-policy DQN tractable.
 - **IQN** (Implicit Quantile Network): distributional method conditioned on a sampled quantile fraction tau ∈ U[0,1]. Dabney et al. (2018, ICML).
@@ -76,7 +76,7 @@ Routes by question type. Each points to a specific file and section anchor.
 ## Verification & limits
 
 - Citations resolved as of 2026-05-17.
-- All entries `status: unverified`; `/dossier-audit` promotes after WebFetch confirmation of title + first-author + year against the primary URL.
+- The current status of each entry is the `status:` field of `../bib_ledger.yml`; `/dossier-audit` upgrades an entry to `verified` after confirmation against the primary source.
 - This synthesis is a snapshot of the DQN-family canon through ~2021. Subsequent variants (BBF, MEME, beyond-Rainbow scaling work) are deliberately out-of-scope; they extend the family but their canonical status is still settling.
 
 **Independent audit, round 1 (2026-05-17):** A complementary-scope review

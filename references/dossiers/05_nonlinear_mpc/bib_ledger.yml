@@ -1,8 +1,7 @@
 # Bibliography ledger — Nonlinear MPC with NLP Solvers
 # Topic 05 of the rl_and_control method-family dossier set.
-# Compiled 2026-05-17 by subagent following .subagent_brief.md. All entries
-# marked unverified per the toolkit's time-pressed default; /dossier-audit
-# promotes to verified after WebFetch confirmation.
+# Compiled 2026-05-17. The `status:` field of each entry is current; an entry is
+# `verified` once title, first author and year match the primary source.
 
 entries:
 
@@ -55,7 +54,7 @@ entries:
 # --- A3. Real-time iteration & embedded NMPC ---
 
 - bibkey: diehl2002realtime
-  primary_url: https://www.sciencedirect.com/science/article/abs/pii/S0959152402000176
+  primary_url: https://doi.org/10.1016/S0959-1524%2801%2900023-3
   title: 'Real-time optimization and nonlinear model predictive control of processes governed by differential-algebraic equations'
   status: unverified
   claim_family: embedded
@@ -93,7 +92,7 @@ entries:
   title: 'FORCES NLP: an efficient implementation of interior-point methods for multistage nonlinear nonconvex programs'
   status: unverified
   claim_family: embedded
-  authors: Zanelli, Domahidi, Jerez & Morari (2017)
+  authors: Zanelli, Domahidi, Jerez & Morari (2020; online 2017)
   venue: International Journal of Control (online 2017; print 93(1):13-29, 2020)
 
 # --- A4. Symbolic / algorithmic modeling frameworks ---
@@ -108,7 +107,7 @@ entries:
   code_url: https://github.com/casadi/casadi
 
 - bibkey: lucia2017dompc
-  primary_url: https://www.sciencedirect.com/science/article/abs/pii/S0967066117300011
+  primary_url: https://doi.org/10.1016/j.conengprac.2016.12.009
   title: 'Rapid development of modular and sustainable nonlinear model predictive control solutions'
   status: unverified
   claim_family: framework
@@ -116,13 +115,13 @@ entries:
   venue: Control Engineering Practice 60, 51-62
   code_url: https://github.com/do-mpc/do-mpc
 
-- bibkey: koenemann2017openocl
-  primary_url: https://www.syscop.de/research/software/open-optimal-control-library
-  title: 'OpenOCL — the open optimal control library'
+- bibkey: koenemann2019openocl
+  primary_url: https://openocl.github.io/publications/
+  title: 'OpenOCL - Open Optimal Control Library'
   status: unverified
   claim_family: framework
-  authors: Koenemann, Licitra, Alp & Diehl (2017)
-  venue: IROS 2017 Workshop on Model Predictive Control
+  authors: Koenemann, Licitra, Alp & Diehl (2019)
+  venue: Robotics Science and Systems 2019, workshop submission (extended abstract); the repository is archived
 
 # --- A5. Stability, recursive feasibility & economic NMPC ---
 
@@ -159,7 +158,7 @@ entries:
   venue: IEEE Transactions on Automatic Control 57(7), 1615-1626
 
 - bibkey: rawlings2017mpc
-  primary_url: http://www.nobhillpublishing.com/mpc-paperback/index-mpc.html
+  primary_url: https://sites.engineering.ucsb.edu/~jbraw/mpc/
   title: 'Model Predictive Control: Theory, Computation, and Design (2nd Edition)'
   status: verified   # 2026-06-24: canonical Rawlings key in bibliography.bib (ch15); see 04 ledger rawlings2017model
   claim_family: pedagogy

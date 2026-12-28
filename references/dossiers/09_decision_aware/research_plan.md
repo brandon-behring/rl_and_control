@@ -29,8 +29,10 @@ VAML, and value-equivalence methods.
   - Notes: Grimm, Barreto, Singh & Silver 2020 (origin), Grimm et al. 2021
     follow-up on proper value equivalence. Defines the set of models that
     induce identical Bellman backups for a chosen policy/value class;
-    explains why MuZero's model can be radically simpler than the true
-    environment without losing planning quality.
+    the authors offer it as an explanation of why MuZero can plan with a
+    model that ignores much of the true environment. MuZero's learned model is
+    not accurate enough to evaluate policies far from its own data (He et al.,
+    arXiv:2306.00840).
 
 - A4. Search + learned models in practice (MuZero family)
   - Source types: Nature / NeurIPS / ICLR conference proceedings, arXiv,

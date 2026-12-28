@@ -14,7 +14,7 @@ entries:
   source: github
   status: unverified
   task_family: other
-  license: 'Apache-2.0 (since DeepMind acquisition + 2021 open-source)'
+  license: 'Apache-2.0 (open source since May 2022, version 2.2.0)'
   size: 'physics engine; ships standard locomotion / manipulation models'
   access_method: 'direct (pip install mujoco); via gymnasium[mujoco]'
   auth_required: false
@@ -27,7 +27,7 @@ entries:
   status: unverified
   task_family: other
   license: 'Apache-2.0'
-  size: '~30 continuous-control tasks across ~10 domains'
+  size: '28 benchmarking tasks in 14 domains'
   access_method: 'direct (pip install dm_control); MuJoCo-based'
   auth_required: false
   citation: 'Tassa et al. (2018), arXiv:1801.00690'
@@ -40,7 +40,7 @@ entries:
   task_family: other
   license: 'Apache-2.0'
   size: 'JAX-native parallel physics; ships MuJoCo-equivalent locomotion envs'
-  access_method: 'direct (pip install brax). NOTE: as of v0.13.0 only brax/training is actively maintained; the physics engine is in soft-deprecation with users directed to MuJoCo Playground (mujoco_playground). For new continuous-control work prefer MuJoCo MJX or MuJoCo Playground.'
+  access_method: 'direct (pip install brax). NOTE: unmaintained; the README says so since 2026-12-05. Its last release, 0.14.2, fails with JAX 0.10 or later. For new continuous-control work prefer MuJoCo MJX or an in-repo JAX environment.'
   auth_required: false
   citation: 'Freeman, Frey, Raichuk, Girgin, Mordatch & Bachem (2021), NeurIPS 2021 Datasets & Benchmarks; arXiv:2106.13281'
 
@@ -51,8 +51,8 @@ entries:
   status: unverified
   task_family: other
   license: 'CC-BY-4.0 (datasets) + Apache-2.0 (code)'
-  size: 'Multi-domain: MuJoCo locomotion, Adroit, kitchen, Flow, CARLA, Atari subset'
-  access_method: 'direct via env.get_dataset(); HF mirror also available. NOTE: upstream README declares D4RL deprecated as of ~2024; users redirected to Minari (offline datasets) + Gymnasium-Robotics (environments). Existing env.get_dataset() API still works but is no longer the recommended path.'
+  size: 'Multi-domain: MuJoCo locomotion, AntMaze, PointMaze, MiniGrid FourRooms, Adroit, kitchen, Flow, CARLA; no Atari'
+  access_method: 'Minari: D4RL/... for AntMaze, PointMaze, MiniGrid FourRooms, Adroit and kitchen, mujoco/... for newly generated MuJoCo locomotion data. The original package is unmaintained; its environments moved to Gymnasium, MiniGrid and Gymnasium-Robotics.'
   auth_required: false
   citation: 'Fu, Kumar, Nachum, Tucker & Levine (2020), arXiv:2004.07219'
 
@@ -90,4 +90,4 @@ entries:
   size: 'Atari, DM Control Suite, DM Locomotion, RWRL domains'
   access_method: 'direct (TF Records via GCS)'
   auth_required: false
-  citation: 'Gulcehre et al. (2020), NeurIPS 2020 Datasets & Benchmarks; arXiv:2006.13888'
+  citation: 'Gulcehre et al. (2020), NeurIPS 2020; arXiv:2006.13888'

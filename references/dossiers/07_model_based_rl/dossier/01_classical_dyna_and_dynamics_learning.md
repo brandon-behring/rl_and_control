@@ -17,7 +17,7 @@ dynamics + analytic policy search (PILCO), Bayesian-NN dynamics
 
 | Title | Authors (year) | Venue | arXiv/DOI | GitHub | One-line description | Key contribution |
 |-------|----------------|-------|-----------|--------|----------------------|------------------|
-| Neural Network Dynamics for Model-Based Deep Reinforcement Learning with Model-Free Fine-Tuning | Nagabandi, Kahn, Fearing & Levine (2018) | ICRA 2018 | arXiv:1708.02596 | anagabandi/nn_dynamics | Trains a deterministic feed-forward neural net to predict state deltas, then uses random-shooting MPC over short horizons; optionally fine-tunes with a model-free learner. | Demonstrates 3-5× sample-efficiency gains over PPO/SAC on MuJoCo locomotion with a small deterministic NN dynamics model and trajectory-shooting MPC. |
+| Neural Network Dynamics for Model-Based Deep Reinforcement Learning with Model-Free Fine-Tuning | Nagabandi, Kahn, Fearing & Levine (2018) | ICRA 2018 | arXiv:1708.02596 | anagabandi/nn_dynamics | Trains a deterministic feed-forward neural net to predict state deltas, then uses random-shooting MPC over short horizons; optionally fine-tunes with a model-free learner. | Reports 3-5× sample-efficiency gains over purely model-free learning on swimmer, cheetah, hopper and ant for the hybrid, in which a small deterministic NN dynamics model with trajectory-shooting MPC initializes a model-free learner. |
 
 ## A3. Probabilistic and ensemble dynamics models
 

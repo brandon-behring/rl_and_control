@@ -9,6 +9,10 @@ three pre-existing organizational schemes in this repo (`~/Claude/rl_and_control
 
 Compiled: 2026-05-17 as Phase C of the research-toolkit enrichment.
 
+For Weeks 16 to 28 there is also one brief per week in [`../briefs/`](../briefs/README.md): the claim to
+defend, the result to prove, exact numbers to reproduce, sources, and statements to avoid. The dossiers
+hold the literature behind them.
+
 ## Primary mapping table
 
 | Dossier | Slug | paper_index.md sections | roadmap.md weeks | evidence_matrix.md row |
@@ -36,15 +40,16 @@ out-of-scope topics for the method-family enrichment effort.
 | paper_index section | Why not covered | Recommended source |
 |---|---|---|
 | §5 RL Robotics Successes | Survey, not a methodology. Roadmap W10 is reading-week. | The existing `paper_index.md` curation stands. |
-| §10 SSM World Models | Bridge topic to `post_transformers/`. Partial overlap with `07_model_based_rl/` (Dreamer v3). | Defer to `post_transformers/` companion repo (W24 bridge). |
-| §11 Offline RL | Adjacent to model-based RL via D4RL/V-D4RL; not a "method family" in evidence_matrix. | Datasets catalogued in `07_model_based_rl/dataset_index/`. |
-| §12 Representation Learning | Adjacent to `07_model_based_rl/` (PlaNet, Dreamer latents). | Cited as Mechanism in `07_model_based_rl/agent_index/`. |
-| §13 Safe RL + Control Theory | Hybrid topic between RL and control theory; partial overlap with `08_mpc_rl_hybrids/`. | Cross-references in `08_mpc_rl_hybrids/agent_index/`. |
+| §10 SSM World Models | Bridge topic to `post_transformers/`. Partial overlap with `07_model_based_rl/` (Dreamer v3). | Week 24 brief (`../briefs/w24_ssm_world_models.md`); `post_transformers/` companion repo for the architectures. |
+| §11 Offline RL | Adjacent to model-based RL via D4RL/V-D4RL; not a "method family" in evidence_matrix. | Week 25 brief (`../briefs/w25_offline_safe.md`); datasets catalogued in `07_model_based_rl/dataset_index/`. |
+| §12 Representation Learning | Adjacent to `07_model_based_rl/` (PlaNet, Dreamer latents). | Briefs of Weeks 21-22 and 27-28; cited as Mechanism in `07_model_based_rl/agent_index/`. |
+| §13 Safe RL + Control Theory | Hybrid topic between RL and control theory; partial overlap with `08_mpc_rl_hybrids/`. | Week 25 brief; cross-references in `08_mpc_rl_hybrids/agent_index/`. |
 | §14 Max-Entropy / KL-Regularized Control | SAC is in `03_policy_gradient_ac/`. KL-control theory adjacent. | Partial coverage in `03_policy_gradient_ac/`. |
 | §15 Implementation and Reproducibility | Meta-topic about RL engineering. | Not a method family; existing `paper_index.md` is sufficient. |
-| §E-A Multi-Agent RL (Elective) | Out of scope per evidence_matrix taxonomy. | Existing `paper_index.md`. |
-| §E-C Hierarchical RL (Elective) | Out of scope. | Existing `paper_index.md`. |
-| §E-D Sim-to-Real (Elective) | Out of scope. | Existing `paper_index.md`. |
+| §16 Robust Control | Control theory, not a method family of the evidence matrix. | Week 18 brief (`../briefs/w18_robust_control.md`). |
+| §E-A Multi-Agent RL (Elective) | Out of scope per evidence_matrix taxonomy. | Electives brief (`../briefs/electives.md`). |
+| §E-C Hierarchical RL (Elective) | Out of scope. | Electives brief. |
+| §E-D Sim-to-Real (Elective) | Out of scope. | Electives brief. |
 
 ### roadmap.md weeks NOT primarily covered
 
@@ -57,17 +62,19 @@ out-of-scope topics for the method-family enrichment effort.
 | W11 | State-Space & Transfer Functions | Control theory prerequisite. |
 | W12 | Stability / Controllability / Observability | Control theory prerequisite. |
 | W14 | Nonlinear Control | Adjacent to `05_nonlinear_mpc/`. |
-| W18 | Robust Control | Adjacent to `10_adaptive_control/`; robust and tube MPC in `04_linear_mpc/agent_index/04_robust_and_tube_mpc.md`. |
-| W19 | DP Unification (Bertsekas) | Synthesis week; overlap with `01_tabular_dp/` (Bertsekas DP&OC entry) and `07_model_based_rl/`. |
-| W24 | SSM World Models | Bridge to `post_transformers/` companion repo. |
-| W25 | Offline + Safe RL | Adjacent; covered in `07_model_based_rl/dataset_index/` (D4RL, RL Unplugged) and via cross-refs. |
-| W26 | Representation Learning / JEPA | Adjacent to `07_model_based_rl/`. |
-| W27 | Capstone | Synthesis week. |
-| W28 | Research Directions | Forward-looking; no dossier. |
+| W18 | Robust Control | **No dossier covers the core of this week.** Only robust and tube MPC are covered, in `04_linear_mpc/agent_index/04_robust_and_tube_mpc.md`; the core sources (H-infinity synthesis, games, robust MDPs, margins) are in `paper_index.md` §16 and in the Week 18 brief. |
+| W19 | DP Unification (Bertsekas) | Synthesis week; overlap with `01_tabular_dp/` (Bertsekas DP&OC entry) and `07_model_based_rl/`. See the Week 19 brief. |
+| W24 | SSM World Models | Bridge to `post_transformers/` companion repo. See the Week 24 brief. |
+| W25 | Offline + Safe RL | Adjacent; D4RL is in `07_model_based_rl/dataset_index/`, RL Unplugged in the dataset indexes of `02_dqn_family/` and `03_policy_gradient_ac/`, and safety filters in `08_mpc_rl_hybrids/agent_index/04_safe_rl_via_mpc.md`. See the Week 25 brief. |
+| W26 | Representation Learning / JEPA | Adjacent to `07_model_based_rl/`. One page of the brief for Weeks 27-28. |
+| W27 | Capstone | Synthesis week. See the brief for Weeks 27-28. |
+| W28 | Research Directions | Forward-looking; no dossier. See the brief for Weeks 27-28. |
 
 ## How to use this crosswalk
 
 **From a roadmap week → relevant dossiers:**
+
+0. For Weeks 16 to 28, read the brief of the week first (`../briefs/README.md`).
 1. Find the week in the "Primary mapping table" right-column.
 2. Open the matching dossier directory.
 3. Read `agent_index/README.md` for the scope-boundary and lookup recipes.
@@ -76,7 +83,7 @@ out-of-scope topics for the method-family enrichment effort.
 1. Find the section in the "Primary mapping table" third-column.
 2. Open the matching dossier; the entries there are primary-source-grounded
    with 5-bullet summaries.
-3. paper_index.md retains the full curation (~125 papers across 18 sections).
+3. paper_index.md retains the full curation (~344 papers across 20 sections).
    The dossiers add primary-source verification + structured synthesis.
 
 **From an evidence_matrix.md worksheet slot → method-family dossier:**
@@ -95,6 +102,7 @@ complementary-scope focus per round:
 - **Round 2**: completeness of mechanism descriptions (catches synthesis gaps)
 - **Round 3** (datasets only): license risks + access stability
 
-All dossier entries are currently `status: unverified` per the toolkit's
-time-pressed default. The audit phase is responsible for the
-WebFetch-based promotion to `verified`.
+The current status of each entry is the `status:` field of its dossier's
+`bib_ledger.yml`. The audit phase promotes an entry to `verified` after the
+title, first author, year and venue agree with the primary source; a link that
+resolves is not enough, because it can open another paper.

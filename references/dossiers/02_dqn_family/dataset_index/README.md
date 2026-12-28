@@ -7,7 +7,7 @@
 **Self-containedness guarantee:** this folder has no hard dependence on sibling files outside itself.
 **Scope:** Atari Learning Environment and adjacent simulator benchmarks (Procgen, MinAtar), plus fixed-transition offline datasets used to evaluate offline RL (D4RL, RL Unplugged, Atari Grand Challenge, Atari-HEAD).
 **Coverage:** 8 entries across 2 topic files.
-**Last updated:** 2026-05-17.
+**Last updated:** 2026-12-24.
 
 ## ⚠️ Scope boundary
 
@@ -17,7 +17,7 @@ For **paper synthesis** on DQN family methodology, see [`../dossier/`](../dossie
 
 This folder does NOT cover:
 
-- **Continuous-control benchmarks** (MuJoCo locomotion, DM Control Suite as primary entries) — those are catalog in `03_policy_gradient_ac/` and `06_lqr_lqg/` dataset folders. D4RL and RL Unplugged are listed here because they include Atari subsets; the continuous-control portions of those benchmarks are cross-referenced rather than primary.
+- **Continuous-control benchmarks** (MuJoCo locomotion, DM Control Suite as primary entries) — those are catalog in `03_policy_gradient_ac/` and `06_lqr_lqg/` dataset folders. RL Unplugged is listed here because it includes an Atari subset, and D4RL because it is the usual reference point for offline RL (it has no Atari data); their continuous-control portions are cross-referenced rather than primary.
 - **Procedural-generation benchmarks beyond Procgen** (NetHack, Crafter, etc.) — listed in generalization-focused literature, out of DQN-family core scope.
 - **Multi-agent benchmarks** — PettingZoo, SMAC; out of single-agent scope.
 - **Robot-learning datasets** — Robomimic, BridgeData, RoboNet; for manipulation pipelines, not DQN-family.
@@ -37,7 +37,7 @@ This folder does NOT cover:
 - **"How do I install ALE today (2026)?"** → `01_environments.md` § A1 — `pip install "gymnasium[atari]"`; ROMs now bundled in ale-py since v0.10.
 - **"What's a faster / simpler Atari substitute for DQN experiments?"** → `01_environments.md` § A3 (MinAtar — 10x10 grids, 5 games, minutes-not-days training).
 - **"How do I measure DQN generalization?"** → `01_environments.md` § A4 (Procgen — procedurally generated levels split into train/test).
-- **"Where do I get offline Atari data for batch RL / behavior cloning?"** → `02_offline_datasets.md` § B1 (D4RL Atari) or § B2 (RL Unplugged Atari) — D4RL is the more widely cited.
+- **"Where do I get offline Atari data for batch RL / behavior cloning?"** → `02_offline_datasets.md` § B2 (RL Unplugged, 46 Atari games). D4RL (§ B1) has no Atari data.
 - **"Are there human-demonstration datasets for Atari?"** → `02_offline_datasets.md` § B3 (Atari Grand Challenge — 5 games) or § B4 (Atari-HEAD — 20 games with eye-tracking).
 - **"Does ALE / Procgen / etc. require auth?"** → all entries below: `auth_required: false`. ROMs ship via ale-py for ALE; everything else is pip-installable or GitHub-clonable.
 - **"Which dataset has gaze / eye-tracking annotations?"** → Only `02_offline_datasets.md` § B4 (Atari-HEAD).
@@ -47,8 +47,8 @@ This folder does NOT cover:
 - **ALE** (Arcade Learning Environment): the Stella-emulator-based RL interface to Atari 2600. Bellemare et al. (2013, JAIR). Hosted as `Farama-Foundation/Arcade-Learning-Environment` since 2022.
 - **Atari Grand Challenge**: ~9.7M frames of crowd-sourced human Atari replays across 5 games. Kurin et al. (2017).
 - **Atari-HEAD**: Atari Human Eye-Tracking and Demonstration. 117 hours + gaze. Zhang et al. (2020, AAAI).
-- **D4RL** (Datasets for Deep Data-Driven RL): the most-cited offline RL benchmark; includes MuJoCo, Adroit, kitchen, CARLA, and an Atari subset. Fu et al. (2020).
-- **Farama Foundation**: open-source RL ecosystem maintainer that took over Gym/ALE from OpenAI in 2022.
+- **D4RL** (Datasets for Deep Data-Driven RL): the most-cited offline RL benchmark; includes MuJoCo, AntMaze, Adroit, kitchen, Flow and CARLA, but no Atari. Fu et al. (2020).
+- **Farama Foundation**: open-source RL ecosystem maintainer that took over Gym from OpenAI in 2022 and also maintains ALE, first developed by Bellemare et al.
 - **Gymnasium**: maintained fork of OpenAI Gym (deprecated since 2022). Standard RL env API. MIT licensed.
 - **MinAtar**: 5 miniaturized Atari games on 10x10 grids with multi-channel observation. Young & Tian (2019).
 - **Procgen Benchmark**: 16 procedurally-generated game-like environments. Used to measure generalization in RL. Cobbe et al. (2020, ICML). MIT licensed code.
