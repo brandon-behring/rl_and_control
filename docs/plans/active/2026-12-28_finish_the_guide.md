@@ -9,8 +9,10 @@ The guide stops at Chapter 15 of 28. The preparation for the rest has been finis
 moved:
 
 - **PR #12** corrects 234 of 242 audit findings (28 high) in the published Chapters 1–15. Merging it redeploys the site.
-- **PR #15** adds one brief per remaining chapter (the claim, the proofs, the exact numbers, and an oracle script that
-  recomputes them), the corrected reference layer and the audit. It publishes nothing and must follow #12.
+- **PR #15** adds eleven briefs for the remaining chapters: one each for Chapters 16 to 21 and 23 to 25, one for
+  Chapters 27 and 28 together, and one for the two electives. Each has the claim, the proofs, the exact numbers, and
+  an oracle script that recomputes them. The pull request also holds the corrected reference layer and the audit. It
+  publishes nothing and must follow #12.
 - Local `main` holds four unpushed commits (re-scope decisions D1–D6). They touch all 15 chapter headers.
 - `feat/ch29-zermelo` (the navigation elective) exists only on this machine.
 - Open issues: #8 (code that published chapters still owe), #9 (ch29), #13 (seven open findings), #14, #16.
@@ -69,7 +71,7 @@ the fault is repaired at once or the merge is reverted.
 1. **Local:** `make check`, `make test-unit`, `make test-integration`, `make script-test`, and `make figures` running
    without error. Where the pull request has a week: that week's tier 3 tests run alone, and the brief's oracle
    script. Where Julia changed: `make test-julia`.
-2. **CI on the pull request:** Validate and Tests green.
+2. **CI on the pull request:** every job green: Validate, Tests and, once the demo kit is merged, the demo job.
 3. **The five repository agents** (`.claude/agents/`), in the playbook's order, with nothing open; `claim-skeptic` has
    passed before `status: implemented`.
 4. **GPT-6.3 Astra and Gemini Carbon** have each finished with status `ok`. A run that ended `partial`, `timeout`,
@@ -78,8 +80,10 @@ the fault is repaired at once or the merge is reverted.
 6. **After the merge:** Deploy green, and each changed page and each changed figure or script answers 200 on the
    live site and equals the file that the merged commit builds on this machine.
 
-Items 1, 2, 4 and 5 hold for every pull request, the ones that change only documents included. Items 3 and 6 hold
-where a chapter or its companion changes. Before each push the diff is read for private content. Commit messages and
+Items 1, 2, 4 and 5 hold for every pull request, the ones that change only documents included. Item 3 holds where a
+chapter or its companion changes. Item 6 holds where the merge touches `guides/web`, because that starts a deploy;
+where no single page changes (the scaffold, the sidebar), it is checked on the start page, the chapter list and one
+chapter. Before each push the diff is read for private content. Commit messages and
 pull request bodies follow the hub's `patterns/git.md` and end with the attribution lines the session supplies.
 To undo a publication: a pull request that reverts the merged commits, which redeploys the earlier text.
 
@@ -197,7 +201,9 @@ The table says what each figure displays. What the reader then sees (a threshold
 statement, and the demo is tested against the brief's oracle; the table asserts no result. One requirement for the
 brief of Chapter 32 is known already: its example needs a checker with at least three score levels, built so that
 the covariance of checker and goal changes from positive to negative as the pressure grows. With a two-valued
-checker the sign of that covariance does not depend on the pressure, so the true goal cannot rise and then fall.
+checker and a single prompt the sign of that covariance does not depend on the pressure, so the true goal cannot rise
+and then fall. With several prompts it can: the derivative is then the mean of the covariances within each prompt,
+and an example with two prompts and a two-valued checker rises and falls. The brief may use either example.
 
 - **Kit** (one pull request stacked on Chapter 16, with the first demo): pure numeric kernels in `guides/web/src/lib/`
   (scalar recursions of a few lines each; the scalar Riccati map is shared), Preact islands in
@@ -209,8 +215,9 @@ checker the sign of that covariance does not depend on the pressure, so the true
   threshold, never by comparing a computed radius with 1. Its test lists inputs with the expected regime
   written by hand: values on each side of the threshold and, where floating point represents the threshold exactly
   (gain 1 at delay 1), the threshold as a literal, not as a value that the code under test computes. An irrational
-  threshold has no such literal: there the demo calls a stated band around it marginal, and the test takes one value
-  in the band and one on each side of it.
+  threshold has no such literal: there the demo calls a stated band around it marginal, and the test takes four
+  values, one just inside and one just outside each end of the band. With fewer, a band of the wrong width or with a
+  wrong centre passes.
   One Playwright file drives every slider on the built site (`make test-demos`, its own CI job).
 - **Rules, into `STYLE.md`:** the chapter reads without JavaScript, because every demo has a static figure beside it;
   the slider marks the theorem's thresholds; the figure has an accessible name; motion respects the reader's setting.
@@ -234,8 +241,8 @@ that sees only the statement. Both models read the briefs. It can start after Ph
 
 | Ch. | Subject | Results to state with all hypotheses and to prove in the brief (sketches, not claims) | Companion (Python, NumPy) | Starts after |
 |---|---|---|---|---|
-| 31, training | A group of attempts replaces the critic; how the group's rewards are normalized fixes what is optimized; a critic for many turns is Chapter 1's Bellman equation on the group's own rollouts | For G ≥ 2 independent attempts, the group mean shrinks the expected gradient by 1 − 1/G, and leaving one's own reward out removes the shrinkage. With rewards 0 or 1, division by the group's population standard deviation, and no update from a group whose rewards are all equal, the goal moves from the success rate p (exact at G = 2) to 2·arcsin √p as G grows. To check in the brief: with three or more reward levels the expected update need not be the gradient of any goal. With one reward at the end, the surprise splits into credits per turn, and for a bounded reward they are uncorrelated when each credit is a difference of conditional expectations given the whole history; a critic that merges histories can lose this. To derive in the brief: the critic on the group's transition graph as Chapter 4's batch TD | `week31/{group_baseline,turn_credit,graph_critic}.py`; exact enumeration for bias, seeded sampling for variance. Room: critic against no critic on classical control with `experiments/python/week08/ppo.py` | its brief; cites Ch. 1, 4, 7, 8 |
-| 32, environments and checkers | The reward is a checker's verdict; whether a little more optimization helps the true goal is decided, to first order, by the covariance of checker and goal under the current policy | For the policy tilted by exp(β·checker), the derivative of the true reward in β is the covariance of checker and goal under the tilted policy. A positive covariance means gain for a small enough step; at zero covariance the first order decides nothing, and a finite step can lose although the covariance is positive at its start. Potential-based shaping leaves the best policy unchanged when every episode ends and the potential is zero at every terminal state, or when the horizon is infinite, the discount is below 1 and the potential is bounded. Rules a grader must pass, as tests: doing nothing earns nothing, known-wrong answers are rejected, a known-right answer is accepted | `week32/{checker,pressure,shaping}.py`; the demo | 25, 31 |
+| 31, training | A group of attempts replaces the critic; how the group's rewards are normalized fixes what is optimized; a critic for many turns is Chapter 1's Bellman equation on the group's own rollouts | For G ≥ 2 independent attempts, the group mean shrinks the expected gradient by 1 − 1/G, and leaving one's own reward out removes the shrinkage. For one prompt with a success rate p strictly between 0 and 1, rewards 0 or 1, an update that averages over the group, division by the group's population standard deviation, and no update from a group whose rewards are all equal, the expected update is the gradient of p at G = 2 and tends to the gradient of 2·arcsin √p as G grows. Over several prompts the limit is the mean of 2·arcsin √p over the prompts, not that function of the mean. To check in the brief: with three or more reward levels the expected update need not be the gradient of any goal. With one reward at the end, the surprise splits into credits per turn, and for a bounded reward they are uncorrelated when each credit is a difference of conditional expectations given the whole history; a critic that merges histories can lose this. To derive in the brief: the critic on the group's transition graph as Chapter 4's batch TD | `week31/{group_baseline,turn_credit,graph_critic}.py`; exact enumeration for bias, seeded sampling for variance. Room: critic against no critic on classical control with `experiments/python/week08/ppo.py` | its brief; cites Ch. 1, 4, 7, 8 |
+| 32, environments and checkers | The reward is a checker's verdict; whether a little more optimization helps the true goal is decided, to first order, by the covariance of checker and goal under the current policy, prompt by prompt | For one prompt and the policy tilted by exp(β·checker), the derivative of the true reward in β is the covariance of checker and goal under the tilted policy. Over a distribution of prompts that does not depend on β, with the policy tilted for each prompt separately, it is the mean of the covariances within the prompts, not the covariance over all answers. A positive derivative means gain for a small enough step; at a zero derivative the first order decides nothing, and a finite step can lose although the derivative is positive at its start. Potential-based shaping leaves the best policy unchanged when every episode ends and the potential is zero at every terminal state, or when the horizon is infinite, the discount is below 1 and the potential is bounded. Rules a grader must pass, as tests: doing nothing earns nothing, known-wrong answers are rejected, a known-right answer is accepted | `week32/{checker,pressure,shaping}.py`; the demo | 25, 31 |
 | 33, the agent as a feedback loop | Whether a deployed agent settles is a property of the loop (agent, tools, checker, delay), not of the agent alone. For explicit models of the loop the guide's theorems give exact answers; for real agents nothing comparable is proved, and the chapter says so | With independent, identically distributed attempts, each accepted with a probability strictly between 0 and 1, retrying until a checker accepts raises the acceptance rate and leaves the precision at p·a_c / (p·a_c + (1−p)·a_w). For the correction x(t+1) = x(t) − k·x(t−d), which acts on feedback that is d steps old, the loop is stable exactly for 0 < k < 2·sin(π/(2(2d+1))): 2, 1, 0.618 for d = 0, 1, 2. A guard that admits only actions which lower a potential V ≥ 0 by at least δ > 0 admits at most V(x₀)/δ actions; the rejected attempts need a bound of their own | `week33/{retry_chain,stale_feedback,guarded_loop}.py`; the delay code of Chapter 28 | 25, 28 |
 
 - None of these results counts until its brief states it with hypotheses and the brief's oracle reproduces it.
@@ -303,7 +310,10 @@ that sees only the statement. Both models read the briefs. It can start after Ph
   whole is about 35 to 50 hours of session time, spread over a week or more, not counting the wait for your capstone
   choice. This is the weakest number in the plan; #12 and Chapter 16 give the first measured ones.
 - **Gemini's quota** is shared by all sessions on the account and has taken about six days to return. Writing
-  continues and merges wait.
+  continues and merges wait. Measured on 2026-12-28: one call with 44,000 characters took 16 minutes, and during it
+  the weekly allowance fell by 2.0 % and the five-hour allowance by 5.1 % (other sessions may have used a part). At
+  that rate a week holds about 50 calls, and the volume above needs more than two weeks. Carbon's calls, not the
+  writing, then set the pace of the merges; #12 goes first.
 - **Fifteen new chapters go live before you read them.** In June the five in-repository reviewers passed Chapter 15
   with four high findings in it, one of them a test that could not fail. The oracle scripts and the two outside
   models are the answer to that; a remainder of risk stays, and every pull request says so. The in-repo plan lists,
@@ -342,7 +352,7 @@ a pull request, a commit or a command. The review protocol is `docs/REVIEW_PROTO
   - [ ] Gemini Carbon on the 17 commits
   - [ ] every finding closed; the gate again; merged with `--rebase`; deploy green; live page checked
 - [ ] #15, the briefs, the reference layer and the audit
-  - [x] the 12 oracle scripts run without a mismatch (2026-12-28)
+  - [x] the 11 oracle scripts and the self-check of their common module `shared.py` run without a mismatch (2026-12-28)
   - [ ] GPT-6.3 Astra on all files (28 units)
   - [ ] Gemini Carbon on all files
   - [ ] the two `fix:` commits through the adversarial review; the links of the reference lists opened

@@ -27,7 +27,8 @@ the fault is repaired at once or the merge is reverted.
 1. **Local:** `make check`, `make test-unit`, `make test-integration`, `make script-test`, and `make figures` running
    without error. Where the pull request has a week: that week's tier 3 tests run alone, and the brief's oracle
    script. Where Julia changed: `make test-julia`.
-2. **CI on the pull request:** Validate and Tests green.
+2. **CI on the pull request:** every job green: Validate, Tests, and any job that is added later, such as the one
+   that drives the interactive figures.
 3. **The five repository agents** have nothing open; `claim-skeptic` has passed before `status: implemented`.
 4. **GPT-6.3 Astra and Gemini Carbon** have each finished with status `ok`. A run that ended `partial`, `timeout`,
    `quota` or `error`, or that reports a cut or skipped file, does not count. No other model stands in silently.
@@ -36,8 +37,10 @@ the fault is repaired at once or the merge is reverted.
 6. **After the merge:** Deploy green, and each changed page and each changed figure or script answers 200 on the
    live site and equals the file that the merged commit builds on this machine.
 
-Items 1, 2, 4 and 5 hold for every pull request, the ones that change only documents included. Items 3 and 6 hold
-where a chapter or its companion changes. To undo a publication, a pull request reverts the merged commits; the
+Items 1, 2, 4 and 5 hold for every pull request, the ones that change only documents included. Item 3 holds where a
+chapter or its companion changes. Item 6 holds where the merge touches `guides/web`, because that starts a deploy;
+where no single page changes (the scaffold, the sidebar), it is checked on the start page, the chapter list and one
+chapter. To undo a publication, a pull request reverts the merged commits; the
 deploy then serves the earlier text.
 
 ## 3. How the two outside models are asked
